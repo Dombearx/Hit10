@@ -104,6 +104,48 @@ class DialGallery extends StatelessWidget {
       key: const Key('set-dial'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        // The face in use and its joke up top, so picking one shows the line
+        // right away instead of below every track (playtest: had to scroll).
+        if (dialTexts(l, current) case (final name, final line))
+          Container(
+            key: const Key('dial-current'),
+            margin: const EdgeInsets.only(bottom: 12),
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: const Color(0xFFFFE08A).withValues(alpha: 0.5),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: Palette.outline, width: 2),
+            ),
+            child: Row(
+              children: [
+                DialPreview(skin: dialSkin(current), size: 58),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        name,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        line,
+                        key: const Key('dial-line'),
+                        style: const TextStyle(
+                          fontSize: 13,
+                          fontStyle: FontStyle.italic,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
         Text(l.dialHint, style: dim),
         for (final t in e.dialTracks) ...[
           const SizedBox(height: 14),
@@ -159,14 +201,6 @@ class DialGallery extends StatelessWidget {
             ],
           ),
         ],
-        if (dialTexts(l, current)?.$2 case final line?)
-          Padding(
-            padding: const EdgeInsets.only(top: 14),
-            child: Text(
-              line,
-              style: const TextStyle(fontSize: 13, fontStyle: FontStyle.italic),
-            ),
-          ),
       ],
     );
   }
