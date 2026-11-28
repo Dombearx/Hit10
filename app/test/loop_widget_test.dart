@@ -205,6 +205,23 @@ void main() {
     expect(find.text('100 Chronosów w jednej pętli'), findsOneWidget);
   });
 
+  testWidgets('the face in use and its joke sit above the tracks', (
+    tester,
+  ) async {
+    final c = await pumpGame(tester, late());
+    await tester.tap(find.byKey(const Key('open-dials')));
+    await tester.pumpAndSettle();
+    final line = find.byKey(const Key('dial-line'));
+    expect(line, findsOneWidget);
+    expect(
+      tester.getTopLeft(line).dy,
+      lessThan(
+        tester.getTopLeft(find.byKey(const Key('dial-track-earned'))).dy,
+      ),
+    );
+    expect(c.econ.dialId, isNotEmpty);
+  });
+
   testWidgets('Mainsprings refunded for the old levels are said once', (
     tester,
   ) async {
