@@ -1054,7 +1054,7 @@ paradoksu), Chronony i Okruchy pętlę, Sprężyny całą grę.
   |---|---|---|---|
   | `blindfold` | Zepsuty stoper / Broken Stopwatch | Na ślepo jest zawsze włączone (płaci jak zwykle); przełącznika nie da się wyłączyć | Wyczucie: Na ślepo płaci o 1 więcej (×4, ze Śmiałkiem ×5) |
   | `inflation` | Drożyzna / Price Hike | cena zegara rośnie ×1.20 za sztukę zamiast ×1.15 | Stały klient: pierwsze 10 sztuk każdego zegara za pół ceny |
-  | `noGold` | Pochmurny dzień / Cloudy Day | Złota Sekunda nie przylatuje, oferta `adGolden` jest wyłączona; przedmioty sezonowe latają dalej (R-SEZ-3) | Promyk: po powrocie po co najmniej 1 h Złota Sekunda przylatuje w 30 s |
+  | `noGold` | Pochmurny dzień / Cloudy Day | Złota Sekunda nie przylatuje, oferta `adGolden` jest wyłączona (kafelek zostaje, przygaszony, z dopiskiem „☁ Pochmurny dzień”); przedmioty sezonowe latają dalej (R-SEZ-3) | Promyk: po powrocie po co najmniej 1 h Złota Sekunda przylatuje w 30 s |
   | `shortFuse` | Krótki lont / Short Fuse | limit mnożnika +10 kroków (+0.50), ale każde trafienie słabsze niż PERFEKT zeruje go jak pudło (Fart i Gorąca ręka liczą się, Twarde lądowanie też); Tarcza nie działa | Długi lont: limit mnożnika +4 kroki (+0.20) |
   | `precision` | Szwajcarska precyzja / Swiss Precision | DOBRZE nic nie płaci graczowi | Pewna ręka: okno PERFEKT +0.001 s (nigdy szersze niż ŚWIETNIE) |
   | `insomnia` | Bezsenność / Insomnia | dochód offline najwyżej 25% | Dobry sen: limit offline +12 h |

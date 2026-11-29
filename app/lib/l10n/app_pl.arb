@@ -812,7 +812,6 @@
   "chroniclePick": "Zasady następnej pętli",
   "chroniclePickHint": "Wybierz dowolne, kilka naraz albo żadną.",
   "chronicleLoopTime": "W tej pętli: {time} gry, paradoksy: {count}",
-  "adBlockedRule": "zasada pętli",
   "statLoop": "Pętla czasu",
   "help_loop_t": "Pętla czasu i Kronika",
   "help_loop": "Kupienie Chronosa kończy pętlę czasu: odblokowuje rozdział historii i pozwala zacząć nową pętlę.\n• Nowa pętla zeruje wszystko, także Chronony i perki.\n• Zostają Sprężyny, mistrzostwo zegarów, osiągnięcia i tarcze.\n• W każdej pętli Chronos zmienia jedną zasadę. Ukończenie takiej pętli daje pieczęć: mały stały bonus i tarczę zegara.\n• Każdy bonus Chronosa zdobyty przed wyjściem z pętli daje +1 Sprężynę.\nSiedem pętli to cała historia; potem zasady wybierasz sam. Wszystko zapisuje Kronika na ekranie paradoksu.",

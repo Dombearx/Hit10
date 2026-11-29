@@ -2754,9 +2754,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get adBlockedRule => 'loop rule';
-
-  @override
   String get statLoop => 'Time Loop';
 
   @override

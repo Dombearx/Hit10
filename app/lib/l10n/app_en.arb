@@ -1964,7 +1964,6 @@
       }
     }
   },
-  "adBlockedRule": "loop rule",
   "statLoop": "Time Loop",
   "help_loop_t": "Time Loop and the Chronicle",
   "help_loop": "Buying Chronos finishes the Time Loop: it opens a chapter of the story and lets you start a new loop.\n• A new loop resets everything, Chronons and perks included.\n• Mainsprings, clock mastery, achievements and dial faces stay.\n• In each loop Chronos changes one rule. Finishing such a loop earns a seal: a small permanent bonus and a dial face.\n• Each Chronos bonus earned before you leave the loop gives +1 Mainspring.\nSeven loops tell the whole story; after that you pick the rules. The Chronicle on the paradox screen keeps it all.",

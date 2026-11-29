@@ -4772,12 +4772,6 @@ abstract class AppLocalizations {
   /// **'In this loop: {time} of play, {count} paradoxes'**
   String chronicleLoopTime(String time, int count);
 
-  /// No description provided for @adBlockedRule.
-  ///
-  /// In en, this message translates to:
-  /// **'loop rule'**
-  String get adBlockedRule;
-
   /// No description provided for @statLoop.
   ///
   /// In en, this message translates to:

@@ -2763,9 +2763,6 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get adBlockedRule => 'zasada pętli';
-
-  @override
   String get statLoop => 'Pętla czasu';
 
   @override
