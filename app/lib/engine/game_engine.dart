@@ -1342,6 +1342,11 @@ class GameEngine {
     return math.max(cfg.bonusFloor, passive() * 60 * cfg.bonusMinutes);
   }
 
+  /// Mainsprings (a share of one) the GPS's trait adds to the all-three
+  /// bonus (docs/18); 0 without it.
+  double get challengeBonusSprings =>
+      econ.springsUnlocked ? econ.dailyAllSpring : 0;
+
   /// Whether today's all-three bonus is still to come.
   bool get challengeBonusOpen => s.challengeBonusDay != s.challengeDay;
 
@@ -1367,8 +1372,8 @@ class GameEngine {
       s.earn(bonus);
       s.challengeBonusDay = s.challengeDay;
       // GPS (docs/18): half a Mainspring wound on top.
-      if (econ.springsUnlocked && econ.dailyAllSpring > 0) {
-        wound = econ.dailyAllSpring * econ.secondsPerSpring();
+      if (challengeBonusSprings > 0) {
+        wound = challengeBonusSprings * econ.secondsPerSpring();
         _windSeconds(wound);
       }
     }
