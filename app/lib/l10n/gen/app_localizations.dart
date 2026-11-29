@@ -164,12 +164,6 @@ abstract class AppLocalizations {
   /// **'Tap to start'**
   String get tapToStart;
 
-  /// No description provided for @pausedTapToPlay.
-  ///
-  /// In en, this message translates to:
-  /// **'Paused · tap to play'**
-  String get pausedTapToPlay;
-
   /// No description provided for @pause.
   ///
   /// In en, this message translates to:

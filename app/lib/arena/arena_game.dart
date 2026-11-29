@@ -34,7 +34,6 @@ class ArenaLabels {
     required this.late,
     required this.close,
     required this.tapToStart,
-    required this.paused,
     required this.decimalSeparator,
     required this.goldenRound,
     required this.goldenEscaped,
@@ -55,8 +54,6 @@ class ArenaLabels {
   final String close;
   final String tapToStart;
 
-  /// The dial's line while stopped by a pause (U-29).
-  final String paused;
   final String decimalSeparator;
   final String goldenRound;
   final String goldenEscaped;
@@ -234,7 +231,6 @@ class ArenaGame extends FlameGame {
 
   /// What a still arena shows; when it changes, one frame is drawn.
   int _look() => Object.hashAll([
-    controller.paused,
     controller.state.dial,
     controller.engine.goldenRound,
     controller.season?.id,
@@ -1044,9 +1040,7 @@ class Dial extends Component {
     String? line;
     var alpha = 1.0;
     if (round.phase == RoundPhase.waiting) {
-      line = ctrl.paused
-          ? stage.game.labels.paused
-          : stage.game.labels.tapToStart;
+      line = stage.game.labels.tapToStart;
       // Quantised so the cached painter is rebuilt a few times a second.
       alpha = calm
           ? 0.8

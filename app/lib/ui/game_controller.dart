@@ -819,7 +819,6 @@ class GameController extends ChangeNotifier {
         state.stats.accidental++;
         notifyListeners();
       case RoundStarted():
-        paused = false;
         if (slot.index == 0) {
           syncSeason(); // a session can cross midnight
           syncChallenges();
@@ -2088,24 +2087,20 @@ class GameController extends ChangeNotifier {
     await _writing;
   }
 
-  /// App hidden, a panel covers the clock or an ad plays (R-RUNDA-8).
-  /// The stopwatch was stopped (pause button, shop, a sheet, leaving the
-  /// app): the dial says so until the next round starts (docs/04 U-29).
-  bool paused = false;
-
   /// The pause button: stops the running round, or starts one when
   /// stopped.
   void togglePause() {
     final running = clocks.any((c) => c.round.phase != RoundPhase.waiting);
     if (running) {
       pause();
-      paused = true;
-      notifyListeners();
     } else {
       onPointerDown(Duration.zero);
     }
   }
 
+  /// App hidden, a panel covers the clock or an ad plays (R-RUNDA-8).
+  /// The round is cancelled; the dial says "Tap to start" again, as the
+  /// next round starts from zero anyway.
   void pause() {
     var changed = false;
     for (final c in clocks) {
@@ -2115,7 +2110,6 @@ class GameController extends ChangeNotifier {
         changed = true;
       }
     }
-    if (changed) paused = true;
     _startSecondAt = null;
     sfx.underwater(false);
     if (changed) notifyListeners();

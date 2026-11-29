@@ -451,11 +451,9 @@ void main() {
     await tester.tap(find.byKey(const Key('pause-button')));
     await tester.pump(const Duration(milliseconds: 100));
     expect(c.round.phase, RoundPhase.waiting);
-    expect(c.paused, isTrue);
     await tester.tap(find.byKey(const Key('pause-button')));
     await tester.pump(const Duration(milliseconds: 100));
     expect(c.round.phase, RoundPhase.running);
-    expect(c.paused, isFalse);
   });
 
   testWidgets('achievements keep undiscovered clocks a secret', (tester) async {

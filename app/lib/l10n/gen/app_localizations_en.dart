@@ -43,9 +43,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tapToStart => 'Tap to start';
 
   @override
-  String get pausedTapToPlay => 'Paused · tap to play';
-
-  @override
   String get pause => 'Pause';
 
   @override

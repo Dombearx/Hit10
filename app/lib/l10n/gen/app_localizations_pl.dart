@@ -43,9 +43,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get tapToStart => 'Dotknij, aby zacząć';
 
   @override
-  String get pausedTapToPlay => 'Pauza · dotknij, by grać';
-
-  @override
   String get pause => 'Pauza';
 
   @override

@@ -235,7 +235,6 @@ void main() {
     await tester.tap(find.byKey(const Key('buy-grandpa')));
     await tester.pump(const Duration(milliseconds: 200));
     expect(c.round.phase, RoundPhase.running);
-    expect(c.paused, isFalse);
     expect(c.state.comboStreak, 5);
   });
 
