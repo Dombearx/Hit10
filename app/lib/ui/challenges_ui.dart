@@ -276,6 +276,7 @@ class _BonusRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final open = controller.engine.challengeBonusOpen;
+    final springs = controller.engine.challengeBonusSprings;
     return Container(
       key: const Key('challenge-bonus'),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -302,6 +303,18 @@ class _BonusRow extends StatelessWidget {
               ),
             ),
             const ResIcon(Res.tiki, size: 16),
+            // The GPS's share of a Mainspring comes with it (docs/18).
+            if (springs > 0) ...[
+              Text(
+                ' +${springs == 0.5 ? '½' : f.n(springs)} ',
+                style: const TextStyle(
+                  fontFamily: Fonts.display,
+                  fontSize: 14,
+                  color: Palette.perfectText,
+                ),
+              ),
+              const ResIcon(Res.spring, size: 16),
+            ],
           ],
         ],
       ),
