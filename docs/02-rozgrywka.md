@@ -635,7 +635,10 @@ Przyciemnienie nie blokuje dotyku, więc dalej da się grać.
   widoczna na żółtym tle (licznik Tików) i na białych kartach.
 
   Koniec samouczka. W jego trakcie nie ma znaczka wydarzenia, czerwonych
-  kropek ani Złotej Sekundy (jedna nowa rzecz naraz).
+  kropek ani Złotej Sekundy (jedna nowa rzecz naraz). Powiadomienia
+  o osiągnięciach czekają do końca samouczka (także powtórki) i wtedy
+  wpadają, kilka naraz jako jedno (playtest: zasłaniały licznik Tików
+  i „/s”, na które pokazywały dymki).
 - **R-TUT-2:** Wskazówki o nowych rzeczach, każda raz, przypięta do swojej
   rzeczy: pasek bonusu na karcie Dziadka (gdy gracz ma 3 Dziadki, przed
   pierwszym ×2), pierwsza umiejętność,

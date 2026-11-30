@@ -49,10 +49,22 @@ class _AchievementToastsState extends State<AchievementToasts> {
       _queue.add((achievement: null, bonus: m));
       _next();
     });
+    widget.controller.addListener(_afterTutorial);
+  }
+
+  /// The tutorial just ended with toasts waiting: show them.
+  void _afterTutorial() {
+    if (_current != null || _queue.isEmpty) return;
+    if (!widget.controller.state.tutorialDone) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _next());
   }
 
   void _next() {
-    if (_current != null || _queue.isEmpty) return;
+    if (!mounted || _current != null || _queue.isEmpty) return;
+    // Not during the tutorial (or its replay): the toast slid over the
+    // Tiki counter and "/s" the coach marks point at. They wait and come
+    // after it, a burst as one toast.
+    if (!widget.controller.state.tutorialDone) return;
     // A burst of achievements (an import, a prestige, a big payout) shows
     // as one toast.
     final burst =
@@ -86,6 +98,7 @@ class _AchievementToastsState extends State<AchievementToasts> {
 
   @override
   void dispose() {
+    widget.controller.removeListener(_afterTutorial);
     _sub.cancel();
     _bonusSub.cancel();
     _timer?.cancel();
