@@ -535,6 +535,9 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.byKey(const Key('prologue')), findsOneWidget);
+    // No coach mark, ring or dim under the window.
+    expect(find.byKey(const Key('tutorial-earned')), findsNothing);
+    expect(find.byKey(const ValueKey('dim-tutorial-earned')), findsNothing);
     // No picture drawn yet: the placeholder scene holds its place.
     expect(find.byKey(const Key('story-placeholder-prologue')), findsOneWidget);
     // The scene plays one line at a time: a caption, then Grandma.
@@ -562,6 +565,8 @@ void main() {
       await tester.pump(const Duration(milliseconds: 200));
     }
     expect(find.byKey(const Key('prologue')), findsNothing);
+    // Back on the game: the "these are your Tiki" mark shows.
+    expect(find.byKey(const Key('tutorial-earned')), findsOneWidget);
     expect(s.tipsSeen, contains('prologue'));
     expect(c.prologuePending, isFalse);
   });

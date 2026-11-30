@@ -229,7 +229,10 @@ class _CoachOverlayState extends State<CoachOverlay>
       builder: (context, _) {
         final l = AppLocalizations.of(context);
         final f = Fmt.of(context, widget.controller);
-        final mark = _mark(l, f);
+        // Not under a window or sheet (the prologue, a scene, help): its
+        // dim and ring showed through the window's backdrop.
+        final covered = ModalRoute.of(context)?.isCurrent == false;
+        final mark = covered ? null : _mark(l, f);
         if (mark == null) {
           _lastId = null;
           _rect = null;
