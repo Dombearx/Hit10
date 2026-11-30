@@ -394,8 +394,14 @@ void main() {
     expect(find.byKey(const Key('tutorial-buyGrandpa')), findsOneWidget);
     await tester.tap(find.byKey(const Key('buy-grandpa')));
     await tester.pump(const Duration(milliseconds: 300));
+    await tester.pump(const Duration(milliseconds: 100)); // target measured
     expect(find.byKey(const Key('tutorial-grandpaInfo')), findsOneWidget);
     expect(find.textContaining('Tiki'), findsWidgets);
+    // Every mark dims the rest of the screen, not only "do this now" ones.
+    expect(
+      find.byKey(const ValueKey('dim-tutorial-grandpaInfo')),
+      findsOneWidget,
+    );
     await tester.tap(find.byKey(const Key('tutorial-ok')));
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.byKey(const Key('tutorial-autoStart')), findsOneWidget);
@@ -485,6 +491,25 @@ void main() {
     await tester.tap(find.byKey(const Key('help-replay')));
     await tester.pump(const Duration(milliseconds: 500));
     expect(s.tutorialDone, isFalse);
+  });
+
+  testWidgets('help draws each top icon next to its line', (tester) async {
+    final s = GameState()..tutorialDone = true;
+    await pump(tester, s);
+    await tester.tap(find.byKey(const Key('open-help')));
+    await tester.pump(const Duration(milliseconds: 500));
+    final title = find.text('Ikony u góry');
+    await tester.ensureVisible(title);
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(title);
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.byKey(const Key('help-icons')), findsOneWidget);
+    for (var i = 0; i < 7; i++) {
+      expect(find.byKey(Key('help-icon-$i')), findsOneWidget);
+    }
+    expect(find.textContaining('Puchar — osiągnięcia'), findsOneWidget);
+    expect(find.textContaining('• Puchar'), findsNothing);
   });
 
   testWidgets('the first Tik opens the prologue: the goal is Chronos', (

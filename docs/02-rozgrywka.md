@@ -261,9 +261,10 @@ Capitalist: bonus przychodzi sam za zbieranie sztuk.
 - **R-ULEP-2a:** Pełna karta zegara (dotknięcie zegara w sklepie) pokazuje
   wszystkie 8 progów i synergie z tym zegarem. Zdobyte progi mają nazwę
   i śmieszny opis. Niezdobyte pokazują tylko liczbę sztuk i ×2, a zamiast
-  nazwy „???”, żeby zdobycie było niespodzianką. Niewłączona synergia też
-  ma „???” zamiast nazwy, ale mówi, co daje i ile sztuk brakuje
-  (playtest 25: nazwy migały tylko w powiadomieniu).
+  nazwy „???”, żeby zdobycie było niespodzianką. Niewłączona synergia
+  ma swoją nazwę (bez „✓ aktywna”), mówi, co daje i ile sztuk brakuje
+  (playtest 25: nazwy migały tylko w powiadomieniu; potem: „???” przy
+  synergii nic nie dawało).
 - **R-ULEP-3:** Karta generatora ma pasek postępu do następnego progu
   („7/10 → ×2”), po ostatnim „Wszystkie bonusy zdobyte”. Osiągnięcie
   progu: fanfara, wibracja, powiadomienie „Nowy bonus · <nazwa>
@@ -602,6 +603,10 @@ dobrych praktyk samouczków mobilnych): uczymy przez działanie, nie przez
 czytanie; jeden dymek = jedna myśl, najwyżej ~10 słów; dymek jest
 przypięty strzałką do rzeczy, o której mówi; nic nie blokuje gry (dymki,
 przyciemnienie i obwódki przepuszczają dotyk); wszystko da się pominąć.
+Każdy dymek przyciemnia resztę ekranu wokół swojej rzeczy (playtest:
+sama obwódka ginęła w interfejsie). Arena zostaje jasna, bo gracz dalej
+odmierza czas; ciemnieje razem z resztą tylko przy kroku „zrób to teraz”
+(kup Dziadka).
 
 - **R-TUT-1:**
   1. Zegar sam pokazuje moment: złoty znacznik celu na górze tarczy
@@ -614,7 +619,7 @@ przyciemnienie i obwódki przepuszczają dotyk); wszystko da się pominąć.
   3. Gdy stać gracza na Dziadka: reszta ekranu przyciemniona, przycisk
      zakupu Dziadka w złotej, pulsującej obwódce, dymek „Kup Dziadka —
      będzie grał za ciebie!”. Sklep sam rozwija się na zakładce Zegary.
-  4. Po zakupie (bez przyciemnienia — gracz dalej gra): dymek przy
+  4. Po zakupie (arena bez przyciemnienia — gracz dalej gra): dymek przy
      liczniku „/s”: „Dziadek sam dorzuca Tiki: +0,1 na sekundę, także gdy
      nie grasz.” Zamyka się przyciskiem OK albo następnym zakupem — nie
      sam (testerzy: dymek znikał po 7 s, zanim ktoś go przeczytał, i nie

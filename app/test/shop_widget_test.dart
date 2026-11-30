@@ -251,9 +251,10 @@ void main() {
     expect(inSheet('150 szt. · ??? · ×2'), findsOneWidget);
     expect(inSheet('Zegarek po pradziadku'), findsNothing);
     expect(inSheet('Tyka w rodzinie od trzech pokoleń.'), findsNothing);
-    // Grandpa + Grandma: not on yet, with what it needs.
+    // Grandpa + Grandma: not on yet, named (not "???"), with what it needs.
     expect(find.byKey(const Key('gen-synergy-grandparents')), findsOneWidget);
-    expect(inSheet('Dziadkowie na randce'), findsNothing);
+    expect(inSheet('Dziadkowie na randce'), findsOneWidget);
+    expect(inSheet('aktywna'), findsNothing);
     expect(inSheet('Babcia z minutnikiem 3/25'), findsOneWidget);
   });
 
