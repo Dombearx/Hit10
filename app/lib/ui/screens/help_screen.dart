@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/gen/app_localizations.dart';
 import '../catalog.dart';
+import '../dial_skins.dart';
 import '../format.dart';
 import '../game_controller.dart';
 import '../theme.dart';
 import '../widgets/res_text.dart';
+import '../widgets/springs.dart';
 import 'sheet.dart';
 
 /// "How to play": how each system works, one card each (playtest: players
@@ -21,8 +23,15 @@ Future<void> showHelp(BuildContext context, GameController c) {
   );
 }
 
-/// One card: its icon, title, body and whether the player has met it.
-typedef _Section = ({String emoji, String title, String body, bool open});
+/// One card: its icon, title, body and whether the player has met it;
+/// [child] shows the body its own way (the top icons, drawn).
+typedef _Section = ({
+  String emoji,
+  String title,
+  String body,
+  bool open,
+  Widget? child,
+});
 
 class _Help extends StatelessWidget {
   const _Help({required this.controller});
@@ -40,8 +49,13 @@ class _Help extends StatelessWidget {
         s.perks.contains('autoBuyer') ||
         s.secondClockOn ||
         s.autoBuyerOn;
-    _Section sec(String emoji, String title, String body, bool open) =>
-        (emoji: emoji, title: title, body: body, open: open);
+    _Section sec(
+      String emoji,
+      String title,
+      String body,
+      bool open, {
+      Widget? child,
+    }) => (emoji: emoji, title: title, body: body, open: open, child: child);
     final f = Fmt(l, c.settings.notation);
     final b = c.balance;
     final e = c.econ;
@@ -160,8 +174,71 @@ class _Help extends StatelessWidget {
         l.help_dials,
         c.econ.unlockedDials.length > 1,
       ),
-      sec('red_question_mark', l.help_icons_t, l.help_icons, true),
+      sec(
+        'red_question_mark',
+        l.help_icons_t,
+        l.help_icons,
+        true,
+        child: _icons(l),
+      ),
     ];
+  }
+
+  /// "Icons at the top", each line after the icon it is about, drawn as on
+  /// the bar (playtest: "it begs to show them"). The lines of
+  /// help_icons go in this order; if a translation has another count, the
+  /// plain text stays.
+  Widget? _icons(AppLocalizations l) {
+    final lines = l.help_icons
+        .split('\n')
+        .map((t) => t.replaceFirst(RegExp(r'^•\s*'), ''))
+        .toList();
+    Widget art(String name) => Image.asset(EmojiArt.path(name));
+    final icons = <Widget>[
+      art('trophy'),
+      art('bar_chart'),
+      DialPreview(skin: dialSkin(controller.econ.dialId), size: 22),
+      art('red_question_mark'),
+      art('gear'),
+      art('cyclone'),
+      const SpringIcon(size: 20),
+    ];
+    if (lines.length != icons.length) return null;
+    return Column(
+      key: const Key('help-icons'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final (i, line) in lines.indexed)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 3),
+            child: Row(
+              children: [
+                // A small copy of the round button on the bar.
+                Container(
+                  key: Key('help-icon-$i'),
+                  width: 30,
+                  height: 30,
+                  padding: const EdgeInsets.all(4),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Palette.outline, width: 1.5),
+                  ),
+                  child: icons[i],
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: ResText(
+                    line,
+                    style: const TextStyle(fontSize: 14.5, height: 1.3),
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
   }
 
   /// The resources met so far, one line each, every name with its icon.
@@ -217,10 +294,11 @@ class _Help extends StatelessWidget {
                 iconColor: Palette.outline,
                 collapsedIconColor: Palette.outline,
                 children: [
-                  ResText(
-                    sec.body,
-                    style: const TextStyle(fontSize: 14.5, height: 1.4),
-                  ),
+                  sec.child ??
+                      ResText(
+                        sec.body,
+                        style: const TextStyle(fontSize: 14.5, height: 1.4),
+                      ),
                 ],
               ),
             ),

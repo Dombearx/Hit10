@@ -36,7 +36,6 @@ class _Mark {
     required this.id,
     required this.text,
     required this.targets,
-    this.dim = false,
     this.ok,
     this.onOk,
     this.onSkip,
@@ -50,8 +49,6 @@ class _Mark {
   /// First one on screen wins (a tab stands in for a card it hides).
   final List<GlobalKey> targets;
 
-  /// Darken everything but the target (steps that wait for one action).
-  final bool dim;
   final String? ok;
   final VoidCallback? onOk;
   final VoidCallback? onSkip;
@@ -60,8 +57,10 @@ class _Mark {
 
 /// First-run guidance (R-TUT-1) and one-time tips (R-TUT-2) as coach
 /// marks: a speech bubble with an arrow pinned to its target, a pulsing
-/// ring around the target, and for the "do this now" steps a dimmed
-/// screen with a hole over it. Nothing here blocks a tap: the dim and the
+/// ring around the target and a dimmed screen with a hole over the target
+/// only: the arena too goes dark unless it is what the mark is about (a
+/// clear arena drew the eye away from a small target). Nothing here blocks
+/// a tap: the dim and the
 /// ring let touches through, so the player can always keep playing.
 class CoachOverlay extends StatefulWidget {
   const CoachOverlay({super.key, required this.controller});
@@ -145,7 +144,6 @@ class _CoachOverlayState extends State<CoachOverlay>
           id: 'tutorial-buyGrandpa',
           text: l.tutorialBuy,
           targets: [CoachTargets.grandpaBuy, CoachTargets.clocksTab],
-          dim: true,
           ok: ok,
           onOk: onOk,
           onSkip: c.finishTutorial,
@@ -157,8 +155,6 @@ class _CoachOverlayState extends State<CoachOverlay>
             f.n(c.econ.unitRate(grandpa.id) * c.econ.permanentMultiplier()),
             '${(c.engine.offlineEfficiency() * 100).round()}%',
           ),
-          // No dim: it asks for nothing and the player is still timing
-          // taps (onboarding playtest).
           targets: [CoachTargets.perSecond, CoachTargets.balance],
           ok: l.tutorialGotIt,
           onOk: c.nextTutorialStep,
@@ -215,8 +211,12 @@ class _CoachOverlayState extends State<CoachOverlay>
     final me = context.findRenderObject();
     if (box is! RenderBox || me is! RenderBox) return null;
     if (!box.attached || !box.hasSize || !me.hasSize) return null;
-    final topLeft = box.localToGlobal(Offset.zero, ancestor: me);
-    final r = topLeft & box.size;
+    // Through the whole transform: a target inside a FittedBox (the Tiki
+    // counter) is drawn scaled, and its plain size cut the text off.
+    final r = MatrixUtils.transformRect(
+      box.getTransformTo(me),
+      Offset.zero & box.size,
+    );
     // Off screen (scrolled away) counts as missing.
     if (!(Offset.zero & me.size).overlaps(r)) return null;
     return r;
@@ -229,7 +229,10 @@ class _CoachOverlayState extends State<CoachOverlay>
       builder: (context, _) {
         final l = AppLocalizations.of(context);
         final f = Fmt.of(context, widget.controller);
-        final mark = _mark(l, f);
+        // Not under a window or sheet (the prologue, a scene, help): its
+        // dim and ring showed through the window's backdrop.
+        final covered = ModalRoute.of(context)?.isCurrent == false;
+        final mark = covered ? null : _mark(l, f);
         if (mark == null) {
           _lastId = null;
           _rect = null;
@@ -259,7 +262,7 @@ class _CoachOverlayState extends State<CoachOverlay>
   Widget _layout(_Mark mark, Rect? rect, Rect? arena, Size size) {
     const gap = 10.0;
     final width = (size.width - 24).clamp(0.0, 320.0);
-    final hole = rect?.inflate(6);
+    final hole = rect?.inflate(8);
     // Below the target when it sits in the top half, above otherwise —
     // but never up over the dial: a target right under the arena (combo,
     // upgrades, toggles) gets its bubble below it (onboarding playtest).
@@ -297,7 +300,7 @@ class _CoachOverlayState extends State<CoachOverlay>
     );
     return Stack(
       children: [
-        if (mark.dim && hole != null)
+        if (hole != null)
           Positioned.fill(
             child: IgnorePointer(
               child: TweenAnimationBuilder<double>(

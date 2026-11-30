@@ -666,7 +666,11 @@ class _GeneratorBonuses extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        on ? l.generatorSynergyOn(synergyName(l, s.id)) : '???',
+                        // Named before it is on too: a "???" told the
+                        // player nothing (playtest).
+                        on
+                            ? l.generatorSynergyOn(synergyName(l, s.id))
+                            : synergyName(l, s.id),
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
