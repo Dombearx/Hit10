@@ -409,6 +409,30 @@ void main() {
     await tester.tap(find.byKey(const Key('tutorial-ok')));
     await tester.pump(const Duration(milliseconds: 300));
     expect(c.state.tutorialDone, isTrue);
+    // The achievement toasts held back for the tutorial come and go.
+    await tester.pump(const Duration(seconds: 10));
+  });
+
+  testWidgets('achievement toasts wait for the tutorial to end', (
+    tester,
+  ) async {
+    final s = GameState()..tiki = 20;
+    final c = await pump(tester, s);
+    await tester.tap(find.byKey(const Key('buy-grandpa')));
+    await tester.pump(const Duration(milliseconds: 300));
+    // "Grandpa ×1" is unlocked, but its toast would cover the "/s" the
+    // bubble points at.
+    expect(s.achievements, isNotEmpty);
+    expect(find.byKey(const Key('achievement-toast')), findsNothing);
+    await tester.tap(find.byKey(const Key('tutorial-ok')));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byKey(const Key('achievement-toast')), findsNothing);
+    await tester.tap(find.byKey(const Key('tutorial-ok')));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(c.state.tutorialDone, isTrue);
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byKey(const Key('achievement-toast')), findsOneWidget);
+    await tester.pump(const Duration(seconds: 10)); // let it go
   });
 
   testWidgets('the coach points at its target', (tester) async {
