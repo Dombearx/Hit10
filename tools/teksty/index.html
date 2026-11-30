@@ -16,8 +16,11 @@
   <div class="actions">
     <span id="status" class="status"></span>
     <span id="progress" class="progress"></span>
-    <button id="btnChanges" class="ghost">Zmiany <b id="cnt">0</b></button>
-    <button id="btnSave" class="primary" disabled>Zapisz do kodu</button>
+    <span id="revProgress" class="progress rev" hidden title="Ile moich odpowiedzi już rozpatrzyłeś"></span>
+    <button id="btnTodo" class="ghost" title="Ukrywa sprawdzone teksty, rozpatrzone odpowiedzi Claude i ekrany, na których wszystko jest zrobione">☐ Ukryj zrobione</button>
+    <button id="btnProps" class="ghost" title="Zapisane poprawki i notatki (gra ich jeszcze nie ma)">Poprawki <b id="propCnt">0</b></button>
+    <button id="btnChanges" class="ghost">Niezapisane <b id="cnt">0</b></button>
+    <button id="btnSave" class="primary" disabled>Zapisz poprawki</button>
   </div>
 </header>
 <div class="shell">

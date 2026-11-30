@@ -1,0 +1,932 @@
+{
+ "report": "\n<h3>Runda 2 (30.11): fabuła i twoje komentarze z pola D</h3>\n<p>Wszystkie nowe propozycje mają w komentarzu „Runda 2” i znowu nie są rozpatrzone, więc filtr „Ukryj zrobione” zostawi tylko je.</p>\n<p><b>Rozdziały: co brzmiało sztucznie.</b> Powiązania z fabułą były, ale zasada przychodziła jako ogłoszenie: ten sam schemat „Następna lekcja: …” na końcu każdego rozdziału i trzy razy „Bez … też dałeś radę” na początku. W rozdziałach 2 i 4 był też przeskok tematu tuż przed zasadą. W nowych wersjach (B/C) zasada jest <b>reakcją Chronosa na to, co Dziadek właśnie powiedział albo zrobił</b>:</p>\n<ul>\n<li>2: Dziadek ucieka od tematu filiżanki w zakupy („kupię najlepsze zegary”), a Chronos odpowiada: „Proszę bardzo, próbuj”, i zegary drożeją.</li>\n<li>3: Chronos stuka w stoper, a ostatnia sekunda znika (pasuje do nazwy „Zepsuty stoper”).</li>\n<li>4: Dziadek się tłumaczy, że zegary pracowały za niego, kiedy spał, i Chronos mu to odbiera.</li>\n<li>5: „Jutro będzie pochmurno” (pasuje do „Pochmurnego dnia”).</li>\n<li>6: spóźnialski dostał drugą szansę, a Dziadek już jej nie dostanie. Bez „Zgadłem”. Jest też plus zasady: mnożnik rośnie wyżej.</li>\n</ul>\n<p>„Lekcja” zostaje tylko w rozdziale 1 (domyślnie) i w „ostatniej lekcji” w rozdziale 6. Ostatnia linia rozdziału to cytat z karty zasady, więc karta to echo sceny. A to zawsze twoja obecna wersja, więc jeśli nowa się nie podoba, zostaw A.</p>\n<p><b>Komentarze wpisane w pole D</b> (welcomeLine_5, gen_pulsar_desc, dailyGrace, trait_sprintJudge_1_desc) przeniosłem do notatki, a tekst wrócił do oryginału. Do każdego są nowe opcje albo odpowiedź. Przy kilku twoich wersjach poprawiłem tylko drobiazgi (cudzysłów, „5.00”, „ciebie”, „Złota Sekunda”, przecinek).</p>\n<h3>Co zrozumiałem z Twoich poprawek</h3>\n<ul>\n<li><b>Krócej.</b> Wycinasz to, co gracz zobaczy sam albo co jest wyjaśnione gdzie indziej (dopiski w nawiasach, „bez nagrody”, „postęp zostaje”, powtórzenia z Pomocy).</li>\n<li><b>Bez tłumaczenia mechaniki w tekstach pobocznych.</b> Szczegóły tylko w Pomocy, a w opisach jedno zdanie.</li>\n<li><b>Polecenia w osiągnięciach:</b> „Traf…”, „Zbierz…”, „Wykup…” zamiast „Miej…”.</li>\n<li><b>„daje” zamiast „płaci”.</b></li>\n<li><b>Żarty krótkie, suche, z życia</b> („Ale znacznie wyższy czynsz.”, „Za moich czasów takich nie było.”, „Nadmiarowa śrubka”). Nie lubisz gier słów, które trzeba tłumaczyć.</li>\n<li><b>Liczby tylko wtedy, gdy są prawdziwe</b>, czyli najlepiej jako zmienne.</li>\n<li>Marka po angielsku: „Google Play Games”.</li>\n</ul>\n<p>Tak pisałem propozycje. Jeśli coś z tego źle odczytałem, napisz w notatce przy dowolnym tekście.</p>\n\n<h3>Kolejność pętli — ustalona (30.11)</h3>\n<table><tr><th>Pętla</th><th>Zasada</th><th>Rozdział po niej → lekcja na następną pętlę</th></tr>\n<tr><td>2</td><td>Szwajcarska precyzja</td><td>2. Czwarta filiżanka → czas kosztuje</td></tr>\n<tr><td>3</td><td>Drożyzna</td><td>3. Czternasty maja → bez cyferek</td></tr>\n<tr><td>4</td><td>Zepsuty stoper</td><td>4. Do świtu → kto śpi, ten się spóźnia</td></tr>\n<tr><td>5</td><td>Bezsenność</td><td>5. Za drzwiami → żadnych złotych zegarków</td></tr>\n<tr><td>6</td><td>Pochmurny dzień</td><td>6. Pięć sekund → jedno krzywe trafienie i od zera</td></tr>\n<tr><td>7</td><td>Krótki lont</td><td>7. Punkt piąta (bez zmian)</td></tr></table>\n<p>Rozdział 1 zapowiada precyzję („prawie na czas to też spóźnienie”). Nowe rozdziały 1–6, tytuły 3–6 i cytaty zasad są w <b>Fabuła</b>. Kolejność zasad zmienię w balansie przy wdrażaniu.</p>\n\n<h3>Odpowiedzi na Twoje pytania</h3>\n<ul>\n<li><b>Sokole oko / Magnes działają na zegary?</b> Tak, razem ze Szczęściem. Zegary częściej trafiają ŚWIETNIE/PERFEKT, więc więcej zarabiają. Efekt jest mały, dlatego go nie czuć. Reszta umiejętności działa tylko na twoje trafienia.</li>\n<li><b>Echo i 5.00:</b> równe 5.00 to też PERFEKT, więc Echo już się dolicza.</li>\n<li><b>Tarcza co 7 czy co 10?</b> Bazowo 10, z perkiem „Szybka Tarcza” 7. Trafienia nie muszą być pod rząd (Twoja poprawka mówiła „pod rząd”, to nieprawda).</li>\n<li><b>Wymiana wyzwań:</b> jedna dziennie na wszystkie, nie na każde osobno.</li>\n<li><b>Podwójna Złota Sekunda (Ekspres):</b> co 5. złapana ma podwójną siłę efektu. Nie przylatują dwie.</li>\n<li><b>Bonus Chronosa „na kolejne pętle”:</b> daje Sprężyny od razu. Dopisek był zbędny.</li>\n<li><b>Dziadek ×2 przy 10?</b> Tak, nadal.</li>\n<li><b>Gdzie jest <code>adBag</code>, <code>skill_power_label</code>, <code>springsBadgeHits</code>?</b> Napisałem przy tych tekstach (Opisy i podpowiedzi).</li>\n<li><b>Czemu Chronos „zgadł” datę / czemu Dziadek nie wie, co to randki?</b> To miały być wskazówki, że Chronos był przy ich pierwszej randce. W nowych rozdziałach są czytelniejsze.</li>\n</ul>\n\n<h3>Sprzeczności i błędy, które znalazłem</h3>\n<ul>\n<li><b>Seria dziennej premii:</b> usunąłeś zdanie o dniu przerwy w tygodniu, a cecha Babci dalej mówi „nie tylko raz w tygodniu”. Propozycje w <code>trait_grandma_1_desc</code> i <code>dailyGrace</code>.</li>\n<li><b>Premia za komplet wyzwań:</b> wycięta z Pomocy, a nadal działa. „Wykonane: 2/3” też jej nie tłumaczy.</li>\n<li><b>Tarcza „pod rząd”:</b> to nieprawda, patrz wyżej.</li>\n<li><b>„Umiejętności wzmacniają trafienia i zegary”:</b> tylko trzy z nich.</li>\n<li><b>Pomoc → Sprężyny</b> (tego nie ruszałeś) ma błędne liczby: dokręcanie to 30 min, nie 15, a zasady „po godzinie przerwy” nie ma w kodzie.</li>\n<li>Literówki i drobiazgi: „Ticki”, „5:00”, „zegrarów”, „Codzennie”, brakujący cudzysłów, „Ciebie” wielką literą, „tiki” małą literą, osierocone <code>{time}</code> w powiadomieniu.</li>\n</ul>\n\n<h3>Liczby → zmienne</h3>\n<p>Wszystko na ekranie <b>Liczby → zmienne</b>. Najważniejsze są liczby, które zmieniają się w trakcie gry przez perki, umiejętności, cechy albo pieczęcie: mnożnik Na ślepo, ładunek Tarczy, limit mnożnika, okna ocen, częstotliwość i siła Złotej Sekundy, czas Sprężyny, Sprężyny za bonus Chronosa i za wyzwanie tygodnia, wydajność offline. Te propozycje mają nowe zmienne, które dopiszę w kodzie gry. Edytor już je przyjmuje: na makiecie widać przykładową wartość, a zapis ich nie odrzuci.</p>\n<p>Opisy perków i pieczęci („×4 zamiast ×3”, „co 7 zamiast co 10”) zostawiłem. Opisują zmianę względem bazy, więc liczby są tam prawdziwe.</p>\n\n<h3>Czego nie ruszyłeś</h3>\n<ul>\n<li>6 tekstów bez znacznika i bez poprawki: <code>skill_magnet_desc</code>, <code>skillOddsMax</code>, <code>perfectNow</code>, <code>perfectNowSeconds</code>, <code>chapter_7</code>, <code>challengeCarrySprings</code>. Dwa z nich mają już propozycje, <code>skillOddsMax</code> idzie do usunięcia razem ze <code>skillOdds</code>, a reszta wygląda dobrze.</li>\n<li>Twoje <b>2 niezapisane teksty z błędem zmiennych</b> są tylko w Twojej przeglądarce. Jeśli zmienna ma zniknąć albo dojść, wpisz to w notatce (notatka zapisze się bez tekstu), a ja dorobię to w kodzie.</li>\n<li>Napisy do grafik (<code>creditsLegalese</code>): dodałem zadanie <a href=\"https://github.com/Dombearx/Hit10/issues/85\" target=\"_blank\">#85 w GitHubie</a>, żeby zmienić je po zmianie modelu.</li>\n</ul>\n\n<h3>Jak z tego korzystać</h3>\n<p>Przejdź po ekranach tej grupy. Przy każdym tekście po prawej jest mój komentarz i wersje A/B/C. Kliknij wersję, a trafi do pola, gdzie możesz ją jeszcze poprawić. Możesz też dopisać notatkę albo nic nie wybierać. „Do usunięcia” ma przycisk ✕. Na koniec „Zapisz poprawki”. Potem przeczytam <code>poprawki.json</code> i wpiszę wszystko do gry razem ze zmiennymi, kolejnością pętli i usunięciami.</p>",
+ "keys": {
+  "upg_watchmaker_3_desc": {
+   "cat": "cl-drobne",
+   "comment": "W Twojej wersji „Ticki” — wszędzie indziej w grze piszemy „Tiki”. Brakuje też kropki.",
+   "options": [
+    "Uczy się za twoje Tiki."
+   ]
+  },
+  "tip_combo": {
+   "cat": "cl-drobne",
+   "comment": "Runda 2. Twoja wersja, tylko 5.00 z kropką (tak jest w całej grze) i „podnoszą”, bo podmioty są dwa.",
+   "options": [
+    "PERFEKT i 5.00 podnoszą mnożnik!"
+   ],
+   "round": 2
+  },
+  "tip_loopRule": {
+   "cat": "cl-drobne",
+   "comment": "Literówka: „zegrarów”.",
+   "options": [
+    "Nowa pętla: wszystko od zera, ale Sprężyny i mistrzostwa zegarów zostają. Zasada Chronosa: {rule}."
+   ]
+  },
+  "rule_blindfold_quote": {
+   "cat": "cl-fabula",
+   "comment": "Runda 2. W twojej wersji brakuje zamykającego cudzysłowu.",
+   "options": [
+    "„Chcesz być punktualny? Naucz się czuć czas.”"
+   ],
+   "round": 2
+  },
+  "traitCuckooTitle": {
+   "cat": "cl-drobne",
+   "comment": "Po „Kuku!” zaczynamy wielką literą.",
+   "options": [
+    "Kuku! Leci Złota Sekunda!",
+    "Kuku! Złota Sekunda leci!"
+   ]
+  },
+  "tutorialBuy": {
+   "cat": "cl-drobne",
+   "comment": "Runda 2. Twoja wersja, tylko „ciebie” małą literą, jak wszędzie w grze.",
+   "options": [
+    "Kup Dziadka — będzie zbierał Tiki dla ciebie!"
+   ],
+   "round": 2
+  },
+  "skill_echo_desc": {
+   "cat": "cl-drobne",
+   "comment": "„Tiki” wielką literą, jak wszędzie.",
+   "options": [
+    "Trafienia dają dodatkowe Tiki zależne od mocy zegarów.",
+    "Każde trafienie daje dodatkowe Tiki — tym więcej, im więcej zarabiają zegary."
+   ]
+  },
+  "notificationReserveBody": {
+   "cat": "cl-drobne",
+   "comment": "W Twojej wersji `{time}` stoi na końcu osobno i wychodzi np. „Równe 5.00 znów nakręca Sprężynę. 30 min” – niejasne. Tytuł powiadomienia to „Zapas dokręcania pełny”.",
+   "options": [
+    "Każde równe 5.00 znów dokręca Sprężynę o {time}.",
+    "Traf równe 5.00 — każde dokręci Sprężynę o {time}."
+   ]
+  },
+  "help_season": {
+   "cat": "cl-drobne",
+   "comment": "Brakowało przecinka i „złoty” przed zegarkiem (zmienia się złoty zegarek, nie stoper).",
+   "options": [
+    "W czasie wydarzeń złoty zegarek zmienia wygląd. Każde wydarzenie ma swoje wyzwania — za ich ukończenie dostajesz na stałe motyw tego wydarzenia."
+   ]
+  },
+  "springsReserveHow": {
+   "cat": "cl-drobne",
+   "comment": "„Ładuje się i wraca” mówi to samo dwa razy.",
+   "options": [
+    "Każde „równo 5.00” dokręca {time} z zapasu. Zapas odnawia się w {refill}.",
+    "Każde „równo 5.00” dokręca {time}. Pusty zapas napełnia się w {refill}."
+   ]
+  },
+  "challengeCarrySprings": {
+   "cat": "cl-drobne",
+   "comment": "Błąd odmiany, którego nie mogłeś zauważyć: dla 2 Sprężyn gra pisała „+2 Sprężyna”. Twoja notatka przy `challengeCarry` wzięła się z mojej makiety — pokazałem tam Sprężyny dwa razy, a w grze to jedna linia, np. „…: +1,2M Tiki · +2 Sprężyny”. Makietę poprawiłem.",
+   "options": [
+    "{n, plural, =1{+1 Sprężyna} few{+{n} Sprężyny} other{+{n} Sprężyn}}"
+   ]
+  },
+  "help_challenges": {
+   "cat": "cl-drobne",
+   "comment": "Zgoda: premia za komplet jest na karcie wyzwań, więc z Pomocy wypada. Zostały tylko literówka („Codzennie”), podwójna spacja i zmienna dla Sprężyn z wyzwania tygodnia (cecha GPS daje +1).",
+   "options": [
+    "Codziennie dostajesz trzy wyzwania, a co tydzień jedno większe.\n• Każde dzienne daje {dailyMinutes} min dochodu zegarów.\n• Tygodniowe daje {weeklySprings, plural, =1{1 Sprężynę} few{{weeklySprings} Sprężyny} other{{weeklySprings} Sprężyn}} (przed pierwszym paradoksem: godzinę dochodu)."
+   ],
+   "vars": {
+    "dailyMinutes": "10",
+    "weeklySprings": 1
+   },
+   "code": "Dodam {dailyMinutes} i {weeklySprings}."
+  },
+  "skill_shield_info": {
+   "cat": "cl-drobne",
+   "comment": "Poprawka mojej wcześniejszej uwagi: licznik zeruje się tylko wtedy, gdy **Tarcza zostanie zużyta**. Gdy masz ładunek, pudło go zabiera i liczenie zaczyna się od nowa — wtedy faktycznie wychodzi „pod rząd”. Ale gdy ładunków nie masz (albo mnożnik jest na zero), pudło licznika **nie zeruje** i trafienia liczą się dalej. Najprościej napisać „po X trafieniach” bez „pod rząd”. 10 zmienia się na 7 z perkiem Szybka Tarcza, więc zmienna.",
+   "options": [
+    "Każdy poziom to jeden ładunek. Pudło zużywa ładunek, a mnożnik zostaje. Zużyty ładunek wraca po {hits} trafieniach.",
+    {
+     "text": "Każdy poziom to jeden ładunek: chroni mnożnik przed jednym pudłem. Ładunek wraca po {hits} trafieniach od ostatniego użycia Tarczy.",
+     "why": "dokładniej"
+    }
+   ],
+   "vars": {
+    "hits": "10"
+   },
+   "code": "Dodam {hits} (10, z perkiem 7)."
+  },
+  "dialHint": {
+   "cat": "cl-usun",
+   "comment": "Zgoda — ścieżki z nazwami i postępem mówią to same. Usunę zdanie z okna tarcz.",
+   "remove": true
+  },
+  "challengesNewTomorrow": {
+   "cat": "cl-usun",
+   "comment": "Zgoda. Zostanie samo „Któreś nie pasuje? ↻…” nad listą.",
+   "remove": true
+  },
+  "settingsCloudOff": {
+   "cat": "cl-usun",
+   "comment": "Zgoda. Bez połączenia zostanie sam przycisk „Połącz z Google Play Games”.",
+   "remove": true
+  },
+  "help_res_tiki": {
+   "cat": "cl-usun",
+   "comment": "Zgoda — Tiki mają w Pomocy własną sekcję. W „Pozostałe zasoby” zostaną Chronony, Okruchy i Sprężyny.",
+   "remove": true
+  },
+  "statTypical": {
+   "cat": "cl-usun",
+   "comment": "Usunę cały wiersz „Typowy błąd” razem z dopiskiem (statTypicalHint).",
+   "remove": true
+  },
+  "statTypicalHint": {
+   "cat": "cl-usun",
+   "comment": "Razem z „Typowy błąd”.",
+   "remove": true
+  },
+  "statMeanError": {
+   "cat": "cl-usun",
+   "comment": "Usunę cały wiersz „Średni błąd” razem z dopiskiem (statMeanHint).",
+   "remove": true
+  },
+  "statMeanHint": {
+   "cat": "cl-usun",
+   "comment": "Razem ze „Średni błąd”.",
+   "remove": true
+  },
+  "springsRefund": {
+   "cat": "cl-usun",
+   "comment": "Zgoda. To był jednorazowy komunikat po zmianie poziomów zegarów na 5 stopni — gra nie wyszła jeszcze do ludzi, więc nikomu nie jest potrzebny.",
+   "remove": true
+  },
+  "springsReserveEmpty": {
+   "cat": "cl-usun",
+   "comment": "Zgoda. Gdy zapas jest pusty, zostanie tylko „Każde równo 5.00 dokręca…”. Alternatywa: pokazywać to dopiero, gdy do pełna jest więcej niż godzina — daj znać w notatce, jeśli wolisz tak.",
+   "remove": true
+  },
+  "skillOdds": {
+   "cat": "cl-usun",
+   "comment": "Zgoda — usunę linijki „Twoje PERFEKTY: ok. 8% → 11% rund” z kart Magnesu, Sokolego oka, Zimnej krwi i Szczęścia. Razem z nimi znikną `skillOddsMax`, `oddsPerfect`, `oddsGreatOrBetter`, `oddsHits`. Zamiast tego na karcie zostanie zwykły efekt jak przy innych umiejętnościach (np. „PERFEKT: ±16 → ±17 ms”) — powiedz, jeśli wolisz nic.",
+   "remove": true
+  },
+  "skillOddsMax": {
+   "cat": "cl-usun",
+   "comment": "Razem ze `skillOdds`.",
+   "remove": true
+  },
+  "oddsPerfect": {
+   "cat": "cl-usun",
+   "comment": "Razem ze `skillOdds`.",
+   "remove": true
+  },
+  "oddsGreatOrBetter": {
+   "cat": "cl-usun",
+   "comment": "Razem ze `skillOdds`.",
+   "remove": true
+  },
+  "oddsHits": {
+   "cat": "cl-usun",
+   "comment": "Razem ze `skillOdds`.",
+   "remove": true
+  },
+  "adBag": {
+   "cat": "cl-tresc",
+   "comment": "Odpowiedź: to napis na żółtym przycisku z telewizorem pod listą zegarów (worek Tików za reklamę): „+30 min”. Na makiecie: Sklep → Lista zegarów, ostatnia karta. Nic nie zmieniam."
+  },
+  "skill_power_label": {
+   "cat": "cl-tresc",
+   "comment": "Odpowiedź: na karcie umiejętności Siła i w jej szczegółach: „Tiki za PERFEKT: ×1,4 → ×1,6”. Nic nie zmieniam."
+  },
+  "springsBadgeHits": {
+   "cat": "cl-tresc",
+   "comment": "Odpowiedź: tego nie widać — czyta to czytnik ekranu (TalkBack) przy plakietce Sprężyn u góry. Uprościłem.",
+   "options": [
+    "Sprężyny: {count}. {hits, plural, =0{Zapas pusty} =1{Zapas na 1 trafienie} few{Zapas na {hits} trafienia} other{Zapas na {hits} trafień}}"
+   ]
+  },
+  "traitExpressTitle": {
+   "cat": "cl-drobne",
+   "comment": "Runda 2. Twoja wersja, tylko „Złota Sekunda” wielką literą (nazwa własna w grze). Tytuł pokazuje się po złapaniu tej mocniejszej, więc lepiej w czasie teraźniejszym.",
+   "options": [
+    "Ta Złota Sekunda jest mocniejsza!",
+    "Złota Sekunda będzie mocniejsza!"
+   ],
+   "round": 2
+  },
+  "loopBonusToastBody": {
+   "cat": "cl-tresc",
+   "comment": "Odpowiedź: bonus Chronosa daje Sprężyny od razu; „na kolejne pętle” miało mówić, że zostają po nowej pętli — niepotrzebnie. Liczba się zmienia (cecha Chronosa daje 2), stąd odmiana.",
+   "options": [
+    "{count, plural, =1{+1 Sprężyna} few{+{count} Sprężyny} other{+{count} Sprężyn}}",
+    "Sprężyny: +{count}"
+   ]
+  },
+  "help_skills": {
+   "cat": "cl-tresc",
+   "comment": "Sprawdziłem: zegary wzmacniają **Sokole oko, Magnes i Szczęście** (zegary częściej trafiają ŚWIETNIE/PERFEKT, więc więcej zarabiają). Reszta działa tylko na twoje trafienia. Twoja wersja „trafienia i zegary” jest więc za szeroka.",
+   "options": [
+    "Umiejętności wzmacniają twoje trafienia, a niektóre także zegary. Dotknij karty, by zobaczyć dokładny efekt.",
+    "Umiejętności wzmacniają twoje trafienia. Sokole oko, Magnes i Szczęście pomagają też zegarom. Dotknij karty, by zobaczyć dokładny efekt."
+   ]
+  },
+  "skill_wideEye_desc": {
+   "cat": "cl-tresc",
+   "comment": "Odpowiedź: tak, działa na zegary (w kodzie każdy zegar ma swoją celność i z szerszymi oknami częściej trafia ŚWIETNIE/DOBRZE). Efekt jest mały na tle progów i mistrzostwa, dlatego go nie czuć. Mogę policzyć dokładnie, o ile podnosi dochód na max poziomie, jeśli chcesz.",
+   "options": [
+    "Szersze okna ŚWIETNIE i DOBRZE. Twoje i zegarów.",
+    "Szersze okna ŚWIETNIE i DOBRZE. Zegary też trafiają lepiej."
+   ]
+  },
+  "skill_wideEye_info": {
+   "cat": "cl-tresc",
+   "comment": "Uproszczone, bez milisekund.",
+   "options": [
+    "Okna ŚWIETNIE i DOBRZE rosną z każdym poziomem — na maksymalnym są prawie dwa razy szersze. Zegary też trafiają lepiej, więc więcej zarabiają.",
+    "Każdy poziom poszerza okna ŚWIETNIE i DOBRZE o ok. 5%. Działa też na zegary."
+   ]
+  },
+  "skill_magnet_info": {
+   "cat": "cl-tresc",
+   "comment": "Odpowiedź: tak, działa na zegary — częściej trafiają PERFEKT, więc trochę więcej zarabiają. Dopisałbym to po ludzku.",
+   "options": [
+    "Okno PERFEKT rośnie z każdym poziomem (z ±15 do ±25 ms). Zegary też częściej trafiają PERFEKT.",
+    "Okno PERFEKT (±15 ms) rośnie o ok. 0,7 ms na poziom, do ±25 ms. Działa też na zegary."
+   ]
+  },
+  "skill_echo_info": {
+   "cat": "cl-tresc",
+   "comment": "Odpowiedź: już wzmacnia — równe 5.00 to też PERFEKT, więc Echo za PERFEKT się dolicza. Nie dolicza się tylko do samej premii za 5.00. Warto to napisać, skoro budzi pytanie.",
+   "options": [
+    "Trafienie dodaje tyle Tików, ile twoje zegary zarabiają w ułamku sekundy — im lepsze trafienie i wyższy poziom, tym więcej. Działa też przy równym 5.00.",
+    "Trafienie dodaje tyle Tików, ile twoje zegary zarabiają w danym czasie. Na poziom: PERFEKT 0,2 s, ŚWIETNIE ok. 0,11 s, DOBRZE ok. 0,03 s. Równe 5.00 liczy się jak PERFEKT."
+   ]
+  },
+  "skill_combo_info": {
+   "cat": "cl-tresc",
+   "comment": "Twoja notatka urywa się na „Tu” — co miało być dalej? Twoja wersja nie mówi, co robi sam poziom umiejętności, więc dodałem pierwsze zdanie.",
+   "options": [
+    "Podnosi limit mnożnika COMBO. Mnożnik działa na całą wypłatę za trafienie, także równe 5.00 i Echo.",
+    "Mnoży całą wypłatę za trafienie, także 5.00 i Echo."
+   ]
+  },
+  "skill_luck_info": {
+   "cat": "cl-tresc",
+   "comment": "Jak prosiłeś: procenty zamiast „2 na 100”.",
+   "options": [
+    "Każdy poziom daje 2% szans, że trafienie wskoczy o próg wyżej: ŚWIETNIE → PERFEKT, DOBRZE → ŚWIETNIE.",
+    "+2% szans na poziom, że ŚWIETNIE zmieni się w PERFEKT, a DOBRZE w ŚWIETNIE. PERFEKT nie zmienia się w 5.00."
+   ]
+  },
+  "calibIntro": {
+   "cat": "cl-tresc",
+   "comment": "osu! i gry rytmiczne mówią o tym krótko: „stuknij do rytmu, a gra dopasuje opóźnienie”. Bez tłumaczenia, czym jest opóźnienie.",
+   "options": [
+    "Telefony trochę spóźniają dotyk. Dotknij 10 razy na 5.00 — gra zmierzy to opóźnienie i je wyrówna.",
+    "Dotknij 10 razy, gdy stoper pokaże 5.00. Gra sprawdzi, czy twój telefon spóźnia dotyk, i to poprawi.",
+    "Zmierzmy twój telefon: dotknij 10 razy na 5.00, a gra dopasuje się do jego opóźnienia."
+   ]
+  },
+  "challengesRerollHint": {
+   "cat": "cl-tresc",
+   "comment": "Odpowiedź: jedna wymiana dziennie **na wszystkie** (nie każde osobno). Obecny tekst może mylić.",
+   "options": [
+    "Któreś nie pasuje? ↻ wymienia jedno — raz dziennie.",
+    "Jedno wyzwanie dziennie możesz wymienić: ↻"
+   ]
+  },
+  "challengeReroll": {
+   "cat": "cl-tresc",
+   "comment": "To podpis przycisku ↻ (dymek po przytrzymaniu i czytnik ekranu). Skoro informacja jest wyżej, skróciłbym, ale nie usuwał — przycisk musi mieć nazwę.",
+   "options": [
+    "Wylosuj inne",
+    "Wymień wyzwanie"
+   ]
+  },
+  "challengeCarry": {
+   "cat": "cl-tresc",
+   "comment": "Patrz `challengeCarrySprings` — powtórzenie Sprężyn było tylko na mojej makiecie. Mogę skrócić:",
+   "options": [
+    "Nagrody za wczorajsze wyzwania: {what}",
+    "Nagrody za wczorajsze ukończone wyzwania: {what}"
+   ]
+  },
+  "challengeBonus": {
+   "cat": "cl-tresc",
+   "comment": "To wiersz premii za komplet na karcie wyzwań. Skoro premia ma być wyjaśniona właśnie tam, a nie w Pomocy, „Wykonane: 2/3” warto uzupełnić o to, że chodzi o premię.",
+   "options": [
+    "Premia za komplet: {done}/{total}",
+    "Wszystkie trzy: {done}/{total}",
+    "Wykonane: {done}/{total}"
+   ]
+  },
+  "settingsNotificationsHint": {
+   "cat": "cl-tresc",
+   "comment": "Sprawdziłem, co gra wysyła: pełny limit offline, dzienną premię i pełny zapas dokręcania; najwyżej 2 powiadomienia na jedną nieobecność; nigdy między 22 a 9. Gry zwykle piszą to jednym zdaniem w stylu „Damy znać, gdy…”.",
+   "options": [
+    "Damy znać, gdy zegary uzbierają pełny limit, czeka dzienna premia albo zapas Sprężyny jest pełny. Nigdy w nocy.",
+    "Przypomnimy o dziennej premii, pełnym limicie offline i pełnym zapasie Sprężyny. Najwyżej dwa razy, nigdy w nocy.",
+    "Tylko ważne przypomnienia, najwyżej dwa i nigdy w nocy."
+   ]
+  },
+  "tip_milestone": {
+   "cat": "cl-tresc",
+   "comment": "Sprawdziłem: tak, Dziadek dalej zarabia ×2 przy 10 sztukach (pierwsze zegary: progi 10, 20, 40… i ×2; od 6. zegara ×1,7, od 11. ×1,4). Ta podpowiedź pojawia się przy pierwszym zegarze, więc ×2 się zgadza.",
+   "options": [
+    "Zbierz {need} sztuk zegara, a zarobi ×2! Postęp widać na pasku.",
+    "Przy {need} sztukach zegar zarabia ×2 — patrz pasek pod nim.",
+    "Jeszcze kilka sztuk: przy {need} zegar zarabia ×2!"
+   ]
+  },
+  "tutorialInfo": {
+   "cat": "cl-drobne",
+   "comment": "Runda 2. Twoja wersja z przecinkiem przed „daje”. Uwaga: {offline} to procent (np. „50%”), więc wychodzi „daje 50% przychodu”.",
+   "options": [
+    "Dziadek zbiera {rate} Tika na sekundę. Gdy gra jest wyłączona, daje {offline} przychodu.",
+    "Dziadek zbiera {rate} Tika na sekundę. Gdy gra jest wyłączona, zbiera dalej, ale tylko {offline}."
+   ],
+   "vars": {
+    "offline": "50%"
+   },
+   "code": "Dodam {offline} (wydajność offline, z perkami 75%/100%).",
+   "round": 2
+  },
+  "trait_grandma_1_desc": {
+   "cat": "cl-tresc",
+   "comment": "**Sprzeczność:** z `dailyHint` usunąłeś zdanie „jeden dzień przerwy w tygodniu seria wybacza”, a z `dailyGrace` „tego tygodnia”. Ta cecha dalej mówi „nie tylko raz w tygodniu”, czyli odnosi się do zasady, której gracz już nigdzie nie przeczyta. Proponuję prościej:",
+   "options": [
+    "Opuszczony dzień nigdy nie przerywa serii dziennych premii.",
+    "Seria dziennych premii wybacza każdy opuszczony dzień, nie tylko jeden w tygodniu."
+   ]
+  },
+  "dailyGrace": {
+   "cat": "cl-tresc",
+   "comment": "Runda 2. Informacja „raz w tygodniu” już jest na karcie dziennej premii (`dailyHint`: „Jeden dzień przerwy w tygodniu seria wybacza.”), więc ten komunikat może być krótki i bez „dnia łaski”. Pasuje też do cechy Babci, przy której wybaczany jest każdy dzień, a nie tylko raz w tygodniu.",
+   "options": [
+    "Ominął cię jeden dzień, ale seria trwa dalej.",
+    "Seria uratowana! Jeden dzień przerwy się nie liczy."
+   ],
+   "round": 2
+  },
+  "help_modes": {
+   "cat": "cl-zmienne",
+   "comment": "„×3 Tików” zmienia się (perk Śmiałek ×4, pieczęć +1), więc zmienna. Poza tym „×3 Tików” brzmi dziwnie.",
+   "options": [
+    "Przełączniki nad sklepem zmieniają zasady rundy. Każdy pojawia się dopiero po odblokowaniu:\n• Na ślepo — cyfry i pasek znikają pod koniec rundy; trafienia są warte {blindMult}.\n• Drugi zegar — dwa stopery naraz.\n• Auto-kupiec — kupuje wskazany zegar do najbliższego progu."
+   ],
+   "vars": {
+    "blindMult": "×3"
+   },
+   "code": "Dodam {blindMult} (×3, z perkiem ×4, z pieczęcią +1)."
+  },
+  "help_round": {
+   "cat": "cl-zmienne",
+   "comment": "Twoje uwagi: (1) liczby to wartości bazowe, a umiejętności poszerzają okna — teraz będą aktualne; (2) „PERFEKT za 5.00 i osobno” — w kodzie równe 5.00 **jest** PERFEKTEM, tylko z dodatkową premią, więc piszę to wprost; (3) „drobna pociecha” zamieniona na konkret.",
+   "options": [
+    {
+     "text": "Dotknij ekranu, gdy stoper pokaże 5.00. Im bliżej, tym lepsza ocena:\n• PERFEKT (±{perfect} s) — najwięcej Tików, mnożnik rośnie\n• ŚWIETNIE (±{great} s) i DOBRZE (±{good} s) — mniej Tików, mnożnik bez zmian\n• BLISKO (±{close} s) — kilka Tików, ale mnożnik spada do zera\nRówno 5.00 (±{exact} s) to PERFEKT z premią: Tiki za kilka sekund pracy zegarów i mnożnik od razu na maksimum.",
+     "why": "z aktualnymi oknami"
+    },
+    {
+     "text": "Dotknij ekranu, gdy stoper pokaże 5.00. Im bliżej, tym lepsza ocena: PERFEKT, ŚWIETNIE, DOBRZE albo BLISKO. PERFEKT podnosi mnożnik, BLISKO i pudło go zerują.\nRówno 5.00 to PERFEKT z premią: Tiki za kilka sekund pracy zegarów i mnożnik od razu na maksimum.",
+     "why": "bez liczb, krócej"
+    }
+   ],
+   "vars": {
+    "perfect": "0,015",
+    "great": "0,030",
+    "good": "0,050",
+    "close": "0,150",
+    "exact": "0,010"
+   },
+   "code": "Wersja A: dodam okna {perfect} {great} {good} {close} {exact} liczone z umiejętnościami."
+  },
+  "help_combo": {
+   "cat": "cl-zmienne",
+   "comment": "Jak prosiłeś: seria wyjęta (proponuję dopisać ją do Pomocy o wyzwaniach, bo tylko tam ma znaczenie), a liczby aktualne: ładunek Tarczy wraca po 10 albo 7 trafieniach (perk), limit mnożnika rośnie z umiejętnością Combo.",
+   "options": [
+    "Mnożnik przy napisie COMBO mnoży wszystkie twoje wypłaty. PERFEKT podnosi go o {step}, a równe 5.00 od razu do maksimum ({cap}). ŚWIETNIE i DOBRZE go nie ruszają, BLISKO i pudło zerują.\nTarcza (umiejętność) chroni mnożnik przed jednym pudłem. Zużyty ładunek wraca po {shieldHits} trafieniach.",
+    {
+     "text": "Mnożnik przy napisie COMBO mnoży wszystkie twoje wypłaty. Rośnie z każdym PERFEKTEM (równe 5.00 od razu do maksimum: {cap}), a BLISKO i pudło go zerują.\nTarcza chroni mnożnik przed jednym pudłem; ładunek wraca po {shieldHits} trafieniach.",
+     "why": "krócej"
+    }
+   ],
+   "vars": {
+    "step": "0,05",
+    "cap": "×1,75",
+    "shieldHits": "10"
+   },
+   "code": "Dodam {step}, {cap} (z umiejętnością Combo i zasadami pętli), {shieldHits} (10/7)."
+  },
+  "help_golden": {
+   "cat": "cl-zmienne",
+   "comment": "Twoja wersja (z `\\{\\time}`) jest zapisana — rozumiem, że w tym miejscu ma być zmienna, nazwę ją sam. Uwaga: zmieniają się też pozostałe liczby (×7, 77 s, 10 min, 60 s, ×10 — cechy Pulsara i Złoty dotyk). Jeśli chcesz zostawić je na sztywno, wybierz swoją wersję. Jeśli wszystko jako zmienne — A. Krótko bez liczb — B.",
+   "options": [
+    {
+     "text": "Średnio co {interval} przez ekran przelatuje złoty zegarek. Dotknięty zamienia następną rundę w złotą.\nTrafienie w złotej rundzie daje losową nagrodę:\n• Szał (45%) — cały dochód {frenzyMult} przez {frenzyTime}\n• Fart (45%) — od razu Tiki za {luckyTime} pracy zegarów\n• Gorąca ręka (10%) — przez {hotTime} każde trafienie liczy się jak PERFEKT i daje {hotMult} Tików.\nSiła nagrody zależy od oceny: PERFEKT 100%, ŚWIETNIE 60%, DOBRZE 30%, pudło nic.",
+     "why": "Twoja wersja, wszystkie zmieniające się liczby jako zmienne"
+    }
+   ],
+   "vars": {
+    "interval": "10 min",
+    "frenzyMult": "×7",
+    "frenzyTime": "77 s",
+    "luckyTime": "10 min",
+    "hotTime": "60 s",
+    "hotMult": "×10"
+   },
+   "code": "Wersja A: dodam 6 zmiennych liczonych z umiejętnościami, perkami i cechami."
+  },
+  "help_springs": {
+   "cat": "cl-zmienne",
+   "comment": "Twoja wersja (z `\\{\\x}`) jest zapisana. Dwie rzeczy: (1) **„pierwsze trafienie po godzinie przerwy”** — sprawdziłem jeszcze raz, w kodzie tego nie ma: każde 5.00 dokręca tyle samo (30 min), o ile jest zapas. Albo usuwamy tę linię, albo mam to dorobić w grze — napisz w notatce. (2) „jedna na dobę” i „10” też się zmieniają (cecha Zegara atomowego skraca dobę). Moja wersja poniżej, w Twoim krótszym stylu.",
+   "options": [
+    {
+     "text": "Sprężyny działają od pierwszego cofnięcia czasu (spirala u góry).\n• Nakręcają się same: jedna co {perSpring}, także gdy nie grasz. Możesz mieć najwyżej {max} naraz.\n• Każde trafienie w 5.00 dokręca Sprężynę o {hit}.\nSprężynami płacisz za mistrzostwo zegarów.",
+     "why": "Twoja wersja bez linii „po godzinie przerwy”, ze zmiennymi"
+    },
+    {
+     "text": "Sprężyny działają od pierwszego cofnięcia czasu (spirala u góry).\n• Nakręcają się same: jedna co {perSpring}, także gdy nie grasz. Mieści się najwyżej {max}.\n• Każde równe 5.00 dokręca {hit} z zapasu. Zapas mieści {reserve} i odnawia się w {refill}.\nSprężynami płacisz za mistrzostwo zegara. Każdy stopień mnoży dochód tego zegara {mult} na zawsze, także w nowej pętli. Stopnie {title1} i {title2} dają tytuł mistrza i cechę zegara.",
+     "why": "pełniejsza"
+    }
+   ],
+   "vars": {
+    "perSpring": "24 godz.",
+    "max": "10",
+    "hit": "30 min",
+    "reserve": "2 godz.",
+    "refill": "4 godz.",
+    "mult": "×1,5",
+    "title1": "3",
+    "title2": "5"
+   },
+   "code": "Dodam 8 zmiennych z balansu i cech."
+  },
+  "springsIntro": {
+   "cat": "cl-zmienne",
+   "comment": "Jak prosiłeś: krócej, a „jedna na dobę” jako zmienna (cecha Zegara atomowego to skraca). Informacja o „równo 5.00” jest i tak w ramce zapasu niżej.",
+   "options": [
+    "Sprężyny nakręcają się same, także gdy nie grasz — jedna co {time}. Wydawaj je na mistrzostwo zegarów: każdy stopień mnoży dochód zegara {mult}, na zawsze.",
+    "Jedna Sprężyna co {time}, także gdy nie grasz. Za Sprężyny podnosisz mistrzostwo zegarów — każdy stopień to {mult} dochodu, na zawsze."
+   ],
+   "vars": {
+    "time": "24 godz."
+   },
+   "code": "Dodam {time} (czas jednej Sprężyny)."
+  },
+  "tip_springs": {
+   "cat": "cl-zmienne",
+   "comment": "W Twojej wersji „jedna na dobę” się zmienia, a „wzmacniają je” jest dwuznaczne (je = Sprężyny czy zegary?).",
+   "options": [
+    "Sprężyny! Nakręcają się same — jedna co {time}. Wydaj je na mistrzostwo zegarów: wzmacnia zegar na zawsze.",
+    "Sprężyny! Jedna co {time}, nawet gdy nie grasz. Za nie podnosisz mistrzostwo zegarów — na zawsze."
+   ],
+   "vars": {
+    "time": "24 godz."
+   },
+   "code": "Dodam {time}."
+  },
+  "help_loop": {
+   "cat": "cl-zmienne",
+   "comment": "Jak prosiłeś: liczba Sprężyn za bonus jako zmienna (cecha Chronosa daje 2).",
+   "options": [
+    "Kupienie Chronosa kończy pętlę czasu: odblokowuje rozdział historii i pozwala zacząć nową pętlę.\n• Nowa pętla zeruje wszystko, także Chronony i perki.\n• Zostają Sprężyny, mistrzostwo zegarów, osiągnięcia i tarcze.\n• W każdej pętli Chronos zmienia jedną zasadę. Ukończenie takiej pętli daje pieczęć: mały stały bonus i tarczę zegara.\n• Każdy bonus Chronosa zdobyty przed wyjściem z pętli daje Sprężyny: +{springs}."
+   ],
+   "vars": {
+    "springs": "1"
+   },
+   "code": "Dodam {springs}."
+  },
+  "loopStayHint": {
+   "cat": "cl-zmienne",
+   "comment": "Tego nie ruszałeś, ale ma to samo „+1 Sprężynę”, co poprawiłeś w Pomocy.",
+   "options": [
+    "Każdy bonus Chronosa w tej pętli daje Sprężyny: +{springs} (zostało {left})."
+   ],
+   "vars": {
+    "springs": "1"
+   },
+   "code": "Dodam {springs}."
+  },
+  "help_upgrades": {
+   "cat": "cl-zmienne",
+   "comment": "„Po 25 sztuk” to stała z balansu — w grze się nie zmienia, ale gdy zmienimy balans, tekst się rozjedzie (jak w Pomocy o Sprężynach). Opcjonalnie.",
+   "options": [
+    "Pasek pod zegarem pokazuje, ile sztuk brakuje do progu, np. „20/40 → ×2”. Po osiągnięciu progu wszystkie zegary tego rodzaju zarabiają tyle razy więcej, na stałe.\nSynergia: po {need} sztuk dwóch pasujących zegarów (np. Dziadka i Babci) wzmacnia oba."
+   ],
+   "vars": {
+    "need": "25"
+   },
+   "code": "Dodam {need}."
+  },
+  "trait_atomic_1_desc": {
+   "cat": "cl-zmienne",
+   "comment": "Jak prosiłeś: „o ile krócej”, a nie „ile zamiast 24 h”.",
+   "options": [
+    "Sprężyna nakręca się {a} szybciej.",
+    "Każda Sprężyna nakręca się o {a} krócej."
+   ],
+   "vars": {
+    "a": "2 godz."
+   },
+   "code": "{a} = różnica od czasu bazowego."
+  },
+  "trait_atomic_2_desc": {
+   "cat": "cl-zmienne",
+   "comment": "Ten sam wzór co przy Maszynie czasu: druga cecha mówi, ile dokłada, i podaje sumę.",
+   "options": [
+    "Sprężyna nakręca się jeszcze {a} szybciej (razem {b}).",
+    "Kolejne {a} krócej — razem {b}."
+   ],
+   "vars": {
+    "a": "2 godz.",
+    "b": "4 godz."
+   },
+   "code": "{a} = ile dokłada druga cecha, {b} = suma."
+  },
+  "trait_timeMachine_1_desc": {
+   "cat": "cl-zmienne",
+   "comment": "Wzór dla obu stopni: najpierw ile dostajesz, potem ile dokłada drugi i ile razem.",
+   "options": [
+    "Nowa pętla zaczyna się z {a} Chrononami i Okruchami.",
+    "Na start każdej pętli: +{a} Chrononów i Okruchów."
+   ]
+  },
+  "trait_timeMachine_2_desc": {
+   "cat": "cl-zmienne",
+   "comment": "Jak prosiłeś: „dodatkowe 15”, z sumą, żeby było jasne, że obie cechy działają razem.",
+   "options": [
+    "Na start pętli dostajesz jeszcze {a} Chrononów i Okruchów (razem {b}).",
+    "Kolejne +{a} Chrononów i Okruchów na start pętli — razem {b}."
+   ],
+   "vars": {
+    "a": "15",
+    "b": "25"
+   },
+   "code": "{a} = 15 (różnica), {b} = 25 (suma)."
+  },
+  "trait_watchmaker_2_desc": {
+   "cat": "cl-zmienne",
+   "comment": "Twoje „Perki tańsze o {a}” przy drugiej cesze pokazuje 20% i wygląda, jakby dawało 20% osobno. Ten sam wzór z sumą:",
+   "options": [
+    "Perki tanieją o kolejne {a} (razem {b}).",
+    "Perki tańsze o {b}."
+   ],
+   "vars": {
+    "a": "10%",
+    "b": "20%"
+   },
+   "code": "{a} = 10% (różnica), {b} = 20% (suma)."
+  },
+  "trait_schrodinger_2_desc": {
+   "cat": "cl-zmienne",
+   "comment": "Jak prosiłeś: wygrany rzut daje dodatkowo jeszcze 10%.",
+   "options": [
+    "Wygrany rzut daje jeszcze {a} Chrononów więcej (razem +{b}).",
+    "Wygrana w rzucie: kolejne +{a} Chrononów, razem +{b}."
+   ],
+   "vars": {
+    "a": "10%",
+    "b": "20%"
+   },
+   "code": "{a} = 10% (różnica), {b} = 20% (suma)."
+  },
+  "trait_sprintJudge_1_desc": {
+   "cat": "cl-zmienne",
+   "comment": "Runda 2. Odpowiedź: {a} to minimalna przerwa (teraz 1 godz.), {b} to liczba trafień z premią (10, z cechą 2: 25), a {c} to największa premia (×9). Na ekranie wychodzi np. „Po co najmniej 1 godz. przerwy następne 10 trafień…”.",
+   "options": [
+    "Po co najmniej {a} przerwy następne {b} trafień daje więcej Tików — im dłuższa przerwa, tym więcej (najwyżej {c}).",
+    "Wracasz po {a} albo dłużej? Następne {b} trafień daje więcej Tików, najwyżej {c}."
+   ],
+   "round": 2
+  },
+  "traitWarmUpTitle": {
+   "cat": "cl-zmienne",
+   "comment": "Jak prosiłeś: „Następne 10 trafień ×3”, z odmianą (bo liczba trafień się zmienia).",
+   "options": [
+    "Następne {hits, plural, =1{trafienie} few{{hits} trafienia} other{{hits} trafień}}: {mult}!",
+    "{mult} za następne {hits, plural, =1{trafienie} few{{hits} trafienia} other{{hits} trafień}}"
+   ]
+  },
+  "gen_grandpa_desc": {
+   "cat": "cl-zarty",
+   "comment": "Z Twoich poprawek wynika, że lubisz krótko, sucho i z życia (np. „Ale znacznie wyższy czynsz.”, „Za moich czasów takich nie było.”). Gra słów „złoto nie chodzi” była naciągana. Trzymam się wątku spóźniania.",
+   "options": [
+    "Dziadek: „Zegarek po ojcu. Też się spóźniał.”\nBabcia: „To rodzinne.”",
+    "Dziadek: „Śpieszy się dwie minuty.”\nBabcia: „A ty i tak spóźniasz się pięć.”",
+    "Dziadek: „Zegarek po ojcu. Ani razu się nie zepsuł.”\nBabcia: „Bo nigdy go nie nakręcasz.”"
+   ]
+  },
+  "gen_grandma_desc": {
+   "cat": "cl-zarty",
+   "options": [
+    "Babcia: „Gdy dzwoni, ciasto jest gotowe.”\nDziadek: „A gdy ja przychodzę — już zjedzone.”",
+    "Babcia: „Minutnik. Dzwoni, kiedy coś jest gotowe.”\nDziadek: „Na mnie jeszcze nie zadzwonił.”",
+    "Babcia: „Pięćdziesiąt lat i ani jednego spalonego sernika.”\nDziadek: „Bo zawsze jest zjedzony, zanim przyjdę.”"
+   ]
+  },
+  "gen_metronome_desc": {
+   "cat": "cl-zarty",
+   "options": [
+    "Dziadek: „Tańczyliśmy przy nim na weselu.”\nBabcia: „Ja tańczyłam. Ty liczyłeś.”",
+    "Dziadek: „Tyka równo jak szwajcarski zegarek.”\nBabcia: „A ty jak kukułka z odpustu.”",
+    "Dziadek: „Ustawiłem go na tempo marszu.”\nBabcia: „I dalej chodzisz jak na spacerze.”"
+   ]
+  },
+  "gen_pulsar_desc": {
+   "cat": "cl-zarty",
+   "comment": "Runda 2. Nowe, w stylu twoich ulubionych (krótko, Babcia gasi Dziadka):",
+   "options": [
+    "Dziadek: „Kupiłem gwiazdę.”\nBabcia: „A na kwiaty cię nie stać.”",
+    "Dziadek: „Pulsar tyka równo od miliona lat.”\nBabcia: „A ty od pięćdziesięciu obiecujesz.”",
+    "Dziadek: „Gwiazda, która tyka co do milisekundy.”\nBabcia: „A ty nie umiesz co do godziny.”"
+   ],
+   "round": 2
+  },
+  "gen_schrodinger_desc": {
+   "cat": "cl-zarty",
+   "options": [
+    "Dziadek: „Dopóki nie otworzysz pudełka, jestem i spóźniony, i na czas.”\nBabcia: „Otwieram. Spóźniony.”",
+    "Dziadek: „Kot jest jednocześnie żywy i martwy.”\nBabcia: „A sernik jednocześnie ciepły i zimny. Bo ktoś się spóźnia.”",
+    "Dziadek: „Trafia i nie trafia naraz.”\nBabcia: „Ty za to konsekwentnie nie trafiasz na piątą.”"
+   ]
+  },
+  "gen_chronos_desc": {
+   "cat": "cl-zarty",
+   "comment": "„Czas się zaprasza” miało zapowiadać, że Babcia zna Chronosa (czwarta filiżanka), ale bez kontekstu nic nie znaczy. Wersja A robi to samo czytelniej.",
+   "options": [
+    "Dziadek: „Bóg czasu we własnej osobie!”\nBabcia: „Wiem. Nakryłam dla niego.”",
+    "Dziadek: „Sam Czas. Zegar, który się nie myli.”\nBabcia: „Ale przychodzi, kiedy chce.”",
+    "Dziadek: „Sam Czas. Teraz na pewno zdążę.”\nBabcia: „Mówiłeś to przy każdym zegarze.”"
+   ]
+  },
+  "gen_timeMachine_desc": {
+   "cat": "cl-zarty",
+   "comment": "Zgoda — skoro zdążył, nie ma się czym przejmować. Proponuję nowe żarty, a wątek randki z 74. przenoszę do sceny `story_timeMachine` (Fabuła), tak jak chciałeś.",
+   "options": [
+    "Dziadek: „Spóźnię się, to cofnę czas i zdążę.”\nBabcia: „Czyli spóźnisz się dwa razy.”",
+    "Dziadek: „Teraz mogę przyjść wczoraj.”\nBabcia: „Wczoraj też cię nie było.”",
+    "Dziadek: „Z nią nigdy się nie spóźnię.”\nBabcia: „Spóźnisz się. Tylko wcześniej.”"
+   ]
+  },
+  "master_atomic_5": {
+   "cat": "cl-zarty",
+   "comment": "Tytuł i opis to dwa osobne teksty — litery A/B/C do siebie pasują.",
+   "options": [
+    "Cezar czasu",
+    "Laboratoryjna precyzja",
+    "Rozszczepiona sekunda"
+   ]
+  },
+  "master_atomic_5_desc": {
+   "cat": "cl-zarty",
+   "options": [
+    "Cez tyka, cezar rządzi.",
+    "Biały fartuch, zero spóźnień.",
+    "Dzieli sekundę na dziewięć miliardów kawałków. Każdy na czas."
+   ]
+  },
+  "master_chronos_10": {
+   "cat": "cl-zarty",
+   "comment": "Tytuł i opis to dwa osobne teksty — litery A/B/C do siebie pasują.",
+   "options": [
+    "Czas we własnej osobie",
+    "Właściciel czasu",
+    "Zawsze punkt piąta"
+   ]
+  },
+  "master_chronos_10_desc": {
+   "cat": "cl-zarty",
+   "options": [
+    "Nie spóźnia się. To inni przychodzą za wcześnie.",
+    "Wszystkie zegary świata pytają go o godzinę.",
+    "Siada do sernika równo z wybiciem zegara."
+   ]
+  },
+  "master_grandma_10": {
+   "cat": "cl-zarty",
+   "comment": "Tytuł i opis to dwa osobne teksty — litery A/B/C do siebie pasują. Wersja A to para do „Dziadek wie lepiej / I ma rację. Niestety.”",
+   "options": [
+    "Babcia wie lepiej",
+    "Królowa podwieczorku",
+    "Babcia Punktualna"
+   ]
+  },
+  "master_grandma_10_desc": {
+   "cat": "cl-zarty",
+   "options": [
+    "I nie musi tego mówić.",
+    "Sernik na stole równo o piątej. Zawsze.",
+    "Pięćdziesiąt lat ani minuty spóźnienia."
+   ]
+  },
+  "chapter_1": {
+   "cat": "cl-fabula",
+   "comment": "Runda 2. Tu przejście było już dobre („prawie na czas” → „prawie się nie liczy”). B tylko nazywa zasadę słowem z gry: DOBRZE przestaje dawać Tiki, więc „dobrze to za mało”.",
+   "options": [
+    {
+     "text": "*: Garaż Dziadka. Ołtarz, dym i zapach sernika.\nchronos: Kto mnie wzywa?\ngrandpa: Ja. Codziennie o piątej muszę być w kuchni. I codziennie się spóźniam.\nchronos: Wezwałeś boga czasu, żeby zdążyć na podwieczorek.\ngrandpa: Na sernik. A wczoraj byłem prawie na czas! Dwie minuty po piątej.\ngrandma (z kuchni): Ciasto stygnie!\nchronos (nieruchomieje): Kto to był?\ngrandpa: Żona.\nchronos: Prawie na czas to też spóźnienie. Cofam czas.\nchronos: Pierwsza lekcja: „prawie” się nie liczy.",
+     "why": "Obecna, zaakceptowana wersja (bez zmian)."
+    },
+    {
+     "text": "*: Garaż Dziadka. Ołtarz, dym i zapach sernika.\nchronos: Kto mnie wzywa?\ngrandpa: Ja. Codziennie o piątej muszę być w kuchni. I codziennie się spóźniam.\nchronos: Wezwałeś boga czasu, żeby zdążyć na podwieczorek.\ngrandpa: Na sernik. A wczoraj byłem prawie na czas! Dwie minuty po piątej.\ngrandma (z kuchni): Ciasto stygnie!\nchronos (nieruchomieje): Kto to był?\ngrandpa: Żona.\nchronos: …Dobrze. Pomogę ci. Ale po mojemu.\nchronos: Prawie na czas to też spóźnienie. Od teraz „dobrze” to za mało.",
+     "why": "Chronos zgadza się pomóc dopiero po głosie Babci (wskazówka), a zasada wynika wprost z „prawie na czas”."
+    }
+   ],
+   "round": 2
+  },
+  "chapter_2_t": {
+   "cat": "cl-fabula",
+   "comment": "Tytuł nowego rozdziału 2.",
+   "options": [
+    "Czwarta filiżanka",
+    "Oszczędności"
+   ]
+  },
+  "chapter_2": {
+   "cat": "cl-fabula",
+   "comment": "Runda 2. Wcześniej był przeskok: rozmowa o filiżance, a potem nagle pieniądze. W B Dziadek **ucieka od tematu** filiżanki w zakupy, a Chronos łapie go za słowo, więc droższe zegary to jego odpowiedź, a nie ogłoszenie.",
+   "options": [
+    {
+     "text": "chronos: Bez „prawie” też dałeś radę.\nchronos: Dla kogo ta czwarta filiżanka?\ngrandpa: Babcia zawsze nakrywa o jedną za dużo. Nie pytam. Pięćdziesiąt lat nie pytam.\nchronos: …\ngrandpa: Ile chcesz, żebym już nigdy się nie spóźnił? Mam oszczędności.\nchronos: Punktualności nie da się kupić. Ale proszę bardzo, próbuj.\nchronos: Następna lekcja: od dziś każdy zegar będzie cię kosztował więcej.",
+     "why": "Obecna, zaakceptowana wersja (bez zmian)."
+    },
+    {
+     "text": "chronos: Już nie „prawie”. Lepiej.\nchronos: Dla kogo ta czwarta filiżanka?\ngrandpa: Babcia zawsze nakrywa o jedną za dużo. Nie pytam. Pięćdziesiąt lat nie pytam.\nchronos: …\ngrandpa (szybko): Nieważne. Mam oszczędności. Kupię najlepsze zegary w mieście i po kłopocie.\nchronos: Punktualności nie da się kupić.\ngrandpa: Wszystko da się kupić. Kwestia ceny.\nchronos: Proszę bardzo, próbuj. Od dziś każdy zegar kosztuje więcej.",
+     "why": "Cytat zasady („Punktualności nie da się kupić. Ale proszę bardzo, próbuj.”) dalej pasuje."
+    }
+   ],
+   "round": 2
+  },
+  "chapter_3_t": {
+   "cat": "cl-fabula",
+   "options": [
+    "Czternasty maja",
+    "Cyferki"
+   ]
+  },
+  "chapter_3": {
+   "cat": "cl-fabula",
+   "comment": "Runda 2. Logika była dobra (Babcia czuje czas, Dziadek patrzy w cyferki). Brakowało tylko tego, że Chronos **coś robi**. W B stuka w stoper, a to zgadza się z nazwą „Zepsuty stoper”. Ostatnia linia to cytat zasady (twoja wersja).",
+   "options": [
+    {
+     "text": "chronos: Drogo było?\ngrandpa: Mniej niż kwiaty na rocznicę. Zapomniałem o nich, to wyszło taniej.\nchronos (cicho): Czternastego maja.\ngrandpa: Skąd wiesz?\nchronos: Bogowie wiedzą różne rzeczy.\ngrandpa: Babcia też wie. Ona nigdy nie patrzy na zegarek. I nigdy się nie spóźnia.\nchronos: Bo ona czuje czas. Ty patrzysz na cyferki.\nchronos: Następna lekcja: bez cyferek.",
+     "why": "Obecna, zaakceptowana wersja (bez zmian)."
+    },
+    {
+     "text": "chronos: Drogo było?\ngrandpa: Mniej niż kwiaty na rocznicę. Zapomniałem o nich, to wyszło taniej.\nchronos (cicho): Czternastego maja.\ngrandpa: Skąd wiesz?\nchronos: Bogowie wiedzą różne rzeczy.\ngrandpa: Babcia też wie. Nigdy nie patrzy na zegarek. I nigdy się nie spóźnia.\nchronos: Bo ona czuje czas. A ty gapisz się w cyferki.\nchronos (stuka w stoper): Już nie. Ostatnia sekunda zniknie ci z oczu.\nchronos: Chcesz być punktualny? Naucz się czuć czas.",
+     "why": ""
+    }
+   ],
+   "round": 2
+  },
+  "chapter_4": {
+   "cat": "cl-fabula",
+   "comment": "Runda 2. „Zegary też” było doklejone. W B Dziadek **sam się tłumaczy**, że zegary pracowały za niego, kiedy spał, i to Chronos mu odbiera, więc Bezsenność wynika z rozmowy.",
+   "options": [
+    {
+     "text": "chronos: Bez cyferek też dałeś radę.\ngrandpa (ziewa): Ledwo. Ćwiczyłem do świtu. Potem się zdrzemnąłem. Na chwilę.\ngrandma (z kuchni): Sernik wystygł!\nchronos: I spóźniłeś się na podwieczorek.\nchronos: Następna lekcja: kto śpi, ten się spóźnia. Zegary też.",
+     "why": "Obecna, zaakceptowana wersja (bez zmian)."
+    },
+    {
+     "text": "chronos: Na wyczucie. Nieźle.\ngrandpa (ziewa): Ćwiczyłem do świtu. Potem zdrzemnąłem się na chwilę.\ngrandma (z kuchni): Sernik wystygł!\ngrandpa: Ale zegary pracowały za mnie, jak spałem!\nchronos: Wygodnie. Ty śpisz, one pracują, a sernik stygnie.\nchronos: Od dziś, kiedy cię nie ma, one też ledwo ruszają wskazówkami.\nchronos: Kto śpi, ten się spóźnia.",
+     "why": "Początek nie powtarza już „Bez … też dałeś radę” (było trzy razy)."
+    }
+   ],
+   "round": 2
+  },
+  "chapter_5": {
+   "cat": "cl-fabula",
+   "comment": "Runda 2. „Fart – Talent – Sprawdzimy” działało, więc zostaje. Zmiany: Chronos zbywa temat Babci („Wyspany?” jako ucieczka), a zasadę ogłasza pogodą: „Pochmurny dzień”. Ostatnia linia to cytat.",
+   "options": [
+    {
+     "text": "*: Kuchnia. Drzwi do garażu zamknięte.\ngrandma (do drzwi): Wiem, że tam jesteś.\nchronos (zza drzwi): Nie ma mnie.\ngrandma: Pięćdziesiąt lat cię nie ma. Sernik i tak kroję na cztery.\ngrandpa (szeptem, do ciebie): Z kim ona rozmawia?\n*: Później, w garażu.\nchronos: Wyspany?\ngrandpa: Ani trochę. Ale wczoraj zdążyłem! Złoty zegarek przeleciał i wszystko poszło jak z płatka.\nchronos: Fart.\ngrandpa: Talent.\nchronos: Sprawdzimy. Następna lekcja: żadnych złotych zegarków.",
+     "why": "Obecna, zaakceptowana wersja (bez zmian)."
+    },
+    {
+     "text": "*: Kuchnia. Drzwi do garażu zamknięte.\ngrandma (do drzwi): Wiem, że tam jesteś.\nchronos (zza drzwi): Nie ma mnie.\ngrandma: Pięćdziesiąt lat cię nie ma. Sernik i tak kroję na cztery.\ngrandpa (szeptem, do ciebie): Z kim ona rozmawia?\n*: Później, w garażu.\ngrandpa: Babcia gadała dziś z drzwiami.\nchronos: Wyspany?\ngrandpa: Ani trochę. Ale wczoraj zdążyłem! Przeleciał złoty zegarek i poszło jak z płatka.\nchronos: Fart.\ngrandpa: Talent.\nchronos (patrzy w okno): Jutro będzie pochmurno. Żadnych złotych zegarków.\nchronos: Bez fartu. Zobaczymy, ile w tym talentu.",
+     "why": ""
+    }
+   ],
+   "round": 2
+  },
+  "chapter_6": {
+   "cat": "cl-fabula",
+   "comment": "Runda 2. Wyciąłem „Nie wiem. Zgadłem.” (pytałeś wcześniej, czy to wymówka – brzmiało sztucznie). Zasada wynika z historii: spóźnialski dostał drugą szansę, a Dziadek już jej nie dostanie. Dopisałem też plus Krótkiego lontu: mnożnik może urosnąć wyżej. C zostawia wskazówkę, że Chronos znał Babcię.",
+   "options": [
+    {
+     "text": "chronos: Bez fartu też daliście radę.\nchronos: Raz w życiu zatrzymałem czas dla człowieka.\ngrandpa: Na długo?\nchronos: Na pięć sekund.\ngrandpa: Dla kogo?\nchronos: Dla spóźnialskiego. Biegł z kwiatami. Gubił płatki.\ngrandpa: Głupek.\nchronos: Mhm. Ona nie czekałaby ani sekundy dłużej. Jedno spóźnienie i po randce.\ngrandpa: A ty skąd wiesz, jak jest z randkami?\nchronos: Nie wiem. Zgadłem.\nchronos: Ostatnia lekcja: jedno krzywe trafienie i wszystko od zera.",
+     "why": "Obecna, zaakceptowana wersja (bez zmian)."
+    },
+    {
+     "text": "chronos: Talent. Niech ci będzie.\nchronos: Raz w życiu zatrzymałem czas dla człowieka.\ngrandpa: Na długo?\nchronos: Na pięć sekund.\ngrandpa: Dla kogo?\nchronos: Dla spóźnialskiego. Biegł z kwiatami. Gubił płatki.\ngrandpa: Głupek.\nchronos: Mhm. Ona nie czekałaby ani sekundy dłużej. Jedno spóźnienie i po randce.\ngrandpa: Szczęściarz. Dostał drugą szansę.\nchronos: Ty jej nie dostaniesz. Ostatnia lekcja: jedno krzywe trafienie i wszystko od zera. Bez Tarczy.\nchronos: Ale kto wytrzyma, zajdzie wyżej niż kiedykolwiek.",
+     "why": ""
+    },
+    {
+     "text": "chronos: Talent. Niech ci będzie.\nchronos: Raz w życiu zatrzymałem czas dla człowieka.\ngrandpa: Na długo?\nchronos: Na pięć sekund.\ngrandpa: Dla kogo?\nchronos: Dla spóźnialskiego. Biegł z kwiatami. Gubił płatki.\ngrandpa: Głupek.\nchronos: Mhm. Ona nie czekałaby ani sekundy dłużej. Jedno spóźnienie i po randce.\ngrandpa: A ty skąd wiesz, że by nie czekała?\nchronos: …Znałem taką jedną. Nie dawała drugich szans.\nchronos: Ty też już nie dostaniesz. Jedno krzywe trafienie i wszystko od zera. Bez Tarczy.\nchronos: Ale kto wytrzyma, zajdzie wyżej niż kiedykolwiek.",
+     "why": "Zamiast „Zgadłem” – „Znałem taką jedną”: wskazówka do rozdziału 7."
+    }
+   ],
+   "round": 2
+  },
+  "rule_inflation_quote": {
+   "cat": "cl-fabula",
+   "comment": "Cytat zasady to lekcja z rozdziału, więc przy nowej kolejności zmienia się razem z nim.",
+   "options": [
+    "„Punktualności nie da się kupić. Ale proszę bardzo, próbuj.”",
+    "„Czas kosztuje. Od dziś każdy zegar drożej.”"
+   ]
+  },
+  "rule_insomnia_quote": {
+   "cat": "cl-fabula",
+   "comment": "Cytat zasady to lekcja z rozdziału, więc przy nowej kolejności zmienia się razem z nim. Twoja wersja pasuje bez zmian.",
+   "options": [
+    "„Kto śpi, ten się spóźnia.”"
+   ]
+  },
+  "rule_noGold_quote": {
+   "cat": "cl-fabula",
+   "comment": "Cytat zasady to lekcja z rozdziału, więc przy nowej kolejności zmienia się razem z nim. Stary cytat („na herbatę się nie trafia…”) faktycznie był niejasny.",
+   "options": [
+    "„Fart? Sprawdzimy. Żadnych złotych zegarków.”",
+    "„Bez fartu. Zobaczymy, ile w tym talentu.”"
+   ]
+  },
+  "rule_precision_quote": {
+   "cat": "cl-fabula",
+   "comment": "Cytat zasady to lekcja z rozdziału, więc przy nowej kolejności zmienia się razem z nim.",
+   "options": [
+    "„Prawie na czas to też spóźnienie.”"
+   ]
+  },
+  "rule_shortFuse_quote": {
+   "cat": "cl-fabula",
+   "comment": "Cytat zasady to lekcja z rozdziału, więc przy nowej kolejności zmienia się razem z nim.",
+   "options": [
+    "„Jedno krzywe trafienie i wszystko od zera.”",
+    "„Jedno spóźnienie i po randce.”"
+   ]
+  },
+  "story_timeMachine": {
+   "cat": "cl-fabula",
+   "comment": "Jak proponowałeś: Dziadek chwali się, że zdążył, a Babcia wie, że się spóźnił i ktoś mu dał te sekundy (Chronos — wskazówka do rozdziału 7).",
+   "options": [
+    "grandpa: Maszyna czasu. Mógłbym wrócić do siedemdziesiątego czwartego.\ngrandma: Po co?\ngrandpa: Zobaczyć swoją najlepszą chwilę. Pierwsza randka, a ja punktualnie, co do sekundy!\ngrandma: Co do sekundy?\ngrandpa: No… biegłem.\ngrandma (cicho): Spóźniłeś się pięć sekund. Ktoś ci je oddał.\ngrandpa: Kto?\ngrandma: Jedz sernik."
+   ]
+  },
+  "story_atomic": {
+   "cat": "cl-fabula",
+   "options": [
+    "grandpa: Zegar atomowy! Myli się o sekundę na sto milionów lat.\ngrandma: A ty?\ngrandpa: Ja się nie mylę. Ja się spóźniam.",
+    "grandpa: Zegar atomowy. Teraz już na pewno zdążę.\ngrandma: Mówiłeś to przy kukułce. I przy metronomie. I przy kwarcu.\ngrandpa: Kwarc się nie liczy. Kwarc był na baterie."
+   ]
+  },
+  "welcomeLine_2": {
+   "cat": "cl-fabula",
+   "comment": "„Kalibruje” w cudzysłowie miało znaczyć, że udaje pracę — nie wyszło.",
+   "options": [
+    "grandma: Siadaj. Dziadek mówi, że będzie za pięć minut. Mówi tak od rana.",
+    "grandma: Dziadek jeszcze w garażu. Ustawia zegary, żeby się nie spóźnić. Spóźni się."
+   ]
+  },
+  "welcomeLine_3": {
+   "cat": "cl-fabula",
+   "options": [
+    "grandpa: Zegary zarabiały całą noc, a ja spałem. Najlepsza praca na świecie.",
+    "grandpa: Zegary pracowały całą noc. Ja spałem. Ale czujnie."
+   ]
+  },
+  "welcomeLine_5": {
+   "cat": "cl-zarty",
+   "comment": "Runda 2. Racja, „biją … oprócz mnie” brzmi jak bicie. Bez czasownika „bić”:",
+   "options": [
+    "grandpa: Nastawiłem wszystkie zegary w domu. Teraz każdy jest punktualny. Oprócz mnie.",
+    "grandpa: Wszystkie zegary wybijają piątą co do sekundy. Teraz spóźniam się już tylko ja.",
+    "grandpa: Nastawiłem wszystkie zegary na piątą. O piątej jest taki huk, że Babcia zatyka uszy."
+   ],
+   "round": 2
+  },
+  "prologue": {
+   "cat": "cl-fabula",
+   "comment": "W zapisanych poprawkach do prologu jest tylko to, co widzisz (wyciąłeś „Masz rękę do stopera. Po Babci.”) i ta notatka. Innych uwag do prologu nie mam. Może to któryś z 2 niezapisanych tekstów z błędem zmiennych? Prolog nie ma zmiennych, więc raczej nie. Napisz w notatce, co chciałeś zmienić."
+  },
+  "chapter_4_t": {
+   "cat": "cl-fabula",
+   "options": [
+    "Do świtu",
+    "Na chwilę"
+   ]
+  },
+  "chapter_5_t": {
+   "cat": "cl-fabula",
+   "options": [
+    "Za drzwiami",
+    "Talent"
+   ]
+  },
+  "chapter_6_t": {
+   "cat": "cl-fabula",
+   "options": [
+    "Pięć sekund",
+    "Płatki"
+   ]
+  }
+ }
+}

@@ -27,6 +27,84 @@ const setRow = (l, h, ctl) => `<div class="g-set"><div><div class="l">${l}</div>
 const sw = (on) => `<div class="g-sw ${on ? '' : 'off'}"></div>`;
 const heading = (h) => `<div class="g-h">${h}</div>`;
 
+/* ---------- fabuła: skrypt „kto (didaskalia): tekst” jak story_script.dart ---------- */
+const WHO = ['grandpa', 'grandma', 'chronos'];
+function storyLines(s) {
+  return String(s || '').split('\n').filter((x) => x.trim()).map((raw) => {
+    const m = raw.match(/^\s*([A-Za-z*]+)\s*(?:\(([^)]*)\))?\s*:\s*(.*)$/);
+    if (!m || (m[1] !== '*' && !WHO.includes(m[1]))) return { text: raw.trim(), bad: m && m[1] !== '*' };
+    if (m[1] === '*') return { text: m[3].trim() };
+    return { who: m[1], dir: m[2] && m[2].trim() ? m[2].trim() : null, text: m[3].trim() };
+  });
+}
+// Klikalny tekst z własnym wyglądem (jak T, ale HTML buduje fn(tekst)).
+function TX(k, fn) {
+  if (!(k in S.pl)) return `<span class="t err" title="Brak klucza ${esc(k)}">[${esc(k)}]</span>`;
+  if (CUR_KEYS && !CUR_KEYS.includes(k)) CUR_KEYS.push(k);
+  const cls = ['t', 'tblock'];
+  if (k in S.drafts) cls.push('chg'); else if (isProp(k)) cls.push('prop');
+  if (isOk(k)) cls.push('done');
+  if (k === FOCUS_KEY) cls.push('sel');
+  return `<span class="${cls.join(' ')}" data-k="${k}">${fn(txt(k))}</span>`;
+}
+const stx = (s) => resIcons(esc(s));
+const whoName = (w) => P('who_' + w);
+const bubble = (l) => l.who
+  ? `<div class="st-line">${gArt(l.who, 'sm')}<div class="st-bub"><span class="st-name ${l.who}">${whoName(l.who)}</span>${l.dir ? `<div class="st-dir">(${stx(l.dir)})</div>` : ''}<div>${stx(l.text)}</div></div></div>`
+  : `<div class="st-cap ${l.bad ? 'bad' : ''}" ${l.bad ? 'title="Nieznana postać – gra pokaże to jako opis"' : ''}>${stx(l.text)}</div>`;
+const trRow = (l) => l.who
+  ? `<div class="st-tr">${gArt(l.who, 'xs')}<div><b>${whoName(l.who)}:</b> ${l.dir ? `<i class="g-dim">(${stx(l.dir)})</i> ` : ''}${stx(l.text)}</div></div>`
+  : `<div class="st-tr cap">${stx(l.text)}</div>`;
+// Cała scena dymkami (do czytania i poprawiania)
+const storyAll = (k) => TX(k, (s) => `<div class="st-all">${storyLines(s).map(bubble).join('')}</div>`);
+// Odtwarzacz w grze: bieżąca kwestia, kropki, „Dotknij…”, „Pomiń”
+const storyPlayer = (k, at) => TX(k, (s) => {
+  const ls = storyLines(s), i = Math.min(at || 0, ls.length - 1);
+  return `${ls.length ? bubble(ls[i]) : ''}<div class="st-dots">${ls.map((_, j) => `<i class="${j <= i ? 'on' : ''}"></i>`).join('')}</div>`;
+}) + `<div class="st-foot"><span class="g-dim" style="font-weight:800">${T('storyTapHint')}</span></div><div style="text-align:right;font-weight:800">${T('storySkip')}</div>`;
+// Po przeczytaniu / w Kronice: zwarty zapis
+const storyTranscript = (k) => TX(k, (s) => `<div>${storyLines(s).map(trRow).join('')}</div>`);
+
+/* ---------- cechy zegarów (docs/18): przykładowe {a} {b} {c} jak trait_text.dart ---------- */
+const TRAIT_ARGS = {
+  grandpa_1: { a: '4 godz.' }, grandpa_2: { a: '10%' }, grandma_2: { a: '3' }, metronome_1: { a: '×1,5' }, metronome_2: { a: '×2' },
+  watchmaker_1: { a: '10%' }, watchmaker_2: { a: '20%' }, sprintJudge_1: { a: '1 godz.', b: '10', c: '×9' }, sprintJudge_2: { a: '25' },
+  stationClock_1: { a: '10%' }, stationClock_2: { a: '5' }, quartz_1: { a: '10%' }, quartz_2: { a: '1%', b: '5%' },
+  atomic_1: { a: '22 godz.' }, atomic_2: { a: '20 godz.' }, gps_1: { a: '½' }, gps_2: { a: '1' }, pulsar_1: { a: '15%' }, pulsar_2: { a: '50%' },
+  timeMachine_1: { a: '10' }, timeMachine_2: { a: '25' }, schrodinger_1: { a: '50%', b: '10%' }, schrodinger_2: { a: '20%' },
+  chronos_1: { a: '400', b: '500' }, chronos_2: { a: '2' },
+};
+const TRAIT_LEVELS = [3, 5];
+// Wiersz cechy jak _TraitRow w springs.dart: st = 'on' | 'next' | 'hidden'
+function traitRow(g, tier, st, o) {
+  o = o || {};
+  const level = TRAIT_LEVELS[tier - 1];
+  const badge = `<span class="tr-badge ${st}">${st === 'hidden' ? '🔒' : st === 'on' ? '✓' : level}</span>`;
+  if (st === 'hidden') return `<div class="tr-row hidden">${badge}<span class="f-d">${T('traitTier', { level })}</span><span class="g-dim" style="margin-left:auto">${T('traitHidden', { level: TRAIT_LEVELS[tier - 2] || level })}</span></div>`;
+  const id = `trait_${g}_${tier}`, args = TRAIT_ARGS[`${g}_${tier}`] || {};
+  const title = st === 'on' ? `<div class="tr-title">★ ${P(`master_${g}_${level === 3 ? 5 : 10}`)}</div>` : '';
+  const name = st === 'on' ? `${T(id)} <span class="tr-on">${T('traitActive')}</span>` : `${T('traitTier', { level })} · ${T(id)}`;
+  return `<div class="tr-row ${st}">${badge}<div style="flex:1">${title}<div class="f-d">${name}</div><div class="tr-desc">${R(id + '_desc', args)}</div>${o.extra || ''}</div></div>`;
+}
+
+/* ======================================================= */
+group('Claude');
+
+screen('przeglad', 'Przegląd Twoich uwag', () => S.report ? `<div class="report">${S.report}</div>` : '<p>Brak raportu (tools/teksty/propozycje.json).</p>',
+  'Odpowiedzi na Twoje notatki, sprzeczności i propozycja kolejności pętli. Teksty do wyboru są na kolejnych ekranach tej grupy.');
+const CL_CATS = [
+  ['cl-tresc', 'Opisy i podpowiedzi'], ['cl-zmienne', 'Liczby → zmienne'], ['cl-zarty', 'Żarty i tytuły'],
+  ['cl-fabula', 'Fabuła'], ['cl-usun', 'Do usunięcia'], ['cl-drobne', 'Literówki i spójność'],
+];
+for (const [id, title] of CL_CATS) {
+  screen(id, title, () => {
+    const ks = S.order.filter((k) => SG(k) && SG(k).cat === id);
+    if (!ks.length) return '<p>Nic tu nie ma.</p>';
+    return ks.map((k) => `<div class="cl-row ${isRev(k) ? 'rev' : ''}" data-row="${k}"><span class="cl-done">✓ rozpatrzone</span><code>${esc(k)}</code>${SG(k).comment ? `<div class="cl-c">${md(SG(k).comment.split('\n')[0])}</div>` : ''}
+      <div class="cl-t">${/^(prologue|chapter_\d|story_|welcomeLine)/.test(k) ? storyAll(k) : R(k)}</div></div>`).join('');
+  }, 'Po prawej przy każdym tekście: mój komentarz i wersje A/B/C. Kliknij wersję, żeby ją wstawić (możesz ją jeszcze poprawić), wpisz własną albo dopisz notatkę, potem „Zapisz poprawki”. Gdy zdecydujesz, zaznacz „rozpatrzone” (zapis zaznacza sam). Postęp: licznik „Odpowiedzi Claude” u góry i X/Y przy ekranach; „Ukryj zrobione” zostawia tylko nierozpatrzone.');
+}
+
 /* ======================================================= */
 group('Ekran gry');
 
@@ -41,12 +119,12 @@ screen('glowny', 'Ekran główny', () => {
     <div style="margin-top:8px">${card({ art: gArt('grandpa'), name: T('gen_grandpa'), sub: `${T('unitRate', { value: '3,9' })} · ${T('generatorTotal', { perSecond: '349,7/s' })}`, more: `<div class="prog">${T('milestoneProgress', { owned: 90, next: 100, mult: 2 })}</div>`, btn: btn('4,35M') })}</div></div>`;
   const modes = `<div class="ph-in">${topBar()}${balance()}
     <div style="text-align:center;margin-top:8px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
-      <span class="g-chip gold">${T('chipFrenzy', { mult: 7 })} · 0:12</span><span class="g-chip pink">${T('chipHotHand')} · 0:20</span></div>
+      <span class="g-chip gold">${T('chipFrenzy', { mult: 7 })} · 0:12</span><span class="g-chip pink">${T('chipHotHand')} · 0:20</span><span class="g-chip teal">${T('chipWarmUp', { mult: '×3', hits: 7 })}</span></div>
     <div class="g-dial"><div class="dig">00.00</div><div class="cap">${T('pausedTapToPlay')}</div></div>
     <div class="g-combo"><b>${T('comboLabel')} ×1,20</b></div>
     <div style="display:flex;flex-direction:column;gap:6px;align-items:center;margin-top:10px">
       <span class="g-pill dark">${T('modeBlind', { mult: 3 })}<small>${T('modeNextRound')}</small></span>
-      <span class="g-pill">${T('modeSecond')}</span><span class="g-pill">${T('modeAuto')}</span>
+      <span class="g-pill">${T('modeSecond')}</span><span class="g-pill">🛒 ${T('modeAuto')}</span>
       <span class="g-pill" style="background:var(--lilac)">${T('loopNumber', { n: 3 })} · ${P('rule_blindfold')} + ${P('rule_noGold')}</span></div></div>`;
   const a11y = `<div class="ph-in">${topBar(true)}${balance({ tips: true })}
     <div class="g-dial"><div class="dig">00.00</div><div class="cap">${T('arenaLabel')}</div></div>
@@ -77,8 +155,23 @@ screen('zlota', 'Złota Sekunda', () => {
     + short(dialMini('05.00', 'orange', `<span class="g-pop small">${T('goldenFrenzy', { mult: 7 })}</span>`), 'Efekt: Szał')
     + short(dialMini('05.00', 'orange', `<span class="g-pop small">${T('goldenLucky', { amount: '12,5M' })}</span>`), 'Efekt: Fart')
     + short(dialMini('05.00', 'orange', `<span class="g-pop small">${T('goldenHotHand')}</span>`), 'Efekt: Gorąca ręka')
-    + short(`<div class="ph-in" style="justify-content:center;align-items:center;gap:10px"><span class="g-chip gold">${T('chipFrenzy', { mult: 7 })} · 0:12</span><span class="g-chip pink">${T('chipHotHand')} · 0:20</span></div>`, 'Plakietki trwających efektów', 200);
+    + short(dialMini('05.00', 'orange', `<span class="g-pop small">${T('justInTime')}</span>`), 'Efekt skończył się w trakcie rundy, ale runda go dostała')
+    + short(`<div class="ph-in" style="justify-content:center;align-items:center;gap:10px"><span class="g-chip gold">${T('chipFrenzy', { mult: 7 })} · 0:12</span><span class="g-chip pink">${T('chipHotHand')} · 0:20</span>
+      <span class="g-chip gold" style="opacity:.55">${P('chipFrenzy', { mult: 7 })} · ${T('chipLastRound')}</span><span class="g-chip pink" style="opacity:.55">${P('chipHotHand')} · ${P('chipLastRound')}</span></div>`, 'Plakietki efektów (trwa / już tylko bieżąca runda)', 240);
 });
+
+screen('auto', 'Auto-kupowanie', () => {
+  const chip = (h, bg, cap) => short(`<div class="ph-in" style="justify-content:center;align-items:center"><span class="g-pill" style="background:${bg}">🛒 ${h}</span></div>`, cap, 150);
+  const row = (g, sel, owned, until) => `<div class="g-box" style="display:flex;gap:8px;align-items:center;${sel ? 'background:#FFE6A7' : ''}">${gArt(g, 'sm')}<b style="flex:1">${genName(g)}</b><span class="g-dim">${owned} → ${until}</span></div>`;
+  const c = `<div class="f-d" style="font-size:22px">${T('modeAuto')}</div><p style="font-size:14px;margin:6px 0 12px">${T('autoSheetHint', { seconds: 2 })}</p>
+    <div class="g-btn wide" style="background:var(--teal,#3ccfb4)">${T('autoContinue', { clock: genName('grandma'), until: 100 })}</div>
+    <div style="margin-top:10px">${row('grandpa', 0, 90, 100)}${row('grandma', 1, 50, 100)}${row('cuckoo', 0, 12, 25)}</div>
+    <div style="margin-top:8px">${btn(T('autoOff'), 'off wide')}</div>`;
+  return chip(T('modeAuto'), '#fff', 'Wyłączone albo bez wybranego zegara')
+    + chip(T('autoBuying', { owned: 47, until: 50 }), '#9BE7C4', 'Kupuje: ma 47, kupi do 50')
+    + chip(T('autoDone', { until: 50 }), '#FFB38A', 'Doszło do progu i czeka na wybór')
+    + frame('Okno po dotknięciu „Auto”', `<div class="dimmed bgabs">${gameBg()}</div><div class="flow-in bottom"><div class="g-dialog" style="text-align:left">${c}</div></div>`, { cls: 'flow' });
+}, 'Perk „Automatyczny kupiec”: przycisk w rzędzie trybów pokazuje stan, po dotknięciu wybiera się zegar.');
 
 screen('reklamy-przyciski', 'Przyciski reklam', () => {
   const row = (l, r) => `<div class="g-row" style="margin:8px 0">${l}<div class="g-play">▶</div>${r}</div>`;
@@ -128,7 +221,12 @@ screen('toasty', 'Wyskakujące okienka u góry', () => {
     + top(toast(gArt('grandpa', 'sm'), T('milestoneToast', { name: P('upg_grandpa_1') }), T('milestoneTitle', { generator: genName('grandpa'), mult: 2 })), 'Nowy bonus zegara')
     + top(toast(gArt('cuckoo', 'sm'), T('synergyToast'), P('syn_birdRhythm')), 'Synergia')
     + top(toast(art('sun_with_face', '#FFE29A', 'sm'), T('dialToast'), P('dial_wood')), 'Nowa tarcza')
-    + top(toast(gArt('chronos', 'sm'), T('loopBonusToast'), T('loopBonusToastBody', { count: 1 })), 'Bonus Chronosa w pętli');
+    + top(toast(gArt('chronos', 'sm'), T('loopBonusToast'), T('loopBonusToastBody', { count: 1 })), 'Bonus Chronosa w pętli')
+    + top(toast(gArt('cuckoo', 'sm'), T('traitToastNew', { clock: genName('cuckoo') }), P('trait_cuckoo_1')), 'Cecha zegara: nowa cecha')
+    + top(toast(gArt('cuckoo', 'sm'), T('traitCuckooToast', { time: '15:00' }), T('traitCuckooTitle')), 'Cecha Kukułki: Złota Sekunda o pełnej')
+    + top(toast(gArt('sprintJudge', 'sm'), T('traitWarmUpToast'), T('traitWarmUpTitle', { hits: 10, mult: '×3' })), 'Cecha Sędziego: „Na start!” po przerwie')
+    + top(toast(gArt('stationClock', 'sm'), T('traitExpressToast'), T('traitExpressTitle')), 'Cecha Zegara dworcowego: Ekspres')
+    + top(toast(gArt('timeMachine', 'sm'), T('traitLoopToast'), R('traitLoopTitle', { count: 10 })), 'Cecha Maszyny czasu: start pętli');
 });
 
 screen('komunikaty', 'Komunikaty na dole ekranu', () => {
@@ -136,8 +234,10 @@ screen('komunikaty', 'Komunikaty na dole ekranu', () => {
   return sn(snack(T('saveCorrupt')), 'Uszkodzony zapis')
     + sn(snack(T('updateReady'), { action: T('updateRestart') }), 'Gotowa aktualizacja')
     + sn(snack(P('chGreat', { n: 10 }), { title: T('challengeDone'), action: T('challengeOpen'), art: art('bullseye', '#FFE29A', 'sm') }), 'Wyzwanie ukończone')
-    + sn(snack(R('challengeCarry', { what: `+1,2M ${P('tikiLabel')} · ${P('challengeCarrySprings', { count: 2 })}` }) + `<br>${R('challengeCarrySprings', { count: 2 })}`), 'Nagrody z wczoraj')
+    + sn(snack(R('challengeCarry', { what: `+1,2M ${P('tikiLabel')} · ${P('challengeCarrySprings', { n: 2 })}` })), 'Nagrody z wczoraj (jedna linia)')
+    + short(`<div class="ph-in" style="justify-content:center;gap:8px;align-items:center"><span class="g-chip">${R('challengeCarrySprings', { n: 1 })}</span><span class="g-chip">${P('challengeCarrySprings', { n: 2 })}</span><span class="g-chip">${P('challengeCarrySprings', { n: 5 })}</span></div>`, 'Sprężyny w nagrodach z wczoraj: 1 / 2 / 5', 180)
     + sn(snack(R('challengeBonusPaid', { amount: '5M' })), 'Premia za wszystkie wyzwania')
+    + sn(snack(`${P('challengeBonusPaid', { amount: '5M' })}<br>${R('traitGpsPaid', { time: '12 godz.' })}`), 'Premia za wyzwania + cecha GPS')
     + sn(snack(R('seasonCompleted', { name: P('season_christmas'), amount: '50M' })), 'Sezon ukończony')
     + sn(snack(T('settingsExportDone')), 'Eksport zapisu')
     + sn(snack(T('settingsImportBad')), 'Zły kod importu')
@@ -161,9 +261,10 @@ screen('zegary-lista', 'Lista zegarów', () => {
     ${card({ art: gArt('grandma'), name: T('gen_grandma'), sub: `${T('unitRate', { value: '24,2' })} · ${T('generatorTotal', { perSecond: '1,81K/s' })}`, more: `<div class="prog">${T('milestoneMax')}</div>`, btn: btn('3,57M') })}
     ${card({ art: gArt('timeMachine'), name: T('gen_timeMachine'), sub: T('generatorEarnsEach', { value: '86,5M/s' }), desc: T('gen_timeMachine_desc'), btn: btn('14,0T') })}
     ${card({ art: art('locked', '#ddd'), name: T('lockedName'), sub: T('lockedHint'), btn: btn('???', 'off') })}
+    ${card({ art: art('locked', '#E2D2FF'), name: P('lockedName'), sub: T('lockedKeyHint'), btn: btn('???', 'off') })}
     ${card({ art: art('money_bag', '#FFE6A7'), name: R('adBag', { minutes: 30 }), btn: btn('📺', 'gold') })}</div>`;
   return frame('Zakładka Zegary', list);
-}, 'Karty zegarów: kupiony, z maksymalnym bonusem, jeszcze niekupiony (z opisem), zablokowany oraz worek za reklamę.');
+}, 'Karty zegarów: kupiony, z maksymalnym bonusem, jeszcze niekupiony (z opisem), zablokowany, zamknięty na klucz z perku (Schrödinger, Chronos) oraz worek za reklamę.');
 
 screen('zegar-szczegoly', 'Szczegóły zegara', () => {
   const bonus = (i, cnt, m, on) => `<div class="g-box" style="${on ? '' : 'opacity:.55'}"><div style="font-weight:800">${T('generatorBonusLine', { count: cnt, name: P(`upg_grandpa_${i}`), mult: m })}</div><div class="g-quote">${P(`upg_grandpa_${i}_desc`)}</div></div>`;
@@ -212,11 +313,12 @@ screen('powitanie', 'Powrót do gry', () => {
   const offline = (capped) => `<div class="g-box" style="text-align:center"><div style="font:28px Paytone">+12,5M</div><div>${T('offlineBody', { duration: '9 godz. 12 min' })}</div>${capped ? `<div class="g-dim">${T('offlineCapped', { duration: '8 godz.' })}</div>` : ''}</div>`;
   const daily = (grace) => `<div class="g-box gold" style="text-align:center;margin-top:8px"><div class="f-d" style="font-size:18px">${T('dailyTitle')}</div><div>${T('dailyDay', { day: 4, total: 7 })}</div>
     <div style="font:24px Paytone;margin:4px 0">+3,2M</div>${grace ? `<div style="font-size:13px;font-weight:800">${T('dailyGrace')}</div>` : ''}<div class="g-dim">${T('dailyHint', { total: 7 })}</div></div>`;
-  const dlg = (title, body, both) => ({ art: art('wrapped_gift', '#FFE29A', 'big'), title, extra: body, btns: btn(both ? T('collectAll') : T('collect'), 'wide') + btn(T('adDouble'), 'gold wide') });
-  return overDialog(dlg(T('offlineTitle'), offline(true)), 'Tylko dochód offline (z limitem)')
-    + overDialog(dlg(T('dailyTitle'), daily(true)), 'Tylko dzienna premia')
-    + overDialog(dlg(T('welcomeTitle'), offline(false) + daily(false) + `<p style="font-weight:800;margin:10px 0 0">${T('welcomeSeason', { season: P('season_christmas') })}</p>`, true), 'Oba naraz + trwa sezon');
-});
+  const line = `<div style="margin-top:12px;text-align:left">${storyTranscript('welcomeLine_1')}</div>`;
+  const dlg = (title, body, both, sleep) => ({ art: sleep ? art('sleeping_face', '#B4D8FF', 'big') : art('glowing_star', '#FFE6A7', 'big'), title, extra: body, btns: btn(both ? T('collectAll') : T('collect'), 'wide') + btn(T('adDouble'), 'gold wide') });
+  return overDialog(dlg(T('offlineTitle'), offline(true), false, true), 'Tylko dochód offline (z limitem)')
+    + overDialog(dlg(T('dailyTitle'), daily(true) + line), 'Tylko dzienna premia (+ kwestia dnia)')
+    + overDialog(dlg(T('welcomeTitle'), offline(false) + daily(false) + line + `<p style="font-weight:800;margin:10px 0 0">${T('welcomeSeason', { season: P('season_christmas') })}</p>`, true, true), 'Oba naraz + trwa sezon');
+}, 'Przy dziennej premii Dziadek albo Babcia mówią jedną kwestię – każdego dnia inną (wszystkie 7 w Fabuła → Kwestie na powitanie).');
 
 screen('zgody', 'Zgody i pytania', () => {
   return overDialog({ art: art('bell', '#FFE29A', 'big'), title: T('notificationAsk'), body: R('notificationAskBody'), btns: btn(T('notificationAskYes'), 'wide') + link(T('notificationAskNo')) }, 'Powiadomienia')
@@ -263,17 +365,20 @@ screen('paradoks', 'Paradoks', () => {
     btn: state === 'owned' ? btn(T('perkOwned'), 'off') : btn('3', state === 'req' ? 'off' : '') });
   const main = `<div style="text-align:center">${art('cyclone', '#E2D2FF', 'big')}</div>
     <p style="text-align:center;margin:6px 0">${R('prestigeChronons', { count: 12, mult: '×2,2' })}<br>${R('prestigeShards', { count: 3 })}</p>
-    <div class="g-box lilac" style="text-align:center"><div class="f-d" style="font-size:20px">${R('prestigeGain', { count: 4 })}</div><div>${T('prestigeGainMult', { from: '×2,2', to: '×2,6' })}</div></div>
+    <div class="g-box lilac" style="text-align:center"><div class="f-d" style="font-size:20px">${R('prestigeGain', { count: 4 })}</div><div>${T('prestigeGainMult', { from: '×2,2', to: '×2,6' })}</div><div style="margin-top:4px;font-size:13px">${R('coinChance', { chance: '50%', bonus: '10%' })}</div></div>
     <div style="text-align:center;margin:10px 0">${btn(T('prestigeButton'), 'wide')}</div>
-    ${heading(T('perksTitle'))}${perk('headStart', 'owned')}${perk('muscleMemory2', 'req')}
+    ${heading(T('perksTitle'))}<div class="g-dim" style="margin-bottom:6px">${R('perkDiscount', { pct: '10%' })}</div>${perk('headStart', 'owned')}${perk('muscleMemory2', 'req')}
     ${heading(T('prestigeHabitTitle', { used: 1, slots: 2 }))}`;
   const none = `<div style="text-align:center">${art('cyclone', '#E2D2FF', 'big')}</div><p style="text-align:center">${R('prestigeChronons', { count: 0, mult: '×1' })}</p>
     <div class="g-box lilac" style="text-align:center">${R('prestigeNext', { amount: '1,5B' })}</div>`;
   const pending = `<div style="text-align:center;margin-top:30px">${art('cyclone', '#E2D2FF', 'big')}<div class="f-d" style="font-size:22px;margin:10px 0">${R('prestigePendingTitle', { count: 4 })}</div>
-    <p>${R('prestigePendingBody')}</p>${btn(T('prestigeStartRun'), 'wide')}</div>`;
+    <p>${R('prestigePendingBody')}</p>
+    <div class="g-box" style="display:flex;gap:8px;align-items:center;text-align:left;margin-bottom:6px">${gArt('schrodinger', 'sm')}<b>${R('coinWon', { count: 2 })}</b></div>
+    <div class="g-box" style="display:flex;gap:8px;align-items:center;text-align:left;margin-bottom:10px">${gArt('schrodinger', 'sm')}<b>${R('coinLost')}</b></div>
+    ${btn(T('prestigeStartRun'), 'wide')}</div>`;
   return overSheet(T('prestigeTitle'), main, 'Można zrobić paradoks', { h: '94%' }) + overSheet(T('prestigeTitle'), none, 'Za mało, żeby zrobić paradoks', { h: '70%' })
-    + overSheet(T('prestigeTitle'), pending, 'Po paradoksie (przed startem nowego biegu)', { h: '80%' });
-}, 'Wszystkie perki z opisami są w Katalog → Perki paradoksu.');
+    + overSheet(T('prestigeTitle'), pending, 'Po paradoksie (przed startem nowego biegu; rzut monetą – jedno z dwóch)', { h: '94%' });
+}, 'Wszystkie perki z opisami są w Katalog → Perki paradoksu. Rzut monetą i zniżka na perki pojawiają się dopiero z cechami Schrödingera i Zegarmistrza.');
 
 screen('osiagniecia', 'Osiągnięcia', () => {
   const tile = (n, name, lock) => `<div class="g-tile ${lock ? 'lock' : ''}">${art(n, '#FFE29A', 'sm')}${name}</div>`;
@@ -313,7 +418,9 @@ screen('pomoc', 'Pomoc', () => {
 
 screen('ustawienia', 'Ustawienia', () => {
   const seg = (opts, on) => `<div class="g-seg">${opts.map((o, i) => `<span class="${i === on ? 'on' : ''}">${o}</span>`).join('')}</div>`;
-  const a = `${setRow(T('settingsSound'), '', sw(1))}${setRow(T('settingsMusic'), '', sw(1))}${setRow(T('settingsHaptics'), '', sw(0))}
+  const upd = `<div class="g-box gold" style="margin-bottom:8px"><b>${P('updateReady')}</b><div style="font-size:13px">${T('updateInstallHint')}</div>
+    <div style="margin-top:8px"><span class="g-pill" style="position:relative">${T('updateInstall')}<i style="position:absolute;top:-4px;right:-4px;width:10px;height:10px;border-radius:50%;background:#e53935"></i></span></div></div>`;
+  const a = `${upd}${setRow(T('settingsSound'), '', sw(1))}${setRow(T('settingsMusic'), '', sw(1))}${setRow(T('settingsHaptics'), '', sw(0))}
     ${setRow(T('settingsNotifications'), T('settingsNotificationsHint'), sw(1))}
     ${setRow(T('settingsLanguage'), seg([T('languageSystem'), 'Polski', 'English'], 0))}
     ${setRow(T('settingsNotation'), seg([T('notationShort'), T('notationScientific')], 0))}
@@ -325,7 +432,7 @@ screen('ustawienia', 'Ustawienia', () => {
     ${heading(T('settingsSave'))}<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="g-pill">${T('settingsExport')}</span><span class="g-pill">${T('settingsImport')}</span><span class="g-pill pink">${T('settingsReset')}</span></div>
     ${heading(T('settingsOther'))}${setRow(T('settingsAnalytics'), T('settingsAnalyticsHint'), sw(1))}${setRow(T('settingsPrivacyPolicy'), '', '›')}${setRow(T('settingsAdPrivacy'), '', '›')}${setRow(T('settingsCredits'), '', '›')}
     <div class="g-box" style="margin-top:10px;font-size:12px"><b>${T('appTitle')}</b><br>${T('creditsLegalese')}</div>`;
-  return overSheet(T('settingsTitle'), a, 'Górna część', { h: '96%' }) + overSheet(T('settingsTitle'), b, 'Dolna część', { h: '96%' });
+  return overSheet(T('settingsTitle'), a, 'Górna część (kartka aktualizacji tylko gdy nowa wersja jest pobrana)', { h: '96%' }) + overSheet(T('settingsTitle'), b, 'Dolna część', { h: '96%' });
 });
 
 screen('kalibracja', 'Kalibracja dotyku', () => {
@@ -352,39 +459,72 @@ screen('wyzwania', 'Wyzwania', () => {
 }, 'Teksty z odmianą liczby (1 zegar / 3 zegary / 5 zegarów) mają zapis {n, plural, …}. Zmieniaj tylko słowa w nawiasach klamrowych, np. few{{n} zegary}.');
 
 screen('sprezyny', 'Sprężyny i mistrzostwo', () => {
-  const lvl = (id) => `<div class="g-box" style="display:flex;gap:8px;align-items:center">${gArt(id, 'sm')}<div style="flex:1"><b>${genName(id)}</b>
-    <div style="font-size:13px">${T('clockLevelLine', { level: 4, max: 10, mult: '×1,8' })}</div><div class="g-dim">${T('clockLevelTitleAt', { level: 5, title: '???' })}</div></div>${btn(T('clockLevelUp', { cost: 3 }), '')}</div>`;
+  const lvl = (id, level, traits) => `<div class="g-box"><div style="display:flex;gap:8px;align-items:center">${gArt(id, 'sm')}<div style="flex:1"><b>${genName(id)}</b>
+    <div style="font-size:13px">${T('clockLevelLine', { level, max: 5, mult: '×' + String(1.5 ** level).replace('.', ',').slice(0, 4) })}</div></div>${btn(T('clockLevelUp', { cost: level + 1 }), '')}</div>
+    <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px">${traits}</div></div>`;
   const c = `<p style="text-align:center;font:18px Paytone">${R('springsFull', { max: 5 })}<br><span class="g-dim">${T('springsNext', { time: '5 godz. 40 min' })}</span></p>
     <p style="font-size:13.5px">${R('springsIntro', { mult: '×1,2' })}</p><div class="g-box mint">${R('springsRefund', { count: 4 })} <span class="g-chip">${P('tutorialGotIt')}</span></div>
     <div class="g-box"><b>${T('springsReserveTitle')}</b><div>${T('springsReserve', { time: '20 min', max: '1 godz.' })}</div><div class="g-dim">${R('springsReserveHow', { time: '10 min', refill: '6 godz.' })}<br>${R('springsReserveEmpty', { time: '2 godz.' })}</div>
       <div style="margin-top:6px;display:flex;gap:8px;align-items:center">${btn(T('adSpring'), 'gold')}<span class="g-dim">${T('adSpringLeft', { left: 2, max: 3 })}</span></div></div>
-    ${heading(T('clockLevelTitle'))}${lvl('grandpa')}<div class="g-box"><b>${genName('chronos')}</b> · <span class="g-dim">${T('clockLevelMax')}</span></div><p class="g-dim">${T('springsNoClocks')}</p>`;
+    ${heading(T('clockLevelTitle'))}${lvl('grandpa', 1, traitRow('grandpa', 1, 'next') + traitRow('grandpa', 2, 'hidden'))}
+    ${lvl('stationClock', 4, traitRow('stationClock', 1, 'on') + traitRow('stationClock', 2, 'next'))}
+    <div class="g-box"><div style="display:flex;gap:8px;align-items:center">${gArt('stationClock', 'sm')}<b style="flex:1">${P('gen_stationClock')}</b><span class="g-dim">${T('clockLevelMax')}</span></div>
+      <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px">${traitRow('stationClock', 1, 'on')}${traitRow('stationClock', 2, 'on', { extra: `<div class="g-dim" style="margin-top:4px">●●○○○ ${T('traitExpressCount', { count: 2, every: 5 })}</div>` })}</div></div>
+    <p class="g-dim">${T('springsNoClocks')}</p>`;
   const badge = `<div class="ph-in" style="justify-content:center;gap:10px;align-items:center"><span class="g-chip">${SPRING_SVG} ${T('springsBadgeHits', { count: 3, hits: 1 })}</span>
     <span class="g-chip">${T('springsBadgeHits', { count: 3, hits: 4 })}</span><span class="g-chip">${T('springsBadgeHits', { count: 3, hits: 0 })}</span>
     <span class="g-chip">${T('springsBadgeFull', { count: 5 })}</span><span class="g-chip gold">${T('springsBadgeMax')}</span></div>`;
   return overSheet(T('springsTitle'), c, 'Ekran Sprężyn', { h: '97%' }) + short(badge, 'Plakietka Sprężyn na ekranie gry (z podpisem)', 420);
-}, 'Tytuły mistrzów (stopnie 5 i 10) dla każdego zegara są w Katalog → Tytuły mistrzów.');
+}, 'Na 3. i 5. stopniu zegar dostaje tytuł mistrza i cechę. Wszystkie tytuły są w Katalog → Tytuły mistrzów, wszystkie cechy w Katalog → Cechy zegarów.');
 
 screen('tarcze', 'Tarcze stopera', () => {
-  const tile = (id, st) => `<div class="g-tile ${st === 'lock' ? 'lock' : ''}">${art('sun_with_face', st === 'on' ? '#FFC300' : '#FFE29A', 'sm')}${st === 'lock' ? T('dialLocked', { amount: '1T' }) : st === 'seal' ? T('dialLockedSeal') : T('dial_' + id)}</div>`;
-  const c = `<p class="g-dim">${T('dialHint')}</p><p style="font-weight:800">${T('dialProgress', { have: '39,5T', need: '100T' })}</p>
-    <div class="g-grid">${tile('classic', 'on')}${tile('wood')}${tile('porcelain')}${tile('brass', 'lock')}${tile('rift', 'seal')}<div class="g-tile lock">???</div></div>
-    <p class="g-quote" style="text-align:center;margin-top:12px">${T('dial_classic_desc')}</p>`;
-  return overSheet(T('help_dials_t'), c, 'Wybór tarczy', { h: '80%' })
-    + catFrame('Wszystkie tarcze', DIALS.map((d) => card({ art: art('sun_with_face', '#FFE29A', 'sm'), name: T('dial_' + d), desc: T('dial_' + d + '_desc') })).join(''));
-});
+  const nm = (id) => has('dial_' + id) ? T('dial_' + id) : `<span class="t err" title="W app_pl.arb nie ma tekstu dial_${id} – gra pokaże samo „${id}”">${id}</span>`;
+  const tile = (id, st, lab) => `<div class="g-tile ${st === 'lock' || st === 'q' ? 'lock' : ''}" style="width:84px;${st === 'on' ? 'background:#FFE08A' : ''}">${art('sun_with_face', st === 'on' ? '#FFC300' : '#FFE29A', 'sm')}${st === 'q' ? '???' : lab || nm(id)}</div>`;
+  const track = (k, prog, tiles) => `<div style="margin-top:14px"><div style="font-weight:800;font-size:14px">${T(k)}</div>${prog ? `<div style="font-size:13px;font-weight:700">${prog}</div>` : ''}<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">${tiles}</div></div>`;
+  const c = `<div class="g-box gold" style="display:flex;gap:10px;align-items:center">${art('sun_with_face', '#FFC300', 'sm')}<div><b>${P('dial_wood')}</b><div style="font-size:13px;font-style:italic">${T('dial_wood_desc')}</div></div></div>
+    <p class="g-dim">${T('dialHint')}</p>
+    ${track('dialTrack_earned', T('dialProgress', { have: '39,5T', need: '100T' }), tile('classic') + tile('wood', 'on') + tile('porcelain') + tile('brass', 'lock', T('dialLocked', { amount: '1T' })))}
+    ${track('dialTrack_mastery', T('dialProgressCount', { have: 3, need: 5 }), tile('spring', 'lock', T('dialLockedTiers', { count: 5 })) + tile('swiss', 'q') + tile('master', 'q') + tile('grandmaster', 'q'))}
+    ${track('dialTrack_loops', P('dialProgressCount', { have: 0, need: 1 }), tile('station', 'lock', T('dialLockedLoop')) + tile('quartz', 'q') + tile('atomic', 'q'))}
+    ${track('dialTrack_feat', '', tile('hourglass', 'q'))}
+    ${track('dialTrack_loyalty', P('dialProgressCount', { have: 41, need: 100 }), tile('calendar', 'lock', T('dialLockedDays', { count: 100 })))}`;
+  const later = `${track('dialTrack_loops', '', tile('station') + tile('quartz', 'lock', T('dialLockedSeal')) + tile('atomic', 'q'))}
+    ${track('dialTrack_feat', P('dialProgressCount', { have: 12, need: 100 }), tile('hourglass', 'lock', T('dialLockedChronos', { count: 100 })))}`;
+  const forms = [1, 3, 5].map((n) => `<div class="g-dim">${T('dialLockedTiers', { count: n })} · ${T('dialLockedChronos', { count: n })} · ${T('dialLockedDays', { count: n })}</div>`).join('');
+  const all = [['dialTrack_earned', ['classic', 'wood', 'porcelain', 'brass']], ['dialTrack_mastery', ['spring', 'swiss', 'master', 'grandmaster']],
+    ['dialTrack_loops', ['station', 'quartz', 'atomic', 'neon', 'cosmic', 'golden', 'rift']], ['dialTrack_feat', ['hourglass']], ['dialTrack_loyalty', ['calendar']]]
+    .map(([t, ids]) => heading(P(t)) + ids.map((d) => card({ art: art('sun_with_face', '#FFE29A', 'sm'), name: nm(d), desc: has('dial_' + d + '_desc') ? T('dial_' + d + '_desc') : '<span class="g-dim">— brak opisu w pliku —</span>' })).join('')).join('');
+  return overSheet(T('help_dials_t'), c, 'Wybór tarczy (na górze ta w użyciu)', { h: '97%' })
+    + overSheet(T('help_dials_t'), later + forms, 'Po pierwszym Chronosie (pieczęć, wyczyn) i odmiana liczb', { h: '60%' })
+    + catFrame('Wszystkie tarcze według ścieżek', all);
+}, 'Czerwone nazwy (spring, master, grandmaster, hourglass, calendar) to tarcze, które są w grze, ale nie mają jeszcze tekstu w app_pl.arb – gra pokazuje wtedy angielski identyfikator.');
 
 /* ======================================================= */
 group('Fabuła');
 
-screen('prolog', 'Prolog', () => overDialog({ art: gArt('chronos', 'big'), title: T('prologue_t'),
-  body: `<div class="g-story" style="text-align:left">${R('prologue')}</div>`, extra: `<div class="g-box gold" style="margin-top:10px;font-weight:800">${R('prologueGoal')}</div>`, btns: btn(T('prologueGo'), 'wide') },
-'Na samym początku gry', { cls: 'auto' }));
+screen('prolog', 'Prolog', () => {
+  const head = `<div style="text-align:center">${gArt('chronos', 'big')}<div class="f-d" style="font-size:22px;margin:10px 0">${T('prologue_t')}</div></div>`;
+  const play = (at, cap) => frame(cap, `<div class="dimmed bgabs">${gameBg()}</div><div class="flow-in center"><div class="g-dialog" style="text-align:left">${head}${storyPlayer('prologue', at)}</div></div>`, { cls: 'flow' });
+  const end = `${head}${storyTranscript('prologue')}<div class="g-box gold" style="margin-top:10px;font-weight:800;display:flex;gap:8px;align-items:center">${img('chronos')}${R('prologueGoal')}</div><div style="text-align:center;margin-top:12px">${btn(T('prologueGo'), 'wide')}</div>`;
+  return play(0, 'Kwestia po kwestii (dotknięcie = dalej)') + play(2, 'Trzecia kwestia')
+    + frame('Na końcu (albo po „Pomiń”): całość, cel i przycisk', `<div class="ph-in" style="background:var(--paper)"><div class="g-dialog" style="text-align:left">${end}</div></div>`, { cls: 'auto' });
+}, 'Na samym początku gry. Fabułę piszesz jako skrypt: każda linia to „kto (didaskalia): tekst”. Kto = grandpa, grandma, chronos albo * (opis sceny). Didaskalia w nawiasie są opcjonalne. Pełny tekst wszystkich scen w dymkach: Fabuła → Cała fabuła.');
+
+screen('sceny', 'Sceny w pierwszej pętli', () => {
+  const sc = (id, cap) => frame(cap, `<div class="dimmed bgabs">${gameBg()}</div><div class="flow-in center"><div class="g-dialog" style="text-align:left"><div class="f-d" style="font-size:20px;text-align:center;margin-bottom:10px">${T(`story_${id}_t`)}</div>${storyPlayer(`story_${id}`, 0)}</div></div>`, { cls: 'flow' });
+  const names = `<div class="g-box">${WHO.map((w) => `<div style="display:flex;gap:8px;align-items:center;margin:4px 0">${gArt(w, 'sm')}<code>${w}</code> → <b>${T('who_' + w)}</b></div>`).join('')}</div>`;
+  return sc('atomic', 'Po kupieniu Zegara atomowego') + sc('paradox', 'Po pierwszym paradoksie') + sc('timeMachine', 'Po kupieniu Maszyny czasu') + sc('altar', 'Po kupieniu perku „Chronos”')
+    + catFrame('Imiona postaci (na plakietce nad dymkiem)', names) + catFrame('Podpis dla czytnika ekranu (cały dymek to przycisk)', `<div class="g-box">${T('storyNext')}</div>`);
+}, 'Krótkie sceny, które gra pokazuje raz, tylko w pierwszej pętli. Całość każdej sceny w dymkach: Fabuła → Cała fabuła.');
+
+screen('powitania', 'Kwestie na powitanie', () => catFrame('Jedna kwestia dziennie, po kolei (dzień 1–7, potem od nowa)',
+  [1, 2, 3, 4, 5, 6, 7].map((n) => `<div class="g-box"><div class="g-dim">Dzień ${n}</div>${storyTranscript('welcomeLine_' + n)}</div>`).join('')),
+'Pokazuje się w oknie dziennej premii (Okna → Powrót do gry). Ten sam zapis co fabuła: „grandpa: …” albo „grandma: …”.');
 
 screen('koniec-petli', 'Koniec pętli', () => {
   const c = `<div style="text-align:center">${gArt('chronos', 'big')}<div class="f-d" style="font-size:24px;margin:8px 0 2px">${T('loopEndTitle')}</div>
     <div class="g-dim">${T('loopNumber', { n: 1 })} · ${T('loopEndStats', { time: '41 godz.', count: 6 })}</div></div>
-    <div class="g-box" style="margin-top:10px"><div class="g-dim">${T('loopRewardChapter')}</div><b>${T('chronicleChapter', { n: 1 })}: ${P('chapter_1_t')}</b><div class="g-story" style="font-size:13px;max-height:90px;overflow:hidden">${P('chapter_1')}</div></div>
+    <div class="g-box" style="margin-top:10px"><div class="g-dim">${T('loopRewardChapter')}</div><b>${T('chronicleChapter', { n: 1 })}: ${P('chapter_1_t')}</b><div style="margin-top:6px">${storyPlayer('chapter_1', 1)}</div></div>
     <div class="g-box gold"><div class="g-dim">${T('loopRewardSeal')}</div><b>${P('seal_blindfold')}</b><div style="font-size:13px">${P('seal_blindfold_desc')}</div><div style="font-weight:800;font-size:13px">${T('loopRewardDial', { name: P('dial_wood') })}</div></div>
     <div class="g-box lilac"><div class="g-dim">${T('loopNextTitle')}</div><b>${P('rule_inflation')}</b><div style="font-size:13px">${P('rule_inflation_desc')}</div><div class="g-quote">${P('rule_inflation_quote')}</div><div class="g-dim">${T('loopNextSeal')}</div></div>
     <div class="g-box lilac" style="font-size:14px">${T('loopNextFree')}</div>
@@ -400,18 +540,21 @@ screen('kronika', 'Kronika', () => {
     <div class="g-box"><div class="g-dim">${T('loopRuleLabel')}</div><b>${P('rule_blindfold')}</b><div style="font-size:13px">${P('rule_blindfold_desc')}</div></div>
     ${heading(T('chroniclePick'))}<div class="g-dim">${T('chroniclePickHint')}</div>
     <div style="margin:8px 0">${btn(P('loopStart'), 'wide')}</div>
-    ${heading(T('chronicleChapters'))}<div class="g-box"><b>${T('chroniclePrologue')}</b><div class="g-story" style="font-size:13px;max-height:60px;overflow:hidden">${P('prologue')}</div></div>
-    <div class="g-box"><b>${P('chronicleChapter', { n: 1 })}: ${P('chapter_1_t')}</b></div><div class="g-box"><b>${P('chronicleChapter', { n: 2 })}: ???</b><div class="g-dim">${T('chronicleChapterLocked', { n: 2 })}</div></div>
+    ${heading(T('chronicleChapters'))}<div class="g-box"><b>${T('chroniclePrologue')}</b><div style="font-size:13px;max-height:120px;overflow:hidden">${storyTranscript('prologue')}</div></div>
+    <div class="g-box"><b>${P('chronicleChapter', { n: 1 })}: ${P('chapter_1_t')}</b><div style="font-size:13px;max-height:120px;overflow:hidden">${storyTranscript('chapter_1')}</div></div><div class="g-box"><b>${P('chronicleChapter', { n: 2 })}: ???</b><div class="g-dim">${T('chronicleChapterLocked', { n: 2 })}</div></div>
     ${heading(T('chronicleSeals'))}<div class="g-box gold"><b>${P('seal_blindfold')}</b> · ${T('chronicleBest', { time: '9 godz.' })}</div><div class="g-box"><b>???</b><div class="g-dim">${T('chronicleSealLocked')}</div></div>`;
   const chip = `<div class="ph-in" style="justify-content:center;align-items:center;gap:8px"><div class="g-box lilac" style="text-align:center"><b>${T('chronicleTitle')}</b><br>${P('loopNumber', { n: 3 })} · ${P('loopGoal')}</div></div>`;
   return overSheet(T('chronicleTitle'), c, 'Ekran Kroniki', { h: '97%' }) + short(chip, 'Przycisk Kroniki w menu', 240);
 });
 
-screen('rozdzialy', 'Rozdziały', () => {
-  let h = '';
-  for (let n = 1; n <= 7; n++) h += catFrame(`Rozdział ${n}`, `<div class="f-d" style="font-size:20px">${P('chronicleChapter', { n })}: ${T(`chapter_${n}_t`)}</div><div class="g-story" style="margin-top:8px">${R(`chapter_${n}`)}</div>`);
-  return catFrame('Prolog', `<div class="f-d" style="font-size:20px">${T('prologue_t')}</div><div class="g-story" style="margin-top:8px">${R('prologue')}</div>`) + h;
-}, 'Cała fabuła w kolejności. Rozdział odblokowuje się po każdej ukończonej pętli.');
+screen('rozdzialy', 'Cała fabuła', () => {
+  const part = (cap, title, k) => catFrame(cap, `<div class="f-d" style="font-size:20px;margin-bottom:8px">${title}</div>${storyAll(k)}`);
+  let h = part('Prolog (start gry)', T('prologue_t'), 'prologue');
+  const scenes = [['atomic', 'Zegar atomowy'], ['paradox', 'pierwszy paradoks'], ['timeMachine', 'Maszyna czasu'], ['altar', 'perk „Chronos”']];
+  for (const [id, when] of scenes) h += part(`Scena: ${when}`, T(`story_${id}_t`), `story_${id}`);
+  for (let n = 1; n <= 7; n++) h += part(`Rozdział ${n} (koniec pętli ${n})`, `${P('chronicleChapter', { n })}: ${T(`chapter_${n}_t`)}`, `chapter_${n}`);
+  return h;
+}, 'Wszystko w kolejności, w jakiej gracz to widzi. Kliknij scenę, żeby edytować jej skrypt po prawej: jedna linia = jedna kwestia („grandpa: …”, „grandma (szeptem): …”, „*: opis”). Linia na szarym tle z czerwoną ramką ma nieznaną postać.');
 
 screen('zasady', 'Zasady i pieczęcie', () => RULES.map((r) => catFrame(P('rule_' + r), `
   <div class="g-box lilac"><div class="g-dim">${P('loopRuleLabel')}</div><div style="display:flex;gap:8px;align-items:center">${art(RULE_ART[r], '#E2D2FF', 'sm')}<b class="f-d" style="font-weight:400;font-size:17px">${T('rule_' + r)}</b></div>
@@ -430,10 +573,14 @@ screen('ulepszenia', 'Ulepszenia zegarów', () => GENS.map((g) => catFrame(genNa
   + [1, 2, 3, 4, 5, 6, 7, 8].map((i) => `<div class="g-box"><div style="font-weight:800">${i}. ${T(`upg_${g}_${i}`)}</div><div class="g-quote">${R(`upg_${g}_${i}_desc`)}</div></div>`).join(''))).join(''),
 'Bonusy zegarów (co 10, 25, 50… sztuk). Nazwa pokazuje się w okienku „Nowy bonus” i w szczegółach zegara, opis – w szczegółach.');
 
-screen('mistrzowie', 'Tytuły mistrzów', () => catFrame('Stopień 5 i 10 mistrzostwa każdego zegara', GENS.map((g) => `<div class="g-box"><div style="display:flex;gap:8px;align-items:center">${gArt(g, 'sm')}<b>${genName(g)}</b></div>
-  <div style="margin-top:6px"><b>5:</b> ${T(`master_${g}_5`)}<div class="g-quote">${T(`master_${g}_5_desc`)}</div></div>
-  <div style="margin-top:6px"><b>10:</b> ${T(`master_${g}_10`)}<div class="g-quote">${T(`master_${g}_10_desc`)}</div></div></div>`).join('')),
-'Tytuł pokazuje się na ekranie Sprężyn i jako nazwa osiągnięcia mistrzostwa.');
+screen('mistrzowie', 'Tytuły mistrzów', () => catFrame('Tytuł na 3. i 5. stopniu mistrzostwa każdego zegara', GENS.map((g) => `<div class="g-box"><div style="display:flex;gap:8px;align-items:center">${gArt(g, 'sm')}<b>${genName(g)}</b></div>
+  <div style="margin-top:6px"><b>3:</b> ${T(`master_${g}_5`)}<div class="g-quote">${T(`master_${g}_5_desc`)}</div></div>
+  <div style="margin-top:6px"><b>5:</b> ${T(`master_${g}_10`)}<div class="g-quote">${T(`master_${g}_10_desc`)}</div></div></div>`).join('')),
+'Tytuł pokazuje się na ekranie Sprężyn (nad cechą) i jako nazwa osiągnięcia mistrzostwa. W pliku klucze nazywają się _5 i _10, ale gra daje je na 3. i 5. stopniu.');
+
+screen('cechy', 'Cechy zegarów', () => GENS.map((g) => catFrame(genName(g), `<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">${gArt(g, 'sm')}<b class="f-d" style="font-weight:400;font-size:18px">${genName(g)}</b></div>
+  <div style="display:flex;flex-direction:column;gap:6px">${traitRow(g, 1, 'on')}${traitRow(g, 2, 'next')}</div>`)).join(''),
+'Każdy zegar ma dwie cechy: pierwszą za tytuł na 3. stopniu, drugą na 5. Liczby {a} {b} {c} gra bierze z pliku balansu – tu są przykładowe, zgodne z obecnym balansem.');
 
 screen('umiejetnosci-katalog', 'Umiejętności', () => SKILLS.map((s) => catFrame(P('skill_' + s), `<div style="display:flex;gap:10px;align-items:center">${sArt(s)}<b class="f-d" style="font-weight:400;font-size:20px">${T('skill_' + s)}</b></div>
   <div class="g-box" style="margin-top:8px"><div class="g-dim">Opis</div>${R('skill_' + s + '_desc')}</div>
@@ -483,7 +630,7 @@ screen('drobne', 'Drobne i techniczne', () => {
 }, 'Teksty, które nie mają własnego okna albo są wstawiane do innych zdań.');
 
 screen('nieuzywane', 'Nieużywane w kodzie', () => {
-  const ks = ['tagline', 'ownedCount', 'upgradesTitle', 'upgradeRequires', 'buy', 'comingSoon', 'statTiers', 'clockLevelLocked', 'dialTitle', 'loopTitle', 'loopNoRule', 'chronicleOpen'].filter(has);
+  const ks = ['tagline', 'ownedCount', 'upgradesTitle', 'upgradeRequires', 'buy', 'comingSoon', 'statTiers', 'clockLevelLocked', 'clockLevelTitleAt', 'dialTitle', 'loopTitle', 'loopNoRule', 'chronicleOpen', 'traitsTitle'].filter(has);
   return `<div class="list-plain">${ks.map((k) => `<div class="lp"><code>${k}</code><div>${T(k)}</div></div>`).join('')}</div>`;
 }, 'Te teksty są w pliku, ale gra ich obecnie nigdzie nie wyświetla. Nie trzeba ich poprawiać.');
 

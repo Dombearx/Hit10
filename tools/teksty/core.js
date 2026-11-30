@@ -1,7 +1,29 @@
 'use strict';
 /* Hit5 – edytor tekstów PL. Stan, renderowanie ICU, pomocnicze klocki makiet, panel edycji. */
 
-const S = { order: [], pl: {}, en: {}, drafts: {}, file: '', checked: {} };
+// orig = tekst w kodzie gry; pl = zapisana poprawka albo oryginał; drafts = niezapisane.
+const S = { order: [], orig: {}, pl: {}, en: {}, drafts: {}, notes: {}, noteDrafts: {}, file: '', checked: {}, onlyTodo: false, sugg: {}, report: '' };
+const SG = (k) => S.sugg[k];
+S.reviewed = {};
+const isRev = (k) => k in S.reviewed;
+const isCl = (sc) => sc && sc.id.startsWith('cl-');
+// Na ekranach „Claude” postęp liczy rozpatrzone propozycje, gdzie indziej „sprawdzone”.
+const doneFor = (sc, k) => (isCl(sc) ? isRev(k) : isOk(k));
+async function setReviewed(keys, val) {
+  const changes = {};
+  for (const k of keys) { changes[k] = !!val; if (val) S.reviewed[k] = 'teraz'; else delete S.reviewed[k]; }
+  keys.forEach(refreshItem); refreshChecks();
+  try {
+    const r = await fetch('/api/reviewed', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ changes }) });
+    if (!r.ok) throw new Error(r.status);
+    S.reviewed = await r.json();
+  } catch (e) { status('Nie udało się zapisać „rozpatrzone”: ' + e.message, false); }
+  keys.forEach(refreshItem); refreshChecks();
+}
+const LS_NOTES = 'hit5-teksty-notes', LS_TODO = 'hit5-teksty-only-todo';
+const isProp = (k) => S.pl[k] !== S.orig[k];
+const noteOf = (k) => (k in S.noteDrafts ? S.noteDrafts[k] : S.notes[k] || '');
+const changedKeys = () => [...new Set([...Object.keys(S.drafts), ...Object.keys(S.noteDrafts)])];
 const isOk = (k) => k in S.checked;
 async function setChecked(keys, val) {
   const changes = {};
@@ -20,10 +42,15 @@ function refreshChecks() {
     const cb = ed.querySelector('input[data-check]'); if (cb) cb.checked = ok;
   });
   if (CUR) {
-    const keys = CUR.keys || [], n = keys.filter(isOk).length;
+    const keys = CUR.keys || [], n = keys.filter((k) => doneFor(CUR, k)).length;
     const h = document.querySelector('#checkHead');
     if (h) h.innerHTML = checkHeadHtml(keys, n);
   }
+  document.querySelectorAll('.t[data-k]').forEach((t) => t.classList.toggle('done', isOk(t.dataset.k)));
+  refreshTodoInfo();
+  document.querySelectorAll('.cl-row[data-row]').forEach((r) => r.classList.toggle('rev', isRev(r.dataset.row)));
+  const sk = Object.keys(S.sugg), sd = sk.filter(isRev).length, rp = document.querySelector('#revProgress');
+  if (rp) { rp.hidden = !sk.length; rp.innerHTML = `Odpowiedzi Claude <b>${sd}</b> / ${sk.length}<i style="width:${sk.length ? sd * 100 / sk.length : 0}%"></i>`; }
   const all = S.order.length, done = S.order.filter(isOk).length;
   const p = document.querySelector('#progress');
   if (p) p.innerHTML = `Sprawdzone <b>${done}</b> / ${all}<i style="width:${all ? (done * 100 / all) : 0}%"></i>`;
@@ -31,6 +58,10 @@ function refreshChecks() {
 }
 function checkHeadHtml(keys, n) {
   const all = keys.length && n === keys.length;
+  if (isCl(CUR)) {
+    return `<span class="cprog ${all ? 'full' : ''}">${all ? '✓ ' : ''}Rozpatrzone ${n}/${keys.length}</span>
+    <button data-next-todo title="Następna propozycja, której jeszcze nie rozpatrzyłeś">Następna nierozpatrzona →</button>`;
+  }
   return `<span class="cprog ${all ? 'full' : ''}">${all ? '✓ ' : ''}Sprawdzone ${n}/${keys.length}</span>
     <button data-check-all="${all ? 0 : 1}">${all ? 'Odznacz cały ekran' : 'Zaznacz cały ekran'}</button>
     <button data-next-todo title="Przejdź do następnego ekranu z niesprawdzonymi tekstami">Następny niesprawdzony →</button>`;
@@ -53,6 +84,8 @@ function problem(k) {
   const v = txt(k);
   if (!bracesOk(v)) return 'Nawiasy { } się nie domykają.';
   const want = phs(S.en[k] ?? S.pl[k]), got = phs(v);
+  const planned = SG(k) && SG(k).vars;
+  if (planned && [...got].every((p) => want.has(p) || p in planned)) return null;
   const miss = [...want].filter((p) => !got.has(p)), extra = [...got].filter((p) => !want.has(p));
   if (!miss.length && !extra.length) return null;
   return 'Zmienne się nie zgadzają' + (miss.length ? ' · brakuje: ' + miss.map((p) => `{${p}}`).join(' ') : '') + (extra.length ? ' · nieznane: ' + extra.map((p) => `{${p}}`).join(' ') : '');
@@ -162,10 +195,11 @@ const DEF = {
 function T(k, a, o) {
   if (!(k in S.pl)) return `<span class="t err" title="Brak klucza ${esc(k)}">[${esc(k)}]</span>`;
   if (CUR_KEYS && !CUR_KEYS.includes(k)) CUR_KEYS.push(k);
-  let h = icu(txt(k), Object.assign({}, DEF, a || {}), true);
+  let h = icu(txt(k), Object.assign({}, DEF, (SG(k) && SG(k).vars) || {}, a || {}), true);
   if (o && o.res) h = resIcons(h);
   const cls = ['t'];
-  if (k in S.drafts) cls.push('chg');
+  if (k in S.drafts) cls.push('chg'); else if (isProp(k)) cls.push('prop');
+  if (isOk(k)) cls.push('done');
   if (k === FOCUS_KEY) cls.push('sel');
   if (o && o.cls) cls.push(o.cls);
   return `<span class="${cls.join(' ')}" data-k="${k}">${h}</span>`;
@@ -253,8 +287,9 @@ function buildNav() {
   for (const sc of SCREENS) {
     if (sc.group !== g) { g = sc.group; h += `<h4>${esc(g)}</h4>`; }
     const keys = sc.keys || [], n = keys.length;
-    const ch = keys.filter((k) => k in S.drafts).length;
-    const ok = keys.filter(isOk).length;
+    const ch = keys.filter((k) => k in S.drafts || k in S.noteDrafts).length;
+    const ok = keys.filter((k) => doneFor(sc, k)).length;
+    if (S.onlyTodo && n && ok === n && !(CUR && CUR.id === sc.id)) continue;
     const badge = n && ok === n ? '<i class="done">✓</i>' : `<i>${ok ? `${ok}/` : ''}${n}</i>`;
     h += `<a href="#${sc.id}" data-id="${sc.id}" class="${CUR && CUR.id === sc.id ? 'on' : ''} ${n && ok === n ? 'isdone' : ''}"><span>${esc(sc.title)}</span><span>${ch ? `<i class="ch" title="niezapisane zmiany">${ch}</i> ` : ''}${badge}</span></a>`;
   }
@@ -286,25 +321,88 @@ function redrawSoon() {
 }
 function drawEditor() {
   const keys = CUR.keys || [];
-  let h = `<div class="eh"><h3>Teksty na tym ekranie</h3><span>${keys.length}</span></div><div id="checkHead" class="checkhead">${checkHeadHtml(keys, keys.filter(isOk).length)}</div>`;
+  let h = `<div class="eh"><h3>Teksty na tym ekranie</h3><span>${keys.length}</span></div><div id="checkHead" class="checkhead">${checkHeadHtml(keys, keys.filter((k) => doneFor(CUR, k)).length)}</div><div id="todoInfo" class="todoinfo"></div>`;
   for (const k of keys) h += editorItem(k);
   if (!keys.length) h += '<p class="g-dim">Brak tekstów.</p>';
   $('#editor').innerHTML = h;
   $('#editor').querySelectorAll('textarea').forEach(autoSize);
+  refreshTodoInfo();
+}
+function refreshTodoInfo() {
+  const el = document.querySelector('#todoInfo'); if (!el || !CUR) return;
+  const n = (CUR.keys || []).filter((k) => doneFor(CUR, k)).length;
+  el.textContent = S.onlyTodo && n ? `Ukryto ${n} ${isCl(CUR) ? 'rozpatrzonych' : 'sprawdzonych'} (filtr „Ukryj zrobione”).` : '';
+}
+function setOnlyTodo(on) {
+  S.onlyTodo = on; document.body.classList.toggle('only-todo', on);
+  const b = $('#btnTodo'); if (b) { b.classList.toggle('on', on); b.textContent = on ? '☑ Ukryj zrobione' : '☐ Ukryj zrobione'; }
+  try { localStorage.setItem(LS_TODO, on ? '1' : ''); } catch (e) { /* trudno */ }
+  buildNav(); refreshTodoInfo();
 }
 function editorItem(k) {
   const v = txt(k), changed = k in S.drafts, err = changed ? problem(k) : null;
   const vars = [...phs(S.en[k] ?? S.pl[k])];
   const others = (KEY_SCREENS[k] || []).filter((id) => id !== CUR.id);
-  return `<div class="ed ${changed ? 'changed' : ''} ${err ? 'bad' : ''} ${k === FOCUS_KEY ? 'focus' : ''} ${isOk(k) ? 'ok' : ''}" data-k="${k}">
-    <div class="ed-h"><label class="chk" title="Oznacz jako sprawdzone"><input type="checkbox" data-check="${k}" ${isOk(k) ? 'checked' : ''}>sprawdzone</label><code title="Klucz w app_pl.arb (kliknij, żeby skopiować)">${esc(k)}</code>${changed ? '<span class="badge">zmienione</span>' : ''}
+  const note = noteOf(k), noteChg = k in S.noteDrafts;
+  return `<div class="ed ${changed || noteChg ? 'changed' : ''} ${err ? 'bad' : ''} ${k === FOCUS_KEY ? 'focus' : ''} ${isOk(k) ? 'ok' : ''} ${SG(k) ? 'has-sugg' : ''} ${SG(k) && isRev(k) ? 'rev' : ''}" data-k="${k}">
+    <div class="ed-h"><label class="chk" title="Oznacz jako sprawdzone"><input type="checkbox" data-check="${k}" ${isOk(k) ? 'checked' : ''}>sprawdzone</label><code title="Klucz w app_pl.arb (kliknij, żeby skopiować)">${esc(k)}</code>${badgesHtml(k)}
       ${others.length ? `<span class="also" title="${esc(others.map((id) => SCREENS.find((s) => s.id === id)?.title).join(', '))}">też na ${others.length} ${others.length === 1 ? 'innym ekranie' : 'innych ekranach'}</span>` : ''}
-      ${changed ? `<button data-revert="${k}" title="Przywróć tekst z pliku">↺ cofnij</button>` : ''}</div>
+      <span class="btns">${buttonsHtml(k)}</span></div>
     <textarea data-k="${k}" rows="1" spellcheck="true" lang="pl">${esc(v)}</textarea>
-    ${changed ? `<div class="ed-was">${esc(S.pl[k])}</div>` : ''}
+    <div class="ed-orig">${origHtml(k)}</div>
     ${S.en[k] !== undefined ? `<div class="ed-en"><b>EN</b>${esc(S.en[k])}</div>` : ''}
     ${vars.length ? `<div class="ed-vars">Zmienne (muszą zostać): ${vars.map((p) => `<span data-ins="{${p}}">{${p}}</span>`).join('')}</div>` : ''}
-    <div class="ed-err">${err ? esc(err) : ''}</div></div>`;
+    <div class="ed-err">${err ? esc(err) : ''}</div>
+    ${suggHtml(k)}
+    <div class="ed-note ${note || noteChg ? 'open' : ''}"><a href="#" data-note-open>+ notatka dla Claude</a>
+      <textarea data-note="${k}" rows="1" placeholder="Opcjonalnie: co tu jest nie tak, kontekst, styl, co ma zostać…  Claude przeczyta to, gdy będzie poprawiał teksty.">${esc(note)}</textarea></div></div>`;
+}
+const md = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>').replace(/\n/g, '<br>');
+function suggHtml(k) {
+  const g = SG(k); if (!g) return '';
+  const cur = txt(k);
+  const opts = (g.options || []).map((o, i) => {
+    const t = typeof o === 'string' ? o : o.text, why = typeof o === 'string' ? '' : o.why || '';
+    return `<div class="sg-opt ${t === cur ? 'on' : ''}" data-pick="${k}" data-i="${i}" title="Kliknij, żeby wstawić tę wersję"><span class="sg-n">${String.fromCharCode(65 + i)}</span><div><div class="sg-t">${esc(t).replace(/\n/g, '<br>')}</div>${why ? `<div class="sg-why">${md(why)}</div>` : ''}</div></div>`;
+  }).join('');
+  const rev = isRev(k), n = (g.options || []).length;
+  // Ostatnia opcja: własna wersja. Pokazuje obecny tekst, jeśli nie jest żadną z propozycji ani oryginałem.
+  const own = isOwn(k), ownText = own ? cur : '';
+  const ownHtml = `<div class="sg-opt own ${own ? 'on' : ''}"><span class="sg-n">${String.fromCharCode(65 + n)}</span><div style="flex:1"><div class="sg-why" style="margin:0 0 3px">Własna wersja — wpisz tutaj</div>
+    <textarea data-own="${k}" rows="1" spellcheck="true" lang="pl" placeholder="Twoja wersja tekstu…">${esc(ownText)}</textarea></div></div>`;
+  return `<div class="sg ${rev ? 'rev' : ''}"><div class="sg-h"><span>Claude</span>
+    <label class="sg-rev" title="Zaznacz, gdy przeczytałeś moją odpowiedź i zdecydowałeś (wybór, własna wersja, notatka albo zostawiasz jak jest). Zapis tekstu lub notatki zaznacza to samo."><input type="checkbox" data-rev="${k}" ${rev ? 'checked' : ''}>rozpatrzone</label></div>${g.comment ? `<div class="sg-c">${md(g.comment)}</div>` : ''}
+    ${g.code ? `<div class="sg-code">⚙ ${md(g.code)}</div>` : ''}${opts}${ownHtml}
+    ${g.remove ? `<div class="sg-opt rm ${noteOf(k).startsWith('✓ Usunąć') ? 'on' : ''}" data-remove="${k}"><span class="sg-n">✕</span><div class="sg-t">Usuń z gry (zapisze notatkę „✓ Usunąć z gry”)</div></div>` : ''}</div>`;
+}
+const optTexts = (k) => ((SG(k) && SG(k).options) || []).map((o) => (typeof o === 'string' ? o : o.text));
+const isOwn = (k) => { const c = txt(k); return c !== S.orig[k] && !optTexts(k).includes(c); };
+// Odświeża zaznaczenia w ramce propozycji bez przebudowy (żeby nie zgubić kursora w polu „własna wersja”).
+function updateSugg(k, ed) {
+  const sg = ed.querySelector('.sg'); if (!sg) return;
+  const c = txt(k);
+  sg.querySelectorAll('.sg-opt[data-pick]').forEach((o) => o.classList.toggle('on', optTexts(k)[+o.dataset.i] === c));
+  const own = sg.querySelector('.sg-opt.own'); own.classList.toggle('on', isOwn(k));
+  const ta = own.querySelector('textarea');
+  if (document.activeElement !== ta) { ta.value = isOwn(k) ? c : ''; autoSize(ta); }
+  const rm = sg.querySelector('.sg-opt.rm'); if (rm) rm.classList.toggle('on', noteOf(k).startsWith('✓ Usunąć'));
+  sg.classList.toggle('rev', isRev(k));
+  const cb = sg.querySelector('input[data-rev]'); if (cb) cb.checked = isRev(k);
+}
+function badgesHtml(k) {
+  const b = [];
+  if (k in S.drafts || k in S.noteDrafts) b.push('<span class="badge">niezapisane</span>');
+  if ((k in S.drafts ? S.drafts[k] : S.pl[k]) !== S.orig[k]) b.push('<span class="badge prop">poprawka</span>');
+  if (S.notes[k] || noteOf(k)) b.push('<span class="badge note" title="Ma notatkę dla Claude">✎</span>');
+  return `<span class="bdg">${b.join('')}</span>`;
+}
+function buttonsHtml(k) {
+  return (k in S.drafts ? `<button data-revert="${k}" title="Wróć do ostatnio zapisanej wersji">↺ cofnij</button>` : '')
+    + (txt(k) !== S.orig[k] ? `<button data-orig="${k}" title="Wstaw z powrotem tekst, który jest teraz w grze">⟲ oryginał</button>` : '');
+}
+function origHtml(k) {
+  if (txt(k) === S.orig[k]) return '';
+  return `<span>W grze teraz:</span> ${esc(S.orig[k])}`;
 }
 function autoSize(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
 function focusEditor(k, scroll) {
@@ -323,28 +421,30 @@ function refreshItem(k) {
   const ed = document.querySelector(`.ed[data-k="${CSS.escape(k)}"]`);
   if (!ed) return;
   const changed = k in S.drafts, err = changed ? problem(k) : null;
-  ed.classList.toggle('changed', changed); ed.classList.toggle('bad', !!err);
+  ed.classList.toggle('changed', changed || k in S.noteDrafts); ed.classList.toggle('bad', !!err);
+  ed.classList.toggle('rev', !!SG(k) && isRev(k));
   ed.querySelector('.ed-err').textContent = err || '';
-  const h = ed.querySelector('.ed-h');
-  if (changed && !h.querySelector('.badge')) h.querySelector('code').insertAdjacentHTML('afterend', '<span class="badge">zmienione</span>');
-  if (!changed) h.querySelector('.badge')?.remove();
-  if (changed && !h.querySelector('[data-revert]')) h.insertAdjacentHTML('beforeend', `<button data-revert="${k}" title="Przywróć tekst z pliku">↺ cofnij</button>`);
-  if (!changed) h.querySelector('[data-revert]')?.remove();
-  let was = ed.querySelector('.ed-was');
-  if (changed && !was) { ed.querySelector('textarea').insertAdjacentHTML('afterend', `<div class="ed-was">${esc(S.pl[k])}</div>`); }
-  if (!changed && was) was.remove();
+  ed.querySelector('.bdg').outerHTML = badgesHtml(k);
+  ed.querySelector('.btns').innerHTML = buttonsHtml(k);
+  ed.querySelector('.ed-orig').innerHTML = origHtml(k);
+  updateSugg(k, ed);
 }
 function setDraft(k, v) {
   if (v === S.pl[k]) delete S.drafts[k]; else S.drafts[k] = v;
   persist(); refreshItem(k); updateCounts(); redrawSoon();
 }
-function persist() { try { localStorage.setItem(LS, JSON.stringify(S.drafts)); } catch (e) { /* bez pamięci – trudno */ } }
+function setNote(k, v) {
+  if (v.trim() === (S.notes[k] || '')) delete S.noteDrafts[k]; else S.noteDrafts[k] = v;
+  persist(); refreshItem(k); updateCounts();
+}
+function persist() { try { localStorage.setItem(LS, JSON.stringify(S.drafts)); localStorage.setItem(LS_NOTES, JSON.stringify(S.noteDrafts)); } catch (e) { /* bez pamięci – trudno */ } }
 function updateCounts() {
-  const n = Object.keys(S.drafts).length;
+  const n = changedKeys().length;
   $('#cnt').textContent = n;
   const bad = Object.keys(S.drafts).filter(problem).length;
   $('#btnSave').disabled = n === 0;
-  $('#btnSave').textContent = bad ? `Zapisz do kodu (${n - bad} z ${n})` : 'Zapisz do kodu';
+  $('#btnSave').textContent = bad ? `Zapisz poprawki (${n - bad} z ${n})` : 'Zapisz poprawki';
+  const pc = $('#propCnt'); if (pc) pc.textContent = S.order.filter((k) => isProp(k) || S.notes[k]).length;
   clearTimeout(updateCounts.t);
   updateCounts.t = setTimeout(buildNav, 200);
 }
@@ -352,36 +452,58 @@ function status(msg, ok) { const el = $('#status'); el.textContent = msg; el.sty
 
 /* ---------------- zapis ---------------- */
 async function saveAll() {
-  const keys = Object.keys(S.drafts).filter((k) => !problem(k));
+  const keys = changedKeys().filter((k) => !(k in S.drafts && problem(k)));
   if (!keys.length) { status('Popraw błędy zmiennych przed zapisem.', false); return; }
   const changes = {};
-  for (const k of keys) changes[k] = { old: S.pl[k], new: S.drafts[k] };
+  for (const k of keys) {
+    const c = changes[k] = {};
+    if (k in S.drafts && !problem(k)) { c.old = S.pl[k]; c.new = S.drafts[k]; }
+    if (k in S.noteDrafts) c.note = S.noteDrafts[k];
+  }
   $('#btnSave').disabled = true; status('Zapisuję…');
   try {
     const r = await fetch('/api/save', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ changes }) });
     const j = await r.json();
     if (!r.ok) throw new Error(j.error || r.status);
-    for (const k of j.saved) { S.pl[k] = S.drafts[k]; delete S.drafts[k]; }
+    for (const k of j.saved) { delete S.drafts[k]; delete S.noteDrafts[k]; if (SG(k)) S.reviewed[k] = 'teraz'; }
+    applyProps(j.props || {});
     persist();
     const probs = Object.entries(j.problems || {});
-    status(probs.length ? `Zapisano ${j.saved.length}, odrzucono ${probs.length}` : `Zapisano ${j.saved.length} ${j.saved.length === 1 ? 'tekst' : 'tekstów'} do ${S.file}`, !probs.length);
+    status(probs.length ? `Zapisano ${j.saved.length}, odrzucono ${probs.length}` : `Zapisano ${j.saved.length} do ${S.file} (gra bez zmian)`, !probs.length);
     if (probs.length) openModal(`<h3>Część zmian nie została zapisana</h3>${probs.map(([k, m]) => `<div class="row"><code>${esc(k)}</code><div>${esc(m)}</div></div>`).join('')}<div class="bar"><button data-close>OK</button></div>`);
   } catch (e) {
     status('Błąd zapisu: ' + e.message, false);
   }
   updateCounts(); drawStage(); drawEditor(); buildNav();
 }
+function applyProps(props) {
+  S.pl = Object.assign({}, S.orig); S.notes = {};
+  for (const [k, e] of Object.entries(props)) {
+    if (!(k in S.orig)) continue;
+    if (typeof e.text === 'string') S.pl[k] = e.text;
+    if (e.note) S.notes[k] = e.note;
+  }
+}
+function showProposals() {
+  const ks = S.order.filter((k) => isProp(k) || S.notes[k]);
+  const rows = ks.map((k) => {
+    const where = (KEY_SCREENS[k] || [])[0];
+    return `<div class="row"><code>${esc(k)}</code> ${where ? `<a href="#${where}" data-go="${where}" data-key="${k}">pokaż</a>` : ''}
+      ${isProp(k) ? `<div class="old">${esc(S.orig[k])}</div><div class="new">${esc(S.pl[k])}</div>` : ''}${S.notes[k] ? `<div class="notev">✎ ${esc(S.notes[k])}</div>` : ''}</div>`;
+  }).join('');
+  openModal(`<h3>Zapisane poprawki i notatki (${ks.length})</h3><p class="g-dim">Są w <code>${esc(S.file)}</code>. Gra ma nadal oryginalne teksty – Claude wpisze poprawki do kodu.</p>${rows || '<p>Jeszcze nic.</p>'}<div class="bar"><button data-close>Zamknij</button></div>`);
+}
 function openModal(h) { const m = $('#modal'); m.innerHTML = `<div class="box">${h}</div>`; m.hidden = false; }
 function closeModal() { $('#modal').hidden = true; }
 function showChanges() {
-  const ks = Object.keys(S.drafts);
+  const ks = changedKeys();
   const rows = ks.map((k) => {
-    const err = problem(k); const where = (KEY_SCREENS[k] || [])[0];
+    const err = k in S.drafts ? problem(k) : null; const where = (KEY_SCREENS[k] || [])[0];
     return `<div class="row"><code>${esc(k)}</code> ${where ? `<a href="#${where}" data-go="${where}" data-key="${k}">pokaż</a>` : ''} <a href="#" data-revert="${k}">cofnij</a>
-      <div class="old">${esc(S.pl[k])}</div><div class="new">${esc(S.drafts[k])}</div>${err ? `<div class="ed-err">${esc(err)}</div>` : ''}</div>`;
+      ${k in S.drafts ? `<div class="old">${esc(S.pl[k])}</div><div class="new">${esc(S.drafts[k])}</div>` : ''}${k in S.noteDrafts ? `<div class="notev">✎ ${esc(S.noteDrafts[k]) || '<i>(usunięta notatka)</i>'}</div>` : ''}${err ? `<div class="ed-err">${esc(err)}</div>` : ''}</div>`;
   }).join('');
   openModal(`<h3>Niezapisane zmiany (${ks.length})</h3>${rows || '<p>Brak zmian.</p>'}
-    <div class="bar">${ks.length ? '<button data-revert-all>Cofnij wszystkie</button>' : ''}<button data-close>Zamknij</button>${ks.length ? '<button class="primary" data-save>Zapisz do kodu</button>' : ''}</div>`);
+    <div class="bar">${ks.length ? '<button data-revert-all>Cofnij wszystkie</button>' : ''}<button data-close>Zamknij</button>${ks.length ? '<button class="primary" data-save>Zapisz poprawki</button>' : ''}</div>`);
 }
 
 /* ---------------- wyszukiwanie ---------------- */
@@ -407,15 +529,20 @@ function goKey(k) {
 async function boot() {
   const r = await fetch('/api/data');
   const d = await r.json();
-  Object.assign(S, { order: d.order, pl: d.pl, en: d.en, file: d.file });
+  Object.assign(S, { order: d.order, orig: d.pl, en: d.en, file: d.file, sugg: (d.sugg && d.sugg.keys) || {}, report: (d.sugg && d.sugg.report) || '' });
+  applyProps(d.props || {});
   try { S.checked = await (await fetch('/api/checked')).json(); } catch (e) { S.checked = {}; }
+  try { S.reviewed = await (await fetch('/api/reviewed')).json(); } catch (e) { S.reviewed = {}; }
   try {
     const saved = JSON.parse(localStorage.getItem(LS) || '{}');
     for (const [k, v] of Object.entries(saved)) if (k in S.pl && v !== S.pl[k]) S.drafts[k] = v;
+    const notes = JSON.parse(localStorage.getItem(LS_NOTES) || '{}');
+    for (const [k, v] of Object.entries(notes)) if (k in S.pl && v.trim() !== (S.notes[k] || '')) S.noteDrafts[k] = v;
   } catch (e) { /* nic */ }
   computeCoverage();
   updateCounts();
-  if (Object.keys(S.drafts).length) status(`Przywrócono ${Object.keys(S.drafts).length} niezapisanych zmian z poprzedniej sesji.`);
+  if (changedKeys().length) status(`Przywrócono ${changedKeys().length} niezapisanych zmian z poprzedniej sesji.`);
+  try { setOnlyTodo(localStorage.getItem(LS_TODO) === '1'); } catch (e) { setOnlyTodo(false); }
   show(location.hash.slice(1) || SCREENS[0].id);
   refreshChecks();
 
@@ -428,7 +555,16 @@ async function boot() {
     if (t) document.querySelector(`.ed[data-k="${CSS.escape(t.dataset.k)}"]`)?.classList.add('hover');
   });
   const ed = $('#editor');
-  ed.addEventListener('input', (e) => { const ta = e.target.closest('textarea[data-k]'); if (!ta) return; autoSize(ta); setDraft(ta.dataset.k, ta.value); });
+  ed.addEventListener('input', (e) => {
+    const nt = e.target.closest('textarea[data-note]'); if (nt) { autoSize(nt); setNote(nt.dataset.note, nt.value); return; }
+    const ow = e.target.closest('textarea[data-own]');
+    if (ow) {
+      const k = ow.dataset.own; autoSize(ow);
+      const v = ow.value.trim() ? ow.value : S.pl[k];   // puste pole = wróć do zapisanej wersji
+      const ta = ed.querySelector(`textarea[data-k="${CSS.escape(k)}"]`); ta.value = v; autoSize(ta); setDraft(k, v); return;
+    }
+    const ta = e.target.closest('textarea[data-k]'); if (!ta) return; autoSize(ta); setDraft(ta.dataset.k, ta.value);
+  });
   ed.addEventListener('focusin', (e) => {
     const ta = e.target.closest('textarea[data-k]'); if (!ta) return;
     const k = ta.dataset.k; if (FOCUS_KEY === k) return;
@@ -443,18 +579,44 @@ async function boot() {
       if (b.top < st.top || b.bottom > st.bottom) spans[0].scrollIntoView({ block: 'center', behavior: 'smooth' });
     }
   });
-  ed.addEventListener('change', (e) => { const cb = e.target.closest('input[data-check]'); if (cb) setChecked([cb.dataset.check], cb.checked); });
+  ed.addEventListener('change', (e) => {
+    const rc = e.target.closest('input[data-rev]'); if (rc) { setReviewed([rc.dataset.rev], rc.checked); return; }
+    const cb = e.target.closest('input[data-check]'); if (cb) setChecked([cb.dataset.check], cb.checked);
+  });
   ed.addEventListener('click', (e) => {
     const ca = e.target.closest('[data-check-all]');
-    if (ca) { setChecked(CUR.keys || [], ca.dataset.checkAll === '1'); return; }
+    if (ca) {
+      const on = ca.dataset.checkAll === '1', keys = CUR.keys || [];
+      const n = keys.filter((k) => isOk(k) !== on).length;
+      if (n >= 5 && !confirm(on ? `Zaznaczyć ${n} tekstów na tym ekranie jako sprawdzone?` : `Odznaczyć ${keys.filter(isOk).length} sprawdzonych tekstów na tym ekranie?`)) return;
+      setChecked(keys, on); return;
+    }
     if (e.target.closest('[data-next-todo]')) {
       const i = SCREENS.indexOf(CUR);
       const order = SCREENS.slice(i + 1).concat(SCREENS.slice(0, i + 1));
-      const next = order.find((s) => (s.keys || []).some((k) => !isOk(k)));
-      if (next) { FOCUS_KEY = null; show(next.id); const k = next.keys.find((x) => !isOk(x)); if (k) setTimeout(() => focusEditor(k, true), 60); }
+      const cl = isCl(CUR);
+      const curTodo = (CUR.keys || []).find((k) => k !== FOCUS_KEY && !doneFor(CUR, k) && (CUR.keys.indexOf(k) > CUR.keys.indexOf(FOCUS_KEY)));
+      if (curTodo) { focusEditor(curTodo, true); return; }
+      const next = order.filter((s) => !cl || isCl(s)).find((s) => (s.keys || []).some((k) => !doneFor(s, k)));
+      if (next) { FOCUS_KEY = null; show(next.id); const k = next.keys.find((x) => !doneFor(next, x)); if (k) setTimeout(() => focusEditor(k, true), 60); }
       else status('Wszystko sprawdzone! 🎉');
       return;
     }
+    const no = e.target.closest('[data-note-open]');
+    if (no) { e.preventDefault(); const box = no.closest('.ed-note'); box.classList.add('open'); const t = box.querySelector('textarea'); autoSize(t); t.focus(); return; }
+    const pk = e.target.closest('[data-pick]');
+    if (pk) {
+      const k = pk.dataset.pick, o = SG(k).options[+pk.dataset.i], t = typeof o === 'string' ? o : o.text;
+      const ta = ed.querySelector(`textarea[data-k="${CSS.escape(k)}"]`); ta.value = t; autoSize(ta); setDraft(k, t); return;
+    }
+    const rmv = e.target.closest('[data-remove]');
+    if (rmv) {
+      const k = rmv.dataset.remove, box = ed.querySelector(`.ed[data-k="${CSS.escape(k)}"] .ed-note`), nt = box.querySelector('textarea');
+      const v = noteOf(k).startsWith('✓ Usunąć') ? '' : '✓ Usunąć z gry' + (noteOf(k) ? '. ' + noteOf(k) : '');
+      nt.value = v; box.classList.toggle('open', !!v); autoSize(nt); setNote(k, v); return;
+    }
+    const og = e.target.closest('[data-orig]');
+    if (og) { const k = og.dataset.orig; const ta = ed.querySelector(`textarea[data-k="${CSS.escape(k)}"]`); ta.value = S.orig[k]; autoSize(ta); setDraft(k, S.orig[k]); return; }
     const rv = e.target.closest('[data-revert]');
     if (rv) { const k = rv.dataset.revert; delete S.drafts[k]; persist(); const ta = ed.querySelector(`textarea[data-k="${CSS.escape(k)}"]`); ta.value = S.pl[k]; autoSize(ta); refreshItem(k); updateCounts(); redrawSoon(); return; }
     const ins = e.target.closest('[data-ins]');
@@ -469,12 +631,14 @@ async function boot() {
   });
   $('#btnSave').addEventListener('click', saveAll);
   $('#btnChanges').addEventListener('click', showChanges);
+  $('#btnProps').addEventListener('click', showProposals);
+  $('#btnTodo').addEventListener('click', () => { setOnlyTodo(!S.onlyTodo); drawEditor(); });
   $('#modal').addEventListener('click', (e) => {
     if (e.target.id === 'modal' || e.target.closest('[data-close]')) return closeModal();
     if (e.target.closest('[data-save]')) { closeModal(); return saveAll(); }
-    if (e.target.closest('[data-revert-all]')) { if (confirm('Cofnąć wszystkie niezapisane zmiany?')) { S.drafts = {}; persist(); updateCounts(); closeModal(); show(CUR.id); } return; }
+    if (e.target.closest('[data-revert-all]')) { if (confirm('Cofnąć wszystkie niezapisane zmiany?')) { S.drafts = {}; S.noteDrafts = {}; persist(); updateCounts(); closeModal(); show(CUR.id); } return; }
     const rv = e.target.closest('[data-revert]');
-    if (rv) { e.preventDefault(); delete S.drafts[rv.dataset.revert]; persist(); updateCounts(); showChanges(); drawStage(); drawEditor(); return; }
+    if (rv) { e.preventDefault(); delete S.drafts[rv.dataset.revert]; delete S.noteDrafts[rv.dataset.revert]; persist(); updateCounts(); showChanges(); drawStage(); drawEditor(); return; }
     const go = e.target.closest('[data-go]');
     if (go) { e.preventDefault(); closeModal(); show(go.dataset.go, go.dataset.key); }
   });
@@ -496,5 +660,5 @@ async function boot() {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); q.focus(); q.select(); }
     if (e.key === 'Escape' && !$('#modal').hidden) closeModal();
   });
-  window.addEventListener('beforeunload', (e) => { if (Object.keys(S.drafts).length) { e.preventDefault(); e.returnValue = ''; } });
+  window.addEventListener('beforeunload', (e) => { if (changedKeys().length) { e.preventDefault(); e.returnValue = ''; } });
 }
