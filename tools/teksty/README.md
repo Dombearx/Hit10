@@ -3,9 +3,9 @@
 Strona w przeglądarce z makietą każdego ekranu i okienka gry oraz
 wszystkimi polskimi tekstami (`app/lib/l10n/app_pl.arb`) do edycji.
 Kliknięcie tekstu na makiecie otwiera jego pole po prawej; makieta zmienia
-się na bieżąco. „Zapisz do kodu” (Ctrl+S) zapisuje zmienione teksty do
-`app_pl.arb`. Pliki w `lib/l10n/gen/` odświeży każde polecenie Fluttera
-(w CI robi to `flutter pub get`).
+się na bieżąco. „Zapisz poprawki” (Ctrl+S) zapisuje zmienione teksty i notatki do
+`tools/teksty/poprawki.json` (kod gry zostaje bez zmian, poprawki wpisuje
+potem Claude).
 
 Potrzebny jest tylko Python 3 (bez dodatkowych paczek).
 
@@ -31,12 +31,41 @@ schować za reverse proxy z HTTPS (proxy musi przekazać nagłówek `Host`).
 
 ## Co i gdzie się zapisuje
 
-- `app/lib/l10n/app_pl.arb`: zmienione teksty (tylko te linie). Commit
-  i PR robisz sam z tej kopii repo.
-- `tools/teksty/kopie/`: kopia `app_pl.arb` sprzed pierwszego zapisu
-  w każdym uruchomieniu serwera (poza gitem).
+Edytor **nie zmienia kodu gry**. „Zapisz poprawki” (Ctrl+S) zapisuje do
+`tools/teksty/poprawki.json`:
+
+```json
+"klucz": {"text": "poprawiony tekst", "note": "notatka dla Claude", "orig": "tekst w grze w chwili zapisu", "when": "2026-11-29 20:53"}
+```
+
+`text` jest tylko wtedy, gdy różni się od `app_pl.arb`; `note` jest
+opcjonalna („+ notatka dla Claude” pod tekstem). Claude czyta ten plik
+i wpisuje poprawki do `app_pl.arb` (i `app_en.arb`, jeśli trzeba).
+Na makietach poprawki widać od razu (fioletowe podkreślenie), a pod polem
+tekstu jest „W grze teraz: …” i przycisk „⟲ oryginał”. „Poprawki” w górnym
+pasku pokazuje wszystkie zapisane poprawki i notatki.
+
+- `tools/teksty/propozycje.json`: propozycje Claude'a (pisze je Claude, strona tylko
+  czyta): `report` (HTML ekranu „Przegląd”) i `keys` → `{cat, comment, options[],
+  vars?, code?, remove?}`. Widać je w grupie „Claude” i przy tekście po prawej;
+  kliknięcie wersji wstawia ją jako poprawkę. `vars` to zmienne, które Claude
+  doda w kodzie — edytor i serwer je przyjmują.
+- `tools/teksty/rozpatrzone.json`: które propozycje Claude'a już rozpatrzono. Zapis
+  tekstu albo notatki z propozycją oznacza ją sam; pole „rozpatrzone” przy odpowiedzi — ręcznie.
+  Na ekranach „Claude” postęp i filtr „Ukryj zrobione” liczą rozpatrzone; licznik „Odpowiedzi Claude” u góry.
 - `tools/teksty/sprawdzone.json`: które teksty oznaczono jako sprawdzone
-  (poza gitem).
+  (poza gitem); przed zaznaczeniem albo odznaczeniem całego ekranu kopia idzie
+  do `tools/teksty/kopie/sprawdzone_<data>.json`. „Ukryj zrobione” ukrywa sprawdzone teksty, rozpatrzone odpowiedzi Claude i całe
+  sprawdzone ekrany.
+
+Serwer odrzuca tekst, w którym brakuje zmiennej (`{count}`, `{name}`…)
+albo pojawiła się nieznana, oraz tekst zmieniony w pliku przez kogoś innego
+od otwarcia strony.
+
+Fabuła (`prologue`, `chapter_N`, `story_*`, `welcomeLine_N`) to skrypt: jedna
+linia = jedna kwestia, `kto (didaskalia): tekst`, gdzie kto to `grandpa`,
+`grandma`, `chronos` albo `*` (opis sceny). Makiety pokazują ją dymkami jak
+w grze; linia z nieznaną postacią ma czerwoną ramkę.
 
 Serwer odrzuca tekst, w którym brakuje zmiennej (`{count}`, `{name}`…)
 albo pojawiła się nieznana, oraz tekst zmieniony w pliku przez kogoś innego
@@ -44,7 +73,7 @@ od otwarcia strony.
 
 ## Pliki
 
-- `serwer.py`: serwer HTTP i zapis do `app_pl.arb`.
+- `serwer.py`: serwer HTTP, czyta `app_pl.arb`, zapisuje `poprawki.json`.
 - `core.js`: renderowanie tekstów (ICU, liczba mnoga), panel edycji,
   wyszukiwarka, „sprawdzone”.
 - `ekrany.js`: definicje makiet. Nowy klucz w `app_pl.arb` bez makiety

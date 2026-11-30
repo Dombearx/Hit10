@@ -1,0 +1,934 @@
+{
+ "ach_blindPerfects_desc": {
+  "orig": "{count} PERFEKTÓW na ślepo",
+  "text": "Traf {count} PERFEKTÓW na ślepo",
+  "when": "2026-11-29 15:53"
+ },
+ "ach_clocks_desc": {
+  "orig": "Miej łącznie {count} zegarów",
+  "text": "Zbierz łącznie {count} zegarów",
+  "when": "2026-11-29 15:53"
+ },
+ "ach_hidden_atomic_desc": {
+  "orig": "Połowa z ostatnich 100 trafień w granicach 15 ms",
+  "text": "Połowa z ostatnich 100 trafień w granicach 15 ms od 5.00",
+  "when": "2026-11-29 22:17"
+ },
+ "ach_hidden_fullCollection_desc": {
+  "orig": "Wszystkie umiejętności na max",
+  "text": "Wykup wszystkie umiejętności na max",
+  "when": "2026-11-29 15:53"
+ },
+ "ach_owned_desc": {
+  "orig": "Miej {count} × {generator}",
+  "text": "Zbierz {count} × {generator}",
+  "when": "2026-11-29 15:53"
+ },
+ "ach_skillLevels_desc": {
+  "orig": "Miej łącznie {count} poziomów umiejętności",
+  "text": "Zbierz łącznie {count} poziomów umiejętności",
+  "when": "2026-11-29 15:53"
+ },
+ "adBag": {
+  "note": "nie widzę na wizualizacji gdzie to jest",
+  "orig": "+{minutes} min",
+  "when": "2026-11-29 22:17"
+ },
+ "adDoneGolden": {
+  "orig": "Złoty zegarek leci — złap go!",
+  "text": "Leci złoty zegarek — złap go!",
+  "when": "2026-11-29 15:53"
+ },
+ "adNoReward": {
+  "orig": "Reklama nie została obejrzana do końca — bez nagrody. Możesz spróbować ponownie.",
+  "text": "Reklama nie została obejrzana do końca. Możesz spróbować ponownie.",
+  "when": "2026-11-29 15:53"
+ },
+ "adOfferBagDetail": {
+  "orig": "Od razu tyle, ile twoje zegary zarabiają w {minutes} min (bez Szału i Turbo).",
+  "text": "Zyskaj tyle, ile twoje zegary zarabiają w {minutes} min (bez Szału i Turbo).",
+  "when": "2026-11-29 15:53"
+ },
+ "adOfferTurboDetail": {
+  "orig": "Wszystkie zarobki — zegary i twoje trafienia — są podwojone. Czas Turbo płynie tylko, gdy grasz; zapas do {hours} h.",
+  "text": "Wszystkie zarobki są podwojone. Czas Turbo płynie tylko, gdy grasz; zapas do {hours} h.",
+  "when": "2026-11-29 15:53"
+ },
+ "adShowFailed": {
+  "orig": "Nie udało się wyświetlić reklamy — bez nagrody, ale oferta na ciebie czeka. Spróbuj za chwilę.",
+  "text": "Nie udało się wyświetlić reklamy. Spróbuj za chwilę.",
+  "when": "2026-11-29 15:53"
+ },
+ "autoContinue": {
+  "orig": "Dalej: {clock} → {until}",
+  "text": "Następny: {clock} → {until}",
+  "when": "2026-11-29 15:53"
+ },
+ "autoSheetHint": {
+  "orig": "Kupuje wskazany zegar, jeden co {seconds} s, póki starcza Tików, aż do jego najbliższego progu. Potem czeka na Twój wybór.",
+  "text": "Kupuje wskazany zegar, co {seconds} s, aż do jego najbliższego progu.",
+  "when": "2026-11-29 15:53"
+ },
+ "calibIntro": {
+  "note": "Imo za techniczne, napiszmy to łatwiej i krócej. Jak osu to zapisuje?",
+  "orig": "Każdy telefon trochę spóźnia dotyk i obraz. Dotknij 10 razy, gdy stoper pokaże 5.00: gra zmierzy, o ile zwykle się spóźniasz, i od teraz będzie to odejmować. Twoja precyzja zostaje twoja — znika tylko stałe opóźnienie.",
+  "text": "Zmierzmy twój telefon: dotknij 10 razy na 5.00, a gra dopasuje się do jego opóźnienia.",
+  "when": "2026-11-30 14:14"
+ },
+ "chJackpot": {
+  "orig": "Zatrzymaj stoper równo na 5.00 ({n}×)",
+  "text": "Traf 5.00 {n} razy",
+  "when": "2026-11-29 15:53"
+ },
+ "chSpring": {
+  "orig": "Nakręć Sprężynę o {hours} h trafieniami równo w 5.00",
+  "text": "Nakręć Sprężynę o {hours} h trafieniami w 5.00",
+  "when": "2026-11-29 15:53"
+ },
+ "challengeBonus": {
+  "orig": "Wszystkie trzy dzisiaj: {done}/{total}",
+  "text": "Premia za komplet: {done}/{total}",
+  "when": "2026-11-29 22:55"
+ },
+ "challengeCarry": {
+  "note": "teraz jest +1,2M tiki i +5 spręzyna a poniżej kolejne +5 sprężyna. to chbya lepiej scalić jakoś z tymi sprężynami",
+  "orig": "Nagrody za wczorajsze ukończone wyzwania: {what}",
+  "text": "Nagrody za wczorajsze wyzwania: {what}",
+  "when": "2026-11-30 14:14"
+ },
+ "challengeCarrySprings": {
+  "orig": "+{n} Sprężyna",
+  "text": "{n, plural, =1{+1 Sprężyna} few{+{n} Sprężyny} other{+{n} Sprężyn}}",
+  "when": "2026-11-30 14:14"
+ },
+ "challengeReroll": {
+  "note": "jak wyzej - czemu i strzałka i kostka do tego samego? czy to jest strzałak ale renderuje sie jak kostka u mnie? (raczej nie)",
+  "orig": "Wylosuj inne (raz dziennie)",
+  "when": "2026-11-30 14:14"
+ },
+ "challengesNewTomorrow": {
+  "note": "✓ Usunąć z gry. do wyalenia imo",
+  "orig": "Nowe o północy.",
+  "when": "2026-11-30 14:14"
+ },
+ "challengesRerollHint": {
+  "note": "Czemu mamy i ikonke tej strzałki i ikonkę kostki? To mi się miesza, nie rozumiem",
+  "orig": "Któreś nie pasuje? ↻ wymienia je — raz dziennie.",
+  "when": "2026-11-30 14:14"
+ },
+ "chapter_1": {
+  "note": "spoko, ale zastanawiam się czy nie zmienić kolejności pętli - to na ślepo utrudnia zdobywanie sprężyn i chyba nie chcemy od tego zaczynać. dajmy je gdzieś później imo. -  pogadaj o tym zer mną i coś zaproponuj",
+  "orig": "*: Garaż Dziadka. Ołtarz, dym i zapach sernika.\nchronos: Kto mnie wzywa?\ngrandpa: Ja. Mam sprawę. Codziennie o piątej muszę być w kuchni.\nchronos: Wezwałeś boga czasu, żeby zdążyć na herbatę.\ngrandpa: Na podwieczorek. Jest sernik.\ngrandma (z kuchni): Ciasto stygnie!\nchronos (nieruchomieje): Kto to był?\ngrandpa: Żona.\nchronos: Cofam czas. Do tamtego podwieczorku.\ngrandpa: A zegary?\nchronos: Zegary nie będą pamiętać. Wy tak. I tym razem bez cyferek.",
+  "text": "*: Garaż Dziadka. Ołtarz, dym i zapach sernika.\nchronos: Kto mnie wzywa?\ngrandpa: Ja. Codziennie o piątej muszę być w kuchni. I codziennie się spóźniam.\nchronos: Wezwałeś boga czasu, żeby zdążyć na podwieczorek.\ngrandpa: Na sernik. A wczoraj byłem prawie na czas! Dwie minuty po piątej.\ngrandma (z kuchni): Ciasto stygnie!\nchronos (nieruchomieje): Kto to był?\ngrandpa: Żona.\nchronos: …Dobrze. Pomogę ci. Ale po mojemu.\nchronos: Prawie na czas to też spóźnienie. Od teraz „dobrze” to za mało.",
+  "when": "2026-11-30 14:46"
+ },
+ "chapter_2": {
+  "note": "spoko jaby te lekcje były jakoś płynniej wprowadzane, żeby miały coś wpółnego z scenką a nie tak z dupy",
+  "orig": "*: Garaż. Ołtarz. Znowu.\nchronos: Bez cyferek, a dalej w piątkę. Czujecie czas.\ngrandpa: Czemu wtedy uciekłeś?\nchronos: Bogowie nie uciekają. Bogowie się oddalają.\ngrandpa: Babcia pyta, czy wpadniesz na podwieczorek.\nchronos: Bogowie nie wpadają.\nchronos: Następna lekcja: czas kosztuje. Od dziś każda sekunda drożej.",
+  "text": "chronos: Już nie „prawie”. Lepiej.\nchronos: Dla kogo ta czwarta filiżanka?\ngrandpa: Babcia zawsze nakrywa o jedną za dużo. Nie pytam. Pięćdziesiąt lat nie pytam.\nchronos: …\ngrandpa (szybko): Nieważne. Mam oszczędności. Kupię najlepsze zegary w mieście i po kłopocie.\nchronos: Punktualności nie da się kupić.\ngrandpa: Wszystko da się kupić. Kwestia ceny.\nchronos: Proszę bardzo, próbuj. Od dziś każdy zegar kosztuje więcej.",
+  "when": "2026-11-30 14:46"
+ },
+ "chapter_2_t": {
+  "orig": "Bez cyferek",
+  "text": "Oszczędności",
+  "when": "2026-11-30 14:14"
+ },
+ "chapter_3": {
+  "note": "spoko jaby te lekcje były jakoś płynniej wprowadzane, żeby miały coś wpółnego z scenką a nie tak z dupy. I czem uchronos zgadł? To jest wymówka?",
+  "orig": "chronos: Drogo było?\ngrandpa: Mniej niż kwiaty na rocznicę. Zapomniałem o nich, to wyszło taniej.\nchronos (cicho): Czternastego maja.\ngrandpa: Skąd wiesz?\nchronos: Nie wiem. Zgadłem.\nchronos: Następna lekcja: słońce zostaje za chmurą. Na herbatę się nie trafia. Na herbatę się przychodzi.",
+  "text": "chronos: Drogo było?\ngrandpa: Mniej niż kwiaty na rocznicę. Ostatnio zapomniałem o nich, więc wyszło taniej.\nchronos (cicho): Czternastego maja.\ngrandpa: Skąd wiesz?\nchronos: Bogowie wiedzą różne rzeczy.\ngrandpa: Babcia też wie. Nigdy nie patrzy na zegarek. I nigdy się nie spóźnia.\nchronos: Bo ona czuje czas. A ty gapisz się w cyferki. Czas, żebyś przestał. Ostatnia sekunda zniknie ci z oczu.\nchronos: Chcesz być punktualny? Naucz się czuć czas.",
+  "when": "2026-11-30 14:46"
+ },
+ "chapter_3_t": {
+  "orig": "Drożyzna",
+  "text": "Czternasty maja",
+  "when": "2026-11-30 14:14"
+ },
+ "chapter_4": {
+  "note": "spoko jaby te lekcje były jakoś płynniej wprowadzane, żeby miały coś wpółnego z scenką a nie tak z dupy. czem udziadek nie wie co to randki?",
+  "orig": "chronos: Bez słońca też daliście radę.\nchronos: Dla kogo ta czwarta filiżanka?\ngrandpa: Babcia zawsze nakrywa o jedną za dużo. Nie pytam. Pięćdziesiąt lat nie pytam.\nchronos: …\nchronos: Następna lekcja: jedno krzywe trafienie i od zera. Tak jest z randkami.\ngrandpa: Z czym?\nchronos: Z niczym. Cofam czas.",
+  "text": "chronos: Na wyczucie. Nieźle.\ngrandpa (ziewa): Ćwiczyłem do świtu. Potem zdrzemnąłem się na chwilę.\ngrandma (z kuchni): Sernik wystygł!\ngrandpa: Ale zegary pracowały za mnie, jak spałem!\nchronos: Wygodnie. Ty śpisz, one pracują, a sernik stygnie.\nchronos: Od dziś, kiedy cię nie ma, one też ledwo ruszają wskazówkami.\nchronos: Kto śpi, ten się spóźnia.",
+  "when": "2026-11-30 14:46"
+ },
+ "chapter_4_t": {
+  "orig": "Czwarta filiżanka",
+  "text": "Do świtu",
+  "when": "2026-11-30 14:14"
+ },
+ "chapter_5": {
+  "note": "spoko jaby te lekcje były jakoś płynniej wprowadzane, żeby miały coś wpółnego z scenką a nie tak z dupy",
+  "orig": "chronos: Raz w życiu zatrzymałem czas dla człowieka.\ngrandpa: Na długo?\nchronos: Na pięć sekund.\ngrandpa: Dla kogo?\nchronos: Dla spóźnialskiego. Biegł z kwiatami. Gubił płatki.\ngrandpa: Głupek.\nchronos: Mhm.\nchronos: Następna lekcja: byle jakie trafienie się nie liczy.",
+  "text": "*: Kuchnia. Drzwi do garażu zamknięte.\ngrandma (do drzwi): Wiem, że tam jesteś.\nchronos (zza drzwi): Nie ma mnie.\ngrandma: Pięćdziesiąt lat cię nie ma. Sernik i tak kroję na cztery.\ngrandpa (szeptem, do ciebie): Z kim ona rozmawia?\n*: Później, w garażu.\ngrandpa: Babcia gadała dziś z drzwiami.\nchronos: Wyspany?\ngrandpa: Ani trochę. Ale wczoraj zdążyłem! Przeleciał złoty zegarek i poszło jak z płatka.\nchronos: Fart.\ngrandpa: Talent.\nchronos (patrzy w okno): Jutro będzie pochmurno. Żadnych złotych zegarków. Zobaczymy, ile w tym talentu.",
+  "when": "2026-11-30 14:46"
+ },
+ "chapter_5_t": {
+  "orig": "Pięć sekund",
+  "text": "Za drzwiami",
+  "when": "2026-11-30 14:14"
+ },
+ "chapter_6": {
+  "note": "spoko jaby te lekcje były jakoś płynniej wprowadzane, żeby miały coś wpółnego z scenką a nie tak z dupy",
+  "orig": "*: Kuchnia. Drzwi do garażu zamknięte.\ngrandma (do drzwi): Wiem, że tam jesteś.\nchronos (zza drzwi): Nie ma mnie.\ngrandma: Pięćdziesiąt lat cię nie ma. Sernik i tak kroję na cztery.\ngrandpa (szeptem, do ciebie): Z kim ona rozmawia?\nchronos: Ostatnia lekcja. Bez spania. Kto śpi, ten się spóźnia.",
+  "text": "chronos: Jednak to talent. Niech ci będzie.\nchronos: Raz w życiu zatrzymałem czas dla człowieka.\ngrandpa: Na długo?\nchronos: Na pięć sekund.\ngrandpa: Dla kogo?\nchronos: Dla spóźnialskiego. Biegł z kwiatami na złamanie karku.\ngrandpa: Głupek.\nchronos: Mhm. Ona nie czekałaby ani sekundy dłużej. Jedno spóźnienie i po randce.\ngrandpa: Szczęściarz. Dostał drugą szansę.\nchronos: Ty jej nie dostaniesz. Ostatnia lekcja: jedno krzywe trafienie i wszystko od zera.",
+  "when": "2026-11-30 14:46"
+ },
+ "chapter_6_t": {
+  "orig": "Za drzwiami",
+  "text": "Pięć sekund",
+  "when": "2026-11-30 14:14"
+ },
+ "creditsLegalese": {
+  "note": "to jeszcze będzie do poprawy, bo inny model uzyjemy do generowania - dodaj to jakies todo albo issue na githubie żeyb nie zapomnieć",
+  "orig": "Grafika: własna, wygenerowana modelem Qwen-Image (Apache 2.0).\nCzcionki: Paytone One i Nunito (SIL Open Font License 1.1).\nDźwięki i muzyka: własne, syntezowane w kodzie.",
+  "when": "2026-11-29 22:17"
+ },
+ "dailyGrace": {
+  "note": "pogubiłem się z tym dniem łaski, generalnie trzeba gdzieś dać znać, że to raz w tygodniu, ale nie mieszać i nie za długie te opisy.",
+  "orig": "Ominął cię jeden dzień — dzień łaski tego tygodnia uratował serię.",
+  "text": "Ominął cię jeden dzień, ale seria trwa dalej.",
+  "when": "2026-11-30 14:46"
+ },
+ "dailyHint": {
+  "orig": "Wracaj codziennie — przez {total} dni premia rośnie{spring, select, yes{, a ostatni daje Sprężynę} other{}}. Jeden dzień przerwy w tygodniu seria wybacza.",
+  "text": "Wracaj codziennie — przez {total} dni premia rośnie{spring, select, yes{, a ostatni daje Sprężynę} other{}}.",
+  "when": "2026-11-29 22:17"
+ },
+ "dialHint": {
+  "note": "✓ Usunąć z gry. imo do ywalenia, to widać, nie trzeba opisu",
+  "orig": "Tarcze zdobywasz na kilku ścieżkach naraz. Na każdej widać, co da następną.",
+  "when": "2026-11-30 14:14"
+ },
+ "gen_chronos_desc": {
+  "note": "słąby żart, co to w ogóle znaczy czas się zaprasza?",
+  "orig": "Dziadek: „Sam Czas. Najdokładniejszy zegar na świecie.”\nBabcia: „Czasu się nie kupuje. Czas się zaprasza.”",
+  "text": "Dziadek: „Sam Czas. Teraz na pewno zdążę.”\nBabcia: „Mówiłeś to przy każdym zegarze.”",
+  "when": "2026-11-30 14:14"
+ },
+ "gen_grandma_desc": {
+  "note": "słąby  żart",
+  "orig": "Babcia: „Minutnik z siedemdziesiątego czwartego. Ani razu się nie spóźnił.”\nDziadek: „Bo nie musi nigdzie chodzić.”",
+  "text": "Babcia: „Gdy dzwoni, ciasto jest gotowe.”\nDziadek: „A gdy ja przychodzę — już zjedzone.”",
+  "when": "2026-11-30 14:14"
+ },
+ "gen_grandpa_desc": {
+  "note": "bardzo słaby żart i bez sensu",
+  "orig": "Dziadek: „Zegarek po ojcu. Chodzi jak złoto.”\nBabcia: „Złoto nie chodzi.”",
+  "text": "Dziadek: „Zegarek po ojcu. Też się spóźniał.”\nBabcia: „To rodzinne.”",
+  "when": "2026-11-30 14:14"
+ },
+ "gen_metronome_desc": {
+  "note": "słąby żart",
+  "orig": "Dziadek: „Na nim się uczyłem tańczyć.”\nBabcia: „I się nie nauczyłeś.”",
+  "text": "Dziadek: „Tańczyliśmy przy nim na weselu.”\nBabcia: „Ja tańczyłam. Ty liczyłeś.”",
+  "when": "2026-11-30 14:14"
+ },
+ "gen_pulsar_desc": {
+  "note": "C jest w miarę ale nadal średnio - zapropnuj coś lepszego\nD: C jest w miarę ale nadal średnio - zapropnuj coś lepszego",
+  "orig": "Dziadek: „Gwiazda, która tyka. Pożyczona z kosmosu.”\nBabcia: „Oddasz jak moją wiertarkę.”",
+  "text": "Dziadek: „Kupiłem gwiazdę.”\nBabcia: „A na kwiaty cię nie stać.”",
+  "when": "2026-11-30 14:46"
+ },
+ "gen_schrodinger_desc": {
+  "note": "słąby żart",
+  "orig": "Dziadek: „Trafił i nie trafił naraz.”\nBabcia: „Jak ty z kwiatami na rocznicę.”",
+  "text": "Dziadek: „Dopóki nie otworzysz pudełka, jestem i spóźniony, i na czas.”\nBabcia: „Otwieram. Spóźniony.”",
+  "when": "2026-11-30 14:14"
+ },
+ "gen_timeMachine_desc": {
+  "note": "coś bymn tu dał innego, czemyu dziadek w ogóle się przejmuje skoro zdążył jednak?",
+  "orig": "Dziadek: „Gdybym ją miał w siedemdziesiątym czwartym… Ale przecież zdążyłem!”\nBabcia: „Mhm.”",
+  "text": "Dziadek: „Spóźnię się, to cofnę czas i zdążę.”\nBabcia: „Czyli spóźnisz się dwa razy.”",
+  "when": "2026-11-30 14:14"
+ },
+ "help_challenges": {
+  "orig": "Codziennie trzy wyzwania, co tydzień jeszcze jedno — postęp widać na plakietce u góry. Liczby biorą się z twoich ostatnich dotknięć, więc są wyzwaniem przy każdej celności, a zwykle wystarczy kilka minut gry.\n• Każde dzienne płaci 10 minut dochodu zegarów, wszystkie trzy razem jeszcze 30.\n• Tygodniowe daje 1 Sprężynę (przed pierwszym paradoksem: godzinę dochodu).\n• Któreś nie pasuje? ↻ wymienia dzienne wyzwanie, raz dziennie.\n• Ukończone, ale nieodebrane? Wypłaca się samo, gdy przychodzą nowe — nic nie przepada.",
+  "text": "Codziennie dostajesz trzy wyzwania, a co tydzień jedno większe.\n• Każde dzienne daje {dailyMinutes} min dochodu zegarów.\n• Tygodniowe daje {weeklySprings, plural, =1{1 Sprężynę} few{{weeklySprings} Sprężyny} other{{weeklySprings} Sprężyn}} (przed pierwszym paradoksem: godzinę dochodu).",
+  "when": "2026-11-30 14:14"
+ },
+ "help_clocks": {
+  "orig": "Zegary grają rundy za ciebie (ich wyniki pokazują dymki obok tarczy) i co sekundę dają Tiki — także gdy gra jest zamknięta, do limitu czasu.\n• Kupienie zegara odkrywa następny: droższy i mocniejszy.\n• Liczba na ikonie — ile ich masz.\n• Każda kolejna sztuka tego samego zegara kosztuje trochę więcej.\n• ×1, ×10, ×100, MAX — ile sztuk kupujesz naraz.",
+  "text": "Zegary grają rundy za ciebie i generują Tiki — także gdy gra jest zamknięta, do limitu czasu.\n• Kupienie zegara odkrywa następny: droższy i mocniejszy.\n• Liczba na ikonie — ile ich masz.\n• Każda kolejna sztuka tego samego zegara kosztuje trochę więcej.\n• ×1, ×10, ×100, MAX — ile sztuk kupujesz naraz.",
+  "when": "2026-11-29 22:17"
+ },
+ "help_combo": {
+  "note": "Seria powinna być osobno opisana. Do tego znowu są tu stałe liczby a nie aktualne (np tarcza co 7 a nie co 10)",
+  "orig": "Mnożnik przy napisie COMBO mnoży wszystkie twoje wypłaty. PERFEKT podnosi go o 0,05, równe 5.00 od razu do limitu (limit podnosi umiejętność Combo). ŚWIETNIE i DOBRZE go nie ruszają.\nBLISKO albo pudło zeruje mnożnik. Wyjątek: ładunek Tarczy (umiejętność) pochłania jedno pudło; ładunki wracają co 10 trafień, licząc od zera od chwili zużycia.\nSeria — trafienia z rzędu — liczy się tylko przy wyzwaniu „seria”: od zera i do pierwszego pudła, także takiego, które Tarcza obroniła.",
+  "text": "Mnożnik przy napisie COMBO mnoży wszystkie twoje wypłaty. PERFEKT podnosi go o {step}, a równe 5.00 od razu do maksimum ({cap}). ŚWIETNIE i DOBRZE go nie ruszają, BLISKO i pudło zerują.\nTarcza (umiejętność) chroni mnożnik przed jednym pudłem. Zużyty ładunek wraca po {shieldHits} trafieniach.",
+  "when": "2026-11-30 14:14"
+ },
+ "help_dials": {
+  "orig": "Tarcze zmieniają tylko wygląd stopera, nie wyniki. Zdobywasz je na kilku ścieżkach naraz: zarobkami w pierwszych dniach, mistrzostwem zegarów, kolejnymi pętlami czasu, wyczynem dla wytrwałych i dniami w grze. Wybierasz je przyciskiem z tarczą u góry ekranu.",
+  "text": "Tarcze zmieniają tylko wygląd stopera, nie wyniki. Wybierasz je przyciskiem z tarczą u góry ekranu.",
+  "when": "2026-11-29 22:17"
+ },
+ "help_goal": {
+  "orig": "Dziadek wiecznie spóźnia się na podwieczorek u Babci i chce zdobyć zegar, który się nie myli: Chronosa, boga czasu — ostatni i najdroższy zegar w grze. Zdobądź go, a historia potoczy się dalej.\nDroga do niego: trafiaj w 5.00, zbieraj Tiki, kupuj za nie zegary, które zarabiają za ciebie.",
+  "text": "Dziadek wiecznie spóźnia się na podwieczorek u Babci i chce zdobyć zegar, który się nie myli: Chronosa, boga czasu — ostatni i najdroższy zegar w grze. Zdobądź go, a historia potoczy się dalej.",
+  "when": "2026-11-29 22:17"
+ },
+ "help_golden": {
+  "orig": "Średnio co 10 minut przez ekran przelatuje złoty zegarek. Dotknięty zamienia następną rundę w złotą.\nTrafienie w złotej rundzie daje losową nagrodę:\n• Szał (45%) — cały dochód ×7 przez 77 s\n• Fart (45%) — od razu Tiki za 10 minut pracy zegarów\n• Gorąca ręka (10%) — przez 60 s każde trafienie liczy się jak PERFEKT i płaci ×10\nSiła nagrody zależy od oceny: PERFEKT 100%, ŚWIETNIE 60%, DOBRZE 30%, pudło nic.",
+  "text": "Średnio co {interval} przez ekran przelatuje złoty zegarek. Złap go, a dostaniesz Złotą Sekundę: następna runda będzie złota.\nTrafienie w złotej rundzie daje losową nagrodę:\n• Szał (45%) — cały dochód {frenzyMult} przez {frenzyTime}\n• Fart (45%) — od razu Tiki za {luckyTime} pracy zegarów\n• Gorąca ręka (10%) — przez {hotTime} każde trafienie liczy się jak PERFEKT i daje {hotMult} Tików\nSiła nagrody zależy od oceny: PERFEKT 100%, ŚWIETNIE 60%, DOBRZE 30%, pudło nic.",
+  "when": "2026-11-30 14:50"
+ },
+ "help_loop": {
+  "note": "też powinno być + x spręzyn zależnie od bonusów sie inaczej wyświeltać",
+  "orig": "Kupienie Chronosa kończy pętlę czasu: odblokowuje rozdział historii i pozwala zacząć nową pętlę.\n• Nowa pętla zeruje wszystko, także Chronony i perki.\n• Zostają Sprężyny, mistrzostwo zegarów, osiągnięcia i tarcze.\n• W każdej pętli Chronos zmienia jedną zasadę. Ukończenie takiej pętli daje pieczęć: mały stały bonus i tarczę zegara.\n• Każdy bonus Chronosa zdobyty przed wyjściem z pętli daje +1 Sprężynę.\nSiedem pętli to cała historia; potem zasady wybierasz sam. Wszystko zapisuje Kronika na ekranie paradoksu.",
+  "text": "Kupienie Chronosa kończy pętlę czasu: odblokowuje rozdział historii i pozwala zacząć nową pętlę.\n• Nowa pętla zeruje wszystko, także Chronony i perki.\n• Zostają Sprężyny, mistrzostwo zegarów, osiągnięcia i tarcze.\n• W każdej pętli Chronos zmienia jedną zasadę. Ukończenie takiej pętli daje pieczęć: mały stały bonus i tarczę zegara.\n• Każdy bonus Chronosa zdobyty przed wyjściem z pętli daje Sprężyny: +{springs}.",
+  "when": "2026-11-30 14:14"
+ },
+ "help_modes": {
+  "orig": "Przełączniki nad sklepem zmieniają zasady rundy. Każdy pojawia się dopiero po odblokowaniu:\n• Na ślepo — gdzieś między 3.60 a 4.20 (za każdym razem kiedy indziej) cyfry i pasek znikają; trafienia płacą ×3 (z perkiem Śmiałek ×4)\n• Drugi zegar — dwa stopery naraz; lewa i prawa połowa ekranu to osobne zegary\n• Auto-kupiec — kupuje wskazany zegar do najbliższego progu, potem robi się pomarańczowy i czeka na kolejny wybór",
+  "text": "Przełączniki nad sklepem zmieniają zasady rundy. Każdy pojawia się dopiero po odblokowaniu:\n• Na ślepo — cyfry i pasek znikają pod koniec rundy; trafienia są warte {blindMult}.\n• Drugi zegar — dwa stopery naraz.\n• Auto-kupiec — kupuje wskazany zegar do najbliższego progu.",
+  "when": "2026-11-30 14:14"
+ },
+ "help_prestige": {
+  "orig": "Gdy zarobisz dość Tików, wir u góry się zaświeci. Cofnięcie czasu zeruje Tiki, zegary i umiejętności. W zamian dostajesz:\n• Chronony — stały mnożnik całego dochodu; ich liczba rośnie z Tikami zarobionymi w tej pętli\n• Okruchy czasu — tyle samo, co Chrononów; płacisz nimi za perki\nPerki kupujesz zaraz po cofnięciu czasu albo później na ekranie paradoksu. Chronony, Okruchy, perki i osiągnięcia zostają.",
+  "text": "Gdy zarobisz dość Tików, wir u góry się zaświeci. Cofnięcie czasu zeruje Tiki, zegary i umiejętności. W zamian dostajesz:\n• Chronony — stały mnożnik całego dochodu; ich liczba rośnie z Tikami zarobionymi w danej pętli\n• Okruchy czasu — tyle samo, co Chrononów; płacisz nimi za perki",
+  "when": "2026-11-29 22:17"
+ },
+ "help_res_spring": {
+  "orig": "Sprężyny — mistrzostwo zegarów",
+  "text": "Sprężyny — waluta mistrzostw zegarów",
+  "when": "2026-11-29 22:17"
+ },
+ "help_res_t": {
+  "orig": "Zasoby",
+  "text": "Pozostałe zasoby",
+  "when": "2026-11-29 22:17"
+ },
+ "help_res_tiki": {
+  "note": "✓ Usunąć z gry. tiki mamy osobno opisane, to do wywalenia",
+  "orig": "Tiki — waluta: zegary i umiejętności",
+  "when": "2026-11-30 14:14"
+ },
+ "help_round": {
+  "note": "tu jest słąbo - po pierwsze to są podstawowe watrości a nie licza ile gracz ma teraz rzeczy. Po droguie PERFEKT jest za 5:00 i osobno? To nie prawda. I co to znaczy drobna pociecha? Słabe.",
+  "orig": "Stoper liczy od zera. Dotknij ekranu, gdy pokaże 5.00 — od tego, jak blisko trafisz, zależy ocena:\n• równo 5.00 (±0,010 s) — PERFEKT, premia: Tiki za kilka sekund pracy zegarów, i pełny mnożnik\n• PERFEKT (±0,015 s) — 6 Tików, mnożnik +0,05\n• ŚWIETNIE (±0,030 s) — 3 Tiki\n• DOBRZE (±0,050 s) — 1 Tik\n• BLISKO (±0,150 s) — drobna pociecha, mnożnik przepada\nDalej to pudło. Dotknięcie wcześniej niż sekundę przed 5.00 się nie liczy. Umiejętności poszerzają okna ocen (poza „równo 5.00”).",
+  "text": "Dotknij ekranu, gdy stoper pokaże 5.00. Im bliżej, tym lepiej:\n• PERFEKT (±{perfect} s) — najwięcej Tików, mnożnik rośnie\n• ŚWIETNIE (±{great} s) i DOBRZE (±{good} s) — mniej Tików, mnożnik bez zmian\n• BLISKO (±{close} s) — kilka Tików, ale mnożnik spada do zera\nRówno 5.00 (±{exact} s) to PERFEKT z premią: Tiki za kilka sekund pracy zegarów i mnożnik od razu na maksimum.",
+  "when": "2026-11-30 14:14"
+ },
+ "help_season": {
+  "orig": "W czasie świąt złoty zegarek zmienia wygląd. Znaczek u góry liczy dwa cele: złapane świąteczne zegarki (np. 0/5) i trafienia (np. 0/50). Za oba dostajesz nagrodę, a świąteczny motyw zostaje na stałe.",
+  "text": "W czasie wydarzeń złoty zegarek zmienia wygląd. Każde wydarzenie ma swoje wyzwania — za ich ukończenie dostajesz na stałe motyw tego wydarzenia.",
+  "when": "2026-11-30 14:14"
+ },
+ "help_skills": {
+  "note": "niektóre umiejetności chbya tez wzmanciajazegary? Albo mają zły opis. Sprawdź to",
+  "orig": "Umiejętności wzmacniają twoje własne trafienia — nie zegary. Dają m.in. wyższą nagrodę, szersze okna ocen i wyższy mnożnik.\n• Każda ma poziomy, np. „Poziom 2/10”; kolejny poziom kosztuje więcej Tików.\n• Nowa karta pojawia się, gdy zbliżasz się do jej ceny.\n• Dotknij karty, by zobaczyć dokładny efekt.",
+  "text": "Umiejętności wzmacniają twoje trafienia i zegary. Dotknij karty, by zobaczyć dokładny efekt.",
+  "when": "2026-11-29 22:17"
+ },
+ "help_springs": {
+  "orig": "Sprężyny działają od pierwszego cofnięcia czasu (spirala u góry).\n• Nakręcają się same: jedna na dobę, także gdy nie grasz. Mieści się najwyżej 10.\n• Trafienie równo 5.00 dokręca 15 minut z zapasu. Zapas mieści 2 godziny i odnawia się w 4 godziny.\n• Pierwsze równo 5.00 po godzinie przerwy dokręca całą godzinę.\nSprężynami płacisz za mistrzostwo zegara: stopień 1 kosztuje 1 Sprężynę, stopień 2 — 2 i tak do stopnia 5. Każdy stopień mnoży dochód tego zegara ×1,5 na zawsze — także po cofnięciu czasu i w nowej pętli. Stopnie 3 i 5 dają tytuł mistrza.",
+  "text": "Sprężyny działają od pierwszego cofnięcia czasu (spirala u góry).\n• Nakręcają się same: jedna co {perSpring}, także gdy nie grasz. Możesz mieć najwyżej {max} naraz.\n• Każde trafienie w 5.00 dokręca Sprężynę o {hit}.\nSprężynami płacisz za mistrzostwo zegarów.",
+  "when": "2026-11-29 22:55"
+ },
+ "help_upgrades": {
+  "orig": "Pasek pod zegarem pokazuje, ile sztuk brakuje do progu, np. „20/40 → ×2”. Po osiągnięciu progu wszystkie zegary tego rodzaju zarabiają tyle razy więcej, na stałe.\n• Pierwsze zegary: progi 10, 20, 40… i mnożnik ×2.\n• Droższe zegary: niższe progi, mniejszy mnożnik.\nSynergia: po 25 sztuk dwóch pasujących zegarów (np. Dziadka i Babci) wzmacnia oba.",
+  "text": "Pasek pod zegarem pokazuje, ile sztuk brakuje do progu, np. „20/40 → ×2”. Po osiągnięciu progu wszystkie zegary tego rodzaju zarabiają tyle razy więcej, na stałe.\nSynergia: po {need} sztuk dwóch pasujących zegarów (np. Dziadka i Babci) wzmacnia oba.",
+  "when": "2026-11-30 14:14"
+ },
+ "loopBonusToastBody": {
+  "note": "czemu na kolejne pętle? To chyba po prostu jest sprężyny +1?",
+  "orig": "Sprężyny: +{count} na kolejne pętle",
+  "text": "Sprężyny: +{count}",
+  "when": "2026-11-30 14:14"
+ },
+ "loopStayHint": {
+  "orig": "Każdy bonus Chronosa w tej pętli daje +1 Sprężynę (zostało {left}).",
+  "text": "Każdy bonus Chronosa w tej pętli daje Sprężyny: +{springs} (zostało {left}).",
+  "when": "2026-11-30 14:14"
+ },
+ "master_atomic_5": {
+  "note": "słaby opis",
+  "orig": "Atom spokoju",
+  "text": "Cezar czasu",
+  "when": "2026-11-30 14:14"
+ },
+ "master_atomic_5_desc": {
+  "note": "słaby opis",
+  "orig": "Elektrony chodzą na palcach.",
+  "text": "Cez tyka, cezar rządzi.",
+  "when": "2026-11-30 14:14"
+ },
+ "master_chronos_10": {
+  "note": "słaby opis",
+  "orig": "Pan wszystkich sekund",
+  "text": "Czas we własnej osobie",
+  "when": "2026-11-30 14:14"
+ },
+ "master_chronos_10_desc": {
+  "note": "słaby opis",
+  "orig": "Nawet ta sekunda przed chwilą była jego.",
+  "text": "Nie spóźnia się. To inni przychodzą za wcześnie.",
+  "when": "2026-11-30 14:14"
+ },
+ "master_grandma_10": {
+  "note": "słaby opis",
+  "orig": "Babcia w trybie turbo",
+  "text": "Babcia wie lepiej",
+  "when": "2026-11-30 14:14"
+ },
+ "master_grandma_10_desc": {
+  "note": "słaby opis",
+  "orig": "Minutnik się jej boi.",
+  "text": "I nie musi tego mówić.",
+  "when": "2026-11-30 14:14"
+ },
+ "master_grandma_5_desc": {
+  "orig": "Ani sekundy za długo. Ani jednej.",
+  "text": "Ani sekundy za długo.",
+  "when": "2026-11-29 15:53"
+ },
+ "master_schrodinger_10_desc": {
+  "orig": "Śpi i trafia jednocześnie. Mruczy w superpozycji.",
+  "text": "Śpi i trafia jednocześnie.",
+  "when": "2026-11-29 15:53"
+ },
+ "master_watchmaker_10_desc": {
+  "orig": "Nawet zegar słoneczny przychodzi do niego po radę.",
+  "text": "Ostatnio nakręcał zegar słoneczny.",
+  "when": "2026-11-29 15:53"
+ },
+ "notificationOfflineBody": {
+  "orig": "Limit offline jest pełny: dalsze czekanie nic już nie dorzuci.",
+  "text": "Limit offline jest pełny, wróć do gry, by go odnowić!",
+  "when": "2026-11-29 15:53"
+ },
+ "notificationReserveBody": {
+  "orig": "Równe 5.00 znów nakręcają Sprężynę — każde o {time}.",
+  "text": "Każde równe 5.00 dokręca Sprężynę o {time}.",
+  "when": "2026-11-30 14:14"
+ },
+ "oddsGreatOrBetter": {
+  "note": "✓ Usunąć z gry",
+  "orig": "ŚWIETNIE lub lepiej",
+  "when": "2026-11-30 14:14"
+ },
+ "oddsHits": {
+  "note": "✓ Usunąć z gry",
+  "orig": "trafienia",
+  "when": "2026-11-30 14:14"
+ },
+ "oddsPerfect": {
+  "note": "✓ Usunąć z gry",
+  "orig": "PERFEKTY",
+  "when": "2026-11-30 14:14"
+ },
+ "offlineCapped": {
+  "orig": "(policzone do {duration})",
+  "text": "(limit pracy zegarów: {duration})",
+  "when": "2026-11-29 22:17"
+ },
+ "perk_daredevil_desc": {
+  "orig": "Tryb Na ślepo płaci ×4 zamiast ×3",
+  "text": "Tryb Na ślepo daje ×4 zamiast ×3",
+  "when": "2026-11-29 15:53"
+ },
+ "perk_habit1_desc": {
+  "orig": "Wybrana umiejętność zachowuje po paradoksie wszystkie poziomy (wybór w szczegółach umiejętności)",
+  "text": "Wybrana umiejętność zachowuje po paradoksie wszystkie poziomy",
+  "when": "2026-11-29 15:53"
+ },
+ "prestigePendingBody": {
+  "orig": "Wydaj teraz Okruchy na perki: Pamięć mięśniowa i Szybki start zadziałają już w nowej grze.",
+  "text": "Wydaj teraz Okruchy na perki.",
+  "when": "2026-11-29 15:53"
+ },
+ "prologue": {
+  "note": "ej, ja jużdawałem feedback do prologu chyba, ale w innym miejscu?",
+  "orig": "*: Kuchnia Babci. Stół nakryty na cztery filiżanki.\n*: Na zegarze piąta. Krzesło Dziadka stoi puste.\ngrandma (podaje ci stoper): Zmierz mu, dziecko.\n*: Siedem minut później.\ngrandma: Siedem minut.\ngrandpa: Niemożliwe. Mój zegarek pokazuje piątą.\ngrandma: Twój zegarek pokazuje piątą od pięćdziesięciu lat.\ngrandpa (szeptem, do ciebie): Masz rękę do stopera. Po Babci.\ngrandpa: Jutro będę co do sekundy. Potrzebuję tylko lepszego zegara.\ngrandma: Zegar, który się nie myli, jest tylko jeden.\ngrandpa: Chronos. Wiem. Czytałem.\ngrandma (patrzy na czwartą filiżankę): Przy stole się o nim nie mówi.\ngrandpa (szeptem, do ciebie): Ale zdobyć go można. Zaczniemy od mniejszych zegarów.",
+  "text": "*: Kuchnia Babci. Stół nakryty na cztery filiżanki.\n*: Na zegarze piąta. Krzesło Dziadka stoi puste.\ngrandma (podaje ci stoper): Zmierz mu czas, dziecko.\n*: Siedem minut później.\ngrandma: Siedem minut.\ngrandpa: Niemożliwe. Mój zegarek pokazuje piątą.\ngrandma: Twój zegarek pokazuje piątą od pięćdziesięciu lat.\ngrandpa: Jutro będę co do sekundy. Potrzebuję tylko lepszego zegara.\ngrandma: Zegar, który się nie myli, jest tylko jeden.\ngrandpa: Chronos. Wiem. Czytałem.\ngrandma (patrzy na czwartą filiżankę): Przy stole się o nim nie mówi.\ngrandpa (szeptem, do ciebie): Ale zdobyć go można. Zaczniemy od mniejszych zegarów.",
+  "when": "2026-11-30 14:14"
+ },
+ "rule_blindfold_desc": {
+  "orig": "Na ślepo jest zawsze włączone: cyfry znikają około sekundy przed celem. Płaci jak zwykle.",
+  "text": "Tryb Na ślepo jest zawsze włączony.",
+  "when": "2026-11-29 15:53"
+ },
+ "rule_blindfold_quote": {
+  "orig": "„Chcesz być punktualny? Naucz się czuć czas. Bez cyferek.”",
+  "text": "„Chcesz być punktualny? Naucz się czuć czas.”",
+  "when": "2026-11-30 14:46"
+ },
+ "rule_inflation_quote": {
+  "orig": "„Czas kosztuje. Od dziś każda sekunda drożej.”",
+  "text": "„Punktualności nie da się kupić. Ale proszę bardzo, próbuj.”",
+  "when": "2026-11-30 14:14"
+ },
+ "rule_insomnia_quote": {
+  "orig": "„Kto śpi, ten się spóźnia. Zegary też.”",
+  "text": "„Kto śpi, ten się spóźnia.”",
+  "when": "2026-11-29 15:53"
+ },
+ "rule_noGold_desc": {
+  "orig": "Złota Sekunda nie przylatuje (wydarzenia sezonowe działają dalej).",
+  "text": "Złoty zegarek nie przylatuje.",
+  "when": "2026-11-30 14:50"
+ },
+ "rule_noGold_quote": {
+  "note": "co? słąby żart",
+  "orig": "„Słońce zostaje za chmurą. Na herbatę się nie trafia. Na herbatę się przychodzi.”",
+  "text": "„Bez fartu. Zobaczymy, ile w tym talentu.”",
+  "when": "2026-11-30 14:14"
+ },
+ "rule_precision_quote": {
+  "orig": "„Byle jakie trafienie się nie liczy.”",
+  "text": "„Prawie na czas to też spóźnienie.”",
+  "when": "2026-11-30 14:14"
+ },
+ "rule_shortFuse_quote": {
+  "orig": "„Jedno krzywe trafienie i od zera. Tak jest z randkami.”",
+  "text": "„Jedno spóźnienie i po randce.”",
+  "when": "2026-11-30 14:14"
+ },
+ "seal_blindfold_desc": {
+  "orig": "Na ślepo płaci o 1 więcej (×4, ze Śmiałkiem ×5).",
+  "text": "Mnożnik na ślepo jest zwiększony o 1.",
+  "when": "2026-11-29 15:53"
+ },
+ "seal_insomnia_desc": {
+  "orig": "Dochód offline liczy się o 12 godzin dłużej.",
+  "text": "Limit dochodu offline zwiększony o 12 godzin.",
+  "when": "2026-11-29 15:53"
+ },
+ "seasonReward": {
+  "orig": "Nagroda: +{amount} Tików, motyw „{name}” na zawsze i osiągnięcie (+1%).",
+  "text": "Nagroda: +{amount} Tików, motyw „{name}” na zawsze i osiągnięcie.",
+  "when": "2026-11-29 15:53"
+ },
+ "settingsCloud": {
+  "orig": "Zapis w chmurze (Google Play Gry)",
+  "text": "Zapis w chmurze (Google Play Games)",
+  "when": "2026-11-29 15:53"
+ },
+ "settingsCloudConnect": {
+  "orig": "Połącz z Google Play Gry",
+  "text": "Połącz z Google Play Games",
+  "when": "2026-11-29 15:53"
+ },
+ "settingsCloudOff": {
+  "note": "✓ Usunąć z gry. imo do wywalenia ta informacja",
+  "orig": "Zachowa postęp, gdy zmienisz albo zresetujesz telefon.",
+  "when": "2026-11-30 14:14"
+ },
+ "settingsNotificationsHint": {
+  "note": "Limit offline, dzienna premia, pełny zapas dokręcania. Najwyżej dwa naraz, nigdy w nocy. - to źle brzmi i nie mówi tego co tam rzeczywiście jest. Sprawdź jak inne gry to piszą i zaproponuj coś lepszego",
+  "orig": "Limit offline, dzienna premia, pełny zapas dokręcania. Najwyżej dwa naraz, nigdy w nocy.",
+  "text": "Tylko ważne przypomnienia, najwyżej dwa i nigdy w nocy.",
+  "when": "2026-11-30 14:14"
+ },
+ "skillKeptInfo": {
+  "orig": "Po paradoksie zostaje {kept} poz. (Pamięć mięśniowa: {share}% poziomów, zaokrąglone).",
+  "text": "Po paradoksie zostaje {kept} poz. (Pamięć mięśniowa: {share}% poziomów).",
+  "when": "2026-11-29 22:17"
+ },
+ "skillKeptNone": {
+  "orig": "Po paradoksie umiejętności wracają do zera. Perk Pamięć mięśniowa zachowuje część poziomów, a Nawyk całą wybraną umiejętność — kupione dziś dadzą lepszy start następnym razem.",
+  "text": "Po paradoksie umiejętności wracają do zera.",
+  "when": "2026-11-29 22:17"
+ },
+ "skillOdds": {
+  "note": "✓ Usunąć z gry. imo do zaorania te opisy dodatkowe. Wszystko wiadomo z tego podstawowego opisu",
+  "orig": "Twoje {tier}: ok. {now}% → {next}% rund",
+  "when": "2026-11-30 14:14"
+ },
+ "skillOddsMax": {
+  "note": "✓ Usunąć z gry",
+  "orig": "Twoje {tier}: ok. {now}% rund",
+  "when": "2026-11-30 14:14"
+ },
+ "skill_bulletTime_info": {
+  "orig": "Okna PERFEKT, ŚWIETNIE, DOBRZE i BLISKO rosną do ×2,5 na maksymalnym poziomie (np. DOBRZE: ±50 → ±125 ms). Okno 5.00 się nie zmienia. Tuż przy celu ekran pulsuje i słychać bicie serca. Nie działa na zegary.",
+  "text": "Okna PERFEKT, ŚWIETNIE, DOBRZE i BLISKO rosną do ×2,5 na maksymalnym poziomie. Okno 5.00 się nie zmienia. Tuż przy celu ekran pulsuje i słychać bicie serca. Nie działa na zegary.",
+  "when": "2026-11-29 22:17"
+ },
+ "skill_combo_info": {
+  "note": "Nie potrzeba aż tak dokłądnego opisu, to jest w jak grać. Tu",
+  "orig": "PERFEKT podnosi mnożnik o 0,05, a równe 5.00 od razu do limitu. ŚWIETNIE i DOBRZE go nie ruszają, pudło zeruje. Bez ulepszeń limit to ×1,25; każdy poziom podnosi go o 0,10. Mnoży całą wypłatę za trafienie, także 5.00 i Echo.",
+  "text": "Mnoży wypłatę za trafienie.",
+  "when": "2026-11-30 14:14"
+ },
+ "skill_echo_desc": {
+  "orig": "Trafienie dodaje Tiki, które zegary zarabiają w ułamku sekundy.",
+  "text": "Trafienia dają dodatkowe Tiki zależne od mocy zegarów.",
+  "when": "2026-11-30 14:14"
+ },
+ "skill_echo_info": {
+  "note": "czy to nie powinno wzmacniac tez 5:00?",
+  "orig": "Trafienie dodaje tyle Tików, ile twoje zegary zarabiają w danym czasie. Na poziom: PERFEKT 0,2 s, ŚWIETNIE ok. 0,11 s, DOBRZE ok. 0,03 s.",
+  "text": "Trafienie dodaje tyle Tików, ile twoje zegary zarabiają w ułamku sekundy — im lepsze trafienie i wyższy poziom, tym więcej.",
+  "when": "2026-11-30 14:14"
+ },
+ "skill_fastForward_info": {
+  "orig": "Każdy poziom przesuwa start stopera o ok. 0,13 s, do 2,00 s na maksymalnym poziomie. Stoper płynie w normalnym tempie, a cel wciąż wynosi 5.00.",
+  "text": "Każdy poziom przesuwa start stopera o ok. 0,13 s, do 2,00 s na maksymalnym poziomie.",
+  "when": "2026-11-29 15:53"
+ },
+ "skill_goldenTouch_info": {
+  "orig": "Złota Sekunda pojawia się średnio co 10 minut. Każdy poziom skraca ten czas o 30 s i wzmacnia jej efekty (Szał, Fart, Gorąca ręka) o 5%.",
+  "text": "Czas do pojawienia się złotego zegarka skraca się o 30 s. Efekt Złotej Sekundy zostaje wzmocniony o 5%.",
+  "when": "2026-11-30 14:50"
+ },
+ "skill_luck_info": {
+  "note": "2 na 100? dajmy 2% tak jak w innych opisach",
+  "orig": "Na każdym poziomie 2 trafienia na 100 podskakują o próg: ŚWIETNIE → PERFEKT, DOBRZE → ŚWIETNIE. PERFEKT nie zmienia się w 5.00.",
+  "text": "Każdy poziom daje 2% szans, że trafienie wskoczy o próg wyżej. PERFEKT nie zmienia się w 5.00.",
+  "when": "2026-11-30 14:14"
+ },
+ "skill_magnet_info": {
+  "note": "działa na zegary?",
+  "orig": "Okno PERFEKT (±15 ms) rośnie o ok. 0,7 ms na poziom, do ±25 ms. Okno 5.00 (±10 ms) się nie zmienia. Działa też na zegary.",
+  "text": "Okno PERFEKT rośnie o ok. 0,7 ms na poziom. Działa też na zegary.",
+  "when": "2026-11-30 14:14"
+ },
+ "skill_power_label": {
+  "note": "gdzike to się wyświetla?",
+  "orig": "Tiki za PERFEKT",
+  "when": "2026-11-29 22:17"
+ },
+ "skill_shield_info": {
+  "orig": "Każdy poziom to jeden ładunek. Pudło zużywa ładunek, a mnożnik zostaje. Zużyte ładunki wracają po jednym co 10 trafień; po zużyciu ładunku odliczanie zaczyna się od nowa.",
+  "text": "Każdy poziom to jeden ładunek. Pudło zużywa ładunek, a mnożnik zostaje. Zużyty ładunek wraca po {hits} trafieniach.",
+  "when": "2026-11-29 22:55"
+ },
+ "skill_ticking_info": {
+  "orig": "Od 4.00 do 5.00 słychać tyknięcie co 0,1 s (z wibracją, jeśli jest włączona).",
+  "text": "Od 4.00 do 5.00 słychać tykanie i czuć wibracje.",
+  "when": "2026-11-29 15:53"
+ },
+ "skill_wideEye_desc": {
+  "note": "to  na pewno daje też bonus do zegarów? Nie poczuyłem tego nigdy.",
+  "orig": "Szersze okna ŚWIETNIE i DOBRZE. Twoje i zegarów.",
+  "when": "2026-11-29 22:17"
+ },
+ "skill_wideEye_info": {
+  "note": "uproścmy ten opis",
+  "orig": "Okna ŚWIETNIE (±30 ms) i DOBRZE (±50 ms) rosną o ok. 5% na poziom, do ×1,8 na maksymalnym poziomie (±54 i ±90 ms). Działa też na zegary.",
+  "text": "Każdy poziom poszerza okna ŚWIETNIE i DOBRZE o ok. 5%. Działa też na zegary.",
+  "when": "2026-11-30 14:14"
+ },
+ "springsBadgeFull": {
+  "orig": "Sprężyny: {count}. Pełny magazyn: trafienia nic nie dokręcają i nie zużywają zapasu",
+  "text": "Sprężyny: {count}. Pełny magazyn.",
+  "when": "2026-11-29 22:17"
+ },
+ "springsBadgeHits": {
+  "note": "co to za opis? gdzie on ejst widoczny?",
+  "orig": "Sprężyny: {count}. {hits, plural, =0{Trafienia nic nie dokręcą, aż wróci zapas} =1{Zapas na 1 trafienie} few{Zapas na {hits} trafienia} other{Zapas na {hits} trafień}}",
+  "text": "Sprężyny: {count}. {hits, plural, =0{Zapas pusty} =1{Zapas na 1 trafienie} few{Zapas na {hits} trafienia} other{Zapas na {hits} trafień}}",
+  "when": "2026-11-30 14:14"
+ },
+ "springsFull": {
+  "orig": "Pełny magazyn ({max}). Trafienia nie zużywają teraz zapasu. Wydaj Sprężyny, żeby nakręcać dalej.",
+  "text": "Pełny magazyn ({max}). Wydaj Sprężyny, żeby nakręcać dalej.",
+  "when": "2026-11-29 22:17"
+ },
+ "springsIntro": {
+  "note": "za udoz tu info, za długie to. No i jedna na dobę może się zmieniać jak mamy bonusy",
+  "orig": "Sprężyna nakręca się sama: jedna na dobę, także gdy nie grasz. Każde „równo 5.00” dokręca ją szybciej. Za Sprężyny kupujesz mistrzostwo zegarów: każdy stopień mnoży dochód tego zegara {mult}, na zawsze — nic go nie cofa.",
+  "text": "Sprężyny nakręcają się same, także gdy nie grasz — jedna co {time}. Wydawaj je na mistrzostwo zegarów: każdy stopień mnoży dochód zegara {mult}, na zawsze.",
+  "when": "2026-11-30 14:14"
+ },
+ "springsNoClocks": {
+  "orig": "Kup zegar, żeby móc podnieść jego mistrzostwo.",
+  "text": "Kup zegar, żeby podnieść jego mistrzostwo.",
+  "when": "2026-11-29 22:17"
+ },
+ "springsRefund": {
+  "note": "✓ Usunąć z gry. do usunięcia",
+  "orig": "Poziomy zegarów to teraz 5 stopni mistrzostwa, każdy wart więcej. Wydane Sprężyny ({count}) wróciły do ciebie — wydaj je od nowa.",
+  "when": "2026-11-30 14:14"
+ },
+ "springsReserveEmpty": {
+  "note": "✓ Usunąć z gry. to nawet jak jest parę minut to się wyświetla, wywaliłbym to raczej",
+  "orig": "Zapas pusty: trafienia teraz nic nie dokręcają. Pełny za {time}.",
+  "when": "2026-11-30 14:14"
+ },
+ "springsReserveHow": {
+  "orig": "Każde „równo 5.00” dokręca {time} z zapasu. Zapas wraca sam w {refill}.",
+  "text": "Każde równe 5.00 dokręca {time} z zapasu. Zapas odnawia się w {refill}.",
+  "when": "2026-11-30 14:14"
+ },
+ "statAccidental": {
+  "orig": "Przypadkowe dotknięcia (pominięte)",
+  "text": "Pominięte przypadkowe dotknięcia",
+  "when": "2026-11-29 15:53"
+ },
+ "statMeanError": {
+  "note": "✓ Usunąć z gry. do wywalenia",
+  "orig": "Średni błąd",
+  "when": "2026-11-30 14:14"
+ },
+ "statMeanHint": {
+  "note": "✓ Usunąć z gry. do wywalenia",
+  "orig": "ujemny = klikasz za wcześnie",
+  "when": "2026-11-30 14:14"
+ },
+ "statTypical": {
+  "note": "✓ Usunąć z gry. do wywalenia",
+  "orig": "Typowy błąd",
+  "when": "2026-11-30 14:14"
+ },
+ "statTypicalHint": {
+  "note": "✓ Usunąć z gry. do wywalenia",
+  "orig": "połowa twoich dotknięć jest bliżej celu",
+  "when": "2026-11-30 14:14"
+ },
+ "storyTapHint": {
+  "orig": "Dotknij, żeby dalej",
+  "text": "Dotknij, aby kontynuować",
+  "when": "2026-11-29 15:53"
+ },
+ "story_atomic": {
+  "note": "słaby żart",
+  "orig": "grandpa: Zegar atomowy. Myli się o sekundę na sto milionów lat.\ngrandpa: Jutro jestem w kuchni punkt piąta.\ngrandma: Mówiłeś to przy kukułce.\ngrandpa: Kukułka była z odpustu.\ngrandma: A spóźnienie?\ngrandpa: …Z przyzwyczajenia.",
+  "text": "grandpa: Zegar atomowy. Teraz już na pewno zdążę.\ngrandma: Mówiłeś to przy kukułce. I przy metronomie. I przy kwarcu.\ngrandpa: Kwarc się nie liczy. Kwarc był na baterie.",
+  "when": "2026-11-30 14:14"
+ },
+ "story_timeMachine": {
+  "note": "czemu ten dziadek sięprzejjmuje jak się nie spóźnił? Moze lepiej jakby sięchwalił, że się nie spóźniła babcia wie, że on się spóźniłale dostał te paręsekund od chronosa?",
+  "orig": "grandpa: Maszyna czasu. Wróciłbym do siedemdziesiątego czwartego.\ngrandma: Po co?\ngrandpa: Przyjść na naszą pierwszą randkę punktualnie.\ngrandma: Przyszedłeś punktualnie.\ngrandpa: Biegłem jak głupi. Byłem pewny, że się spóźnię.\ngrandma (cicho): Ktoś ci pomógł.",
+  "text": "grandpa: Maszyna czasu. Mógłbym wrócić do siedemdziesiątego czwartego.\ngrandma: Po co?\ngrandpa: Zobaczyć swoją najlepszą chwilę. Pierwsza randka, a ja punktualnie, co do sekundy!\ngrandma: Co do sekundy?\ngrandpa: No… biegłem.\ngrandma (cicho): Spóźniłeś się pięć sekund.\ngrandpa: Co?",
+  "when": "2026-11-30 14:14"
+ },
+ "tip_challenges": {
+  "orig": "Nowość: trzy wyzwania dziennie i jedno tygodniowe. Dotknij, by zobaczyć!",
+  "text": "Trzy wyzwania dziennie i jedno tygodniowe. Dotknij, by zobaczyć!",
+  "when": "2026-11-29 15:53"
+ },
+ "tip_combo": {
+  "orig": "PERFEKT podnosi mnożnik! Równe 5.00 od razu do limitu.",
+  "text": "PERFEKT i 5.00 podnoszą mnożnik!",
+  "when": "2026-11-30 14:46"
+ },
+ "tip_golden": {
+  "orig": "Złap złoty zegarek — będzie złota runda!",
+  "text": "Złap złoty zegarek — następna runda będzie złota!",
+  "when": "2026-11-29 15:53"
+ },
+ "tip_loop": {
+  "orig": "Nowa pętla: wszystko od zera, ale Sprężyny i mistrzostwo zostają.",
+  "text": "Nowa pętla: wszystko od zera, ale Sprężyny i mistrzostwa zegarów zostają.",
+  "when": "2026-11-29 15:53"
+ },
+ "tip_loopRule": {
+  "orig": "Nowa pętla: wszystko od zera, ale Sprężyny i mistrzostwo zostają. Zasada Chronosa: {rule}.",
+  "text": "Nowa pętla: wszystko od zera, ale Sprężyny i mistrzostwa zegarów zostają. Zasada Chronosa: {rule}.",
+  "when": "2026-11-30 14:14"
+ },
+ "tip_milestone": {
+  "note": "pasek pod nazwą jakoś dziwnie trochę brzmi. Czy dziadek rzeczywiście zxarabia x2? robilismy tyam jakieś zmiany ale to chyba rzeczyiwsice zotsało.",
+  "orig": "Pasek pod nazwą: przy {need} szt. zegar zarabia ×2!",
+  "text": "Jeszcze kilka sztuk: przy {need} zegar daje ×2 Tików!",
+  "when": "2026-11-30 14:14"
+ },
+ "tip_prestige": {
+  "orig": "Możesz cofnąć czas! Zaczniesz od nowa, ale z Chrononami, które na stałe przyspieszają dochód. Za Okruchy ✦ kupisz perki — zostają po każdym resecie. Wir u góry: ty decydujesz kiedy.",
+  "text": "Możesz cofnąć czas! Zaczniesz od nowa, ale z Chrononami, które na stałe przyspieszają dochód. Za Okruchy ✦ kupisz perki, które zostają po każdym resecie.",
+  "when": "2026-11-29 15:53"
+ },
+ "tip_springs": {
+  "orig": "Sprężyny! Nakręcają się same, jedna na dobę. Wydaj je na mistrzostwo zegarów — zostaje na zawsze. Co 7. dzień dziennej premii dostajesz jeszcze jedną.",
+  "text": "Sprężyny! Nakręcają się same — jedna co {time}. Wydaj je na mistrzostwo zegarów: wzmacnia zegar na zawsze.",
+  "when": "2026-11-30 14:14"
+ },
+ "traitCuckooTitle": {
+  "orig": "Kuku! Złota Sekunda leci",
+  "text": "Kuku! Leci złoty zegarek!",
+  "when": "2026-11-30 14:50"
+ },
+ "traitExpressTitle": {
+  "note": "to znaczy? Ze przylecą dwie na raz?",
+  "orig": "Podwójna Złota Sekunda!",
+  "text": "Ta Złota Sekunda jest mocniejsza!",
+  "when": "2026-11-30 14:46"
+ },
+ "traitWarmUpTitle": {
+  "note": "10 x x3 dzieniwe wygląda, chyba 10 x3 by wystrarczczyło? Albo najlepiej bardziej Następne 10 trafień x3.",
+  "orig": "Trafienia: {hits} × {mult}",
+  "text": "Następne {hits, plural, =1{trafienie} few{{hits} trafienia} other{{hits} trafień}}: {mult}!",
+  "when": "2026-11-30 14:14"
+ },
+ "trait_atomic_1_desc": {
+  "note": "raczej dajm,y że 2 godziny króecj bo óżne perki mogą w przyszłosci na to wpływać",
+  "orig": "Sprężyna nakręca się w {a} zamiast 24 h.",
+  "text": "Sprężyna nakręca się {a} szybciej.",
+  "when": "2026-11-30 14:14"
+ },
+ "trait_atomic_2_desc": {
+  "note": "tak samo jakp oprzednie",
+  "orig": "Sprężyna nakręca się w {a}.",
+  "text": "Sprężyna nakręca się jeszcze {a} szybciej (razem {b}).",
+  "when": "2026-11-30 14:14"
+ },
+ "trait_cuckoo_2_desc": {
+  "orig": "Kukułka wylatuje też o wpół do.",
+  "text": "Złoty zegarek wylatuje też o wpół do.",
+  "when": "2026-11-30 14:50"
+ },
+ "trait_grandma_1_desc": {
+  "note": "Trzeba to ogarnąć z całą resztą na porządnie",
+  "orig": "Jeden opuszczony dzień nigdy nie przerywa serii dziennej premii, nie tylko raz w tygodniu.",
+  "text": "Opuszczony dzień nigdy nie przerywa serii dziennych premii.",
+  "when": "2026-11-30 14:14"
+ },
+ "trait_schrodinger_2_desc": {
+  "note": "tu tez trzeba raczej napisa ć, że wygrany  rzut daje dodatkow ojeszcze 10% chornonów",
+  "orig": "Wygrany rzut daje +{a} Chrononów.",
+  "text": "Wygrany rzut daje jeszcze {a} Chrononów więcej (razem +{b}).",
+  "when": "2026-11-30 14:14"
+ },
+ "trait_sprintJudge_1_desc": {
+  "note": "Po przerwie od {a} następne {b} trafień daje więcej Tików: im dłużej cię nie było, tym więcej (do {c}). - czym są te a, b, c?",
+  "orig": "Po przerwie od {a} pierwsze {b} trafień płaci ×(1 + godziny nieobecności), najwyżej {c}.",
+  "text": "Po co najmniej {a} przerwy następne {b} trafień daje więcej Tików — im dłuższa przerwa, tym więcej (najwyżej {c}).",
+  "when": "2026-11-30 14:46"
+ },
+ "trait_timeMachine_2_desc": {
+  "note": "to bym zrobił że Dostajesz dodatkowe 15 chrononwów i okóchów. No żeby było konsekwetnie że zawsze dwa działają. Moze to poprzednie trzeba też przepisać? Trzeba napisać,tak, żeby było jasne, że działają i jedne i drugie i jest suma",
+  "orig": "Nowa pętla zaczyna się z {a} Chrononami i Okruchami.",
+  "text": "Na start pętli dostajesz jeszcze {a} Chrononów i Okruchów (razem {b}).",
+  "when": "2026-11-30 14:14"
+ },
+ "trait_watchmaker_2_desc": {
+  "orig": "Perki tańsze o {a} razem.",
+  "text": "Perki tanieją o kolejne {a} (razem {b}).",
+  "when": "2026-11-30 14:14"
+ },
+ "tutorialAim": {
+  "orig": "Dotknij, gdy złoty okrąg dojdzie do zegara — na 5.00!",
+  "text": "Dotknij, gdy złoty okrąg zetknie się z tarczą — na 5.00!",
+  "when": "2026-11-29 15:53"
+ },
+ "tutorialBuy": {
+  "orig": "Kup Dziadka — będzie grał za ciebie!",
+  "text": "Kup Dziadka — będzie zbierał Tiki dla ciebie!",
+  "when": "2026-11-30 14:46"
+ },
+ "tutorialInfo": {
+  "note": "Czy nie powinno być info że bazowo to jest 50% offline? No i w poprzednim mamy Kup Dziadka — będzie zbierał Tiki dla Ciebie! - czyl igracz już wie co dziadek robi. Tutaj mozna dać ile i że 50%. Ma to sens? Zaproponuj coś",
+  "orig": "Dziadek sam dorzuca Tiki: +{rate} na sekundę, także gdy nie grasz.",
+  "text": "Dziadek zbiera {rate} Tika na sekundę. Gdy gra jest wyłączona, daje {offline} przychodu.",
+  "when": "2026-11-30 14:46"
+ },
+ "updateInstallHint": {
+  "orig": "Gra uruchomi się ponownie, postęp zostaje. Jeśli nie klikniesz, wersja zainstaluje się sama, gdy wyjdziesz z gry.",
+  "text": "Gra uruchomi się ponownie. Jeśli nie klikniesz, wersja zainstaluje się sama, gdy wyjdziesz z gry.",
+  "when": "2026-11-29 22:17"
+ },
+ "upg_cuckoo_3_desc": {
+  "orig": "Lepszy widok, lepsze kukanie.",
+  "text": "Ale znacznie wyższy czynsz.",
+  "when": "2026-11-29 15:53"
+ },
+ "upg_grandma_3_desc": {
+  "orig": "Jeden do jajek, drugi do rosołu.",
+  "text": "Jeden na jajka, drugi na rosół.",
+  "when": "2026-11-29 15:53"
+ },
+ "upg_grandma_4_desc": {
+  "orig": "Szkolenie z kuchennej precyzji. Z ciastem.",
+  "text": "Szkolenie z kuchennej precyzji.",
+  "when": "2026-11-29 15:53"
+ },
+ "upg_grandma_6_desc": {
+  "orig": "Woda wrze, zanim pomyślisz.",
+  "text": "Za moich czasów takich nie było.",
+  "when": "2026-11-29 15:53"
+ },
+ "upg_watchmaker_1_desc": {
+  "orig": "Widzi każdą zębatkę. Nawet w myślach.",
+  "text": "Widzi każdą zębatkę.",
+  "when": "2026-11-29 15:53"
+ },
+ "upg_watchmaker_3_desc": {
+  "orig": "Uczy się na twoich Tikach.",
+  "text": "Uczy się za twoje Tiki.",
+  "when": "2026-11-30 14:14"
+ },
+ "upg_watchmaker_8": {
+  "orig": "Wielka komplikacja",
+  "text": "Nadmiarowa śrubka",
+  "when": "2026-11-29 15:53"
+ },
+ "welcomeLine_2": {
+  "note": "co? słaby żart.",
+  "orig": "grandma: Siadaj, dziecko. Dziadek jeszcze w garażu. „Kalibruje”.",
+  "text": "grandma: Siadaj. Dziadek mówi, że będzie za pięć minut. Powtarza tak od rana.",
+  "when": "2026-11-30 14:14"
+ },
+ "welcomeLine_3": {
+  "note": "słaby żąrt",
+  "orig": "grandpa: Zegary pracowały całą noc. Ja też. Babcia mówi, że to widać.",
+  "text": "grandpa: Zegary zarabiały całą noc, a ja spałem. Najlepsza praca na świecie.",
+  "when": "2026-11-30 14:14"
+ },
+ "welcomeLine_5": {
+  "note": "czemu babcia nie jhest zachwycona?\nD: A niezłe - ale brzmi jakby dziadek bił babcię xD weź coś jeszcze popraw, zaproponuj",
+  "orig": "grandpa: Nastawiłem wszystkie zegary na piątą. Teraz biją naraz. Babcia nie jest zachwycona.",
+  "text": "grandpa: Nastawiłem wszystkie zegary w domu. Teraz każdy jest punktualny.\ngrandma: Oprócz ciebie.",
+  "when": "2026-11-30 14:46"
+ },
+ "skill_goldenTouch_desc": {
+  "orig": "Złota Sekunda częściej i z mocniejszym efektem.",
+  "text": "Złoty zegarek przylatuje częściej, a Złota Sekunda działa mocniej.",
+  "when": "2026-11-30 14:50"
+ },
+ "skill_goldenTouch_label": {
+  "orig": "Złota Sekunda co",
+  "text": "Złoty zegarek co",
+  "when": "2026-11-30 14:50"
+ },
+ "ach_golden_desc": {
+  "orig": "Złap {count} Złotych Sekund",
+  "text": "Złap {count} złotych zegarków",
+  "when": "2026-11-30 14:50"
+ },
+ "ach_feat_goldenFast_desc": {
+  "orig": "Złap Złotą Sekundę w ciągu sekundy od jej pojawienia się",
+  "text": "Złap złoty zegarek w ciągu sekundy od jego pojawienia się",
+  "when": "2026-11-30 14:50"
+ },
+ "ach_feat_goldenFrenzy_desc": {
+  "orig": "Złap Złotą Sekundę w trakcie Szału",
+  "text": "Złap złoty zegarek w trakcie Szału",
+  "when": "2026-11-30 14:50"
+ },
+ "perk_goldRush_desc": {
+  "orig": "Złota Sekunda o 15% częściej",
+  "text": "Złoty zegarek przylatuje o 15% częściej",
+  "when": "2026-11-30 14:50"
+ },
+ "statGolden": {
+  "orig": "Złapane Złote Sekundy",
+  "text": "Złapane złote zegarki",
+  "when": "2026-11-30 14:50"
+ },
+ "seal_noGold_desc": {
+  "orig": "Po powrocie po co najmniej godzinie Złota Sekunda przylatuje w 30 sekund.",
+  "text": "Po powrocie po co najmniej godzinie złoty zegarek przylatuje w 30 sekund.",
+  "when": "2026-11-30 14:50"
+ },
+ "chGolden": {
+  "orig": "Złap {n, plural, =1{Złotą Sekundę} few{{n} Złote Sekundy} other{{n} Złotych Sekund}}",
+  "text": "Złap {n, plural, =1{złoty zegarek} few{{n} złote zegarki} other{{n} złotych zegarków}}",
+  "when": "2026-11-30 14:50"
+ },
+ "trait_cuckoo_1_desc": {
+  "orig": "O każdej pełnej godzinie w czasie gry wylatuje dodatkowa Złota Sekunda.",
+  "text": "O każdej pełnej godzinie w czasie gry wylatuje dodatkowy złoty zegarek.",
+  "when": "2026-11-30 14:50"
+ },
+ "trait_stationClock_1_desc": {
+  "orig": "Złota Sekunda pojawia się {a} częściej.",
+  "text": "Złoty zegarek pojawia się {a} częściej.",
+  "when": "2026-11-30 14:50"
+ },
+ "trait_stationClock_2_desc": {
+  "orig": "Co {a}. złapana Złota Sekunda ma podwójny efekt.",
+  "text": "Co {a}. Złota Sekunda ma podwójny efekt.",
+  "when": "2026-11-30 14:50"
+ }
+}

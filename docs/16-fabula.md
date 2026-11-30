@@ -116,14 +116,19 @@ sceny zapisują się w `tipsSeen` jako `story_<id>`.
 
 | Pętla | Zasada | Lekcja Chronosa |
 |---|---|---|
-| 2 | Zepsuty stoper | naucz się czuć czas, bez cyferek |
-| 3 | Drożyzna | czas kosztuje |
-| 4 | Pochmurny dzień | na herbatę się nie trafia, na herbatę się przychodzi |
-| 5 | Krótki lont | jedno krzywe trafienie i od zera („tak jest z randkami”) |
-| 6 | Szwajcarska precyzja | byle jakie trafienie się nie liczy |
-| 7 | Bezsenność | kto śpi, ten się spóźnia |
+| 2 | Szwajcarska precyzja | prawie na czas to też spóźnienie |
+| 3 | Drożyzna | punktualności nie da się kupić |
+| 4 | Zepsuty stoper | naucz się czuć czas |
+| 5 | Bezsenność | kto śpi, ten się spóźnia |
+| 6 | Pochmurny dzień | bez fartu, zobaczymy, ile w tym talentu |
+| 7 | Krótki lont | jedno spóźnienie i po randce |
 
-Rozdział n kończy pętlę n i zapowiada zasadę pętli n+1.
+Rozdział n kończy pętlę n i zapowiada zasadę pętli n+1. Zasada wynika
+ze sceny: to reakcja Chronosa na to, co Dziadek właśnie powiedział albo
+zrobił (np. „kupię najlepsze zegary” → droższe zegary), a ostatnia linia
+rozdziału to cytat z karty zasady. Kolejność od 30.11.2026: na początek
+zasada, przy której coś się dzieje (precyzja), Zepsuty stoper dopiero
+w środku, bo utrudnia zdobywanie Sprężyn.
 
 Świadoma umowność: w grze kupuje się wielu Dziadków, wiele Babć i do 50
 Chronosów jako zegary. Fabuła tego nie tłumaczy, tak jak Cookie Clicker

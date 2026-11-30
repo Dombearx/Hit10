@@ -349,46 +349,13 @@ Future<void> showSpringsSheet(BuildContext context, GameController c) {
             ),
             const SizedBox(height: 8),
             ResText(
-              l.springsIntro(f.mult(sp.levelFactor)),
+              l.springsIntro(
+                f.duration(c.econ.secondsPerSpring()),
+                f.mult(sp.levelFactor),
+              ),
               style: const TextStyle(fontSize: 14),
             ),
             const SizedBox(height: 4),
-            if (s.springsRefunded > 0) ...[
-              const SizedBox(height: 10),
-              Container(
-                key: const Key('springs-refund'),
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFFFE08A),
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: Palette.outline, width: 2),
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: ResText(
-                        l.springsRefund(s.springsRefunded),
-                        style: const TextStyle(
-                          fontSize: 13.5,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                    TextButton(
-                      key: const Key('springs-refund-ok'),
-                      onPressed: c.ackSpringsRefund,
-                      child: Text(
-                        l.tutorialGotIt,
-                        style: const TextStyle(
-                          fontFamily: Fonts.display,
-                          color: Palette.outline,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
             const SizedBox(height: 10),
             SpringReserveCard(controller: c),
             const SizedBox(height: 14),
@@ -863,14 +830,10 @@ class SpringReserveCard extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            empty
-                ? l.springsReserveEmpty(
-                    f.duration(c.engine.springReserveFullIn(now)),
-                  )
-                : l.springsReserveHow(
-                    f.duration(sp.hitSeconds),
-                    f.duration(c.econ.reserveRefillSeconds()),
-                  ),
+            l.springsReserveHow(
+              f.duration(sp.hitSeconds),
+              f.duration(c.econ.reserveRefillSeconds()),
+            ),
             style: TextStyle(
               fontSize: 13,
               color: Palette.outline.withValues(alpha: 0.8),

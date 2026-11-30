@@ -82,7 +82,7 @@ void main() {
     // The first loop has no seal: its face comes with the chapter.
     expect(find.text('Tarcza zegara: Dworcowa'), findsOneWidget);
     // What Chronos brings next, its seal still a mystery.
-    expect(find.text('Zepsuty stoper'), findsOneWidget);
+    expect(find.text('Szwajcarska precyzja'), findsOneWidget);
     expect(find.text('Pieczęć za jej ukończenie: ???'), findsOneWidget);
     expect(c.state.loopEndSeen, isFalse); // closing the app shows it again
     await tester.tap(find.byKey(const Key('loop-stay')));
@@ -139,15 +139,12 @@ void main() {
     await tester.tap(find.byKey(const Key('loop-confirm-yes')));
     await tester.pumpAndSettle();
     expect(c.state.loop, 2);
-    expect(c.state.loopRules, ['blindfold']);
+    expect(c.state.loopRules, ['precision']);
     expect(c.state.chronons, 0);
     expect(c.state.perks, isEmpty);
-    // Back on the game: the loop's chip, and Blind held on by the rule.
+    // Back on the game, with the loop's chip.
     expect(find.byKey(const Key('chronicle')), findsNothing);
     expect(find.byKey(const Key('loop-chip')), findsOneWidget);
-    expect(find.byKey(const Key('mode-blind')), findsOneWidget);
-    c.setMode(blind: false);
-    expect(c.engine.blindActive, isTrue);
   });
 
   testWidgets('a new loop straight from the ending; its own ending comes '
@@ -170,17 +167,17 @@ void main() {
     final s = late()
       ..loop = 2
       ..loopsDone = 1
-      ..loopRules.add('blindfold');
+      ..loopRules.add('precision');
     final c = await pumpGame(tester, s);
     c.buyGenerators('chronos', 1);
     await tester.pumpAndSettle();
-    expect(find.text('Rozdział 2: Bez cyferek'), findsOneWidget);
-    expect(find.byKey(const Key('loop-end-seal-blindfold')), findsOneWidget);
-    expect(find.text('Wyczucie'), findsOneWidget);
+    expect(find.text('Rozdział 2: Oszczędności'), findsOneWidget);
+    expect(find.byKey(const Key('loop-end-seal-precision')), findsOneWidget);
+    expect(find.text('Pewna ręka'), findsOneWidget);
     expect(find.textContaining('Tarcza zegara:'), findsOneWidget);
     expect(find.text('Drożyzna'), findsOneWidget); // the next rule
-    expect(c.state.seals, {'blindfold'});
-    expect(c.econ.unlockedDials.map((d) => d.id), contains('quartz'));
+    expect(c.state.seals, {'precision'});
+    expect(c.econ.unlockedDials.map((d) => d.id), contains('golden'));
   });
 
   testWidgets('the dial gallery: one next face per track (docs/17 §5)', (
@@ -220,22 +217,5 @@ void main() {
       ),
     );
     expect(c.econ.dialId, isNotEmpty);
-  });
-
-  testWidgets('Mainsprings refunded for the old levels are said once', (
-    tester,
-  ) async {
-    final s = late()
-      ..springs = 12
-      ..springsRefunded = 9;
-    final c = await pumpGame(tester, s);
-    await tester.tap(find.byKey(const Key('open-springs')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('springs-refund')), findsOneWidget);
-    await tester.tap(find.byKey(const Key('springs-refund-ok')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('springs-refund')), findsNothing);
-    expect(c.state.springsRefunded, 0);
-    expect(c.state.springs, 12);
   });
 }

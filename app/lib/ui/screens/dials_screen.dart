@@ -71,10 +71,6 @@ class DialGallery extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final f = Fmt.of(context, c);
     final current = e.dialId;
-    final dim = TextStyle(
-      fontSize: 13,
-      color: Palette.outline.withValues(alpha: 0.7),
-    );
     String trackName(DialTrack t) => switch (t) {
       DialTrack.earned => l.dialTrack_earned,
       DialTrack.mastery => l.dialTrack_mastery,
@@ -146,7 +142,6 @@ class DialGallery extends StatelessWidget {
               ],
             ),
           ),
-        Text(l.dialHint, style: dim),
         for (final t in e.dialTracks) ...[
           const SizedBox(height: 14),
           Text(

@@ -1046,17 +1046,17 @@ paradoksu), Chronony i Okruchy pętlę, Sprężyny całą grę.
   i Tiki zarobione w całej grze.
 - **R-PETLA-4 (zasada pętli):** Każda pętla od drugiej ma jedną zmienioną
   zasadę, w stałej kolejności. Ogłasza ją Chronos na ekranie zakończenia.
-  W czasie pętli przypomina o niej znaczek „Pętla 2 · Zepsuty stoper”
+  W czasie pętli przypomina o niej znaczek „Pętla 2 · Szwajcarska precyzja”
   w rzędzie przełączników (dotknięcie otwiera Kronikę).
 
   | id | Nazwa PL / EN | Zmieniona zasada | Pieczęć (na zawsze) |
   |---|---|---|---|
-  | `blindfold` | Zepsuty stoper / Broken Stopwatch | Na ślepo jest zawsze włączone (płaci jak zwykle); przełącznika nie da się wyłączyć | Wyczucie: Na ślepo płaci o 1 więcej (×4, ze Śmiałkiem ×5) |
+  | `precision` | Szwajcarska precyzja / Swiss Precision | DOBRZE nic nie płaci graczowi | Pewna ręka: okno PERFEKT +0.001 s (nigdy szersze niż ŚWIETNIE) |
   | `inflation` | Drożyzna / Price Hike | cena zegara rośnie ×1.20 za sztukę zamiast ×1.15 | Stały klient: pierwsze 10 sztuk każdego zegara za pół ceny |
+  | `blindfold` | Zepsuty stoper / Broken Stopwatch | Na ślepo jest zawsze włączone (płaci jak zwykle); przełącznika nie da się wyłączyć | Wyczucie: Na ślepo płaci o 1 więcej (×4, ze Śmiałkiem ×5) |
+  | `insomnia` | Bezsenność / Insomnia | dochód offline najwyżej 25% | Dobry sen: limit offline +12 h |
   | `noGold` | Pochmurny dzień / Cloudy Day | Złota Sekunda nie przylatuje, oferta `adGolden` jest wyłączona; przedmioty sezonowe latają dalej (R-SEZ-3) | Promyk: po powrocie po co najmniej 1 h Złota Sekunda przylatuje w 30 s |
   | `shortFuse` | Krótki lont / Short Fuse | limit mnożnika +10 kroków (+0.50), ale każde trafienie słabsze niż PERFEKT zeruje go jak pudło (Fart i Gorąca ręka liczą się, Twarde lądowanie też); Tarcza nie działa | Długi lont: limit mnożnika +4 kroki (+0.20) |
-  | `precision` | Szwajcarska precyzja / Swiss Precision | DOBRZE nic nie płaci graczowi | Pewna ręka: okno PERFEKT +0.001 s (nigdy szersze niż ŚWIETNIE) |
-  | `insomnia` | Bezsenność / Insomnia | dochód offline najwyżej 25% | Dobry sen: limit offline +12 h |
 
 - **R-PETLA-5 (co daje ukończenie):** rozdział Kroniki, pieczęć zasady
   tej pętli, tarcza zegara przypisana do tej pieczęci (R-TARCZA-1)
