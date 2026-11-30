@@ -44,14 +44,26 @@ class ModeRow extends StatelessWidget {
           onTap: () => c.setMode(secondClock: !s.secondClockOn),
         ),
       if (s.perks.contains('autoBuyer')) AutoBuyerChip(controller: c),
-      // The loop and its rule, after the switches: a tap says what it
-      // changes (R-PETLA-4).
+      // The loop and its rules, after the switches: a tap says what they
+      // change (R-PETLA-4). The rules by their pictures, as in the
+      // Chronicle: their names took a row of their own and squeezed the
+      // dials (screen readers still hear them).
       if (s.loop > 1)
         _Toggle(
           key: const Key('loop-chip'),
-          label: s.loopRules.isEmpty
-              ? l.loopNumber(s.loop)
+          label: l.loopNumber(s.loop),
+          semantics: s.loopRules.isEmpty
+              ? null
               : '${l.loopNumber(s.loop)} · ${s.loopRules.map((r) => ruleName(l, r)).join(' + ')}',
+          leading: [
+            for (final r in s.loopRules)
+              Image.asset(
+                EmojiArt.path(ruleArt(r).main),
+                key: Key('loop-chip-rule-$r'),
+                width: 18,
+                height: 18,
+              ),
+          ],
           on: false,
           onTap: () => showChronicle(context, c),
         ),
@@ -167,22 +179,31 @@ class _Toggle extends StatelessWidget {
     required this.on,
     required this.onTap,
     this.note,
+    this.leading = const [],
+    this.semantics,
   });
   final String label;
   final bool on;
   final VoidCallback onTap;
   final String? note;
+  final List<Widget> leading;
+
+  /// What a screen reader says instead of [label], when the chip shows
+  /// part of it as pictures.
+  final String? semantics;
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: ModeChip(
-        label: label,
-        note: note,
-        color: on ? Palette.great : Colors.white.withValues(alpha: 0.65),
-        textColor: on ? Colors.white : Palette.outline,
-      ),
+    Widget chip = ModeChip(
+      label: label,
+      note: note,
+      leading: leading,
+      color: on ? Palette.great : Colors.white.withValues(alpha: 0.65),
+      textColor: on ? Colors.white : Palette.outline,
     );
+    if (semantics != null) {
+      chip = Semantics(label: semantics, excludeSemantics: true, child: chip);
+    }
+    return GestureDetector(onTap: onTap, child: chip);
   }
 }

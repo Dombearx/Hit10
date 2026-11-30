@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
@@ -502,177 +503,189 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                         onSettings: () => showSettings(context, controller),
                         onHelp: () => showHelp(context, controller),
                       ),
+                      // The arena keeps a dial-sized minimum however many
+                      // chips, goals and effects sit under it; the shop list
+                      // gives way first (U-1a).
                       Expanded(
-                        flex: _shopCollapsed ? 8 : 5,
-                        child: Listener(
-                          key: const Key('arena'),
-                          behavior: HitTestBehavior.opaque,
-                          onPointerDown: (e) {
-                            // A touch on an offer tile over the arena is not
-                            // a round tap (it used to break the combo).
-                            if (_uiPointers.remove(e.pointer)) return;
-                            arena.wake(); // T-21a: drawing again
-                            final p = e.localPosition;
-                            // A tap on the flying golden clock is not a round
-                            // tap (R-ZLOTA-1).
-                            if (arena.isLoaded &&
-                                arena.tapGolden(Vector2(p.dx, p.dy))) {
-                              return;
-                            }
-                            // With two clocks each half of the arena is one clock
-                            // (R-DRUGI-1).
-                            final clock =
-                                controller.clocks.length > 1 &&
-                                    p.dx > arena.size.x / 2
-                                ? 1
-                                : 0;
-                            controller.onPointerDown(e.timeStamp, clock: clock);
-                          },
-                          child: Stack(
-                            key: CoachTargets.arena,
+                        child: ArenaShopLayout(
+                          arena: Listener(
+                            key: const Key('arena'),
+                            behavior: HitTestBehavior.opaque,
+                            onPointerDown: (e) {
+                              // A touch on an offer tile over the arena is not
+                              // a round tap (it used to break the combo).
+                              if (_uiPointers.remove(e.pointer)) return;
+                              arena.wake(); // T-21a: drawing again
+                              final p = e.localPosition;
+                              // A tap on the flying golden clock is not a round
+                              // tap (R-ZLOTA-1).
+                              if (arena.isLoaded &&
+                                  arena.tapGolden(Vector2(p.dx, p.dy))) {
+                                return;
+                              }
+                              // With two clocks each half of the arena is one clock
+                              // (R-DRUGI-1).
+                              final clock =
+                                  controller.clocks.length > 1 &&
+                                      p.dx > arena.size.x / 2
+                                  ? 1
+                                  : 0;
+                              controller.onPointerDown(
+                                e.timeStamp,
+                                clock: clock,
+                              );
+                            },
+                            child: Stack(
+                              key: CoachTargets.arena,
+                              children: [
+                                Positioned.fill(
+                                  // The dial is drawn by Flame: name it for
+                                  // screen readers, whose double tap stops it.
+                                  child: Semantics(
+                                    button: true,
+                                    label: AppLocalizations.of(context)
+                                        .arenaLabel,
+                                    onTap: () =>
+                                        controller.onPointerDown(Duration.zero),
+                                    child: RepaintBoundary(
+                                      child: GameWidget(game: arena),
+                                    ),
+                                  ),
+                                ),
+                                // Offer tiles float over the arena's top corners but
+                                // swallow their own taps (U-22).
+                                Positioned(
+                                  left: 8,
+                                  right: 8,
+                                  top: 4,
+                                  child: _ownTaps(
+                                    ListenableBuilder(
+                                      listenable: _slow,
+                                      builder: (context, _) => AdCornerButtons(
+                                        controller: controller,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                // The pause button (U-29): top middle, between the
+                                // ad tiles, in the band the dial keeps free.
+                                Positioned(
+                                  top: 4,
+                                  left: 0,
+                                  right: 0,
+                                  child: Center(
+                                    child: _ownTaps(
+                                      ListenableBuilder(
+                                        listenable: controller,
+                                        builder: (context, _) =>
+                                            PauseButton(controller: controller),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                // A 5-second offer: floats over the arena's foot so
+                                // the shop below doesn't jump.
+                                Positioned(
+                                  left: 0,
+                                  right: 0,
+                                  bottom: 0,
+                                  child: Center(
+                                    child: _ownTaps(
+                                      ListenableBuilder(
+                                        listenable: controller,
+                                        builder: (context, _) =>
+                                            RescuePopup(controller: controller),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          middle: Column(
+                            mainAxisSize: MainAxisSize.min,
                             children: [
-                              Positioned.fill(
-                                // The dial is drawn by Flame: name it for
-                                // screen readers, whose double tap stops it.
-                                child: Semantics(
-                                  button: true,
-                                  label: AppLocalizations.of(context)
-                                      .arenaLabel,
-                                  onTap: () =>
-                                      controller.onPointerDown(Duration.zero),
-                                  child: RepaintBoundary(
-                                    child: GameWidget(game: arena),
-                                  ),
+                              ListenableBuilder(
+                                key: CoachTargets.combo,
+                                listenable: controller,
+                                builder: (context, _) =>
+                                    ComboMeter(controller: controller),
+                              ),
+                              ListenableBuilder(
+                                key: CoachTargets.modeRow,
+                                listenable: _slow,
+                                builder: (context, _) =>
+                                    ModeRow(controller: controller),
+                              ),
+                              ListenableBuilder(
+                                listenable: _slow,
+                                builder: (context, _) => NextGoalBar(
+                                  controller: controller,
+                                  onTap: (goal) {
+                                    if (goal.kind == GoalKind.unlockClock) {
+                                      _openPerks();
+                                    } else if (goal.kind == GoalKind.newLoop) {
+                                      if (controller.pendingTip == 'loop') {
+                                        controller.tipActed('loop');
+                                      }
+                                      showChronicle(context, controller);
+                                    } else {
+                                      setState(() {
+                                        _tab = 0;
+                                        _shopCollapsed = false;
+                                      });
+                                    }
+                                  },
                                 ),
                               ),
-                              // Offer tiles float over the arena's top corners but
-                              // swallow their own taps (U-22).
-                              Positioned(
-                                left: 8,
-                                right: 8,
-                                top: 4,
-                                child: _ownTaps(
-                                  ListenableBuilder(
-                                    listenable: _slow,
-                                    builder: (context, _) =>
-                                        AdCornerButtons(controller: controller),
-                                  ),
-                                ),
-                              ),
-                              // The pause button (U-29): top middle, between the
-                              // ad tiles, in the band the dial keeps free.
-                              Positioned(
-                                top: 4,
-                                left: 0,
-                                right: 0,
-                                child: Center(
-                                  child: _ownTaps(
-                                    ListenableBuilder(
-                                      listenable: controller,
-                                      builder: (context, _) =>
-                                          PauseButton(controller: controller),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              // A 5-second offer: floats over the arena's foot so
-                              // the shop below doesn't jump.
-                              Positioned(
-                                left: 0,
-                                right: 0,
-                                bottom: 0,
-                                child: Center(
-                                  child: _ownTaps(
-                                    ListenableBuilder(
-                                      listenable: controller,
-                                      builder: (context, _) =>
-                                          RescuePopup(controller: controller),
-                                    ),
+                              ListenableBuilder(
+                                listenable: _slow,
+                                builder: (context, _) => _ShopHeader(
+                                  tab: _tab,
+                                  amount: _amount,
+                                  collapsed: _shopCollapsed,
+                                  // Red dots: something to buy behind the other tab
+                                  // (or anywhere, with the shop folded away).
+                                  // Not before the tutorial gets to the shop.
+                                  clocksAlert:
+                                      _alerts &&
+                                      (_tab != 0 || _shopCollapsed) &&
+                                      controller.generatorAffordable,
+                                  skillsAlert:
+                                      _alerts &&
+                                      (_tab != 1 || _shopCollapsed) &&
+                                      controller.skillAffordable,
+                                  onTab: (t) {
+                                    if (t == 1) controller.tipActed('skills');
+                                    setState(() {
+                                      _tab = t;
+                                      _shopCollapsed = false;
+                                    });
+                                  },
+                                  onAmount: (a) => setState(() => _amount = a),
+                                  onToggle: () => setState(
+                                    () => _shopCollapsed = !_shopCollapsed,
                                   ),
                                 ),
                               ),
                             ],
                           ),
+                          shop: _shopCollapsed
+                              ? null
+                              : RepaintBoundary(
+                                  child: ListenableBuilder(
+                                    listenable: _slow,
+                                    builder: (context, _) => _tab == 0
+                                        ? GeneratorList(
+                                            controller: controller,
+                                            amount: _amount,
+                                            onOpenPerks: _openPerks,
+                                          )
+                                        : SkillList(controller: controller),
+                                  ),
+                                ),
                         ),
                       ),
-                      ListenableBuilder(
-                        key: CoachTargets.combo,
-                        listenable: controller,
-                        builder: (context, _) =>
-                            ComboMeter(controller: controller),
-                      ),
-                      ListenableBuilder(
-                        key: CoachTargets.modeRow,
-                        listenable: _slow,
-                        builder: (context, _) =>
-                            ModeRow(controller: controller),
-                      ),
-                      ListenableBuilder(
-                        listenable: _slow,
-                        builder: (context, _) => NextGoalBar(
-                          controller: controller,
-                          onTap: (goal) {
-                            if (goal.kind == GoalKind.unlockClock) {
-                              _openPerks();
-                            } else if (goal.kind == GoalKind.newLoop) {
-                              if (controller.pendingTip == 'loop') {
-                                controller.tipActed('loop');
-                              }
-                              showChronicle(context, controller);
-                            } else {
-                              setState(() {
-                                _tab = 0;
-                                _shopCollapsed = false;
-                              });
-                            }
-                          },
-                        ),
-                      ),
-                      ListenableBuilder(
-                        listenable: _slow,
-                        builder: (context, _) => _ShopHeader(
-                          tab: _tab,
-                          amount: _amount,
-                          collapsed: _shopCollapsed,
-                          // Red dots: something to buy behind the other tab
-                          // (or anywhere, with the shop folded away).
-                          // Not before the tutorial gets to the shop.
-                          clocksAlert:
-                              _alerts &&
-                              (_tab != 0 || _shopCollapsed) &&
-                              controller.generatorAffordable,
-                          skillsAlert:
-                              _alerts &&
-                              (_tab != 1 || _shopCollapsed) &&
-                              controller.skillAffordable,
-                          onTab: (t) {
-                            if (t == 1) controller.tipActed('skills');
-                            setState(() {
-                              _tab = t;
-                              _shopCollapsed = false;
-                            });
-                          },
-                          onAmount: (a) => setState(() => _amount = a),
-                          onToggle: () =>
-                              setState(() => _shopCollapsed = !_shopCollapsed),
-                        ),
-                      ),
-                      if (!_shopCollapsed)
-                        Expanded(
-                          flex: 5,
-                          child: RepaintBoundary(
-                            child: ListenableBuilder(
-                              listenable: _slow,
-                              builder: (context, _) => _tab == 0
-                                  ? GeneratorList(
-                                      controller: controller,
-                                      amount: _amount,
-                                      onOpenPerks: _openPerks,
-                                    )
-                                  : SkillList(controller: controller),
-                            ),
-                          ),
-                        ),
                     ],
                   ),
                   // Coach marks over everything but the toasts (R-TUT-1/2).
@@ -1084,4 +1097,92 @@ class _PerfectPrice extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The arena, the strip under it (combo, modes, goal, shop tabs) and the
+/// shop list (U-1, U-1a). The strip takes its own height; of the rest the
+/// arena gets half, or all of it with the shop folded, but never less
+/// than [Stage.minArenaHeight] while the shop list can give way down to
+/// about one card. Chips, goals and effects used to shrink only the dials.
+class ArenaShopLayout extends StatelessWidget {
+  const ArenaShopLayout({
+    super.key,
+    required this.arena,
+    required this.middle,
+    this.shop,
+  });
+  final Widget arena;
+  final Widget middle;
+
+  /// The shop list; null when folded away.
+  final Widget? shop;
+
+  /// What the shop list keeps when the arena needs room: one card and a bit.
+  static const minShopHeight = 96.0;
+
+  @override
+  Widget build(BuildContext context) {
+    // The arena and the shop each in a semantics container of their own:
+    // laid out tight, they relayout on their own, and without a container
+    // the framework lost the shop rows' semantics geometry when the list
+    // changed (a null check in flushSemantics at a loop's end).
+    Widget part(Widget child) =>
+        Semantics(container: true, explicitChildNodes: true, child: child);
+    return CustomMultiChildLayout(
+      delegate: _ArenaShopDelegate(hasShop: shop != null),
+      children: [
+        LayoutId(id: _Part.arena, child: part(arena)),
+        LayoutId(id: _Part.middle, child: middle),
+        if (shop != null)
+          LayoutId(
+            id: _Part.shop,
+            child: KeyedSubtree(
+              key: const Key('shop-list'),
+              child: part(shop!),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+enum _Part { arena, middle, shop }
+
+class _ArenaShopDelegate extends MultiChildLayoutDelegate {
+  _ArenaShopDelegate({required this.hasShop});
+  final bool hasShop;
+
+  @override
+  void performLayout(Size size) {
+    final w = size.width;
+    final mid = layoutChild(
+      _Part.middle,
+      BoxConstraints(maxWidth: w, minWidth: w, maxHeight: size.height),
+    );
+    final rest = (size.height - mid.height).clamp(0.0, double.infinity);
+    var arena = rest;
+    if (hasShop) {
+      arena = math.max(
+        rest / 2,
+        math.min(Stage.minArenaHeight, rest - ArenaShopLayout.minShopHeight),
+      );
+      arena = arena.clamp(0.0, rest);
+    }
+    // Whole pixels: the chips below stay on round positions.
+    arena = arena.floorToDouble();
+    layoutChild(_Part.arena, BoxConstraints.tight(Size(w, arena)));
+    positionChild(_Part.arena, Offset.zero);
+    positionChild(_Part.middle, Offset(0, arena));
+    if (hasShop) {
+      final shopTop = arena + mid.height;
+      layoutChild(
+        _Part.shop,
+        BoxConstraints.tight(Size(w, math.max(0, size.height - shopTop))),
+      );
+      positionChild(_Part.shop, Offset(0, shopTop));
+    }
+  }
+
+  @override
+  bool shouldRelayout(_ArenaShopDelegate old) => old.hasShop != hasShop;
 }

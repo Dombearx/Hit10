@@ -1047,8 +1047,10 @@ paradoksu), Chronony i Okruchy pętlę, Sprężyny całą grę.
   i Tiki zarobione w całej grze.
 - **R-PETLA-4 (zasada pętli):** Każda pętla od drugiej ma jedną zmienioną
   zasadę, w stałej kolejności. Ogłasza ją Chronos na ekranie zakończenia.
-  W czasie pętli przypomina o niej znaczek „Pętla 2 · Szwajcarska precyzja”
-  w rzędzie przełączników (dotknięcie otwiera Kronikę).
+  W czasie pętli przypomina o niej znaczek „Pętla 2” z ikonami jej zasad
+  (te same co w Kronice) w rzędzie przełączników; dotknięcie otwiera
+  Kronikę, czytnik ekranu czyta pełne nazwy zasad. Pełne nazwy na znaczku
+  zajmowały osobny wiersz i zmniejszały tarcze (04 U-1a).
 
   | id | Nazwa PL / EN | Zmieniona zasada | Pieczęć (na zawsze) |
   |---|---|---|---|

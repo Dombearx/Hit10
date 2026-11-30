@@ -379,9 +379,24 @@ class Stage extends Component {
   double radiusOf(int i) {
     final h = size.y - _top;
     return _count == 1
-        ? math.min(size.x * 0.40, h * 0.42)
-        : math.min(size.x * 0.23, h * 0.36);
+        ? math.min(size.x * 0.40, h * heightShare)
+        : math.min(size.x * 0.23, h * heightShare);
   }
+
+  /// Radius per height left under the ad tiles, one dial or two: two
+  /// dials side by side are limited by the width, not by a smaller share
+  /// of the height (they used to get 0.36 and looked tiny on short screens).
+  static const heightShare = 0.42;
+
+  /// The smallest dial radius the screen layout guarantees (U-1a): the
+  /// digits (0.44 r) stay about 28 px high and the small print under them
+  /// readable, with two clocks, Blind, a loop's rules, Frenzy and the goal
+  /// bar all on screen at once.
+  static const minRadius = 64.0;
+
+  /// Arena height that gives at least [minRadius] (U-1a); the shop list
+  /// gives way first.
+  static const minArenaHeight = adTilesInset + minRadius / heightShare;
 
   Vector2 get center => centerOf(0);
   double get radius => radiusOf(0);

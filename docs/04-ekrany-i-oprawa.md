@@ -29,6 +29,16 @@ wyglądać, brzmieć i reagować.
 
 - **U-1:** Arena zajmuje ok. 45–50% wysokości. Cały jej obszar przyjmuje
   dotknięcia, a sklep nie.
+- **U-1a:** **Tarcze nigdy za małe.** Pod areną stoją combo, tryby, cel
+  i zakładki sklepu; z reszty wysokości arena dostaje połowę, ale nie mniej
+  niż tyle, by tarcza miała promień 64 px (cyfry ok. 28 px), także przy dwóch
+  zegarach. Ustępuje lista sklepu, do jednej karty (96 px). Dopiero gdy i
+  to nie wystarcza (okno niższe niż ok. 650 px przy wszystkich trybach
+  naraz), tarcze są mniejsze. Wtedy pomaga zwinięcie sklepu. Dwa zegary
+  wypełniają wysokość tak samo jak jeden (0,42 wysokości pod pasem
+  kafelków), szerokość ogranicza je do 0,23 ekranu. Playtest: przy dwóch
+  zegarach, Na ślepo, pętli z zasadami, Szale i celu promień spadał do
+  ok. 20–30 px. Test: `arena_size_test.dart`.
 - **U-2:** Sklep da się zwinąć (przeciągnięcie w dół), wtedy arena zajmuje
   ~80% ekranu.
 - **U-3:** Saldo „nabija się” płynnie (animowany licznik) i podskakuje przy
