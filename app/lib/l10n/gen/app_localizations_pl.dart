@@ -601,7 +601,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get ach_hidden_museum => 'Muzeum';
 
   @override
-  String get ach_hidden_museum_desc => 'Po jednym z każdego zegara';
+  String get ach_hidden_museum_desc => 'Choć jeden z każdego zegara naraz';
 
   @override
   String get ach_hidden_boiledEgg => 'Jajko na miękko';
@@ -1165,7 +1165,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get goalNewLoopChapter => 'Cel: nowa pętla — kolejny rozdział';
+  String get goalNewLoopChapter => 'Cel: nowa pętla — kolejny rozdział Kroniki';
 
   @override
   String get goalNewLoop => 'Cel: nowa pętla';
@@ -2730,7 +2730,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String help_loop(String springs) {
-    return 'Kupienie Chronosa kończy pętlę czasu: odblokowuje rozdział historii i pozwala zacząć nową pętlę.\n• Nowa pętla zeruje wszystko, także Chronony i perki.\n• Zostają Sprężyny, mistrzostwo zegarów, osiągnięcia i tarcze.\n• W każdej pętli Chronos zmienia jedną zasadę. Ukończenie takiej pętli daje pieczęć: mały stały bonus i tarczę zegara.\n• Każdy bonus Chronosa zdobyty przed wyjściem z pętli daje Sprężyny: +$springs.';
+    return 'Kupienie Chronosa kończy pętlę czasu: otwiera rozdział Kroniki i pozwala zacząć nową pętlę.\n• Nowa pętla zeruje wszystko, także Chronony i perki.\n• Zostają Sprężyny, mistrzostwo zegarów, osiągnięcia i tarcze.\n• Od drugiej pętli Chronos zmienia w każdej jedną zasadę. Ukończenie takiej pętli daje pieczęć: mały stały bonus i tarczę zegara.\n• Każdy bonus Chronosa zdobyty przed wyjściem z pętli daje Sprężyny: +$springs.';
   }
 
   @override

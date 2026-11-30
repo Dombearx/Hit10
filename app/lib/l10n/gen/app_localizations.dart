@@ -1085,7 +1085,7 @@ abstract class AppLocalizations {
   /// No description provided for @ach_hidden_museum_desc.
   ///
   /// In en, this message translates to:
-  /// **'One of every clock'**
+  /// **'At least one of every clock at once'**
   String get ach_hidden_museum_desc;
 
   /// No description provided for @ach_hidden_boiledEgg.
@@ -1997,7 +1997,7 @@ abstract class AppLocalizations {
   /// No description provided for @goalNewLoopChapter.
   ///
   /// In en, this message translates to:
-  /// **'Goal: a new loop — the next chapter'**
+  /// **'Goal: a new loop — the next Chronicle chapter'**
   String get goalNewLoopChapter;
 
   /// No description provided for @goalNewLoop.
@@ -4716,7 +4716,7 @@ abstract class AppLocalizations {
   /// No description provided for @help_loop.
   ///
   /// In en, this message translates to:
-  /// **'Buying Chronos finishes the Time Loop: it opens a chapter of the story and lets you start a new loop.\n• A new loop resets everything, Chronons and perks included.\n• Mainsprings, clock mastery, achievements and dial faces stay.\n• In each loop Chronos changes one rule. Finishing such a loop earns a seal: a small permanent bonus and a dial face.\n• Each Chronos bonus earned before you leave the loop gives Mainsprings: +{springs}.'**
+  /// **'Buying Chronos finishes the Time Loop: it opens a chapter of the Chronicle and lets you start a new loop.\n• A new loop resets everything, Chronons and perks included.\n• Mainsprings, clock mastery, achievements and dial faces stay.\n• From the second loop on, Chronos changes one rule in each. Finishing such a loop earns a seal: a small permanent bonus and a dial face.\n• Each Chronos bonus earned before you leave the loop gives Mainsprings: +{springs}.'**
   String help_loop(String springs);
 
   /// No description provided for @rule_blindfold.
