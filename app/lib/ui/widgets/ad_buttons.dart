@@ -48,7 +48,7 @@ class AdCornerButtons extends ConsumerWidget {
           ? l.adFull
           // "Cloudy day": no golden second in this loop (R-PETLA-4).
           : o == AdOffer.golden && c.engine.goldenBlocked
-          ? l.adBlockedRule
+          ? '☁ ${l.rule_noGold}'
           : null;
       return GestureDetector(
         key: key,

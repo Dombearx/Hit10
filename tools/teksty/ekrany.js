@@ -120,7 +120,7 @@ screen('glowny', 'Ekran główny', () => {
   const modes = `<div class="ph-in">${topBar()}${balance()}
     <div style="text-align:center;margin-top:8px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
       <span class="g-chip gold">${T('chipFrenzy', { mult: 7 })} · 0:12</span><span class="g-chip pink">${T('chipHotHand')} · 0:20</span><span class="g-chip teal">${T('chipWarmUp', { mult: '×3', hits: 7 })}</span></div>
-    <div class="g-dial"><div class="dig">00.00</div><div class="cap">${T('pausedTapToPlay')}</div></div>
+    <div class="g-dial"><div class="dig">00.00</div><div class="cap">${T('tapToStart')}</div></div>
     <div class="g-combo"><b>${T('comboLabel')} ×1,20</b></div>
     <div style="display:flex;flex-direction:column;gap:6px;align-items:center;margin-top:10px">
       <span class="g-pill dark">${T('modeBlind', { mult: 3 })}<small>${T('modeNextRound')}</small></span>
@@ -179,7 +179,7 @@ screen('reklamy-przyciski', 'Przyciski reklam', () => {
   const inner = `<div class="ph-in">${topBar()}${balance()}
     <p class="g-dim">Zwykle:</p>${row(pill('teal', T('adTurbo')), pill('gold', T('adGolden')))}
     <p class="g-dim">Turbo trwa:</p>${row(pill('teal', T('adTurboLeft', { time: '12:30' })), pill('gold off', T('adGolden'), T('adCooldown', { time: '4:59' })))}
-    <p class="g-dim">Pełny zapas Turbo / zasada pętli blokuje:</p>${row(pill('teal off', T('adTurbo'), T('adFull')), pill('gold off', T('adGolden'), T('adBlockedRule')))}
+    <p class="g-dim">Pełny zapas Turbo / „Pochmurny dzień” blokuje:</p>${row(pill('teal off', T('adTurbo'), T('adFull')), pill('gold off', T('adGolden'), '☁ ' + T('rule_noGold')))}
     <p class="g-dim">Reklama niedostępna (przycisk zakupu):</p><div style="text-align:center">${btn(T('adUnavailable'), 'off')}</div>
     <p class="g-dim">Po utracie combo:</p><div class="g-box gold" style="text-align:center;font-weight:800">${T('adRescue', { count: '×1,55' })} · 5</div></div>`;
   return frame('Stany przycisków', inner);

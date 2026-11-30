@@ -17,7 +17,6 @@
   "missClose": "CLOSE!",
   "arenaLabel": "Stopwatch. Stop it at exactly 5.00.",
   "tapToStart": "Tap to start",
-  "pausedTapToPlay": "Paused · tap to play",
   "pause": "Pause",
   "resume": "Play",
   "decimalSeparator": ".",
@@ -466,7 +465,7 @@
   "ach_hidden_fullCollection": "Full collection",
   "ach_hidden_fullCollection_desc": "Max out every skill",
   "ach_hidden_museum": "Museum",
-  "ach_hidden_museum_desc": "One of every clock",
+  "ach_hidden_museum_desc": "At least one of every clock at once",
   "ach_hidden_boiledEgg": "Soft-boiled",
   "ach_hidden_boiledEgg_desc": "74 grandmas",
   "ach_exact": "Spot on {count}",
@@ -992,7 +991,7 @@
       }
     }
   },
-  "goalNewLoopChapter": "Goal: a new loop — the next chapter",
+  "goalNewLoopChapter": "Goal: a new loop — the next Chronicle chapter",
   "goalNewLoop": "Goal: a new loop",
   "statMultTitle": "Income multipliers",
   "statMultChronons": "Chronons ({count})",
@@ -1993,10 +1992,9 @@
       }
     }
   },
-  "adBlockedRule": "loop rule",
   "statLoop": "Time Loop",
   "help_loop_t": "Time Loop and the Chronicle",
-  "help_loop": "Buying Chronos finishes the Time Loop: it opens a chapter of the story and lets you start a new loop.\n• A new loop resets everything, Chronons and perks included.\n• Mainsprings, clock mastery, achievements and dial faces stay.\n• In each loop Chronos changes one rule. Finishing such a loop earns a seal: a small permanent bonus and a dial face.\n• Each Chronos bonus earned before you leave the loop gives Mainsprings: +{springs}.",
+  "help_loop": "Buying Chronos finishes the Time Loop: it opens a chapter of the Chronicle and lets you start a new loop.\n• A new loop resets everything, Chronons and perks included.\n• Mainsprings, clock mastery, achievements and dial faces stay.\n• From the second loop on, Chronos changes one rule in each. Finishing such a loop earns a seal: a small permanent bonus and a dial face.\n• Each Chronos bonus earned before you leave the loop gives Mainsprings: +{springs}.",
   "@help_loop": {
     "placeholders": {
       "springs": {

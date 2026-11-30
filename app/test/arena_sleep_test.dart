@@ -20,7 +20,6 @@ void main() {
     late: 'L',
     close: 'C',
     tapToStart: 'tap',
-    paused: 'paused',
     decimalSeparator: '.',
     goldenRound: 'gold',
     goldenEscaped: 'esc',

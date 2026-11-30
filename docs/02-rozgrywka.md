@@ -30,11 +30,12 @@ sekunda. Start później zmienia tylko to, od czego zaczyna.
   dotknięcia na starcie rundy zerowały serię).
 - **R-RUNDA-8a:** Przycisk ⏸ nad tarczą (po samouczku) świadomie zatrzymuje
   stoper: runda jest anulowana bez kary, następna rusza dopiero po
-  dotknięciu tarczy albo ▶. Każda pauza (przycisk, panel zasłaniający
-  zegar, wyjście z aplikacji) jest widoczna: tarcza pokazuje „Pauza ·
-  dotknij, by grać”. Kupowanie w sklepie **nie** zatrzymuje stopera
-  (playtest 22: w Szale gracz dokupuje zegary i nie chce czekać na nową
-  rundę; runda bez dotknięcia i tak nic nie kosztuje, R-RUNDA-6a).
+  dotknięciu tarczy albo ▶. Po każdej pauzie (przycisk, panel zasłaniający
+  zegar, wyjście z aplikacji) tarcza pokazuje zwykłe „Dotknij, aby
+  zacząć” (R-RUNDA-7): następna runda i tak liczy od zera, więc osobny
+  napis „Pauza” nic graczowi nie mówi. Kupowanie w sklepie **nie**
+  zatrzymuje stopera (playtest 22: w Szale gracz dokupuje zegary i nie
+  chce czekać na nową rundę; runda bez dotknięcia i tak nic nie kosztuje, R-RUNDA-6a).
 - **R-RUNDA-5:** Dotknięcie przed oknem DOBRZE to wynik **ZA WCZEŚNIE**
   (pudło). Jeśli gracz nie dotknie do `5.30`, runda kończy się wynikiem
   **ZA PÓŹNO** (pudło).
@@ -1055,7 +1056,7 @@ paradoksu), Chronony i Okruchy pętlę, Sprężyny całą grę.
   | `inflation` | Drożyzna / Price Hike | cena zegara rośnie ×1.20 za sztukę zamiast ×1.15 | Stały klient: pierwsze 10 sztuk każdego zegara za pół ceny |
   | `blindfold` | Zepsuty stoper / Broken Stopwatch | Na ślepo jest zawsze włączone (płaci jak zwykle); przełącznika nie da się wyłączyć | Wyczucie: Na ślepo płaci o 1 więcej (×4, ze Śmiałkiem ×5) |
   | `insomnia` | Bezsenność / Insomnia | dochód offline najwyżej 25% | Dobry sen: limit offline +12 h |
-  | `noGold` | Pochmurny dzień / Cloudy Day | Złota Sekunda nie przylatuje, oferta `adGolden` jest wyłączona; przedmioty sezonowe latają dalej (R-SEZ-3) | Promyk: po powrocie po co najmniej 1 h Złota Sekunda przylatuje w 30 s |
+  | `noGold` | Pochmurny dzień / Cloudy Day | Złota Sekunda nie przylatuje, oferta `adGolden` jest wyłączona (kafelek zostaje, przygaszony, z dopiskiem „☁ Pochmurny dzień”); przedmioty sezonowe latają dalej (R-SEZ-3) | Promyk: po powrocie po co najmniej 1 h Złota Sekunda przylatuje w 30 s |
   | `shortFuse` | Krótki lont / Short Fuse | limit mnożnika +10 kroków (+0.50), ale każde trafienie słabsze niż PERFEKT zeruje go jak pudło (Fart i Gorąca ręka liczą się, Twarde lądowanie też); Tarcza nie działa | Długi lont: limit mnożnika +4 kroki (+0.20) |
 
 - **R-PETLA-5 (co daje ukończenie):** rozdział Kroniki, pieczęć zasady

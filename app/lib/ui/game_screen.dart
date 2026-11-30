@@ -118,7 +118,6 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       late: l.missLate,
       close: l.missClose,
       tapToStart: l.tapToStart,
-      paused: l.pausedTapToPlay,
       decimalSeparator: l.decimalSeparator,
       goldenRound: l.goldenRound,
       goldenEscaped: l.goldenEscaped,

@@ -93,7 +93,10 @@ void main() {
     // The goal now is only the next loop, the next chapter.
     expect(c.nextGoal!.kind, GoalKind.newLoop);
     expect(find.byKey(const Key('next-goal-newLoop')), findsOneWidget);
-    expect(find.text('Cel: nowa pętla — kolejny rozdział'), findsOneWidget);
+    expect(
+      find.text('Cel: nowa pętla — kolejny rozdział Kroniki'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('the Chronicle starts the next loop under Chronos\' rule', (
