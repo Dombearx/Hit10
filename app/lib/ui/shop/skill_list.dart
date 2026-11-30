@@ -328,38 +328,6 @@ class _KeptBadge extends StatelessWidget {
   }
 }
 
-/// For window skills: what the change means for this player's own taps, as
-/// "N in 100 rounds" at their measured spread (natural frequencies read
-/// easier than percentages).
-String? windowOdds(AppLocalizations l, Economy e, String id, int level) {
-  final pick = switch (id) {
-    'magnet' => (TierOdds o) => o.perfect,
-    'wideEye' => (TierOdds o) => o.perfect + o.great,
-    'bulletTime' => (TierOdds o) => o.hit,
-    _ => null,
-  };
-  if (pick == null) return null;
-  int at(int lv) =>
-      (pick(
-                e.odds(
-                  e.playerSpread(),
-                  e.playerWindowsWith(id, lv),
-                  luck: e.luckChance(),
-                ),
-              ) *
-              100)
-          .round();
-  final tier = switch (id) {
-    'magnet' => l.oddsPerfect,
-    'wideEye' => l.oddsGreatOrBetter,
-    _ => l.oddsHits,
-  };
-  final maxed = level >= e.b.skill(id).maxLevel;
-  return maxed
-      ? l.skillOddsMax(tier, '${at(level)}')
-      : l.skillOdds(tier, '${at(level)}', '${at(level + 1)}');
-}
-
 /// A skill's details: everything the card has to cut short (docs/04).
 Future<void> showSkillInfo(BuildContext context, GameController c, String id) {
   return showModalBottomSheet<void>(
@@ -430,15 +398,6 @@ Future<void> showSkillInfo(BuildContext context, GameController c, String id) {
                     color: Palette.perfectText,
                   ),
                 ),
-                if (windowOdds(l, c.econ, id, level) case final line?)
-                  Text(
-                    line,
-                    key: Key('skill-odds-$id'),
-                    style: const TextStyle(
-                      fontSize: 13.5,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
                 if (id == 'power' || id == 'echo')
                   ResText(
                     _perfectNow(c, l, f),
@@ -508,7 +467,7 @@ Future<void> showSkillInfo(BuildContext context, GameController c, String id) {
                   ),
                 const SizedBox(height: 8),
                 ResText(
-                  skillInfo(l, id),
+                  skillInfo(l, id, shieldHits: c.engine.shieldRechargeHits()),
                   key: const Key('skill-info-text'),
                   style: const TextStyle(fontSize: 14.5, height: 1.35),
                 ),

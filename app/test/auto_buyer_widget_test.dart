@@ -78,7 +78,7 @@ void main() {
     // Waiting: the sheet offers "next" first, to the following bonus.
     await tester.tap(find.byKey(const Key('mode-auto-waiting')));
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
-    expect(find.text('Dalej: Dziadek z zegarkiem → 20'), findsOneWidget);
+    expect(find.text('Następny: Dziadek z zegarkiem → 20'), findsOneWidget);
     await tester.tap(find.byKey(const Key('auto-continue')));
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     expect(label(tester), '10/20');

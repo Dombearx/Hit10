@@ -31,9 +31,6 @@ class _Stats extends StatelessWidget {
     final total = st.rounds == 0 ? 1 : st.rounds;
     String pct(Tier t) =>
         '${(st.byTier[t]! * 100 / total).toStringAsFixed(0)}%';
-    String ms(double sec) => l.ms(
-      (sec * 1000).toStringAsFixed(1).replaceAll('.', l.decimalSeparator),
-    );
     final rows = <(String, String)>[
       (l.statEarnedRun, f.n(s.earnedThisRun.floorToDouble())),
       (l.statEarnedTotal, f.n(s.lifetime.earnedEver.floorToDouble())),
@@ -42,8 +39,6 @@ class _Stats extends StatelessWidget {
       (l.tierGreat, pct(Tier.great)),
       (l.tierGood, pct(Tier.good)),
       ('${l.missEarly} / ${l.missLate}', pct(Tier.miss)),
-      ('${l.statTypical} (${l.statTypicalHint})', ms(st.typicalError)),
-      ('${l.statMeanError} (${l.statMeanHint})', ms(st.meanError)),
       (l.statAccidental, '${st.accidental}'),
       (l.statBestStreak, '${s.lifetime.bestPerfectStreak}'),
       (

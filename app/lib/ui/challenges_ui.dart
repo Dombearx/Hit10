@@ -108,12 +108,8 @@ class ChallengesPanel extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 28),
       children: [
         Text(l.challengesToday, style: heading),
-        Text(
-          c.engine.challengeRerollOpen
-              ? l.challengesRerollHint
-              : l.challengesNewTomorrow,
-          style: hint,
-        ),
+        if (c.engine.challengeRerollOpen)
+          Text(l.challengesRerollHint, style: hint),
         const SizedBox(height: 8),
         for (final ch in daily) _Card(controller: c, challenge: ch),
         _BonusRow(controller: c, done: doneToday, total: daily.length, f: f),

@@ -272,7 +272,10 @@ class _LoopEnd extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.only(top: 8),
                         child: ResText(
-                          l.loopStayHint(bonusesLeft),
+                          l.loopStayHint(
+                            '${c.econ.goalBonusSprings()}',
+                            bonusesLeft,
+                          ),
                           textAlign: TextAlign.center,
                           style: _dim,
                         ),

@@ -523,7 +523,7 @@ void main() {
     await tester.tap(find.byKey(const Key('story-next')));
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Babcia'), findsOneWidget);
-    expect(find.text('Zmierz mu, dziecko.'), findsOneWidget);
+    expect(find.text('Zmierz mu czas, dziecko.'), findsOneWidget);
     // Skip: the whole scene to read, the goal and the button.
     await tester.tap(find.byKey(const Key('story-skip')));
     await tester.pump(const Duration(milliseconds: 300));

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/gen/app_localizations.dart';
 import '../catalog.dart';
+import '../format.dart';
 import '../game_controller.dart';
 import '../theme.dart';
 import '../widgets/res_text.dart';
@@ -41,28 +42,90 @@ class _Help extends StatelessWidget {
         s.autoBuyerOn;
     _Section sec(String emoji, String title, String body, bool open) =>
         (emoji: emoji, title: title, body: body, open: open);
+    final f = Fmt(l, c.settings.notation);
+    final b = c.balance;
+    final e = c.econ;
+    final g = c.engine;
+    // Grade windows as the player has them now ("0,015").
+    String sec3(double x) =>
+        x.toStringAsFixed(3).replaceAll('.', l.decimalSeparator);
+    // Short times in seconds, longer ones in minutes and hours.
+    String time(double x) => x < 120 ? '${x.round()} s' : f.duration(x);
+    final w = e.playerWindows();
+    final golden = b.golden;
+    final strength = e.goldenStrengthFactor();
+    final perfectStep = b.combo.ladder?.steps['perfect'] ?? 1;
     return [
       sec('chronos', l.help_goal_t, l.help_goal, true),
-      sec('stopwatch', l.help_round_t, l.help_round, true),
+      sec(
+        'stopwatch',
+        l.help_round_t,
+        l.help_round(
+          sec3(w.perfect),
+          sec3(w.great),
+          sec3(w.good),
+          sec3(w.close),
+          sec3(b.jackpot.window),
+        ),
+        true,
+      ),
       sec('coin', l.help_tiki_t, l.help_tiki, true),
       sec('money_bag', l.help_res_t, _resources(l), true),
       sec('shopping_cart', l.help_clocks_t, l.help_clocks, true),
-      sec('fire', l.help_combo_t, l.help_combo, true),
-      sec('sparkles', l.help_upgrades_t, l.help_upgrades, s.owned.isNotEmpty),
+      sec(
+        'fire',
+        l.help_combo_t,
+        l.help_combo(
+          f.mult(b.combo.multiplierPerStep * perfectStep).replaceFirst('×', ''),
+          f.mult(g.comboMultiplier(e.comboCap())),
+          '${g.shieldRechargeHits()}',
+        ),
+        true,
+      ),
+      sec(
+        'sparkles',
+        l.help_upgrades_t,
+        l.help_upgrades('${b.synergies.first.requires}'),
+        s.owned.isNotEmpty,
+      ),
       sec(
         'flexed_biceps',
         l.help_skills_t,
         l.help_skills,
         started || s.skills.isNotEmpty,
       ),
-      sec('glowing_star', l.help_golden_t, l.help_golden, started),
+      sec(
+        'glowing_star',
+        l.help_golden_t,
+        l.help_golden(
+          time(g.goldenIntervalAverage()),
+          f.mult(golden.effect('frenzy').multiplier),
+          time(
+            golden.effect('frenzy').duration *
+                strength *
+                e.frenzyDurationFactor(),
+          ),
+          time(golden.effect('lucky').productionSeconds * strength),
+          time(golden.effect('hotHand').duration * strength),
+          f.mult(golden.effect('hotHand').multiplier),
+        ),
+        started,
+      ),
       sec(
         'bullseye',
         l.help_challenges_t,
-        l.help_challenges,
+        l.help_challenges(
+          '${b.challenges.dailyMinutes.round()}',
+          b.challenges.weeklySprings + e.weeklyTraitSprings,
+        ),
         s.challenges.isNotEmpty,
       ),
-      sec('see_no_evil_monkey', l.help_modes_t, l.help_modes, modes),
+      sec(
+        'see_no_evil_monkey',
+        l.help_modes_t,
+        l.help_modes(f.mult(g.blindMultiplier())),
+        modes,
+      ),
       sec(
         'wrapped_gift',
         l.help_season_t,
@@ -75,8 +138,22 @@ class _Help extends StatelessWidget {
         l.help_prestige,
         paradox || c.engine.canPrestige(),
       ),
-      sec('gear', l.help_springs_t, l.help_springs, c.econ.springsUnlocked),
-      sec('classical_building', l.help_loop_t, l.help_loop, loop),
+      sec(
+        'gear',
+        l.help_springs_t,
+        l.help_springs(
+          f.duration(e.secondsPerSpring()),
+          '${b.springs.maxStock}',
+          f.duration(b.springs.hitSeconds),
+        ),
+        e.springsUnlocked,
+      ),
+      sec(
+        'classical_building',
+        l.help_loop_t,
+        l.help_loop('${e.goalBonusSprings()}'),
+        loop,
+      ),
       sec(
         'sun_with_face',
         l.help_dials_t,
@@ -92,7 +169,6 @@ class _Help extends StatelessWidget {
     final s = controller.state;
     final paradox = s.prestiges > 0 || s.loop > 1 || s.loopsDone > 0;
     return [
-      l.help_res_tiki,
       if (paradox) l.help_res_chronon,
       if (paradox) l.help_res_shard,
       if (controller.econ.springsUnlocked) l.help_res_spring,

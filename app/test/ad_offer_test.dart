@@ -96,7 +96,7 @@ void main() {
     expect(find.byKey(const Key('springs-ad-hint')), findsOneWidget);
     await tester.tap(find.byKey(const Key('open-springs')));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Zapas pusty'), findsOneWidget);
+    expect(find.textContaining('dokręca 30 min z zapasu'), findsOneWidget);
     expect(find.text('0 min z 2 h'), findsOneWidget);
     await tester.tap(find.byKey(const Key('ad-spring')));
     await tester.pump();
@@ -161,7 +161,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
     expect(c.state.turboLeft, 0);
-    expect(find.textContaining('bez nagrody'), findsOneWidget);
+    expect(find.textContaining('obejrzana do końca'), findsOneWidget);
   });
 
   testWidgets('doubling offline income pays twice the amount', (tester) async {

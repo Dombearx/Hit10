@@ -287,8 +287,8 @@ void main() {
       expect(e.econ.nextDialOn(DialTrack.loops)!.id, 'station');
       s.loopsDone = 1;
       expect(e.econ.dialUnlocked(dial('station')), isTrue);
-      expect(e.econ.nextDialOn(DialTrack.loops)!.seal, 'blindfold');
-      expect(e.econ.dialProgress(dial('quartz')), 0);
+      expect(e.econ.nextDialOn(DialTrack.loops)!.seal, 'precision');
+      expect(e.econ.dialProgress(dial('golden')), 0);
       s.seals.addAll(b.loops.rules.map((r) => r.id));
       expect(e.econ.nextDialOn(DialTrack.loops), isNull);
     });
@@ -324,7 +324,7 @@ void main() {
       expect(e.econ.dialUnlocked(dial('station')), isTrue);
       expect(e.econ.dialUnlocked(dial('swiss')), isTrue);
       expect(e.econ.nextDialOn(DialTrack.mastery)!.id, 'spring');
-      expect(e.econ.nextDialOn(DialTrack.loops)!.seal, 'blindfold');
+      expect(e.econ.nextDialOn(DialTrack.loops)!.seal, 'precision');
     });
 
     test('a locked or unknown choice draws the classic face', () {

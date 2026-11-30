@@ -1417,14 +1417,6 @@ class GameController extends ChangeNotifier {
     return r;
   }
 
-  /// The player read that the levels became mastery tiers (docs/13 §5.3).
-  void ackSpringsRefund() {
-    if (state.springsRefunded == 0) return;
-    state.springsRefunded = 0;
-    unawaited(save());
-    notifyListeners();
-  }
-
   // ----------------------------------------- time loops (docs/13 §5.2) --
 
   /// The goal of the loop was reached and its ending not shown yet.
