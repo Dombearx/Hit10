@@ -170,14 +170,23 @@ class GameEngine {
       return;
     }
     final g = b.golden;
-    var interval =
-        g.intervalMin + rng.nextDouble() * (g.intervalMax - g.intervalMin);
-    interval *= econ.goldenIntervalFactor();
-    if (s.perks.contains('goldRush')) {
-      interval *= b.perk('goldRush').params['intervalMultiplier']!;
-    }
+    final interval =
+        (g.intervalMin + rng.nextDouble() * (g.intervalMax - g.intervalMin)) *
+        goldenIntervalScale();
     s.goldenNextAt = s.playSeconds + interval;
   }
+
+  /// How much shorter (<1) the wait for the golden clock is: Golden Touch,
+  /// the Station clock's trait and the Gold rush perk.
+  double goldenIntervalScale() =>
+      econ.goldenIntervalFactor() *
+      (s.perks.contains('goldRush')
+          ? b.perk('goldRush').params['intervalMultiplier']!
+          : 1);
+
+  /// The average wait for the golden clock, in play seconds (help text).
+  double goldenIntervalAverage() =>
+      (b.golden.intervalMin + b.golden.intervalMax) / 2 * goldenIntervalScale();
 
   /// Advances golden-second and effect timers by [dt] seconds of play.
   /// Returns true when a golden clock just appeared.
@@ -536,10 +545,7 @@ class GameEngine {
     if (isJackpot(raw)) step += ladder.jackpot;
     s.comboStreak = (before + step).clamp(0, econ.comboCap());
     s.shieldProgress++;
-    final perCharge = s.perks.contains('shieldRecharge')
-        ? b.perk('shieldRecharge').params['steps']!.round()
-        : ladder.rechargeHits;
-    if (s.shieldProgress >= perCharge) {
+    if (s.shieldProgress >= shieldRechargeHits()) {
       s.shieldProgress = 0;
       s.shieldCharges = math.min(maxShieldCharges(), s.shieldCharges + 1);
     }
@@ -575,6 +581,12 @@ class GameEngine {
 
   /// Shield level plus the "shield at start" perk (docs/02 §9.1).
   int maxShieldCharges() => econ.shieldCharges();
+
+  /// Hits that bring back a used Shield charge on the multiplier ladder:
+  /// fewer with the Shield recharge perk.
+  int shieldRechargeHits() => s.perks.contains('shieldRecharge')
+      ? b.perk('shieldRecharge').params['steps']!.round()
+      : b.combo.ladder?.rechargeHits ?? b.combo.shieldRechargeSteps;
 
   /// Combo steps that refill one Shield charge: fewer with the Shield
   /// recharge perk.

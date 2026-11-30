@@ -95,7 +95,7 @@ import 'gen/app_localizations.dart';
     ),
     ('watchmaker', 2) => (
       l.trait_watchmaker_2,
-      l.trait_watchmaker_2_desc(a(0)),
+      l.trait_watchmaker_2_desc(a(0), a(1)),
     ),
     ('sprintJudge', 1) => (
       l.trait_sprintJudge_1,
@@ -116,7 +116,7 @@ import 'gen/app_localizations.dart';
     ('quartz', 1) => (l.trait_quartz_1, l.trait_quartz_1_desc(a(0))),
     ('quartz', 2) => (l.trait_quartz_2, l.trait_quartz_2_desc(a(0), a(1))),
     ('atomic', 1) => (l.trait_atomic_1, l.trait_atomic_1_desc(a(0))),
-    ('atomic', 2) => (l.trait_atomic_2, l.trait_atomic_2_desc(a(0))),
+    ('atomic', 2) => (l.trait_atomic_2, l.trait_atomic_2_desc(a(0), a(1))),
     ('gps', 1) => (l.trait_gps_1, l.trait_gps_1_desc(a(0))),
     ('gps', 2) => (l.trait_gps_2, l.trait_gps_2_desc(a(0))),
     ('pulsar', 1) => (l.trait_pulsar_1, l.trait_pulsar_1_desc(a(0))),
@@ -127,7 +127,7 @@ import 'gen/app_localizations.dart';
     ),
     ('timeMachine', 2) => (
       l.trait_timeMachine_2,
-      l.trait_timeMachine_2_desc(a(0)),
+      l.trait_timeMachine_2_desc(a(0), a(1)),
     ),
     ('schrodinger', 1) => (
       l.trait_schrodinger_1,
@@ -135,7 +135,7 @@ import 'gen/app_localizations.dart';
     ),
     ('schrodinger', 2) => (
       l.trait_schrodinger_2,
-      l.trait_schrodinger_2_desc(a(0)),
+      l.trait_schrodinger_2_desc(a(0), a(1)),
     ),
     ('chronos', 1) => (l.trait_chronos_1, l.trait_chronos_1_desc(a(0), a(1))),
     ('chronos', 2) => (l.trait_chronos_2, l.trait_chronos_2_desc(a(0))),

@@ -155,6 +155,7 @@ class _CoachOverlayState extends State<CoachOverlay>
           id: 'tutorial-grandpaInfo',
           text: l.tutorialInfo(
             f.n(c.econ.unitRate(grandpa.id) * c.econ.permanentMultiplier()),
+            '${(c.engine.offlineEfficiency() * 100).round()}%',
           ),
           // No dim: it asks for nothing and the player is still timing
           // taps (onboarding playtest).
@@ -182,7 +183,10 @@ class _CoachOverlayState extends State<CoachOverlay>
           'modes' => (l.tip_modes, CoachTargets.modeRow),
           'combo' => (l.tip_combo, CoachTargets.combo),
           'prestige' => (l.tip_prestige, CoachTargets.prestige),
-          'springs' => (l.tip_springs, CoachTargets.springs),
+          'springs' => (
+            l.tip_springs(f.duration(c.econ.secondsPerSpring())),
+            CoachTargets.springs,
+          ),
           'challenges' => (l.tip_challenges, CoachTargets.challenges),
           'loop' => (
             c.state.loopRules.isEmpty

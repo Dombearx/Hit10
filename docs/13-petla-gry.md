@@ -281,19 +281,20 @@ z 12 §3.2 po przesianiu symulacją):
 
 | id | Nazwa | Zmieniona zasada | Pieczęć (na zawsze) |
 |---|---|---|---|
-| `blindfold` | Zepsuty stoper | Na ślepo jest zawsze włączone | Na ślepo płaci +1 (×4, ze Śmiałkiem ×5) |
-| `inflation` | Drożyzna | cena zegara rośnie ×1.20 za sztukę zamiast ×1.15 | pierwsze 10 sztuk każdego zegara za pół ceny |
-| `noGold` | Pochmurny dzień | brak Złotej Sekundy | Złota Sekunda przylatuje w 30 s po powrocie po co najmniej 1 h (11 §3.3) |
-| `shortFuse` | Krótki lont | limit mnożnika +10 kroków, ale wszystko poza PERFEKTEM go zeruje; bez Tarczy (11.2026, wcześniej: combo najwyżej 5) | limit mnożnika +4 kroki (wcześniej +1 ładunek Tarczy) |
 | `precision` | Szwajcarska precyzja | DOBRZE nic nie płaci graczowi | okno PERFEKT +0.001 s |
+| `inflation` | Drożyzna | cena zegara rośnie ×1.20 za sztukę zamiast ×1.15 | pierwsze 10 sztuk każdego zegara za pół ceny |
+| `blindfold` | Zepsuty stoper | Na ślepo jest zawsze włączone | Na ślepo płaci +1 (×4, ze Śmiałkiem ×5) |
 | `insomnia` | Bezsenność | dochód offline 25% | limit offline +12 h |
+| `noGold` | Pochmurny dzień | brak złotego zegarka | złoty zegarek przylatuje w 30 s po powrocie po co najmniej 1 h (11 §3.3) |
+| `shortFuse` | Krótki lont | limit mnożnika +10 kroków, ale wszystko poza PERFEKTEM go zeruje; bez Tarczy (11.2026, wcześniej: combo najwyżej 5) | limit mnożnika +4 kroki (wcześniej +1 ładunek Tarczy) |
 
 Sześć zasad to razem z pierwszą pętlą siedem pętli, czyli według §2.5
-ok. 2 miesięcy celów. Kolejność jak w tabeli: `blindfold` jest pierwszy,
-bo nie wydłuża pętli (§2.5), dotyczy celowania i płaci ×3, więc jest
-bardziej odmianą niż karą. `insomnia` jest jedyną zasadą, która wymusza
-granie zamiast czekania, więc idzie na koniec i ma łagodną wersję (25%,
-nie 0). Bez wariantu „bez dochodu pasywnego”.
+ok. 2 miesięcy celów. Kolejność jak w tabeli (zmieniona 30.11.2026,
+wcześniej `blindfold` był pierwszy): `precision` na początek, bo gracz
+po pierwszej pętli jest już niezły, a zasada zmienia to, jak się gra.
+`blindfold` przesunięty dalej, bo utrudnia zdobywanie Sprężyn. Krótki
+lont zostaje na koniec jako „ostatnia lekcja”. `insomnia` ma łagodną
+wersję (25%, nie 0). Bez wariantu „bez dochodu pasywnego”.
 
 Jak wygląda koniec pętli:
 
@@ -474,7 +475,7 @@ blokuje etapów 1–3.
    przeliczenie 2 poziomy → 1 stopień.
 4. **Reklama:** reset zapasu dokręcania (rekomendacja) czy gotowe +2 h.
 5. **Kolejność zasad:** stała, ogłaszana przez Chronosa, druga pętla od
-   razu z „Zepsutym stoperem” (rekomendacja po rozmowie o fabule;
+   razu ze „Szwajcarską precyzją” (do 30.11.2026 z „Zepsutym stoperem”; rekomendacja po rozmowie o fabule;
    wcześniej: druga pętla bez zasady) czy wybór z kilku odkrytych.
 
 ## 8. Jak sprawdzić

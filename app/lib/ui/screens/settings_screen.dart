@@ -396,10 +396,7 @@ class _CloudRow extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(l.settingsCloud, style: _labelStyle),
-          Text(
-            c.cloudSignedIn ? l.settingsCloudOn : l.settingsCloudOff,
-            style: hint,
-          ),
+          if (c.cloudSignedIn) Text(l.settingsCloudOn, style: hint),
           const SizedBox(height: 8),
           if (!c.cloudSignedIn)
             _Action(

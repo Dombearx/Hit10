@@ -618,12 +618,12 @@
     "goalBonusSprings": 1,
     "storyChapters": 7,
     "rules": [
-      {"id": "blindfold", "seal": {"blindBonus": 1}},
-      {"id": "inflation", "params": {"costGrowth": 1.2}, "seal": {"halfPriceUnits": 10, "halfPrice": 0.5}},
-      {"id": "noGold", "seal": {"awaySeconds": 3600, "goldenWithin": 30}},
-      {"id": "shortFuse", "params": {"capBonus": 10}, "seal": {"capBonus": 4}},
       {"id": "precision", "seal": {"perfectWindow": 0.001}},
-      {"id": "insomnia", "params": {"offlineEfficiency": 0.25}, "seal": {"offlineCapHours": 12}}
+      {"id": "inflation", "params": {"costGrowth": 1.2}, "seal": {"halfPriceUnits": 10, "halfPrice": 0.5}},
+      {"id": "blindfold", "seal": {"blindBonus": 1}},
+      {"id": "insomnia", "params": {"offlineEfficiency": 0.25}, "seal": {"offlineCapHours": 12}},
+      {"id": "noGold", "seal": {"awaySeconds": 3600, "goldenWithin": 30}},
+      {"id": "shortFuse", "params": {"capBonus": 10}, "seal": {"capBonus": 4}}
     ]
   },
   "dials": [
@@ -636,12 +636,12 @@
     {"id": "master", "tiers": 50},
     {"id": "grandmaster", "tiers": 70},
     {"id": "station", "loops": 1},
-    {"id": "quartz", "seal": "blindfold"},
+    {"id": "golden", "seal": "precision"},
     {"id": "atomic", "seal": "inflation"},
+    {"id": "quartz", "seal": "blindfold"},
+    {"id": "rift", "seal": "insomnia"},
     {"id": "neon", "seal": "noGold"},
     {"id": "cosmic", "seal": "shortFuse"},
-    {"id": "golden", "seal": "precision"},
-    {"id": "rift", "seal": "insomnia"},
     {"id": "hourglass", "chronosInLoop": 100},
     {"id": "calendar", "dailyClaims": 100}
   ]

@@ -59,14 +59,14 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get gen_grandpa_desc =>
-      'Dziadek: „Zegarek po ojcu. Chodzi jak złoto.”\nBabcia: „Złoto nie chodzi.”';
+      'Dziadek: „Zegarek po ojcu. Też się spóźniał.”\nBabcia: „To rodzinne.”';
 
   @override
   String get gen_grandma => 'Babcia z minutnikiem';
 
   @override
   String get gen_grandma_desc =>
-      'Babcia: „Minutnik z siedemdziesiątego czwartego. Ani razu się nie spóźnił.”\nDziadek: „Bo nie musi nigdzie chodzić.”';
+      'Babcia: „Gdy dzwoni, ciasto jest gotowe.”\nDziadek: „A gdy ja przychodzę — już zjedzone.”';
 
   @override
   String get gen_cuckoo => 'Kukułka';
@@ -80,7 +80,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get gen_metronome_desc =>
-      'Dziadek: „Na nim się uczyłem tańczyć.”\nBabcia: „I się nie nauczyłeś.”';
+      'Dziadek: „Tańczyliśmy przy nim na weselu.”\nBabcia: „Ja tańczyłam. Ty liczyłeś.”';
 
   @override
   String get gen_watchmaker => 'Zegarmistrz';
@@ -129,28 +129,28 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get gen_pulsar_desc =>
-      'Dziadek: „Gwiazda, która tyka. Pożyczona z kosmosu.”\nBabcia: „Oddasz jak moją wiertarkę.”';
+      'Dziadek: „Kupiłem gwiazdę.”\nBabcia: „A na kwiaty cię nie stać.”';
 
   @override
   String get gen_timeMachine => 'Maszyna czasu';
 
   @override
   String get gen_timeMachine_desc =>
-      'Dziadek: „Gdybym ją miał w siedemdziesiątym czwartym… Ale przecież zdążyłem!”\nBabcia: „Mhm.”';
+      'Dziadek: „Spóźnię się, to cofnę czas i zdążę.”\nBabcia: „Czyli spóźnisz się dwa razy.”';
 
   @override
   String get gen_schrodinger => 'Kot Schrödingera';
 
   @override
   String get gen_schrodinger_desc =>
-      'Dziadek: „Trafił i nie trafił naraz.”\nBabcia: „Jak ty z kwiatami na rocznicę.”';
+      'Dziadek: „Dopóki nie otworzysz pudełka, jestem i spóźniony, i na czas.”\nBabcia: „Otwieram. Spóźniony.”';
 
   @override
   String get gen_chronos => 'Chronos';
 
   @override
   String get gen_chronos_desc =>
-      'Dziadek: „Sam Czas. Najdokładniejszy zegar na świecie.”\nBabcia: „Czasu się nie kupuje. Czas się zaprasza.”';
+      'Dziadek: „Sam Czas. Teraz na pewno zdążę.”\nBabcia: „Mówiłeś to przy każdym zegarze.”';
 
   @override
   String get syn_grandparents => 'Dziadkowie na randce';
@@ -230,7 +230,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String offlineCapped(String duration) {
-    return '(policzone do $duration)';
+    return '(limit pracy zegarów: $duration)';
   }
 
   @override
@@ -319,7 +319,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get skill_echo_desc =>
-      'Trafienie dodaje Tiki, które zegary zarabiają w ułamku sekundy.';
+      'Trafienia dają dodatkowe Tiki zależne od mocy zegarów.';
 
   @override
   String get skill_echo_label => 'PERFEKT dokłada pracy zegarów';
@@ -358,10 +358,10 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get skill_goldenTouch_desc =>
-      'Złota Sekunda częściej i z mocniejszym efektem.';
+      'Złoty zegarek przylatuje częściej, a Złota Sekunda działa mocniej.';
 
   @override
-  String get skill_goldenTouch_label => 'Złota Sekunda co';
+  String get skill_goldenTouch_label => 'Złoty zegarek co';
 
   @override
   String skillLevel(int level, int max) {
@@ -383,12 +383,11 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String skillKeptInfo(String kept, String share) {
-    return 'Po paradoksie zostaje $kept poz. (Pamięć mięśniowa: $share% poziomów, zaokrąglone).';
+    return 'Po paradoksie zostaje $kept poz. (Pamięć mięśniowa: $share% poziomów).';
   }
 
   @override
-  String get skillKeptNone =>
-      'Po paradoksie umiejętności wracają do zera. Perk Pamięć mięśniowa zachowuje część poziomów, a Nawyk całą wybraną umiejętność — kupione dziś dadzą lepszy start następnym razem.';
+  String get skillKeptNone => 'Po paradoksie umiejętności wracają do zera.';
 
   @override
   String prestigeHabitTitle(String used, String slots) {
@@ -415,25 +414,6 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String inHundred(String n) {
     return '$n%';
-  }
-
-  @override
-  String get oddsPerfect => 'PERFEKTY';
-
-  @override
-  String get oddsGreatOrBetter => 'ŚWIETNIE lub lepiej';
-
-  @override
-  String get oddsHits => 'trafienia';
-
-  @override
-  String skillOdds(String tier, String now, String next) {
-    return 'Twoje $tier: ok. $now% → $next% rund';
-  }
-
-  @override
-  String skillOddsMax(String tier, String now) {
-    return 'Twoje $tier: ok. $now% rund';
   }
 
   @override
@@ -511,7 +491,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String ach_owned_desc(String generator, String count) {
-    return 'Miej $count × $generator';
+    return 'Zbierz $count × $generator';
   }
 
   @override
@@ -551,7 +531,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String ach_golden_desc(String count) {
-    return 'Złap $count Złotych Sekund';
+    return 'Złap $count złotych zegarków';
   }
 
   @override
@@ -617,7 +597,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String get ach_hidden_fullCollection => 'Pełna kolekcja';
 
   @override
-  String get ach_hidden_fullCollection_desc => 'Wszystkie umiejętności na max';
+  String get ach_hidden_fullCollection_desc =>
+      'Wykup wszystkie umiejętności na max';
 
   @override
   String get ach_hidden_museum => 'Muzeum';
@@ -668,7 +649,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String ach_clocks_desc(String count) {
-    return 'Miej łącznie $count zegarów';
+    return 'Zbierz łącznie $count zegarów';
   }
 
   @override
@@ -678,7 +659,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String ach_skillLevels_desc(String count) {
-    return 'Miej łącznie $count poziomów umiejętności';
+    return 'Zbierz łącznie $count poziomów umiejętności';
   }
 
   @override
@@ -688,7 +669,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String ach_blindPerfects_desc(String count) {
-    return '$count PERFEKTÓW na ślepo';
+    return 'Traf $count PERFEKTÓW na ślepo';
   }
 
   @override
@@ -736,13 +717,13 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get ach_feat_goldenFast_desc =>
-      'Złap Złotą Sekundę w ciągu sekundy od jej pojawienia się';
+      'Złap złoty zegarek w ciągu sekundy od jego pojawienia się';
 
   @override
   String get ach_feat_goldenFrenzy => 'Złoto do złota';
 
   @override
-  String get ach_feat_goldenFrenzy_desc => 'Złap Złotą Sekundę w trakcie Szału';
+  String get ach_feat_goldenFrenzy_desc => 'Złap złoty zegarek w trakcie Szału';
 
   @override
   String get ach_feat_dailyWeek => 'Pełny tydzień';
@@ -794,7 +775,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get ach_hidden_atomic_desc =>
-      'Połowa z ostatnich 100 trafień w granicach 15 ms';
+      'Połowa z ostatnich 100 trafień w granicach 15 ms od 5.00';
 
   @override
   String get perk_headStart => 'Szybki start';
@@ -827,7 +808,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get perk_habit1_desc =>
-      'Wybrana umiejętność zachowuje po paradoksie wszystkie poziomy (wybór w szczegółach umiejętności)';
+      'Wybrana umiejętność zachowuje po paradoksie wszystkie poziomy';
 
   @override
   String get perk_habit2 => 'Nawyk II';
@@ -863,7 +844,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get perk_goldRush => 'Gorączka złota';
 
   @override
-  String get perk_goldRush_desc => 'Złota Sekunda o 15% częściej';
+  String get perk_goldRush_desc => 'Złoty zegarek przylatuje o 15% częściej';
 
   @override
   String get perk_shieldRecharge => 'Szybka Tarcza';
@@ -889,7 +870,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get perk_daredevil => 'Śmiałek';
 
   @override
-  String get perk_daredevil_desc => 'Tryb Na ślepo płaci ×4 zamiast ×3';
+  String get perk_daredevil_desc => 'Tryb Na ślepo daje ×4 zamiast ×3';
 
   @override
   String get perk_unlockSchrodinger => 'Pudełko z kotem';
@@ -945,22 +926,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get statRounds => 'Rundy';
 
   @override
-  String get statTypical => 'Typowy błąd';
-
-  @override
-  String get statTypicalHint => 'połowa twoich dotknięć jest bliżej celu';
-
-  @override
-  String get statAccidental => 'Przypadkowe dotknięcia (pominięte)';
+  String get statAccidental => 'Pominięte przypadkowe dotknięcia';
 
   @override
   String get statTiers => 'Trafienia';
-
-  @override
-  String get statMeanError => 'Średni błąd';
-
-  @override
-  String get statMeanHint => 'ujemny = klikasz za wcześnie';
 
   @override
   String get statBestStreak => 'Najlepsza seria PERFEKT';
@@ -969,7 +938,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get statBestCombo => 'Najwyższy mnożnik';
 
   @override
-  String get statGolden => 'Złapane Złote Sekundy';
+  String get statGolden => 'Złapane złote zegarki';
 
   @override
   String get statPlayTime => 'Czas gry';
@@ -979,11 +948,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get statChronons => 'Chronony';
-
-  @override
-  String ms(String value) {
-    return '$value ms';
-  }
 
   @override
   String get prestigeTitle => 'Paradoks czasowy';
@@ -1022,8 +986,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get prestigePendingBody =>
-      'Wydaj teraz Okruchy na perki: Pamięć mięśniowa i Szybki start zadziałają już w nowej grze.';
+  String get prestigePendingBody => 'Wydaj teraz Okruchy na perki.';
 
   @override
   String get prestigeStartRun => 'Zacznij nową grę';
@@ -1087,12 +1050,12 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String autoSheetHint(String seconds) {
-    return 'Kupuje wskazany zegar, jeden co $seconds s, póki starcza Tików, aż do jego najbliższego progu. Potem czeka na Twój wybór.';
+    return 'Kupuje wskazany zegar, co $seconds s, aż do jego najbliższego progu.';
   }
 
   @override
   String autoContinue(String clock, String until) {
-    return 'Dalej: $clock → $until';
+    return 'Następny: $clock → $until';
   }
 
   @override
@@ -1134,19 +1097,18 @@ class AppLocalizationsPl extends AppLocalizations {
   String get adFull => 'Pełne';
 
   @override
-  String get tip_golden => 'Złap złoty zegarek — będzie złota runda!';
+  String get tip_golden => 'Złap złoty zegarek — następna runda będzie złota!';
 
   @override
-  String get tip_combo =>
-      'PERFEKT podnosi mnożnik! Równe 5.00 od razu do limitu.';
+  String get tip_combo => 'PERFEKT i 5.00 podnoszą mnożnik!';
 
   @override
   String get tip_prestige =>
-      'Możesz cofnąć czas! Zaczniesz od nowa, ale z Chrononami, które na stałe przyspieszają dochód. Za Okruchy ✦ kupisz perki — zostają po każdym resecie. Wir u góry: ty decydujesz kiedy.';
+      'Możesz cofnąć czas! Zaczniesz od nowa, ale z Chrononami, które na stałe przyspieszają dochód. Za Okruchy ✦ kupisz perki, które zostają po każdym resecie.';
 
   @override
   String tip_milestone(String need) {
-    return 'Pasek pod nazwą: przy $need szt. zegar zarabia ×2!';
+    return 'Jeszcze kilka sztuk: przy $need zegar daje ×2 Tików!';
   }
 
   @override
@@ -1172,7 +1134,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get tutorialAim =>
-      'Dotknij, gdy złoty okrąg dojdzie do zegara — na 5.00!';
+      'Dotknij, gdy złoty okrąg zetknie się z tarczą — na 5.00!';
 
   @override
   String tutorialEarned(String cost) {
@@ -1180,11 +1142,11 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get tutorialBuy => 'Kup Dziadka — będzie grał za ciebie!';
+  String get tutorialBuy => 'Kup Dziadka — będzie zbierał Tiki dla ciebie!';
 
   @override
-  String tutorialInfo(String rate) {
-    return 'Dziadek sam dorzuca Tiki: +$rate na sekundę, także gdy nie grasz.';
+  String tutorialInfo(String rate, String offline) {
+    return 'Dziadek zbiera $rate Tika na sekundę. Gdy gra jest wyłączona, daje $offline przychodu.';
   }
 
   @override
@@ -1241,16 +1203,17 @@ class AppLocalizationsPl extends AppLocalizations {
       'Od teraz stoper startuje sam: po każdym wyniku od razu rusza kolejna runda.';
 
   @override
-  String get tip_springs =>
-      'Sprężyny! Nakręcają się same, jedna na dobę. Wydaj je na mistrzostwo zegarów — zostaje na zawsze. Co 7. dzień dziennej premii dostajesz jeszcze jedną.';
+  String tip_springs(String time) {
+    return 'Sprężyny! Nakręcają się same — jedna co $time. Wydaj je na mistrzostwo zegarów: wzmacnia zegar na zawsze.';
+  }
 
   @override
   String get tip_loop =>
-      'Nowa pętla: wszystko od zera, ale Sprężyny i mistrzostwo zostają.';
+      'Nowa pętla: wszystko od zera, ale Sprężyny i mistrzostwa zegarów zostają.';
 
   @override
   String tip_loopRule(String rule) {
-    return 'Nowa pętla: wszystko od zera, ale Sprężyny i mistrzostwo zostają. Zasada Chronosa: $rule.';
+    return 'Nowa pętla: wszystko od zera, ale Sprężyny i mistrzostwa zegarów zostają. Zasada Chronosa: $rule.';
   }
 
   @override
@@ -1280,7 +1243,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get help_goal =>
-      'Dziadek wiecznie spóźnia się na podwieczorek u Babci i chce zdobyć zegar, który się nie myli: Chronosa, boga czasu — ostatni i najdroższy zegar w grze. Zdobądź go, a historia potoczy się dalej.\nDroga do niego: trafiaj w 5.00, zbieraj Tiki, kupuj za nie zegary, które zarabiają za ciebie.';
+      'Dziadek wiecznie spóźnia się na podwieczorek u Babci i chce zdobyć zegar, który się nie myli: Chronosa, boga czasu — ostatni i najdroższy zegar w grze. Zdobądź go, a historia potoczy się dalej.';
 
   @override
   String get help_tiki_t => 'Tiki';
@@ -1294,56 +1257,67 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get help_clocks =>
-      'Zegary grają rundy za ciebie (ich wyniki pokazują dymki obok tarczy) i co sekundę dają Tiki — także gdy gra jest zamknięta, do limitu czasu.\n• Kupienie zegara odkrywa następny: droższy i mocniejszy.\n• Liczba na ikonie — ile ich masz.\n• Każda kolejna sztuka tego samego zegara kosztuje trochę więcej.\n• ×1, ×10, ×100, MAX — ile sztuk kupujesz naraz.';
+      'Zegary grają rundy za ciebie i generują Tiki — także gdy gra jest zamknięta, do limitu czasu.\n• Kupienie zegara odkrywa następny: droższy i mocniejszy.\n• Liczba na ikonie — ile ich masz.\n• Każda kolejna sztuka tego samego zegara kosztuje trochę więcej.\n• ×1, ×10, ×100, MAX — ile sztuk kupujesz naraz.';
 
   @override
   String get help_upgrades_t => 'Bonusy zegarów';
 
   @override
-  String get help_upgrades =>
-      'Pasek pod zegarem pokazuje, ile sztuk brakuje do progu, np. „20/40 → ×2”. Po osiągnięciu progu wszystkie zegary tego rodzaju zarabiają tyle razy więcej, na stałe.\n• Pierwsze zegary: progi 10, 20, 40… i mnożnik ×2.\n• Droższe zegary: niższe progi, mniejszy mnożnik.\nSynergia: po 25 sztuk dwóch pasujących zegarów (np. Dziadka i Babci) wzmacnia oba.';
+  String help_upgrades(String need) {
+    return 'Pasek pod zegarem pokazuje, ile sztuk brakuje do progu, np. „20/40 → ×2”. Po osiągnięciu progu wszystkie zegary tego rodzaju zarabiają tyle razy więcej, na stałe.\nSynergia: po $need sztuk dwóch pasujących zegarów (np. Dziadka i Babci) wzmacnia oba.';
+  }
 
   @override
   String get help_skills_t => 'Umiejętności';
 
   @override
   String get help_skills =>
-      'Umiejętności wzmacniają twoje własne trafienia — nie zegary. Dają m.in. wyższą nagrodę, szersze okna ocen i wyższy mnożnik.\n• Każda ma poziomy, np. „Poziom 2/10”; kolejny poziom kosztuje więcej Tików.\n• Nowa karta pojawia się, gdy zbliżasz się do jej ceny.\n• Dotknij karty, by zobaczyć dokładny efekt.';
+      'Umiejętności wzmacniają twoje trafienia i zegary. Dotknij karty, by zobaczyć dokładny efekt.';
 
   @override
   String get help_combo_t => 'Mnożnik (combo)';
 
   @override
-  String get help_combo =>
-      'Mnożnik przy napisie COMBO mnoży wszystkie twoje wypłaty. PERFEKT podnosi go o 0,05, równe 5.00 od razu do limitu (limit podnosi umiejętność Combo). ŚWIETNIE i DOBRZE go nie ruszają.\nBLISKO albo pudło zeruje mnożnik. Wyjątek: ładunek Tarczy (umiejętność) pochłania jedno pudło; ładunki wracają co 10 trafień, licząc od zera od chwili zużycia.\nSeria — trafienia z rzędu — liczy się tylko przy wyzwaniu „seria”: od zera i do pierwszego pudła, także takiego, które Tarcza obroniła.';
+  String help_combo(String step, String cap, String shieldHits) {
+    return 'Mnożnik przy napisie COMBO mnoży wszystkie twoje wypłaty. PERFEKT podnosi go o $step, a równe 5.00 od razu do maksimum ($cap). ŚWIETNIE i DOBRZE go nie ruszają, BLISKO i pudło zerują.\nTarcza (umiejętność) chroni mnożnik przed jednym pudłem. Zużyty ładunek wraca po $shieldHits trafieniach.';
+  }
 
   @override
   String get help_golden_t => 'Złota Sekunda';
 
   @override
-  String get help_golden =>
-      'Średnio co 10 minut przez ekran przelatuje złoty zegarek. Dotknięty zamienia następną rundę w złotą.\nTrafienie w złotej rundzie daje losową nagrodę:\n• Szał (45%) — cały dochód ×7 przez 77 s\n• Fart (45%) — od razu Tiki za 10 minut pracy zegarów\n• Gorąca ręka (10%) — przez 60 s każde trafienie liczy się jak PERFEKT i płaci ×10\nSiła nagrody zależy od oceny: PERFEKT 100%, ŚWIETNIE 60%, DOBRZE 30%, pudło nic.';
+  String help_golden(
+    String interval,
+    String frenzyMult,
+    String frenzyTime,
+    String luckyTime,
+    String hotTime,
+    String hotMult,
+  ) {
+    return 'Średnio co $interval przez ekran przelatuje złoty zegarek. Złap go, a dostaniesz Złotą Sekundę: następna runda będzie złota.\nTrafienie w złotej rundzie daje losową nagrodę:\n• Szał (45%) — cały dochód $frenzyMult przez $frenzyTime\n• Fart (45%) — od razu Tiki za $luckyTime pracy zegarów\n• Gorąca ręka (10%) — przez $hotTime każde trafienie liczy się jak PERFEKT i daje $hotMult Tików\nSiła nagrody zależy od oceny: PERFEKT 100%, ŚWIETNIE 60%, DOBRZE 30%, pudło nic.';
+  }
 
   @override
   String get help_modes_t => 'Przełączniki';
 
   @override
-  String get help_modes =>
-      'Przełączniki nad sklepem zmieniają zasady rundy. Każdy pojawia się dopiero po odblokowaniu:\n• Na ślepo — gdzieś między 3.60 a 4.20 (za każdym razem kiedy indziej) cyfry i pasek znikają; trafienia płacą ×3 (z perkiem Śmiałek ×4)\n• Drugi zegar — dwa stopery naraz; lewa i prawa połowa ekranu to osobne zegary\n• Auto-kupiec — kupuje wskazany zegar do najbliższego progu, potem robi się pomarańczowy i czeka na kolejny wybór';
+  String help_modes(String blindMult) {
+    return 'Przełączniki nad sklepem zmieniają zasady rundy. Każdy pojawia się dopiero po odblokowaniu:\n• Na ślepo — cyfry i pasek znikają pod koniec rundy; trafienia są warte $blindMult.\n• Drugi zegar — dwa stopery naraz.\n• Auto-kupiec — kupuje wskazany zegar do najbliższego progu.';
+  }
 
   @override
   String get help_season_t => 'Wydarzenia';
 
   @override
   String get help_season =>
-      'W czasie świąt złoty zegarek zmienia wygląd. Znaczek u góry liczy dwa cele: złapane świąteczne zegarki (np. 0/5) i trafienia (np. 0/50). Za oba dostajesz nagrodę, a świąteczny motyw zostaje na stałe.';
+      'W czasie wydarzeń złoty zegarek zmienia wygląd. Każde wydarzenie ma swoje wyzwania — za ich ukończenie dostajesz na stałe motyw tego wydarzenia.';
 
   @override
   String get help_prestige_t => 'Paradoks czasowy';
 
   @override
   String get help_prestige =>
-      'Gdy zarobisz dość Tików, wir u góry się zaświeci. Cofnięcie czasu zeruje Tiki, zegary i umiejętności. W zamian dostajesz:\n• Chronony — stały mnożnik całego dochodu; ich liczba rośnie z Tikami zarobionymi w tej pętli\n• Okruchy czasu — tyle samo, co Chrononów; płacisz nimi za perki\nPerki kupujesz zaraz po cofnięciu czasu albo później na ekranie paradoksu. Chronony, Okruchy, perki i osiągnięcia zostają.';
+      'Gdy zarobisz dość Tików, wir u góry się zaświeci. Cofnięcie czasu zeruje Tiki, zegary i umiejętności. W zamian dostajesz:\n• Chronony — stały mnożnik całego dochodu; ich liczba rośnie z Tikami zarobionymi w danej pętli\n• Okruchy czasu — tyle samo, co Chrononów; płacisz nimi za perki';
 
   @override
   String get help_icons_t => 'Ikony u góry';
@@ -1516,13 +1490,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get upg_grandma_3 => 'Drugi minutnik';
 
   @override
-  String get upg_grandma_3_desc => 'Jeden do jajek, drugi do rosołu.';
+  String get upg_grandma_3_desc => 'Jeden na jajka, drugi na rosół.';
 
   @override
   String get upg_grandma_4 => 'Koło gospodyń';
 
   @override
-  String get upg_grandma_4_desc => 'Szkolenie z kuchennej precyzji. Z ciastem.';
+  String get upg_grandma_4_desc => 'Szkolenie z kuchennej precyzji.';
 
   @override
   String get upg_grandma_5 => 'Książka „Dania w 5 sekund”';
@@ -1534,7 +1508,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get upg_grandma_6 => 'Kuchenka indukcyjna';
 
   @override
-  String get upg_grandma_6_desc => 'Woda wrze, zanim pomyślisz.';
+  String get upg_grandma_6_desc => 'Za moich czasów takich nie było.';
 
   @override
   String get upg_grandma_7 => 'Wnuczka influencerka';
@@ -1564,7 +1538,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get upg_cuckoo_3 => 'Gniazdo z widokiem';
 
   @override
-  String get upg_cuckoo_3_desc => 'Lepszy widok, lepsze kukanie.';
+  String get upg_cuckoo_3_desc => 'Ale znacznie wyższy czynsz.';
 
   @override
   String get upg_cuckoo_4 => 'Chór kukułek';
@@ -1649,7 +1623,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get upg_watchmaker_1 => 'Nowa lupa';
 
   @override
-  String get upg_watchmaker_1_desc => 'Widzi każdą zębatkę. Nawet w myślach.';
+  String get upg_watchmaker_1_desc => 'Widzi każdą zębatkę.';
 
   @override
   String get upg_watchmaker_2 => 'Zestaw śrubokrętów';
@@ -1661,7 +1635,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get upg_watchmaker_3 => 'Czeladnik';
 
   @override
-  String get upg_watchmaker_3_desc => 'Uczy się na twoich Tikach.';
+  String get upg_watchmaker_3_desc => 'Uczy się za twoje Tiki.';
 
   @override
   String get upg_watchmaker_4 => 'Warsztat przy oknie';
@@ -1688,7 +1662,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get upg_watchmaker_7_desc => 'Tajemna wiedza przekazywana szeptem.';
 
   @override
-  String get upg_watchmaker_8 => 'Wielka komplikacja';
+  String get upg_watchmaker_8 => 'Nadmiarowa śrubka';
 
   @override
   String get upg_watchmaker_8_desc => 'Nikt nie wie, co robi. Ale działa.';
@@ -2171,7 +2145,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String adOfferTurboDetail(int hours) {
-    return 'Wszystkie zarobki — zegary i twoje trafienia — są podwojone. Czas Turbo płynie tylko, gdy grasz; zapas do $hours h.';
+    return 'Wszystkie zarobki są podwojone. Czas Turbo płynie tylko, gdy grasz; zapas do $hours h.';
   }
 
   @override
@@ -2194,12 +2168,12 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String adOfferBagDetail(int minutes) {
-    return 'Od razu tyle, ile twoje zegary zarabiają w $minutes min (bez Szału i Turbo).';
+    return 'Zyskaj tyle, ile twoje zegary zarabiają w $minutes min (bez Szału i Turbo).';
   }
 
   @override
   String get adNoReward =>
-      'Reklama nie została obejrzana do końca — bez nagrody. Możesz spróbować ponownie.';
+      'Reklama nie została obejrzana do końca. Możesz spróbować ponownie.';
 
   @override
   String adDoneTurbo(String time) {
@@ -2207,7 +2181,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get adDoneGolden => 'Złoty zegarek leci — złap go!';
+  String get adDoneGolden => 'Leci złoty zegarek — złap go!';
 
   @override
   String get adDoneBag => 'Worek Tików odebrany!';
@@ -2268,7 +2242,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String seasonReward(String amount, String name) {
-    return 'Nagroda: +$amount Tików, motyw „$name” na zawsze i osiągnięcie (+1%).';
+    return 'Nagroda: +$amount Tików, motyw „$name” na zawsze i osiągnięcie.';
   }
 
   @override
@@ -2377,43 +2351,43 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get skill_fastForward_info =>
-      'Każdy poziom przesuwa start stopera o ok. 0,13 s, do 2,00 s na maksymalnym poziomie. Stoper płynie w normalnym tempie, a cel wciąż wynosi 5.00.';
+      'Każdy poziom przesuwa start stopera o ok. 0,13 s, do 2,00 s na maksymalnym poziomie.';
 
   @override
   String get skill_ticking_info =>
-      'Od 4.00 do 5.00 słychać tyknięcie co 0,1 s (z wibracją, jeśli jest włączona).';
+      'Od 4.00 do 5.00 słychać tykanie i czuć wibracje.';
 
   @override
   String get skill_wideEye_info =>
-      'Okna ŚWIETNIE (±30 ms) i DOBRZE (±50 ms) rosną o ok. 5% na poziom, do ×1,8 na maksymalnym poziomie (±54 i ±90 ms). Działa też na zegary.';
+      'Każdy poziom poszerza okna ŚWIETNIE i DOBRZE o ok. 5%. Działa też na zegary.';
 
   @override
-  String get skill_combo_info =>
-      'PERFEKT podnosi mnożnik o 0,05, a równe 5.00 od razu do limitu. ŚWIETNIE i DOBRZE go nie ruszają, pudło zeruje. Bez ulepszeń limit to ×1,25; każdy poziom podnosi go o 0,10. Mnoży całą wypłatę za trafienie, także 5.00 i Echo.';
+  String get skill_combo_info => 'Mnoży wypłatę za trafienie.';
 
   @override
   String get skill_magnet_info =>
-      'Okno PERFEKT (±15 ms) rośnie o ok. 0,7 ms na poziom, do ±25 ms. Okno 5.00 (±10 ms) się nie zmienia. Działa też na zegary.';
+      'Okno PERFEKT rośnie o ok. 0,7 ms na poziom. Działa też na zegary.';
 
   @override
   String get skill_echo_info =>
-      'Trafienie dodaje tyle Tików, ile twoje zegary zarabiają w danym czasie. Na poziom: PERFEKT 0,2 s, ŚWIETNIE ok. 0,11 s, DOBRZE ok. 0,03 s.';
+      'Trafienie dodaje tyle Tików, ile twoje zegary zarabiają w ułamku sekundy — im lepsze trafienie i wyższy poziom, tym więcej.';
 
   @override
   String get skill_bulletTime_info =>
-      'Okna PERFEKT, ŚWIETNIE, DOBRZE i BLISKO rosną do ×2,5 na maksymalnym poziomie (np. DOBRZE: ±50 → ±125 ms). Okno 5.00 się nie zmienia. Tuż przy celu ekran pulsuje i słychać bicie serca. Nie działa na zegary.';
+      'Okna PERFEKT, ŚWIETNIE, DOBRZE i BLISKO rosną do ×2,5 na maksymalnym poziomie. Okno 5.00 się nie zmienia. Tuż przy celu ekran pulsuje i słychać bicie serca. Nie działa na zegary.';
 
   @override
   String get skill_luck_info =>
-      'Na każdym poziomie 2 trafienia na 100 podskakują o próg: ŚWIETNIE → PERFEKT, DOBRZE → ŚWIETNIE. PERFEKT nie zmienia się w 5.00.';
+      'Każdy poziom daje 2% szans, że trafienie wskoczy o próg wyżej. PERFEKT nie zmienia się w 5.00.';
 
   @override
-  String get skill_shield_info =>
-      'Każdy poziom to jeden ładunek. Pudło zużywa ładunek, a mnożnik zostaje. Zużyte ładunki wracają po jednym co 10 trafień; po zużyciu ładunku odliczanie zaczyna się od nowa.';
+  String skill_shield_info(String hits) {
+    return 'Każdy poziom to jeden ładunek. Pudło zużywa ładunek, a mnożnik zostaje. Zużyty ładunek wraca po $hits trafieniach.';
+  }
 
   @override
   String get skill_goldenTouch_info =>
-      'Złota Sekunda pojawia się średnio co 10 minut. Każdy poziom skraca ten czas o 30 s i wzmacnia jej efekty (Szał, Fart, Gorąca ręka) o 5%.';
+      'Czas do pojawienia się złotego zegarka skraca się o 30 s. Efekt Złotej Sekundy zostaje wzmocniony o 5%.';
 
   @override
   String springWound(String minutes) {
@@ -2431,22 +2405,22 @@ class AppLocalizationsPl extends AppLocalizations {
       other: 'Zapas na $hits trafień',
       few: 'Zapas na $hits trafienia',
       one: 'Zapas na 1 trafienie',
-      zero: 'Trafienia nic nie dokręcą, aż wróci zapas',
+      zero: 'Zapas pusty',
     );
     return 'Sprężyny: $count. $_temp0';
   }
 
   @override
   String springsBadgeFull(String count) {
-    return 'Sprężyny: $count. Pełny magazyn: trafienia nic nie dokręcają i nie zużywają zapasu';
+    return 'Sprężyny: $count. Pełny magazyn.';
   }
 
   @override
   String get springsBadgeMax => 'MAX';
 
   @override
-  String springsIntro(String mult) {
-    return 'Sprężyna nakręca się sama: jedna na dobę, także gdy nie grasz. Każde „równo 5.00” dokręca ją szybciej. Za Sprężyny kupujesz mistrzostwo zegarów: każdy stopień mnoży dochód tego zegara $mult, na zawsze — nic go nie cofa.';
+  String springsIntro(String time, String mult) {
+    return 'Sprężyny nakręcają się same, także gdy nie grasz — jedna co $time. Wydawaj je na mistrzostwo zegarów: każdy stopień mnoży dochód zegara $mult, na zawsze.';
   }
 
   @override
@@ -2456,7 +2430,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String springsFull(String max) {
-    return 'Pełny magazyn ($max). Trafienia nie zużywają teraz zapasu. Wydaj Sprężyny, żeby nakręcać dalej.';
+    return 'Pełny magazyn ($max). Wydaj Sprężyny, żeby nakręcać dalej.';
   }
 
   @override
@@ -2469,12 +2443,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String springsReserveHow(String time, String refill) {
-    return 'Każde „równo 5.00” dokręca $time z zapasu. Zapas wraca sam w $refill.';
-  }
-
-  @override
-  String springsReserveEmpty(String time) {
-    return 'Zapas pusty: trafienia teraz nic nie dokręcają. Pełny za $time.';
+    return 'Każde równe 5.00 dokręca $time z zapasu. Zapas odnawia się w $refill.';
   }
 
   @override
@@ -2492,8 +2461,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get adDoneSpring => 'Zapas pełny — traf 5.00!';
 
   @override
-  String get springsNoClocks =>
-      'Kup zegar, żeby móc podnieść jego mistrzostwo.';
+  String get springsNoClocks => 'Kup zegar, żeby podnieść jego mistrzostwo.';
 
   @override
   String get clockLevelTitle => 'Mistrzostwo zegara';
@@ -2529,10 +2497,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get dialTitle => 'Tarcza zegara';
 
   @override
-  String get dialHint =>
-      'Tarcze zdobywasz na kilku ścieżkach naraz. Na każdej widać, co da następną.';
-
-  @override
   String dialLocked(String amount) {
     return 'Zarób $amount';
   }
@@ -2556,26 +2520,22 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get updateInstallHint =>
-      'Gra uruchomi się ponownie, postęp zostaje. Jeśli nie klikniesz, wersja zainstaluje się sama, gdy wyjdziesz z gry.';
+      'Gra uruchomi się ponownie. Jeśli nie klikniesz, wersja zainstaluje się sama, gdy wyjdziesz z gry.';
 
   @override
   String get help_springs_t => 'Sprężyny i mistrzostwo zegarów';
 
   @override
-  String get help_springs =>
-      'Sprężyny działają od pierwszego cofnięcia czasu (spirala u góry).\n• Nakręcają się same: jedna na dobę, także gdy nie grasz. Mieści się najwyżej 10.\n• Trafienie równo 5.00 dokręca 15 minut z zapasu. Zapas mieści 2 godziny i odnawia się w 4 godziny.\n• Pierwsze równo 5.00 po godzinie przerwy dokręca całą godzinę.\nSprężynami płacisz za mistrzostwo zegara: stopień 1 kosztuje 1 Sprężynę, stopień 2 — 2 i tak do stopnia 5. Każdy stopień mnoży dochód tego zegara ×1,5 na zawsze — także po cofnięciu czasu i w nowej pętli. Stopnie 3 i 5 dają tytuł mistrza.';
+  String help_springs(String perSpring, String max, String hit) {
+    return 'Sprężyny działają od pierwszego cofnięcia czasu (spirala u góry).\n• Nakręcają się same: jedna co $perSpring, także gdy nie grasz. Możesz mieć najwyżej $max naraz.\n• Każde trafienie w 5.00 dokręca Sprężynę o $hit.\nSprężynami płacisz za mistrzostwo zegarów.';
+  }
 
   @override
   String get help_dials_t => 'Tarcze zegara';
 
   @override
   String get help_dials =>
-      'Tarcze zmieniają tylko wygląd stopera, nie wyniki. Zdobywasz je na kilku ścieżkach naraz: zarobkami w pierwszych dniach, mistrzostwem zegarów, kolejnymi pętlami czasu, wyczynem dla wytrwałych i dniami w grze. Wybierasz je przyciskiem z tarczą u góry ekranu.';
-
-  @override
-  String springsRefund(int count) {
-    return 'Poziomy zegarów to teraz 5 stopni mistrzostwa, każdy wart więcej. Wydane Sprężyny ($count) wróciły do ciebie — wydaj je od nowa.';
-  }
+      'Tarcze zmieniają tylko wygląd stopera, nie wyniki. Wybierasz je przyciskiem z tarczą u góry ekranu.';
 
   @override
   String get dialLockedSeal => 'Trofeum pętli';
@@ -2691,8 +2651,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String get loopStay => 'Zostaję jeszcze';
 
   @override
-  String loopStayHint(int left) {
-    return 'Każdy bonus Chronosa w tej pętli daje +1 Sprężynę (zostało $left).';
+  String loopStayHint(String springs, int left) {
+    return 'Każdy bonus Chronosa w tej pętli daje Sprężyny: +$springs (zostało $left).';
   }
 
   @override
@@ -2720,7 +2680,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String loopBonusToastBody(int count) {
-    return 'Sprężyny: +$count na kolejne pętle';
+    return 'Sprężyny: +$count';
   }
 
   @override
@@ -2775,26 +2735,25 @@ class AppLocalizationsPl extends AppLocalizations {
   String get help_loop_t => 'Pętla czasu i Kronika';
 
   @override
-  String get help_loop =>
-      'Kupienie Chronosa kończy pętlę czasu: odblokowuje rozdział historii i pozwala zacząć nową pętlę.\n• Nowa pętla zeruje wszystko, także Chronony i perki.\n• Zostają Sprężyny, mistrzostwo zegarów, osiągnięcia i tarcze.\n• W każdej pętli Chronos zmienia jedną zasadę. Ukończenie takiej pętli daje pieczęć: mały stały bonus i tarczę zegara.\n• Każdy bonus Chronosa zdobyty przed wyjściem z pętli daje +1 Sprężynę.\nSiedem pętli to cała historia; potem zasady wybierasz sam. Wszystko zapisuje Kronika na ekranie paradoksu.';
+  String help_loop(String springs) {
+    return 'Kupienie Chronosa kończy pętlę czasu: odblokowuje rozdział historii i pozwala zacząć nową pętlę.\n• Nowa pętla zeruje wszystko, także Chronony i perki.\n• Zostają Sprężyny, mistrzostwo zegarów, osiągnięcia i tarcze.\n• W każdej pętli Chronos zmienia jedną zasadę. Ukończenie takiej pętli daje pieczęć: mały stały bonus i tarczę zegara.\n• Każdy bonus Chronosa zdobyty przed wyjściem z pętli daje Sprężyny: +$springs.';
+  }
 
   @override
   String get rule_blindfold => 'Zepsuty stoper';
 
   @override
-  String get rule_blindfold_desc =>
-      'Na ślepo jest zawsze włączone: cyfry znikają około sekundy przed celem. Płaci jak zwykle.';
+  String get rule_blindfold_desc => 'Tryb Na ślepo jest zawsze włączony.';
 
   @override
   String get rule_blindfold_quote =>
-      '„Chcesz być punktualny? Naucz się czuć czas. Bez cyferek.”';
+      '„Chcesz być punktualny? Naucz się czuć czas.”';
 
   @override
   String get seal_blindfold => 'Wyczucie';
 
   @override
-  String get seal_blindfold_desc =>
-      'Na ślepo płaci o 1 więcej (×4, ze Śmiałkiem ×5).';
+  String get seal_blindfold_desc => 'Mnożnik na ślepo jest zwiększony o 1.';
 
   @override
   String get rule_inflation => 'Drożyzna';
@@ -2805,7 +2764,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get rule_inflation_quote =>
-      '„Czas kosztuje. Od dziś każda sekunda drożej.”';
+      '„Punktualności nie da się kupić. Ale proszę bardzo, próbuj.”';
 
   @override
   String get seal_inflation => 'Stały klient';
@@ -2818,19 +2777,17 @@ class AppLocalizationsPl extends AppLocalizations {
   String get rule_noGold => 'Pochmurny dzień';
 
   @override
-  String get rule_noGold_desc =>
-      'Złota Sekunda nie przylatuje (wydarzenia sezonowe działają dalej).';
+  String get rule_noGold_desc => 'Złoty zegarek nie przylatuje.';
 
   @override
-  String get rule_noGold_quote =>
-      '„Słońce zostaje za chmurą. Na herbatę się nie trafia. Na herbatę się przychodzi.”';
+  String get rule_noGold_quote => '„Bez fartu. Zobaczymy, ile w tym talentu.”';
 
   @override
   String get seal_noGold => 'Promyk';
 
   @override
   String get seal_noGold_desc =>
-      'Po powrocie po co najmniej godzinie Złota Sekunda przylatuje w 30 sekund.';
+      'Po powrocie po co najmniej godzinie złoty zegarek przylatuje w 30 sekund.';
 
   @override
   String get rule_shortFuse => 'Krótki lont';
@@ -2840,8 +2797,7 @@ class AppLocalizationsPl extends AppLocalizations {
       'Mnożnik może urosnąć o 0,50 wyżej niż zwykle, ale zeruje go wszystko poza PERFEKTEM. Nie ma Tarczy.';
 
   @override
-  String get rule_shortFuse_quote =>
-      '„Jedno krzywe trafienie i od zera. Tak jest z randkami.”';
+  String get rule_shortFuse_quote => '„Jedno spóźnienie i po randce.”';
 
   @override
   String get seal_shortFuse => 'Długi lont';
@@ -2857,7 +2813,7 @@ class AppLocalizationsPl extends AppLocalizations {
       'DOBRZE nic ci nie płaci. Liczy się tylko ŚWIETNIE i PERFEKT.';
 
   @override
-  String get rule_precision_quote => '„Byle jakie trafienie się nie liczy.”';
+  String get rule_precision_quote => '„Prawie na czas to też spóźnienie.”';
 
   @override
   String get seal_precision => 'Pewna ręka';
@@ -2873,56 +2829,56 @@ class AppLocalizationsPl extends AppLocalizations {
       'Pod twoją nieobecność zegary zarabiają tylko 25%.';
 
   @override
-  String get rule_insomnia_quote => '„Kto śpi, ten się spóźnia. Zegary też.”';
+  String get rule_insomnia_quote => '„Kto śpi, ten się spóźnia.”';
 
   @override
   String get seal_insomnia => 'Dobry sen';
 
   @override
   String get seal_insomnia_desc =>
-      'Dochód offline liczy się o 12 godzin dłużej.';
+      'Limit dochodu offline zwiększony o 12 godzin.';
 
   @override
   String get chapter_1_t => 'Wezwany';
 
   @override
   String get chapter_1 =>
-      '*: Garaż Dziadka. Ołtarz, dym i zapach sernika.\nchronos: Kto mnie wzywa?\ngrandpa: Ja. Mam sprawę. Codziennie o piątej muszę być w kuchni.\nchronos: Wezwałeś boga czasu, żeby zdążyć na herbatę.\ngrandpa: Na podwieczorek. Jest sernik.\ngrandma (z kuchni): Ciasto stygnie!\nchronos (nieruchomieje): Kto to był?\ngrandpa: Żona.\nchronos: Cofam czas. Do tamtego podwieczorku.\ngrandpa: A zegary?\nchronos: Zegary nie będą pamiętać. Wy tak. I tym razem bez cyferek.';
+      '*: Garaż Dziadka. Ołtarz, dym i zapach sernika.\nchronos: Kto mnie wzywa?\ngrandpa: Ja. Codziennie o piątej muszę być w kuchni. I codziennie się spóźniam.\nchronos: Wezwałeś boga czasu, żeby zdążyć na podwieczorek.\ngrandpa: Na sernik. A wczoraj byłem prawie na czas! Dwie minuty po piątej.\ngrandma (z kuchni): Ciasto stygnie!\nchronos (nieruchomieje): Kto to był?\ngrandpa: Żona.\nchronos: …Dobrze. Pomogę ci. Ale po mojemu.\nchronos: Prawie na czas to też spóźnienie. Od teraz „dobrze” to za mało.';
 
   @override
-  String get chapter_2_t => 'Bez cyferek';
+  String get chapter_2_t => 'Oszczędności';
 
   @override
   String get chapter_2 =>
-      '*: Garaż. Ołtarz. Znowu.\nchronos: Bez cyferek, a dalej w piątkę. Czujecie czas.\ngrandpa: Czemu wtedy uciekłeś?\nchronos: Bogowie nie uciekają. Bogowie się oddalają.\ngrandpa: Babcia pyta, czy wpadniesz na podwieczorek.\nchronos: Bogowie nie wpadają.\nchronos: Następna lekcja: czas kosztuje. Od dziś każda sekunda drożej.';
+      'chronos: Już nie „prawie”. Lepiej.\nchronos: Dla kogo ta czwarta filiżanka?\ngrandpa: Babcia zawsze nakrywa o jedną za dużo. Nie pytam. Pięćdziesiąt lat nie pytam.\nchronos: …\ngrandpa (szybko): Nieważne. Mam oszczędności. Kupię najlepsze zegary w mieście i po kłopocie.\nchronos: Punktualności nie da się kupić.\ngrandpa: Wszystko da się kupić. Kwestia ceny.\nchronos: Proszę bardzo, próbuj. Od dziś każdy zegar kosztuje więcej.';
 
   @override
-  String get chapter_3_t => 'Drożyzna';
+  String get chapter_3_t => 'Czternasty maja';
 
   @override
   String get chapter_3 =>
-      'chronos: Drogo było?\ngrandpa: Mniej niż kwiaty na rocznicę. Zapomniałem o nich, to wyszło taniej.\nchronos (cicho): Czternastego maja.\ngrandpa: Skąd wiesz?\nchronos: Nie wiem. Zgadłem.\nchronos: Następna lekcja: słońce zostaje za chmurą. Na herbatę się nie trafia. Na herbatę się przychodzi.';
+      'chronos: Drogo było?\ngrandpa: Mniej niż kwiaty na rocznicę. Ostatnio zapomniałem o nich, więc wyszło taniej.\nchronos (cicho): Czternastego maja.\ngrandpa: Skąd wiesz?\nchronos: Bogowie wiedzą różne rzeczy.\ngrandpa: Babcia też wie. Nigdy nie patrzy na zegarek. I nigdy się nie spóźnia.\nchronos: Bo ona czuje czas. A ty gapisz się w cyferki. Czas, żebyś przestał. Ostatnia sekunda zniknie ci z oczu.\nchronos: Chcesz być punktualny? Naucz się czuć czas.';
 
   @override
-  String get chapter_4_t => 'Czwarta filiżanka';
+  String get chapter_4_t => 'Do świtu';
 
   @override
   String get chapter_4 =>
-      'chronos: Bez słońca też daliście radę.\nchronos: Dla kogo ta czwarta filiżanka?\ngrandpa: Babcia zawsze nakrywa o jedną za dużo. Nie pytam. Pięćdziesiąt lat nie pytam.\nchronos: …\nchronos: Następna lekcja: jedno krzywe trafienie i od zera. Tak jest z randkami.\ngrandpa: Z czym?\nchronos: Z niczym. Cofam czas.';
+      'chronos: Na wyczucie. Nieźle.\ngrandpa (ziewa): Ćwiczyłem do świtu. Potem zdrzemnąłem się na chwilę.\ngrandma (z kuchni): Sernik wystygł!\ngrandpa: Ale zegary pracowały za mnie, jak spałem!\nchronos: Wygodnie. Ty śpisz, one pracują, a sernik stygnie.\nchronos: Od dziś, kiedy cię nie ma, one też ledwo ruszają wskazówkami.\nchronos: Kto śpi, ten się spóźnia.';
 
   @override
-  String get chapter_5_t => 'Pięć sekund';
+  String get chapter_5_t => 'Za drzwiami';
 
   @override
   String get chapter_5 =>
-      'chronos: Raz w życiu zatrzymałem czas dla człowieka.\ngrandpa: Na długo?\nchronos: Na pięć sekund.\ngrandpa: Dla kogo?\nchronos: Dla spóźnialskiego. Biegł z kwiatami. Gubił płatki.\ngrandpa: Głupek.\nchronos: Mhm.\nchronos: Następna lekcja: byle jakie trafienie się nie liczy.';
+      '*: Kuchnia. Drzwi do garażu zamknięte.\ngrandma (do drzwi): Wiem, że tam jesteś.\nchronos (zza drzwi): Nie ma mnie.\ngrandma: Pięćdziesiąt lat cię nie ma. Sernik i tak kroję na cztery.\ngrandpa (szeptem, do ciebie): Z kim ona rozmawia?\n*: Później, w garażu.\ngrandpa: Babcia gadała dziś z drzwiami.\nchronos: Wyspany?\ngrandpa: Ani trochę. Ale wczoraj zdążyłem! Przeleciał złoty zegarek i poszło jak z płatka.\nchronos: Fart.\ngrandpa: Talent.\nchronos (patrzy w okno): Jutro będzie pochmurno. Żadnych złotych zegarków. Zobaczymy, ile w tym talentu.';
 
   @override
-  String get chapter_6_t => 'Za drzwiami';
+  String get chapter_6_t => 'Pięć sekund';
 
   @override
   String get chapter_6 =>
-      '*: Kuchnia. Drzwi do garażu zamknięte.\ngrandma (do drzwi): Wiem, że tam jesteś.\nchronos (zza drzwi): Nie ma mnie.\ngrandma: Pięćdziesiąt lat cię nie ma. Sernik i tak kroję na cztery.\ngrandpa (szeptem, do ciebie): Z kim ona rozmawia?\nchronos: Ostatnia lekcja. Bez spania. Kto śpi, ten się spóźnia.';
+      'chronos: Jednak to talent. Niech ci będzie.\nchronos: Raz w życiu zatrzymałem czas dla człowieka.\ngrandpa: Na długo?\nchronos: Na pięć sekund.\ngrandpa: Dla kogo?\nchronos: Dla spóźnialskiego. Biegł z kwiatami na złamanie karku.\ngrandpa: Głupek.\nchronos: Mhm. Ona nie czekałaby ani sekundy dłużej. Jedno spóźnienie i po randce.\ngrandpa: Szczęściarz. Dostał drugą szansę.\nchronos: Ty jej nie dostaniesz. Ostatnia lekcja: jedno krzywe trafienie i wszystko od zera.';
 
   @override
   String get chapter_7_t => 'Punkt piąta';
@@ -2935,14 +2891,18 @@ class AppLocalizationsPl extends AppLocalizations {
   String get help_round_t => 'Runda';
 
   @override
-  String get help_round =>
-      'Stoper liczy od zera. Dotknij ekranu, gdy pokaże 5.00 — od tego, jak blisko trafisz, zależy ocena:\n• równo 5.00 (±0,010 s) — PERFEKT, premia: Tiki za kilka sekund pracy zegarów, i pełny mnożnik\n• PERFEKT (±0,015 s) — 6 Tików, mnożnik +0,05\n• ŚWIETNIE (±0,030 s) — 3 Tiki\n• DOBRZE (±0,050 s) — 1 Tik\n• BLISKO (±0,150 s) — drobna pociecha, mnożnik przepada\nDalej to pudło. Dotknięcie wcześniej niż sekundę przed 5.00 się nie liczy. Umiejętności poszerzają okna ocen (poza „równo 5.00”).';
+  String help_round(
+    String perfect,
+    String great,
+    String good,
+    String close,
+    String exact,
+  ) {
+    return 'Dotknij ekranu, gdy stoper pokaże 5.00. Im bliżej, tym lepiej:\n• PERFEKT (±$perfect s) — najwięcej Tików, mnożnik rośnie\n• ŚWIETNIE (±$great s) i DOBRZE (±$good s) — mniej Tików, mnożnik bez zmian\n• BLISKO (±$close s) — kilka Tików, ale mnożnik spada do zera\nRówno 5.00 (±$exact s) to PERFEKT z premią: Tiki za kilka sekund pracy zegarów i mnożnik od razu na maksimum.';
+  }
 
   @override
-  String get help_res_t => 'Zasoby';
-
-  @override
-  String get help_res_tiki => 'Tiki — waluta: zegary i umiejętności';
+  String get help_res_t => 'Pozostałe zasoby';
 
   @override
   String get help_res_chronon => 'Chronony — stały mnożnik dochodu z paradoksu';
@@ -2951,7 +2911,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get help_res_shard => 'Okruchy czasu — waluta perków';
 
   @override
-  String get help_res_spring => 'Sprężyny — mistrzostwo zegarów';
+  String get help_res_spring => 'Sprężyny — waluta mistrzostw zegarów';
 
   @override
   String get helpLocked => 'Graj dalej, aby odblokować nowe mechaniki';
@@ -2971,7 +2931,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get prologue =>
-      '*: Kuchnia Babci. Stół nakryty na cztery filiżanki.\n*: Na zegarze piąta. Krzesło Dziadka stoi puste.\ngrandma (podaje ci stoper): Zmierz mu, dziecko.\n*: Siedem minut później.\ngrandma: Siedem minut.\ngrandpa: Niemożliwe. Mój zegarek pokazuje piątą.\ngrandma: Twój zegarek pokazuje piątą od pięćdziesięciu lat.\ngrandpa (szeptem, do ciebie): Masz rękę do stopera. Po Babci.\ngrandpa: Jutro będę co do sekundy. Potrzebuję tylko lepszego zegara.\ngrandma: Zegar, który się nie myli, jest tylko jeden.\ngrandpa: Chronos. Wiem. Czytałem.\ngrandma (patrzy na czwartą filiżankę): Przy stole się o nim nie mówi.\ngrandpa (szeptem, do ciebie): Ale zdobyć go można. Zaczniemy od mniejszych zegarów.';
+      '*: Kuchnia Babci. Stół nakryty na cztery filiżanki.\n*: Na zegarze piąta. Krzesło Dziadka stoi puste.\ngrandma (podaje ci stoper): Zmierz mu czas, dziecko.\n*: Siedem minut później.\ngrandma: Siedem minut.\ngrandpa: Niemożliwe. Mój zegarek pokazuje piątą.\ngrandma: Twój zegarek pokazuje piątą od pięćdziesięciu lat.\ngrandpa: Jutro będę co do sekundy. Potrzebuję tylko lepszego zegara.\ngrandma: Zegar, który się nie myli, jest tylko jeden.\ngrandpa: Chronos. Wiem. Czytałem.\ngrandma (patrzy na czwartą filiżankę): Przy stole się o nim nie mówi.\ngrandpa (szeptem, do ciebie): Ale zdobyć go można. Zaczniemy od mniejszych zegarów.';
 
   @override
   String get prologueGoal => 'Cel: zdobądź Chronosa';
@@ -2987,7 +2947,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get calibIntro =>
-      'Każdy telefon trochę spóźnia dotyk i obraz. Dotknij 10 razy, gdy stoper pokaże 5.00: gra zmierzy, o ile zwykle się spóźniasz, i od teraz będzie to odejmować. Twoja precyzja zostaje twoja — znika tylko stałe opóźnienie.';
+      'Zmierzmy twój telefon: dotknij 10 razy na 5.00, a gra dopasuje się do jego opóźnienia.';
 
   @override
   String calibCurrent(String offset) {
@@ -3044,7 +3004,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get adShowFailed =>
-      'Nie udało się wyświetlić reklamy — bez nagrody, ale oferta na ciebie czeka. Spróbuj za chwilę.';
+      'Nie udało się wyświetlić reklamy. Spróbuj za chwilę.';
 
   @override
   String get welcomeTitle => 'Witaj z powrotem!';
@@ -3058,8 +3018,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get dailyGrace =>
-      'Ominął cię jeden dzień — dzień łaski tego tygodnia uratował serię.';
+  String get dailyGrace => 'Ominął cię jeden dzień, ale seria trwa dalej.';
 
   @override
   String get statsAskTitle => 'Pomożesz dopracować grę?';
@@ -3079,7 +3038,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get notificationOfflineBody =>
-      'Limit offline jest pełny: dalsze czekanie nic już nie dorzuci.';
+      'Limit offline jest pełny, wróć do gry, by go odnowić!';
 
   @override
   String notificationDailyTitle(int day, int days) {
@@ -3095,12 +3054,12 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String notificationReserveBody(String time) {
-    return 'Równe 5.00 znów nakręcają Sprężynę — każde o $time.';
+    return 'Każde równe 5.00 dokręca Sprężynę o $time.';
   }
 
   @override
   String get settingsNotificationsHint =>
-      'Limit offline, dzienna premia, pełny zapas dokręcania. Najwyżej dwa naraz, nigdy w nocy.';
+      'Tylko ważne przypomnienia, najwyżej dwa i nigdy w nocy.';
 
   @override
   String get cloudOfferTitle => 'Zapis w chmurze';
@@ -3122,18 +3081,14 @@ class AppLocalizationsPl extends AppLocalizations {
   String get cloudKeep => 'Zostaw ten z telefonu';
 
   @override
-  String get settingsCloud => 'Zapis w chmurze (Google Play Gry)';
+  String get settingsCloud => 'Zapis w chmurze (Google Play Games)';
 
   @override
   String get settingsCloudOn =>
       'Połączono: gra zapisuje się w chmurze przy każdym wyjściu.';
 
   @override
-  String get settingsCloudOff =>
-      'Zachowa postęp, gdy zmienisz albo zresetujesz telefon.';
-
-  @override
-  String get settingsCloudConnect => 'Połącz z Google Play Gry';
+  String get settingsCloudConnect => 'Połącz z Google Play Games';
 
   @override
   String get settingsCloudRestore => 'Wczytaj z chmury';
@@ -3154,9 +3109,6 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get challengesRerollHint =>
       'Któreś nie pasuje? ↻ wymienia je — raz dziennie.';
-
-  @override
-  String get challengesNewTomorrow => 'Nowe o północy.';
 
   @override
   String challengesDaysLeft(int days) {
@@ -3182,7 +3134,13 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String chJackpot(int n) {
-    return 'Zatrzymaj stoper równo na 5.00 ($n×)';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n razy',
+      one: 'raz',
+    );
+    return 'Traf 5.00 $_temp0';
   }
 
   @override
@@ -3243,16 +3201,16 @@ class AppLocalizationsPl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n Złotych Sekund',
-      few: '$n Złote Sekundy',
-      one: 'Złotą Sekundę',
+      other: '$n złotych zegarków',
+      few: '$n złote zegarki',
+      one: 'złoty zegarek',
     );
     return 'Złap $_temp0';
   }
 
   @override
   String chSpring(String hours) {
-    return 'Nakręć Sprężynę o $hours h trafieniami równo w 5.00';
+    return 'Nakręć Sprężynę o $hours h trafieniami w 5.00';
   }
 
   @override
@@ -3263,7 +3221,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String challengeBonus(int done, int total) {
-    return 'Wszystkie trzy dzisiaj: $done/$total';
+    return 'Premia za komplet: $done/$total';
   }
 
   @override
@@ -3282,24 +3240,39 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String challengeCarry(String what) {
-    return 'Nagrody za wczorajsze ukończone wyzwania: $what';
+    return 'Nagrody za wczorajsze wyzwania: $what';
   }
 
   @override
   String challengeCarrySprings(int n) {
-    return '+$n Sprężyna';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '+$n Sprężyn',
+      few: '+$n Sprężyny',
+      one: '+1 Sprężyna',
+    );
+    return '$_temp0';
   }
 
   @override
   String get tip_challenges =>
-      'Nowość: trzy wyzwania dziennie i jedno tygodniowe. Dotknij, by zobaczyć!';
+      'Trzy wyzwania dziennie i jedno tygodniowe. Dotknij, by zobaczyć!';
 
   @override
   String get help_challenges_t => 'Wyzwania';
 
   @override
-  String get help_challenges =>
-      'Codziennie trzy wyzwania, co tydzień jeszcze jedno — postęp widać na plakietce u góry. Liczby biorą się z twoich ostatnich dotknięć, więc są wyzwaniem przy każdej celności, a zwykle wystarczy kilka minut gry.\n• Każde dzienne płaci 10 minut dochodu zegarów, wszystkie trzy razem jeszcze 30.\n• Tygodniowe daje 1 Sprężynę (przed pierwszym paradoksem: godzinę dochodu).\n• Któreś nie pasuje? ↻ wymienia dzienne wyzwanie, raz dziennie.\n• Ukończone, ale nieodebrane? Wypłaca się samo, gdy przychodzą nowe — nic nie przepada.';
+  String help_challenges(String dailyMinutes, int weeklySprings) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeklySprings,
+      locale: localeName,
+      other: '$weeklySprings Sprężyn',
+      few: '$weeklySprings Sprężyny',
+      one: '1 Sprężynę',
+    );
+    return 'Codziennie dostajesz trzy wyzwania, a co tydzień jedno większe.\n• Każde dzienne daje $dailyMinutes min dochodu zegarów.\n• Tygodniowe daje $_temp0 (przed pierwszym paradoksem: godzinę dochodu).';
+  }
 
   @override
   String chPerfect(int n) {
@@ -3311,7 +3284,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get story_atomic =>
-      'grandpa: Zegar atomowy. Myli się o sekundę na sto milionów lat.\ngrandpa: Jutro jestem w kuchni punkt piąta.\ngrandma: Mówiłeś to przy kukułce.\ngrandpa: Kukułka była z odpustu.\ngrandma: A spóźnienie?\ngrandpa: …Z przyzwyczajenia.';
+      'grandpa: Zegar atomowy. Teraz już na pewno zdążę.\ngrandma: Mówiłeś to przy kukułce. I przy metronomie. I przy kwarcu.\ngrandpa: Kwarc się nie liczy. Kwarc był na baterie.';
 
   @override
   String get story_paradox_t => 'Do tyłu';
@@ -3325,7 +3298,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get story_timeMachine =>
-      'grandpa: Maszyna czasu. Wróciłbym do siedemdziesiątego czwartego.\ngrandma: Po co?\ngrandpa: Przyjść na naszą pierwszą randkę punktualnie.\ngrandma: Przyszedłeś punktualnie.\ngrandpa: Biegłem jak głupi. Byłem pewny, że się spóźnię.\ngrandma (cicho): Ktoś ci pomógł.';
+      'grandpa: Maszyna czasu. Mógłbym wrócić do siedemdziesiątego czwartego.\ngrandma: Po co?\ngrandpa: Zobaczyć swoją najlepszą chwilę. Pierwsza randka, a ja punktualnie, co do sekundy!\ngrandma: Co do sekundy?\ngrandpa: No… biegłem.\ngrandma (cicho): Spóźniłeś się pięć sekund.\ngrandpa: Co?';
 
   @override
   String get story_altar_t => 'Ołtarz';
@@ -3341,7 +3314,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get storySkip => 'Pomiń';
 
   @override
-  String get storyTapHint => 'Dotknij, żeby dalej';
+  String get storyTapHint => 'Dotknij, aby kontynuować';
 
   @override
   String get who_grandpa => 'Dziadek';
@@ -3358,11 +3331,11 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get welcomeLine_2 =>
-      'grandma: Siadaj, dziecko. Dziadek jeszcze w garażu. „Kalibruje”.';
+      'grandma: Siadaj. Dziadek mówi, że będzie za pięć minut. Powtarza tak od rana.';
 
   @override
   String get welcomeLine_3 =>
-      'grandpa: Zegary pracowały całą noc. Ja też. Babcia mówi, że to widać.';
+      'grandpa: Zegary zarabiały całą noc, a ja spałem. Najlepsza praca na świecie.';
 
   @override
   String get welcomeLine_4 =>
@@ -3370,7 +3343,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get welcomeLine_5 =>
-      'grandpa: Nastawiłem wszystkie zegary na piątą. Teraz biją naraz. Babcia nie jest zachwycona.';
+      'grandpa: Nastawiłem wszystkie zegary w domu. Teraz każdy jest punktualny.\ngrandma: Oprócz ciebie.';
 
   @override
   String get welcomeLine_6 =>
@@ -3397,13 +3370,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get master_grandma_5 => 'Jajko idealne';
 
   @override
-  String get master_grandma_5_desc => 'Ani sekundy za długo. Ani jednej.';
+  String get master_grandma_5_desc => 'Ani sekundy za długo.';
 
   @override
-  String get master_grandma_10 => 'Babcia w trybie turbo';
+  String get master_grandma_10 => 'Babcia wie lepiej';
 
   @override
-  String get master_grandma_10_desc => 'Minutnik się jej boi.';
+  String get master_grandma_10_desc => 'I nie musi tego mówić.';
 
   @override
   String get master_cuckoo_5 => 'Kukułka z dyplomem';
@@ -3440,8 +3413,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get master_watchmaker_10 => 'Mistrz cechu';
 
   @override
-  String get master_watchmaker_10_desc =>
-      'Nawet zegar słoneczny przychodzi do niego po radę.';
+  String get master_watchmaker_10_desc => 'Ostatnio nakręcał zegar słoneczny.';
 
   @override
   String get master_sprintJudge_5 => 'Oko sokoła';
@@ -3485,10 +3457,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get master_quartz_10_desc => 'Na dworze nosi się go zamiast korony.';
 
   @override
-  String get master_atomic_5 => 'Atom spokoju';
+  String get master_atomic_5 => 'Cezar czasu';
 
   @override
-  String get master_atomic_5_desc => 'Elektrony chodzą na palcach.';
+  String get master_atomic_5_desc => 'Cez tyka, cezar rządzi.';
 
   @override
   String get master_atomic_10 => 'Wzorzec sekundy';
@@ -3546,8 +3518,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get master_schrodinger_10 => 'Kot w obu pudełkach';
 
   @override
-  String get master_schrodinger_10_desc =>
-      'Śpi i trafia jednocześnie. Mruczy w superpozycji.';
+  String get master_schrodinger_10_desc => 'Śpi i trafia jednocześnie.';
 
   @override
   String get master_chronos_5 => 'Chronos na urlopie';
@@ -3556,11 +3527,11 @@ class AppLocalizationsPl extends AppLocalizations {
   String get master_chronos_5_desc => 'Czas płynie sam, a i tak równo.';
 
   @override
-  String get master_chronos_10 => 'Pan wszystkich sekund';
+  String get master_chronos_10 => 'Czas we własnej osobie';
 
   @override
   String get master_chronos_10_desc =>
-      'Nawet ta sekunda przed chwilą była jego.';
+      'Nie spóźnia się. To inni przychodzą za wcześnie.';
 
   @override
   String get trait_grandpa_1 => 'Drzemka po obiedzie';
@@ -3583,7 +3554,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get trait_grandma_1_desc =>
-      'Jeden opuszczony dzień nigdy nie przerywa serii dziennej premii, nie tylko raz w tygodniu.';
+      'Opuszczony dzień nigdy nie przerywa serii dziennych premii.';
 
   @override
   String get trait_grandma_2 => 'Niedzielny obiad';
@@ -3598,13 +3569,13 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get trait_cuckoo_1_desc =>
-      'O każdej pełnej godzinie w czasie gry wylatuje dodatkowa Złota Sekunda.';
+      'O każdej pełnej godzinie w czasie gry wylatuje dodatkowy złoty zegarek.';
 
   @override
   String get trait_cuckoo_2 => 'Kuku o wpół do';
 
   @override
-  String get trait_cuckoo_2_desc => 'Kukułka wylatuje też o wpół do.';
+  String get trait_cuckoo_2_desc => 'Złoty zegarek wylatuje też o wpół do.';
 
   @override
   String get trait_metronome_1 => 'Równe tempo';
@@ -3634,8 +3605,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String get trait_watchmaker_2 => 'Po znajomości';
 
   @override
-  String trait_watchmaker_2_desc(String a) {
-    return 'Perki tańsze o $a razem.';
+  String trait_watchmaker_2_desc(String a, String b) {
+    return 'Perki tanieją o kolejne $a (razem $b).';
   }
 
   @override
@@ -3643,7 +3614,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String trait_sprintJudge_1_desc(String a, String b, String c) {
-    return 'Po przerwie od $a pierwsze $b trafień płaci ×(1 + godziny nieobecności), najwyżej $c.';
+    return 'Po co najmniej $a przerwy następne $b trafień daje więcej Tików — im dłuższa przerwa, tym więcej (najwyżej $c).';
   }
 
   @override
@@ -3659,7 +3630,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String trait_stationClock_1_desc(String a) {
-    return 'Złota Sekunda pojawia się $a częściej.';
+    return 'Złoty zegarek pojawia się $a częściej.';
   }
 
   @override
@@ -3667,7 +3638,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String trait_stationClock_2_desc(String a) {
-    return 'Co $a. złapana Złota Sekunda ma podwójny efekt.';
+    return 'Co $a. Złota Sekunda ma podwójny efekt.';
   }
 
   @override
@@ -3691,15 +3662,15 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String trait_atomic_1_desc(String a) {
-    return 'Sprężyna nakręca się w $a zamiast 24 h.';
+    return 'Sprężyna nakręca się $a szybciej.';
   }
 
   @override
   String get trait_atomic_2 => 'Rozpad połowiczny';
 
   @override
-  String trait_atomic_2_desc(String a) {
-    return 'Sprężyna nakręca się w $a.';
+  String trait_atomic_2_desc(String a, String b) {
+    return 'Sprężyna nakręca się jeszcze $a szybciej (razem $b).';
   }
 
   @override
@@ -3746,8 +3717,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String get trait_timeMachine_2 => 'Bagaż podręczny';
 
   @override
-  String trait_timeMachine_2_desc(String a) {
-    return 'Nowa pętla zaczyna się z $a Chrononami i Okruchami.';
+  String trait_timeMachine_2_desc(String a, String b) {
+    return 'Na start pętli dostajesz jeszcze $a Chrononów i Okruchów (razem $b).';
   }
 
   @override
@@ -3762,8 +3733,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String get trait_schrodinger_2 => 'Dziewięć żyć';
 
   @override
-  String trait_schrodinger_2_desc(String a) {
-    return 'Wygrany rzut daje +$a Chrononów.';
+  String trait_schrodinger_2_desc(String a, String b) {
+    return 'Wygrany rzut daje jeszcze $a Chrononów więcej (razem +$b).';
   }
 
   @override
@@ -3882,21 +3853,28 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get traitCuckooTitle => 'Kuku! Złota Sekunda leci';
+  String get traitCuckooTitle => 'Kuku! Leci złoty zegarek!';
 
   @override
   String get traitWarmUpToast => 'Na start! · Sędzia sprintu';
 
   @override
   String traitWarmUpTitle(int hits, String mult) {
-    return 'Trafienia: $hits × $mult';
+    String _temp0 = intl.Intl.pluralLogic(
+      hits,
+      locale: localeName,
+      other: '$hits trafień',
+      few: '$hits trafienia',
+      one: 'trafienie',
+    );
+    return 'Następne $_temp0: $mult!';
   }
 
   @override
   String get traitExpressToast => 'Ekspres · Zegar dworcowy';
 
   @override
-  String get traitExpressTitle => 'Podwójna Złota Sekunda!';
+  String get traitExpressTitle => 'Ta Złota Sekunda jest mocniejsza!';
 
   @override
   String get traitLoopToast => 'Maszyna czasu';
