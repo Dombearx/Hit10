@@ -1170,7 +1170,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get goalNewLoopChapter => 'Goal: a new loop — the next Chronicle chapter';
+  String get goalNewLoopChapter =>
+      'Goal: a new loop — the next Chronicle chapter';
 
   @override
   String get goalNewLoop => 'Goal: a new loop';

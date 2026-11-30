@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../l10n/gen/app_localizations.dart';
@@ -37,7 +36,6 @@ class _Mark {
     required this.id,
     required this.text,
     required this.targets,
-    this.dim = false,
     this.ok,
     this.onOk,
     this.onSkip,
@@ -51,10 +49,6 @@ class _Mark {
   /// First one on screen wins (a tab stands in for a card it hides).
   final List<GlobalKey> targets;
 
-  /// The arena darkens too (steps that wait for one action). Every mark
-  /// dims the rest of the screen around its target; the others keep the
-  /// arena clear, since the player is still timing taps there.
-  final bool dim;
   final String? ok;
   final VoidCallback? onOk;
   final VoidCallback? onSkip;
@@ -63,9 +57,10 @@ class _Mark {
 
 /// First-run guidance (R-TUT-1) and one-time tips (R-TUT-2) as coach
 /// marks: a speech bubble with an arrow pinned to its target, a pulsing
-/// ring around the target and a dimmed screen with a hole over it (and over
-/// the arena, except for the "do this now" steps). Nothing here blocks a
-/// tap: the dim and the
+/// ring around the target and a dimmed screen with a hole over the target
+/// only: the arena too goes dark unless it is what the mark is about (a
+/// clear arena drew the eye away from a small target). Nothing here blocks
+/// a tap: the dim and the
 /// ring let touches through, so the player can always keep playing.
 class CoachOverlay extends StatefulWidget {
   const CoachOverlay({super.key, required this.controller});
@@ -149,7 +144,6 @@ class _CoachOverlayState extends State<CoachOverlay>
           id: 'tutorial-buyGrandpa',
           text: l.tutorialBuy,
           targets: [CoachTargets.grandpaBuy, CoachTargets.clocksTab],
-          dim: true,
           ok: ok,
           onOk: onOk,
           onSkip: c.finishTutorial,
@@ -161,8 +155,6 @@ class _CoachOverlayState extends State<CoachOverlay>
             f.n(c.econ.unitRate(grandpa.id) * c.econ.permanentMultiplier()),
             '${(c.engine.offlineEfficiency() * 100).round()}%',
           ),
-          // The arena stays clear: it asks for nothing and the player is
-          // still timing taps (onboarding playtest).
           targets: [CoachTargets.perSecond, CoachTargets.balance],
           ok: l.tutorialGotIt,
           onOk: c.nextTutorialStep,
@@ -219,8 +211,12 @@ class _CoachOverlayState extends State<CoachOverlay>
     final me = context.findRenderObject();
     if (box is! RenderBox || me is! RenderBox) return null;
     if (!box.attached || !box.hasSize || !me.hasSize) return null;
-    final topLeft = box.localToGlobal(Offset.zero, ancestor: me);
-    final r = topLeft & box.size;
+    // Through the whole transform: a target inside a FittedBox (the Tiki
+    // counter) is drawn scaled, and its plain size cut the text off.
+    final r = MatrixUtils.transformRect(
+      box.getTransformTo(me),
+      Offset.zero & box.size,
+    );
     // Off screen (scrolled away) counts as missing.
     if (!(Offset.zero & me.size).overlaps(r)) return null;
     return r;
@@ -263,7 +259,7 @@ class _CoachOverlayState extends State<CoachOverlay>
   Widget _layout(_Mark mark, Rect? rect, Rect? arena, Size size) {
     const gap = 10.0;
     final width = (size.width - 24).clamp(0.0, 320.0);
-    final hole = rect?.inflate(6);
+    final hole = rect?.inflate(8);
     // Below the target when it sits in the top half, above otherwise —
     // but never up over the dial: a target right under the arena (combo,
     // upgrades, toggles) gets its bubble below it (onboarding playtest).
@@ -308,12 +304,8 @@ class _CoachOverlayState extends State<CoachOverlay>
                 key: ValueKey('dim-${mark.id}'),
                 tween: Tween(begin: 0, end: 1),
                 duration: const Duration(milliseconds: 300),
-                builder: (context, k, _) => CustomPaint(
-                  painter: _DimPainter([
-                    hole,
-                    if (!mark.dim && arena != null) arena,
-                  ], 0.5 * k),
-                ),
+                builder: (context, k, _) =>
+                    CustomPaint(painter: _DimPainter(hole, 0.5 * k)),
               ),
             ),
           ),
@@ -393,31 +385,24 @@ class _RingPainter extends CustomPainter {
 }
 
 class _DimPainter extends CustomPainter {
-  _DimPainter(this.holes, this.alpha);
-
-  /// The target, and the arena when it stays clear (they may overlap).
-  final List<Rect> holes;
+  _DimPainter(this.hole, this.alpha);
+  final Rect hole;
   final double alpha;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final cut = Path();
-    for (final h in holes) {
-      cut.addRRect(RRect.fromRectAndRadius(h, const Radius.circular(16)));
-    }
+    final path = Path()
+      ..fillType = PathFillType.evenOdd
+      ..addRect(Offset.zero & size)
+      ..addRRect(RRect.fromRectAndRadius(hole, const Radius.circular(16)));
     canvas.drawPath(
-      Path.combine(
-        PathOperation.difference,
-        Path()..addRect(Offset.zero & size),
-        cut,
-      ),
+      path,
       Paint()..color = Colors.black.withValues(alpha: alpha),
     );
   }
 
   @override
-  bool shouldRepaint(_DimPainter old) =>
-      !listEquals(old.holes, holes) || old.alpha != alpha;
+  bool shouldRepaint(_DimPainter old) => old.hole != hole || old.alpha != alpha;
 }
 
 class _Bubble extends StatelessWidget {

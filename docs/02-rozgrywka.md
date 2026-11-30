@@ -603,10 +603,10 @@ dobrych praktyk samouczków mobilnych): uczymy przez działanie, nie przez
 czytanie; jeden dymek = jedna myśl, najwyżej ~10 słów; dymek jest
 przypięty strzałką do rzeczy, o której mówi; nic nie blokuje gry (dymki,
 przyciemnienie i obwódki przepuszczają dotyk); wszystko da się pominąć.
-Każdy dymek przyciemnia resztę ekranu wokół swojej rzeczy (playtest:
-sama obwódka ginęła w interfejsie). Arena zostaje jasna, bo gracz dalej
-odmierza czas; ciemnieje razem z resztą tylko przy kroku „zrób to teraz”
-(kup Dziadka).
+Każdy dymek przyciemnia cały ekran poza swoją rzeczą (playtest: sama
+obwódka ginęła w interfejsie). Arena też ciemnieje, chyba że to o niej
+mowa — jasna arena przyciągała wzrok zamiast małego celu (licznik, „/s”).
+Przyciemnienie nie blokuje dotyku, więc dalej da się grać.
 
 - **R-TUT-1:**
   1. Zegar sam pokazuje moment: złoty znacznik celu na górze tarczy
@@ -619,7 +619,7 @@ odmierza czas; ciemnieje razem z resztą tylko przy kroku „zrób to teraz”
   3. Gdy stać gracza na Dziadka: reszta ekranu przyciemniona, przycisk
      zakupu Dziadka w złotej, pulsującej obwódce, dymek „Kup Dziadka —
      będzie grał za ciebie!”. Sklep sam rozwija się na zakładce Zegary.
-  4. Po zakupie (arena bez przyciemnienia — gracz dalej gra): dymek przy
+  4. Po zakupie (gracz dalej gra, przyciemnienie przepuszcza dotyk): dymek przy
      liczniku „/s”: „Dziadek sam dorzuca Tiki: +0,1 na sekundę, także gdy
      nie grasz.” Zamyka się przyciskiem OK albo następnym zakupem — nie
      sam (testerzy: dymek znikał po 7 s, zanim ktoś go przeczytał, i nie
