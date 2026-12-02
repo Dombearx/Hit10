@@ -13,6 +13,8 @@ import '../engine/round_engine.dart';
 import '../model/grading.dart';
 import '../model/number_format.dart';
 import '../model/showcase.dart';
+import '../skins/art_dial.dart';
+import '../skins/art_skin.dart';
 import '../ui/game_controller.dart';
 import '../ui/dial_skins.dart';
 import '../ui/seasons_ui.dart';
@@ -368,20 +370,68 @@ class Stage extends Component {
   double get _top => game.controller.state.tutorialDone ? adTilesInset : 0;
 
   /// One dial in the middle of what is left, or two side by side
-  /// (docs/02 §9.2).
+  /// (docs/02 §9.2). A painted skin (docs/22) keeps the same face size
+  /// and moves the dial so its bezel and parts use the free space, but the
+  /// face itself never leaves its slot.
   Vector2 centerOf(int i) {
     final y = _top + (size.y - _top) * 0.5;
-    return _count == 1
+    final plain = _count == 1
         ? Vector2(size.x / 2, y)
         : Vector2(size.x * (i == 0 ? 0.26 : 0.74), y);
+    final b = _artBox;
+    if (b == null) return plain;
+    final rect = _slot(i), r = radiusOf(i);
+    double keep(double want, double lo, double hi) =>
+        lo > hi ? (lo + hi) / 2 : want.clamp(lo, hi);
+    // The face and the ring around it (1.1 r) stay inside the slot.
+    return Vector2(
+      keep(
+        rect.center.dx - (b[0] + b[1]) / 2 * r,
+        rect.left + r * 1.1,
+        rect.right - r * 1.1,
+      ),
+      keep(
+        rect.center.dy - (b[2] + b[3]) / 2 * r,
+        rect.top + r * 1.1,
+        rect.bottom - r * 1.1,
+      ),
+    );
   }
 
+  /// The face's radius. A painted skin may shrink it only down to
+  /// [artMinShare] of the plain face, so a skin never makes the digits
+  /// harder to read (U-1a); what still does not fit is cut at the slot's
+  /// edge (see [slotOf]).
   double radiusOf(int i) {
     final h = size.y - _top;
-    return _count == 1
+    final classic = _count == 1
         ? math.min(size.x * 0.40, h * heightShare)
         : math.min(size.x * 0.23, h * heightShare);
+    final b = _artBox;
+    if (b == null || artMinShare >= 1) return classic;
+    final rect = _slot(i);
+    final fit = math.min(
+      rect.width * 0.94 / (b[1] - b[0]),
+      rect.height * 0.94 / (b[3] - b[2]),
+    );
+    return math.min(classic, math.max(fit, classic * artMinShare));
   }
+
+  /// How small a painted skin may make the face, as a share of the plain
+  /// one: 1 = never smaller (the owner's call, 2.12.2026).
+  static const artMinShare = 1.0;
+
+  /// The space one dial gets: the whole arena, or its half with two clocks.
+  /// A painted skin is clipped to it, so it never covers the other clock.
+  Rect slotOf(int i) => _slot(i);
+
+  Rect _slot(int i) {
+    if (_count == 1) return Rect.fromLTWH(0, 0, size.x, size.y);
+    return Rect.fromLTWH(i == 0 ? 0 : size.x / 2, 0, size.x / 2, size.y);
+  }
+
+  /// The chosen face's painted box in dial radii, or null (drawn in code).
+  List<double>? get _artBox => artBoxOf(game.controller.econ.dialId);
 
   /// Radius per height left under the ad tiles, one dial or two: two
   /// dials side by side are limited by the width, not by a smaller share
@@ -475,6 +525,9 @@ class Stage extends Component {
     final l = game.labels;
     final g = f.grade;
     if (f.clock < dials.length) dials[f.clock].flash(g.tier);
+    // A painted skin shows the result itself (docs/22 §2): no generic
+    // bursts, shockwaves or rim flash over it; labels and shakes stay.
+    final art = f.clock < dials.length ? dials[f.clock].artResult(f) : false;
     _wobbleClock = f.clock;
     TextStyle label(Color color, double size) => TextStyle(
       fontFamily: Fonts.display,
@@ -485,7 +538,7 @@ class Stage extends Component {
     final labelAt = Vector2(c.x, c.y - r * 0.52);
     // 10.00 on the dial: the jackpot gets the loudest show (docs/02 §2).
     final jackpot = f.outcome.jackpot > 0;
-    if (jackpot) {
+    if (jackpot && !art) {
       particles.burst(
         origin: c,
         count: 120,
@@ -507,6 +560,19 @@ class Stage extends Component {
       shake(16, 0.45);
     }
     switch (g.tier) {
+      case Tier.perfect when art:
+        shake(8, 0.25);
+        pop(
+          PopText(
+            text: jackpot
+                ? '${game.controller.balance.round.target.toStringAsFixed(2)}!'
+                : l.perfect,
+            style: label(Palette.perfect, r * (jackpot ? 0.32 : 0.24)),
+            at: labelAt,
+            life: jackpot ? 1.4 : 0.85,
+          ),
+        );
+        if (jackpot) shake(16, 0.45);
       case Tier.perfect:
         particles
           ..burst(
@@ -549,6 +615,16 @@ class Stage extends Component {
             life: jackpot ? 1.4 : 0.85,
           ),
         );
+      case Tier.great when art:
+        shake(4, 0.18);
+        pop(
+          PopText(
+            text: l.great,
+            style: label(Palette.great, r * 0.22),
+            at: labelAt,
+            life: 0.85,
+          ),
+        );
       case Tier.great:
         particles.burst(
           origin: c,
@@ -565,6 +641,15 @@ class Stage extends Component {
           PopText(
             text: l.great,
             style: label(Palette.great, r * 0.22),
+            at: labelAt,
+            life: 0.85,
+          ),
+        );
+      case Tier.good when art:
+        pop(
+          PopText(
+            text: l.good,
+            style: label(Palette.good, r * 0.2),
             at: labelAt,
             life: 0.85,
           ),
@@ -720,6 +805,7 @@ class Stage extends Component {
 /// Effects that start with a round: the golden-round banner.
 extension on Stage {
   void onRoundStart(bool golden, {int clock = 0}) {
+    if (clock < dials.length) dials[clock].artRoundStart();
     if (!golden) return;
     final c = centerOf(clock);
     final r = radiusOf(clock);
@@ -804,7 +890,40 @@ class Dial extends Component {
   void update(double dt) {
     _time += dt;
     if (_flash > 0) _flash = math.max(0, _flash - dt);
+    _art.skin?.tick(_time);
   }
+
+  /// The painted skin of the chosen face (docs/22), if it has one.
+  final _art = ArtDial();
+  double _exactAt = -9;
+
+  ArtSkin? get _artSkin {
+    final ctrl = stage.game.controller;
+    return _art.sync(
+      ctrl.econ.dialId,
+      (key, make, gain) => ctrl.sfx.playSynth(key, make, gain: gain),
+    );
+  }
+
+  /// Tells the painted skin how the round went; false without one.
+  bool artResult(HitFeedback f) {
+    final s = _artSkin;
+    if (s == null) return false;
+    final g = f.grade;
+    final kind = f.outcome.jackpot > 0
+        ? 'exact'
+        : switch (g.tier) {
+            Tier.perfect => 'perfect',
+            Tier.great => 'great',
+            Tier.good => 'good',
+            Tier.miss => g.missKind == MissKind.early ? 'early' : 'miss',
+          };
+    if (kind == 'exact') _exactAt = _time;
+    s.result(kind, _time);
+    return true;
+  }
+
+  void artRoundStart() => _artSkin?.roundStart(_time);
 
   /// Glyph painters per (size, colour); a handful of combinations exist
   /// (digit colours per tier, the fast-forward ghost), so layout happens
@@ -895,6 +1014,21 @@ class Dial extends Component {
     final golden = ticket.golden;
     // The chosen face (docs/12 §3.3); a golden round keeps its own look.
     final skin = golden ? dialSkins['classic']! : dialSkin(ctrl.econ.dialId);
+    final art = _artSkin;
+    if (art != null) {
+      final v = art.view
+        ..mult = engine.comboMultiplier().clamp(1.0, 5.0)
+        ..golden = golden
+        ..frenzy = engine.frenzy > 1 || ticket.frenzy
+        ..blind = slot.blind
+        ..hid = hidden
+        ..running = running
+        ..reduce = calm
+        ..sound = ctrl.sfx.enabled
+        ..t = t;
+      _renderArt(canvas, art, v, c, r, t, target, inZone, running, hidden);
+      return;
+    }
 
     // Zimna krew: the arena cools and darkens at the edges (docs/04 §3).
     _zone = inZone ? math.min(1, _zone + 0.12) : math.max(0, _zone - 0.08);
@@ -1090,6 +1224,171 @@ class Dial extends Component {
 }
 
 extension on Dial {
+  /// A painted skin (docs/22): its own face, ring, bezel and parts in the
+  /// test board's layer order; the golden round and Frenzy are shown by the
+  /// skin itself. The digits (on top) follow the skin's movement.
+  void _renderArt(
+    Canvas canvas,
+    ArtSkin art,
+    SkinView v,
+    Offset c,
+    double r,
+    double t,
+    double target,
+    bool inZone,
+    bool running,
+    bool hidden,
+  ) {
+    final ctrl = stage.game.controller;
+    final round = ctrl.clocks[index].round;
+    final calm = stage.reduceMotion;
+    canvas.save();
+    // Parts past the dial's half of the arena are cut: they never cover the
+    // other clock or the strip under the arena.
+    canvas.clipRect(stage.slotOf(index));
+    if (_zone > 0) {
+      final aura = r * 1.9;
+      canvas.drawCircle(
+        c,
+        aura,
+        Paint()
+          ..shader = RadialGradient(
+            colors: [
+              Color.fromRGBO(30, 40, 90, 0.5 * _zone),
+              const Color(0x001E285A),
+            ],
+            stops: const [0.5, 1],
+          ).createShader(Rect.fromCircle(center: c, radius: aura)),
+      );
+    }
+    if (v.frenzy) {
+      final p = calm ? 0.5 : 0.5 + 0.5 * math.sin(_time * 7);
+      final halo = r * (1.6 + 0.06 * p);
+      final col = Color.lerp(Palette.neonCyan, Palette.neonMagenta, p)!;
+      canvas.drawCircle(
+        c,
+        halo,
+        Paint()
+          ..shader = RadialGradient(
+            colors: [
+              col.withValues(alpha: calm ? 0.3 : 0.6),
+              col.withValues(alpha: 0),
+            ],
+            stops: const [0.6, 1],
+          ).createShader(Rect.fromCircle(center: c, radius: halo)),
+      );
+    }
+    final gold = ((t - (target - 1)) / 1).clamp(0.0, 1.0);
+    _art.paint(
+      canvas,
+      art,
+      c,
+      r,
+      _time,
+      target > 0 ? t / target : 0,
+      ring: Dial._heat(gold),
+    );
+    if (ctrl.coachTiming && !v.blind) _drawCoach(canvas, c, r, t, running);
+    canvas.restore();
+
+    final grade = round.lastGrade;
+    final inResult = round.phase == RoundPhase.result && grade != null;
+    final exact = inResult && ctrl.engine.isJackpot(grade);
+    final shown = exact ? target : t;
+    final ex = _time - _exactAt;
+    final exactOn = exact && ex < 2.5;
+    final pop = exactOn && !calm
+        ? 1 +
+              .14 *
+                  math.max(0, 1 - ex / .35) *
+                  math.sin(math.min(1, ex / .35) * math.pi)
+        : 1.0;
+    final size = r * 0.5;
+    final text = hidden ? '??.??' : formatStopwatch(shown);
+    final at = c.translate(0, -r * 0.04);
+    digits = (canvas) => ArtDial.withXf(canvas, art, c, r, _time, () {
+      if (exactOn) {
+        // 5.00: golden digits outlined in the face's colour, a light sweep.
+        _drawDigits(canvas, text, at, size, art.dig, scale: pop * 1.03);
+        _drawDigits(
+          canvas,
+          text,
+          at,
+          size,
+          const Color(0xFFF2B200),
+          scale: pop,
+        );
+        if (!calm && ex < 1.2) {
+          final x = c.dx - r * .9 + (ex / 1.2) * r * 1.8;
+          canvas.saveLayer(Rect.fromCircle(center: c, radius: r), Paint());
+          _drawDigits(
+            canvas,
+            text,
+            at,
+            size,
+            const Color(0xFFFFFFFF),
+            scale: pop,
+          );
+          canvas.drawRect(
+            Rect.fromCircle(center: c, radius: r),
+            Paint()
+              ..blendMode = BlendMode.dstIn
+              ..shader = ui.Gradient.linear(
+                Offset(x - r * .25, 0),
+                Offset(x + r * .25, 0),
+                const [Color(0x00FFFFFF), Color(0xD9FFFFFF), Color(0x00FFFFFF)],
+                const [0, .5, 1],
+              ),
+          );
+          canvas.restore();
+        }
+      } else {
+        _drawDigits(
+          canvas,
+          text,
+          at,
+          size,
+          hidden ? Palette.miss : art.dig,
+          scale: hidden && !calm ? 1 + 0.06 * math.sin(_time * 6) : 1,
+        );
+      }
+    });
+
+    String? line;
+    var alpha = 1.0;
+    if (round.phase == RoundPhase.waiting) {
+      line = stage.game.labels.tapToStart;
+      alpha = calm
+          ? 0.8
+          : ((0.55 + 0.45 * (0.5 + 0.5 * math.sin(_time * 4))) * 20).round() /
+                20;
+    } else if (inResult && grade.missKind != MissKind.noTap) {
+      line = formatError(grade.error);
+    }
+    if (line != null) {
+      final size = r * 0.105;
+      if (line != _subText || size != _subSize || alpha != _subAlpha) {
+        _subText = line;
+        _subSize = size;
+        _subAlpha = alpha;
+        _sub = TextPainter(
+          text: TextSpan(
+            text: line,
+            style: TextStyle(
+              fontFamily: Fonts.body,
+              fontSize: size,
+              fontWeight: FontWeight.w600,
+              color: art.dig.withValues(alpha: 0.75 * alpha),
+            ),
+          ),
+          textDirection: TextDirection.ltr,
+        )..layout(maxWidth: r * 1.7);
+      }
+      final p = _sub!;
+      p.paint(canvas, c.translate(-p.width / 2, r * 0.3));
+    }
+  }
+
   /// First rounds (R-TUT-1): a gold marker where the arc ends, and a ring
   /// that closes onto the dial exactly at the target — the timing is shown,
   /// not explained.

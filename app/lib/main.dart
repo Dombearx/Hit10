@@ -10,6 +10,7 @@ import 'analytics/analytics.dart';
 import 'balance/balance.dart';
 import 'persistence/cloud_save.dart';
 import 'persistence/save_store.dart';
+import 'skins/skin_assets.dart';
 import 'ui/ads.dart';
 import 'ui/analytics_platform.dart';
 import 'ui/app.dart';
@@ -105,6 +106,9 @@ Future<void> _boot(Balance balance, {GameController? previous}) async {
     controller.sfx.musicSuppressed = await otherMusicPlaying();
   }
   if (!kIsWeb) await controller.sfx.init();
+  // Painted skins (docs/22) load in the background; dials draw in code
+  // until their bezel is in.
+  unawaited(SkinAssets.instance.load());
   // Is the cloud ahead of this phone (a new phone, a reinstall)? Asked
   // from the game screen once the answer is in (T-35).
   unawaited(controller.checkCloud());

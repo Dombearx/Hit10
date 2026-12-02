@@ -14,6 +14,44 @@ String storySpeakerName(AppLocalizations l, String who) => switch (who) {
   _ => who,
 };
 
+/// The speaker's painted portrait for a line (docs/21, partia 3): the mood
+/// comes from the stage direction (Polish or English) and, failing that,
+/// from the line's punctuation.
+String storyPortrait(StoryLine line) {
+  final d = (line.direction ?? '').toLowerCase();
+  final t = line.text;
+  bool has(List<String> words) => words.any(d.contains);
+  final mood = switch (line.who) {
+    'grandpa' =>
+      has(['ziew', 'yawn'])
+          ? 'dziadek_ziewa'
+          : has(['szept', 'whisper'])
+          ? 'dziadek_szept'
+          : t.contains('!')
+          ? 'dziadek_zdumiony'
+          : 'dziadek_spokojny',
+    'grandma' =>
+      has(['czwart', 'fourth', 'cicho', 'quiet'])
+          ? 'babcia_tesknota'
+          : has(['drzwi', 'door'])
+          ? 'babcia_wie_swoje'
+          : t.contains('!')
+          ? 'babcia_smiech'
+          : 'babcia_ciepla',
+    _ =>
+      has(['nieruch', 'freez'])
+          ? 'chronos_zaskoczony'
+          : has(['cicho', 'quiet', 'okno', 'window', 'siada', 'sits'])
+          ? 'chronos_wzruszony'
+          : t.contains('?!') || t.contains('!?')
+          ? 'chronos_zaskoczony'
+          : t.contains('Hm') || t.contains('Phi')
+          ? 'chronos_obrazony'
+          : 'chronos_surowy',
+  };
+  return 'assets/portraits/$mood.webp';
+}
+
 const _speakerColor = {
   'grandpa': Palette.great,
   'grandma': Color(0xFFFF9EC1),
@@ -197,7 +235,16 @@ class _LineView extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        EmojiCard(art: generatorArt[who]!, size: 64),
+        Image.asset(
+          storyPortrait(line),
+          key: Key('portrait-${storyPortrait(line)}'),
+          width: 72,
+          height: 80,
+          fit: BoxFit.contain,
+          alignment: Alignment.bottomCenter,
+          errorBuilder: (_, _, _) =>
+              EmojiCard(art: generatorArt[who]!, size: 64),
+        ),
         const SizedBox(width: 10),
         Expanded(
           child: Container(

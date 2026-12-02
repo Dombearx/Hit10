@@ -3750,64 +3750,120 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dial_porcelain => 'Grandma\'s Porcelain';
 
   @override
-  String get dial_porcelain_desc => 'From the good china. Don\'t drop it.';
+  String get dial_porcelain_desc =>
+      'From the good china. A miss cracks it, 5.00 mends it with gold.';
 
   @override
   String get dial_brass => 'Brass';
 
   @override
-  String get dial_brass_desc => 'Shines like a town hall door handle.';
+  String get dial_brass_desc =>
+      'Shines like a town hall door handle. A miss dulls it.';
 
   @override
-  String get dial_station => 'Station';
+  String get dial_spring => 'Music Box';
+
+  @override
+  String get dial_spring_desc =>
+      'The key winds itself, and a good hit plays a tune.';
+
+  @override
+  String get dial_station => 'Altar';
 
   @override
   String get dial_station_desc =>
-      'Big, so you can see the delay from far away.';
+      'Four candles on brass saucers and a cheesecake. A miss blows one out.';
 
   @override
-  String get dial_swiss => 'Swiss';
+  String get dial_bouquet => 'Bouquet from 1974';
 
   @override
-  String get dial_swiss_desc => 'Red, precise and a little smug.';
+  String get dial_bouquet_desc =>
+      'Ivy, roses and daisies from their first date.';
 
   @override
-  String get dial_quartz => 'Quartz LCD';
+  String get dial_golden => 'Movement';
 
   @override
-  String get dial_quartz_desc => 'Green digits, like an 80s alarm clock.';
+  String get dial_golden_desc =>
+      'Gears on show. A GOOD isn\'t good enough for it: it grinds.';
 
   @override
-  String get dial_atomic => 'Atomic';
+  String get dial_cosmic => 'Bomb';
+
+  @override
+  String get dial_cosmic_desc =>
+      'The fuse burns down to 5.00. A miss ends in soot, 5.00 in fireworks.';
+
+  @override
+  String get dial_grandmaster => 'Chess Clock';
+
+  @override
+  String get dial_grandmaster_desc =>
+      'A knight and a king on a tray; captured pieces count the multiplier.';
+
+  @override
+  String get dial_swiss => 'Pocket Knife';
+
+  @override
+  String get dial_swiss_desc =>
+      'Six tools around the dial. At 5.00 they all fold out.';
+
+  @override
+  String get dial_master => 'Grandpa\'s Watch';
+
+  @override
+  String get dial_master_desc =>
+      'A pocket watch on a chain. At 5.00 it snaps its lid shut.';
+
+  @override
+  String get dial_atomic => 'Piggy Bank';
 
   @override
   String get dial_atomic_desc =>
-      'Glows faintly blue. Apparently that\'s normal.';
+      'Every good hit is a coin. A miss makes it sneeze.';
 
   @override
-  String get dial_neon => 'Neon';
+  String get dial_quartz => 'Cracked Stopwatch';
 
   @override
-  String get dial_neon_desc => 'For playing after midnight.';
+  String get dial_quartz_desc =>
+      'Every miss is a new crack in the glass. 5.00 puts in a new one.';
 
   @override
-  String get dial_cosmic => 'Cosmic';
+  String get dial_neon => 'Tea on a Cloudy Day';
 
   @override
-  String get dial_cosmic_desc => 'Stars behind, seconds in front.';
+  String get dial_neon_desc =>
+      'A little cloud over the cup. At 5.00 the sun comes out.';
 
   @override
-  String get dial_golden => 'Golden';
+  String get dial_hourglass => 'Chronos\'s Hourglass';
 
   @override
-  String get dial_golden_desc => 'Solid gold. Well, almost.';
+  String get dial_hourglass_desc =>
+      'Real sand. At 5.00 the hourglass spins three times.';
 
   @override
-  String get dial_rift => 'Spacetime Rift';
+  String get dial_calendar => 'Tear-off Calendar';
+
+  @override
+  String get dial_calendar_desc =>
+      'Station flaps with today\'s date. At 5.00 they flip by themselves.';
+
+  @override
+  String get dial_rift => 'The Ancient One';
 
   @override
   String get dial_rift_desc =>
-      'Through the crack you can see yesterday\'s 5.00.';
+      'Dozing behind the bezel. Better not wake it with a miss.';
+
+  @override
+  String get dial_finale => 'Five O\'Clock Sharp';
+
+  @override
+  String get dial_finale_desc =>
+      'Chronos\'s golden watch, tea and cheesecake on a plate.';
 
   @override
   String traitTier(String level) {

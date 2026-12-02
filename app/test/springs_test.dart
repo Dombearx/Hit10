@@ -252,8 +252,8 @@ void main() {
     DialConfig dial(String id) => b.dials.firstWhere((d) => d.id == id);
     List<String> ids(Iterable<DialConfig> ds) => [for (final d in ds) d.id];
 
-    test('17 faces on five tracks, the classic from the start', () {
-      expect(b.dials, hasLength(17));
+    test('19 faces on five tracks, the classic from the start', () {
+      expect(b.dials, hasLength(19));
       expect(e.econ.dialTracks, DialTrack.values);
       expect(ids(e.econ.unlockedDials), ['classic']);
       // The last mastery face is every tier of every clock (R-SPR-5).
@@ -290,6 +290,9 @@ void main() {
       expect(e.econ.nextDialOn(DialTrack.loops)!.seal, 'precision');
       expect(e.econ.dialProgress(dial('golden')), 0);
       s.seals.addAll(b.loops.rules.map((r) => r.id));
+      // Punkt piąta, the story's last face, after seven loops (docs/19).
+      expect(e.econ.nextDialOn(DialTrack.loops)!.id, 'finale');
+      s.loopsDone = 7;
       expect(e.econ.nextDialOn(DialTrack.loops), isNull);
     });
 
@@ -304,6 +307,8 @@ void main() {
     });
 
     test('days with the daily bonus, no streak needed', () {
+      s.lifetime.dailyClaims = 30;
+      expect(e.econ.dialUnlocked(dial('bouquet')), isTrue);
       s.lifetime.dailyClaims = 99;
       expect(e.econ.dialUnlocked(dial('calendar')), isFalse);
       s.lifetime.dailyClaims = 100;

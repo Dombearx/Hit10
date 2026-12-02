@@ -59,7 +59,7 @@ Future<void> _askNotifications(BuildContext context, GameController c) async {
   final l = AppLocalizations.of(context);
   final yes = await showChoiceDialog(
     context,
-    art: const EmojiArt('bell', Color(0xFFFFE29A)),
+    art: const EmojiArt('icons/notify', Color(0xFFFFE29A)),
     title: l.notificationAsk,
     body: l.notificationAskBody,
     yes: l.notificationAskYes,
@@ -136,8 +136,11 @@ class _Welcome extends StatelessWidget {
                   children: [
                     EmojiCard(
                       art: offline != null
-                          ? const EmojiArt('sleeping_face', Color(0xFFB4D8FF))
-                          : const EmojiArt('glowing_star', Color(0xFFFFE6A7)),
+                          ? const EmojiArt('icons/welcome', Color(0xFFB4D8FF))
+                          : const EmojiArt(
+                              'icons/zloty_zegarek',
+                              Color(0xFFFFE6A7),
+                            ),
                       size: 52,
                     ),
                     const SizedBox(height: 10),

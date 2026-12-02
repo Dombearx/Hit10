@@ -6323,7 +6323,7 @@ abstract class AppLocalizations {
   /// No description provided for @dial_porcelain_desc.
   ///
   /// In en, this message translates to:
-  /// **'From the good china. Don\'t drop it.'**
+  /// **'From the good china. A miss cracks it, 5.00 mends it with gold.'**
   String get dial_porcelain_desc;
 
   /// No description provided for @dial_brass.
@@ -6335,104 +6335,188 @@ abstract class AppLocalizations {
   /// No description provided for @dial_brass_desc.
   ///
   /// In en, this message translates to:
-  /// **'Shines like a town hall door handle.'**
+  /// **'Shines like a town hall door handle. A miss dulls it.'**
   String get dial_brass_desc;
+
+  /// No description provided for @dial_spring.
+  ///
+  /// In en, this message translates to:
+  /// **'Music Box'**
+  String get dial_spring;
+
+  /// No description provided for @dial_spring_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'The key winds itself, and a good hit plays a tune.'**
+  String get dial_spring_desc;
 
   /// No description provided for @dial_station.
   ///
   /// In en, this message translates to:
-  /// **'Station'**
+  /// **'Altar'**
   String get dial_station;
 
   /// No description provided for @dial_station_desc.
   ///
   /// In en, this message translates to:
-  /// **'Big, so you can see the delay from far away.'**
+  /// **'Four candles on brass saucers and a cheesecake. A miss blows one out.'**
   String get dial_station_desc;
 
-  /// No description provided for @dial_swiss.
+  /// No description provided for @dial_bouquet.
   ///
   /// In en, this message translates to:
-  /// **'Swiss'**
-  String get dial_swiss;
+  /// **'Bouquet from 1974'**
+  String get dial_bouquet;
 
-  /// No description provided for @dial_swiss_desc.
+  /// No description provided for @dial_bouquet_desc.
   ///
   /// In en, this message translates to:
-  /// **'Red, precise and a little smug.'**
-  String get dial_swiss_desc;
-
-  /// No description provided for @dial_quartz.
-  ///
-  /// In en, this message translates to:
-  /// **'Quartz LCD'**
-  String get dial_quartz;
-
-  /// No description provided for @dial_quartz_desc.
-  ///
-  /// In en, this message translates to:
-  /// **'Green digits, like an 80s alarm clock.'**
-  String get dial_quartz_desc;
-
-  /// No description provided for @dial_atomic.
-  ///
-  /// In en, this message translates to:
-  /// **'Atomic'**
-  String get dial_atomic;
-
-  /// No description provided for @dial_atomic_desc.
-  ///
-  /// In en, this message translates to:
-  /// **'Glows faintly blue. Apparently that\'s normal.'**
-  String get dial_atomic_desc;
-
-  /// No description provided for @dial_neon.
-  ///
-  /// In en, this message translates to:
-  /// **'Neon'**
-  String get dial_neon;
-
-  /// No description provided for @dial_neon_desc.
-  ///
-  /// In en, this message translates to:
-  /// **'For playing after midnight.'**
-  String get dial_neon_desc;
-
-  /// No description provided for @dial_cosmic.
-  ///
-  /// In en, this message translates to:
-  /// **'Cosmic'**
-  String get dial_cosmic;
-
-  /// No description provided for @dial_cosmic_desc.
-  ///
-  /// In en, this message translates to:
-  /// **'Stars behind, seconds in front.'**
-  String get dial_cosmic_desc;
+  /// **'Ivy, roses and daisies from their first date.'**
+  String get dial_bouquet_desc;
 
   /// No description provided for @dial_golden.
   ///
   /// In en, this message translates to:
-  /// **'Golden'**
+  /// **'Movement'**
   String get dial_golden;
 
   /// No description provided for @dial_golden_desc.
   ///
   /// In en, this message translates to:
-  /// **'Solid gold. Well, almost.'**
+  /// **'Gears on show. A GOOD isn\'t good enough for it: it grinds.'**
   String get dial_golden_desc;
+
+  /// No description provided for @dial_cosmic.
+  ///
+  /// In en, this message translates to:
+  /// **'Bomb'**
+  String get dial_cosmic;
+
+  /// No description provided for @dial_cosmic_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'The fuse burns down to 5.00. A miss ends in soot, 5.00 in fireworks.'**
+  String get dial_cosmic_desc;
+
+  /// No description provided for @dial_grandmaster.
+  ///
+  /// In en, this message translates to:
+  /// **'Chess Clock'**
+  String get dial_grandmaster;
+
+  /// No description provided for @dial_grandmaster_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'A knight and a king on a tray; captured pieces count the multiplier.'**
+  String get dial_grandmaster_desc;
+
+  /// No description provided for @dial_swiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Pocket Knife'**
+  String get dial_swiss;
+
+  /// No description provided for @dial_swiss_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Six tools around the dial. At 5.00 they all fold out.'**
+  String get dial_swiss_desc;
+
+  /// No description provided for @dial_master.
+  ///
+  /// In en, this message translates to:
+  /// **'Grandpa\'s Watch'**
+  String get dial_master;
+
+  /// No description provided for @dial_master_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'A pocket watch on a chain. At 5.00 it snaps its lid shut.'**
+  String get dial_master_desc;
+
+  /// No description provided for @dial_atomic.
+  ///
+  /// In en, this message translates to:
+  /// **'Piggy Bank'**
+  String get dial_atomic;
+
+  /// No description provided for @dial_atomic_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Every good hit is a coin. A miss makes it sneeze.'**
+  String get dial_atomic_desc;
+
+  /// No description provided for @dial_quartz.
+  ///
+  /// In en, this message translates to:
+  /// **'Cracked Stopwatch'**
+  String get dial_quartz;
+
+  /// No description provided for @dial_quartz_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Every miss is a new crack in the glass. 5.00 puts in a new one.'**
+  String get dial_quartz_desc;
+
+  /// No description provided for @dial_neon.
+  ///
+  /// In en, this message translates to:
+  /// **'Tea on a Cloudy Day'**
+  String get dial_neon;
+
+  /// No description provided for @dial_neon_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'A little cloud over the cup. At 5.00 the sun comes out.'**
+  String get dial_neon_desc;
+
+  /// No description provided for @dial_hourglass.
+  ///
+  /// In en, this message translates to:
+  /// **'Chronos\'s Hourglass'**
+  String get dial_hourglass;
+
+  /// No description provided for @dial_hourglass_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Real sand. At 5.00 the hourglass spins three times.'**
+  String get dial_hourglass_desc;
+
+  /// No description provided for @dial_calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Tear-off Calendar'**
+  String get dial_calendar;
+
+  /// No description provided for @dial_calendar_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Station flaps with today\'s date. At 5.00 they flip by themselves.'**
+  String get dial_calendar_desc;
 
   /// No description provided for @dial_rift.
   ///
   /// In en, this message translates to:
-  /// **'Spacetime Rift'**
+  /// **'The Ancient One'**
   String get dial_rift;
 
   /// No description provided for @dial_rift_desc.
   ///
   /// In en, this message translates to:
-  /// **'Through the crack you can see yesterday\'s 5.00.'**
+  /// **'Dozing behind the bezel. Better not wake it with a miss.'**
   String get dial_rift_desc;
+
+  /// No description provided for @dial_finale.
+  ///
+  /// In en, this message translates to:
+  /// **'Five O\'Clock Sharp'**
+  String get dial_finale;
+
+  /// No description provided for @dial_finale_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Chronos\'s golden watch, tea and cheesecake on a plate.'**
+  String get dial_finale_desc;
 
   /// No description provided for @traitTier.
   ///

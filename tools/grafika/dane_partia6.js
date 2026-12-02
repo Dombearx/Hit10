@@ -1,0 +1,41 @@
+// Partia 6 (docs/20-grafika-plan.md): skiny legendarne z postaciami. SZKICE BEZ GENEROWANIA (2.12.2026).
+// Legendarna = epicka + postać z minami, pokazuje mnożnik, własna Złota Sekunda i Szał, własne dźwięki.
+// Zasady jak w partii 5: cyfry zawsze na wierzchu, pasek postępu widoczny, poświata tylko w kodzie,
+// przy Na ślepo stają animacje zależne od czasu, po wyniku może się ruszać całość. Każdy wynik ma
+// reakcję, stopniowo: 5.00 > PERFEKT > ŚWIETNIE > DOBRZE > pudło (docs/21).
+window.PARTIA6 = {
+  nr: 6, katalog: 'partia6', koszt: 0.21, szkic: true, rodzaj: 'skiny legendarne',
+  opis: 'Dwa skiny legendarne z fabuły: Przedwieczny (pieczęć pętli 5) i Punkt piąta (rozdział 7, ostatnia nagroda fabuły). Wygenerowane 2.12.2026 według przyjętych szkiców (4 obrazy, $0,17), działają na planszy testowej. Dodatkowe elementy dopasowane jak figury Zegara szachowego: macki sięgają zza zegara i chwytają pierścień (koniec na przodzie, z cieniem), Chronos wychyla się zza koperty, skrzydła wyrastają zza wieńca, talerzyk z cieniem stoi przy ramce. Klepsydrę z koronki wyciąłem jako osobny element (obraca się), a kawałek uchwytu za nią dorysowałem.',
+  pozycje: [
+    {id: 'p61', org: 'p61_przedwieczny_macki', koszt: 0.042, plansza: 'przedwieczny', cut: ['prz_ramka', 'prz_glowa_sleep', 'prz_glowa_watch', 'prz_glowa_alert', 'prz_glowa_pleased', 'prz_glowa_wrath', 'prz_glowa_gold', 'prz_macka1', 'prz_macka2', 'prz_macka_cios', 'prz_atrament', 'prz_babel', 'prz_babel_zloty'],
+      nr: '6.1', tytul: 'Przedwieczny', za: 'Fabuła, pieczęć pętli 5 „Bezsenność” (rozdział 4 „Do świtu”)',
+      ramka: 'Gotowa z 23.11 (wersja 2, przyjęta): turkusowa kamienna ramka z pąklami i złotym brzegiem, dwie koronki, z lewej dwie fioletowe macki obejmują ramkę. Głowa Przedwiecznego wyrasta zza ramki z lewej góry, jest osobno (6 min już jest: śpi, patrzy, czujny, zadowolony, gniew, złoty z koralową koroną). Do zrobienia za darmo: tło z szarego na przezroczyste.',
+      czesci: ['Macka obejmująca ramkę (od tyłu, koniec zawinięty na przodzie), poza 1', 'Ta sama macka, poza 2 (do falowania)', 'Macka uderzająca (wyprostowana)', 'Plama atramentu (obok tarczy)', 'Bąbelek', 'Złoty bąbelek'],
+      spoczynek: 'Przedwieczny drzemie (mina „śpi”), głowa powoli unosi się i opada jak przy oddechu, macki lekko falują, co kilka sekund z boku ramki ulatuje bąbelek.',
+      swietnie: 'Otwiera jedno oko (mina „patrzy”), mruczy i znowu zasypia.',
+      dobrze: 'Chrapnięcie: głowa drgnie, ulatuje jeden bąbelek.',
+      perfekt: 'Mruży oczy z satysfakcją (mina „zadowolony”), kilka złotych bąbelków.',
+      pudlo: 'Gniew (mina „gniew”, czerwone oczy): macka uderza w ramkę, cały zegar się trzęsie, obok tarczy rozlewa się plama atramentu i po chwili znika. Atrament nigdy nie wchodzi na cyfry.',
+      rowne: 'Mina „złoty” z koralową koroną, macki unoszą cały zegar trochę do góry i opuszczają, z dołu leci deszcz złotych bąbelków.',
+      mnoznik: 'Liczba macek obejmujących ramkę: ×1 dwie (jak teraz), każde pełne ×1 więcej to jedna macka więcej dookoła ramki (przy ×5 sześć). Nowa macka wysuwa się zza ramki, przy pudle wszystkie dodatkowe się chowają.',
+      zlota: 'Złota Sekunda: budzi się (mina „czujny”), oczy świecą na złoto (poświata w kodzie). Szał: macki falują szybko, bąbelki lecą strumieniem.',
+      dzwieki: 'Bulgot przy bąbelkach, głęboki pomruk przy PERFEKCIE, uderzenie o kamień przy pudle, chrapnięcie przy DOBRZE.',
+      naslepo: 'Zamyka oczy (mina „śpi”), oddech i bąbelki stają. Macki stoją.',
+      ryzyko: 'Głowa jest za ramką, więc zakrywa tylko lewą górę ramki, nigdy tarczy. Dodatkowe macki dla mnożnika muszą zostawić wolny pasek postępu: obejmują zewnętrzny brzeg ramki, nie wewnętrzny.'},
+    {id: 'p62', org: 'p62_punkt_ramka', org2: 'p62_punkt_czesci', org3: 'p62_chronos_miny', org4: 'p62b_serniki', koszt: 0.165, plansza: 'punkt', cut: ['pun_ramka', 'pun_klepsydra', 'pun_skrzydlo', 'pun_skrzydlo_zlozone', 'pun_talerzyk', 'pun_sernik_kawalek', 'pun_sernik', 'pun_okruszki', 'pun_kawalek1', 'pun_kawalek2', 'pun_kawalek3', 'pun_kawalek4', 'pun_kawalek1_ugryziony', 'pun_chronos_spokojny', 'pun_chronos_zadowolony', 'pun_chronos_brew', 'pun_chronos_zachwyt', 'pun_chronos_oczy', 'pun_chronos_spiacy'],
+      nr: '6.2', tytul: 'Punkt piąta', za: 'Fabuła, rozdział 7 „Punkt piąta” (ostatnia, 18. nagroda fabuły)',
+      ramka: 'Złoty zegarek samego Chronosa: grubszy niż Dziadka, ze złotymi skrzydełkami po bokach (osobno, bo machają) i wieńcem laurowym dookoła. Na koronce mała klepsydra, znak Chronosa (piasek w kodzie). Za ramką z prawej góry wychyla się Chronos (długa siwa broda, jak w scenach) i trzyma filiżankę herbaty. Obok ramki, z prawej na dole, talerzyk na sernik.',
+      czesci: ['Arkusz min Chronosa (6): spokojny, zadowolony, uniesiona brew, zachwycony, oczy zasłonięte dłonią, zaspany', 'Skrzydełko w 2 pozach (do machania)', 'Dłoń z filiżanką i łyżeczką', 'Kawałek sernika', 'Cały sernik (5.00)', 'Okruszki na talerzyku'],
+      spoczynek: 'Skrzydełka drgają, klepsydra na koronie przesypuje się powoli, Chronos czasem mruga i popija herbatę.',
+      swietnie: 'Chronos kiwa głową nad filiżanką (mina „zadowolony”), skrzydełka raz machną.',
+      dobrze: 'Chronos mruga, łyżeczka cicho brzęknie.',
+      perfekt: 'Skrzydła machają, klepsydra na koronie się obraca, brzęk łyżeczki o filiżankę, Chronos zadowolony.',
+      pudlo: 'Chronos unosi brew i odstawia filiżankę, skrzydełka opadają na chwilę.',
+      rowne: 'Chronos zachwycony: skrzydła rozkładają się szeroko, cały zegar unosi się na nich i ląduje z dobiciem, wieniec laurowy rozbłyska złotem, na talerzyk wlatuje cały sernik.',
+      mnoznik: 'Kawałki sernika na talerzyku: ×1 okruszki, każde pełne ×1 to jeden kawałek więcej (przy ×5 cały sernik). Przy pudle Chronos zjada kawałki, zostają okruszki.',
+      zlota: 'Złota Sekunda: Chronos odstawia filiżankę i nachyla się nad tarczą (mina „spokojny”, skupiony), klepsydra świeci (kod). Szał: skrzydła machają szybko, Chronos z widelczykiem gotowym do sernika.',
+      dzwieki: 'Brzęk łyżeczki o porcelanę, szum skrzydeł, przesypujący się piasek przy obrocie klepsydry.',
+      naslepo: 'Chronos zasłania oczy dłonią (fair play), klepsydra i skrzydełka stoją.',
+      ryzyko: 'Chronos musi być ten sam co w scenach fabuły (arkusz postaci `out/postacie/flux3_cast_v2.png`): długa broda jest tylko u niego. Postać nie może zasłaniać paska postępu, więc wychyla się zza ramki od zewnątrz. Trzy obrazy: ramka, arkusz części, arkusz min (ok. $0,13).'},
+  ],
+};

@@ -156,8 +156,10 @@ class _ReservePips extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const dot = 3.5;
-    const gap = 1.5;
+    // Big enough to count at a glance, readable on light and dark headers
+    // (docs/21 §6): gold with a dark rim, empty ones a clear outlined ring.
+    const dot = 4.6;
+    const gap = 1.4;
     final perRow = (h.maxPips / 2).ceil();
     Widget pip(int i) {
       final on = i < h.pips;
@@ -166,13 +168,13 @@ class _ReservePips extends StatelessWidget {
         height: dot,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: on ? _springGold : Palette.outline.withValues(alpha: 0.15),
-          border: on
-              ? null
-              : Border.all(
-                  color: Palette.outline.withValues(alpha: 0.35),
-                  width: 0.6,
-                ),
+          color: on ? _springGold : Colors.white.withValues(alpha: 0.55),
+          border: Border.all(
+            color: on
+                ? const Color(0xFF5A3C00)
+                : Palette.outline.withValues(alpha: 0.6),
+            width: on ? 1 : 0.9,
+          ),
         ),
       );
     }
@@ -278,7 +280,7 @@ class SpringBadge extends StatelessWidget {
                 if (c.ads.available(AdOffer.spring, c.wallMs())) ...[
                   const SizedBox(width: 4),
                   Image.asset(
-                    EmojiArt.path('television'),
+                    EmojiArt.path('icons/ad_tv'),
                     key: const Key('springs-ad-hint'),
                     width: 16,
                     height: 16,

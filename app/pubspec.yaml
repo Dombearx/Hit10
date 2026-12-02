@@ -49,6 +49,9 @@ flutter:
     - assets/audio/
     - assets/art/
     - assets/story/
+    - assets/skins/
+    - assets/portraits/
+    - assets/icons/
     - assets/fonts/OFL-PaytoneOne.txt
     - assets/fonts/OFL-Nunito.txt
 

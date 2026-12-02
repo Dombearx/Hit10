@@ -34,7 +34,7 @@ class _Prestige extends StatelessWidget {
     final l = AppLocalizations.of(context);
     Future<bool> ask(String text) => showChoiceDialog(
       context,
-      art: const EmojiArt('cyclone', Color(0xFFE2D2FF)),
+      art: const EmojiArt('icons/chronony', Color(0xFFE2D2FF)),
       body: text,
       yes: l.yes,
       no: l.cancel,

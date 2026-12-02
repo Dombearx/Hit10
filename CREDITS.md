@@ -17,6 +17,8 @@ Both are subset to Latin and Latin Extended (Polish included) with
 | Asset | Author | Licence | Source |
 |---|---|---|---|
 | All icons (clocks, skills, perks, achievements, seasons, UI), `app/assets/art/` | generated for this project with Qwen-Image (Alibaba Qwen team) via RunPod Public Endpoints; background removed with BiRefNet | Qwen-Image: Apache 2.0; BiRefNet: MIT | prompts and seeds in `tools/art/prompts.json`, picks in `tools/art/picks.json` |
+| Dial skins, painted icons and story portraits, `app/assets/skins/`, `app/assets/icons/`, `app/assets/portraits/` | generated for this project with Nano Banana 2.1 (Google) via OpenRouter; cut out with our own scripts | output owned by the project under the provider's terms | jobs and cutting in `tools/art/partia*_jobs.py`, `partia*_cut.py`, export `tools/art/eksport_gra.py`; decisions in docs/19 |
+| Story scenes, `app/assets/story/*.jpg` | generated for this project with Flux 3 (Black Forest Labs) via OpenRouter, palette and grain by `tools/art/post_grain.py` | full commercial rights to API outputs (BFL terms) | `tools/art/partia7_jobs.py`, `partia7_final.py` |
 
 ## Sounds and music
 

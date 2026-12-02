@@ -311,7 +311,7 @@ class _Help extends StatelessWidget {
               child: ListTile(
                 contentPadding: const EdgeInsets.symmetric(horizontal: 12),
                 leading: Image.asset(
-                  EmojiArt.path('locked'),
+                  EmojiArt.path('icons/zablokowane'),
                   width: 30,
                   height: 30,
                   opacity: const AlwaysStoppedAnimation(0.55),
