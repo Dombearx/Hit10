@@ -3954,4 +3954,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String perkDiscount(String pct) {
     return 'Watchmaker: perks −$pct';
   }
+
+  @override
+  String get testerAllDials => 'Tester mode: every dial face unlocked';
 }

@@ -2900,5 +2900,6 @@
         "type": "String"
       }
     }
-  }
+  },
+  "testerAllDials": "Tester mode: every dial face unlocked"
 }

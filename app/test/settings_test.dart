@@ -70,6 +70,29 @@ void main() {
     expect(find.text('Ustawienia'), findsOneWidget);
   });
 
+  testWidgets('7 taps on the name at the bottom unlock every dial', (
+    tester,
+  ) async {
+    final (c, _, _) = await pumpGame(tester, tall: true);
+    expect(c.econ.unlockedDials, hasLength(1));
+    final tap = find.byKey(const Key('set-tester'));
+    await tester.scrollUntilVisible(
+      tap,
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.drag(find.byType(Scrollable).last, const Offset(0, -600));
+    await tester.pumpAndSettle();
+    for (var i = 0; i < 6; i++) {
+      await tester.tap(tap);
+    }
+    expect(c.econ.unlockedDials, hasLength(1));
+    await tester.tap(tap);
+    await tester.pump();
+    expect(c.econ.unlockedDials, hasLength(balance.dials.length));
+    expect(find.byKey(const Key('tester-dials')), findsOneWidget);
+  });
+
   testWidgets('reset needs the typed word', (tester) async {
     final (c, store, restarts) = await pumpGame(tester, tall: true);
     Future<void> attempt(String word) async {

@@ -6,4 +6,12 @@ abstract final class Features {
   /// per-device offset on every graded tap. Off for players; the test APK
   /// from CI turns it on with `--dart-define=FEATURE_CALIBRATION=true`.
   static const calibration = bool.fromEnvironment('FEATURE_CALIBRATION');
+
+  /// Tester tools (2.12.2026): tapping the game's name at the bottom of the
+  /// settings 7 times unlocks every dial face. On in the test APK and the
+  /// QA web build (and in debug), off in the Play build.
+  static const testerTools =
+      calibration ||
+      bool.fromEnvironment('FEATURE_TESTER') ||
+      bool.fromEnvironment('QA');
 }

@@ -6637,6 +6637,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Watchmaker: perks −{pct}'**
   String perkDiscount(String pct);
+
+  /// No description provided for @testerAllDials.
+  ///
+  /// In en, this message translates to:
+  /// **'Tester mode: every dial face unlocked'**
+  String get testerAllDials;
 }
 
 class _AppLocalizationsDelegate

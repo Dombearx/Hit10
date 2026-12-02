@@ -3967,4 +3967,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String perkDiscount(String pct) {
     return 'Zegarmistrz: perki −$pct';
   }
+
+  @override
+  String get testerAllDials => 'Tryb testera: wszystkie tarcze odblokowane';
 }

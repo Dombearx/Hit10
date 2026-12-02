@@ -1309,5 +1309,6 @@
   "coinLost": "Kot… tym razem nie. Rzut przegrany.",
   "coinChance": "Kot Schrödingera: {chance} szans na +{bonus} Chrononów",
   "traitGpsPaid": "Wyznaczona trasa: Sprężyna +{time}",
-  "perkDiscount": "Zegarmistrz: perki −{pct}"
+  "perkDiscount": "Zegarmistrz: perki −{pct}",
+  "testerAllDials": "Tryb testera: wszystkie tarcze odblokowane"
 }
