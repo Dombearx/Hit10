@@ -562,8 +562,8 @@ void main() {
     // No coach mark, ring or dim under the window.
     expect(find.byKey(const Key('tutorial-earned')), findsNothing);
     expect(find.byKey(const ValueKey('dim-tutorial-earned')), findsNothing);
-    // No picture drawn yet: the placeholder scene holds its place.
-    expect(find.byKey(const Key('story-placeholder-prologue')), findsOneWidget);
+    // The painted prologue scene (docs/21, partia 7).
+    expect(find.byKey(const Key('story-art-prologue')), findsOneWidget);
     // The scene plays one line at a time: a caption, then Grandma.
     expect(
       find.text('Kuchnia Babci. Stół nakryty na cztery filiżanki.'),

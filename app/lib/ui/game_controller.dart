@@ -1511,6 +1511,16 @@ class GameController extends ChangeNotifier {
     }
   }
 
+  /// Tester tool (Features.testerTools): every dial face unlocked at once,
+  /// without the toasts. Kept across loops like a face won in play.
+  void unlockAllDials() {
+    for (final d in balance.dials) {
+      state.dialsSeen.add(d.id);
+    }
+    unawaited(save());
+    notifyListeners();
+  }
+
   void setDial(String id) {
     state.dial = id == balance.dials.first.id ? '' : id;
     unawaited(save());

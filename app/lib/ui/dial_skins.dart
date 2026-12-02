@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../skins/skin_assets.dart';
 import 'theme.dart';
 
 /// Decoration painted on a face between the fill and the ring.
@@ -35,7 +36,12 @@ class DialSkin {
     required this.digits,
     this.dark = false,
     this.deco = DialDeco.none,
+    this.bezel,
   });
+
+  /// The painted bezel of an art skin (docs/22, `assets/skins/`); previews
+  /// show it once loaded. Null for a face drawn only in code.
+  final String? bezel;
 
   /// Fill at the centre and, when set, at the edge (a radial gradient).
   final Color face;
@@ -91,141 +97,159 @@ const dialSkins = <String, DialSkin>{
   'porcelain': DialSkin(
     face: Color(0xFFFFFFFF),
     faceEdge: Color(0xFFE6EEFB),
-    track: Color(0xFFD3E0F4),
-    tick: Color(0xFF2F5DA8),
-    rim: Color(0xFF24498A),
+    track: Color(0x14000000),
+    tick: Color(0xFF1E3F7A),
+    rim: Color(0xFF1E3F7A),
     digits: Color(0xFF1E3F7A),
-    deco: DialDeco.porcelain,
+    bezel: 'porcelana_ramka',
   ),
   'brass': DialSkin(
-    face: Color(0xFFF7DE9A),
-    faceEdge: Color(0xFFC99A3A),
-    track: Color(0xFFB08A3A),
-    tick: Color(0xFF5E430C),
-    rim: Color(0xFF5E430C),
+    face: Color(0xFFFFF8E6),
+    faceEdge: Color(0xFFF1E2BC),
+    track: Color(0x14000000),
+    tick: Color(0xFF4A3508),
+    rim: Color(0xFF4A3508),
     digits: Color(0xFF4A3508),
-    deco: DialDeco.shine,
+    bezel: 'mosiadz_ramka',
   ),
   'station': DialSkin(
-    face: Color(0xFFFFFFFF),
-    track: Color(0xFFE2E2E2),
-    tick: Color(0xFF111111),
-    rim: Color(0xFF111111),
-    digits: Color(0xFF111111),
-    deco: DialDeco.station,
+    face: Color(0xFF3A3F4A),
+    faceEdge: Color(0xFF1E222B),
+    track: Color(0x14000000),
+    tick: Color(0xFFF4EBD8),
+    rim: Color(0xFFF4EBD8),
+    digits: Color(0xFFF4EBD8),
+    dark: true,
+    bezel: 'oltarz_ramka',
   ),
   'swiss': DialSkin(
-    face: Color(0xFFE0362B),
-    faceEdge: Color(0xFFB8231A),
-    track: Color(0xFF9E1D15),
-    tick: Color(0xFFFFFFFF),
-    rim: Color(0xFF6E0F09),
-    digits: Color(0xFFFFFFFF),
-    dark: true,
-    deco: DialDeco.swiss,
+    face: Color(0xFFF7F4EE),
+    faceEdge: Color(0xFFDED7CB),
+    track: Color(0x14000000),
+    tick: Color(0xFF3A1410),
+    rim: Color(0xFF3A1410),
+    digits: Color(0xFF3A1410),
+    bezel: 'scyz_ramka',
   ),
   'quartz': DialSkin(
-    face: Color(0xFFC3CFA8),
-    faceEdge: Color(0xFFA3B289),
-    track: Color(0xFF94A37B),
-    tick: Color(0xFF2E3A24),
-    rim: Color(0xFF3A3F35),
-    digits: Color(0xFF263020),
-  ),
-  'atomic': DialSkin(
-    face: Color(0xFF233A63),
-    faceEdge: Color(0xFF0E1830),
-    track: Color(0xFF2E4774),
-    tick: Color(0xFF7FC8FF),
-    rim: Color(0xFF060C1C),
-    digits: Color(0xFFD6EEFF),
-    dark: true,
-    deco: DialDeco.atomic,
-  ),
-  'neon': DialSkin(
-    face: Color(0xFF1E0E33),
-    faceEdge: Color(0xFF0D0618),
-    track: Color(0xFF34204F),
-    tick: Palette.neonCyan,
-    rim: Palette.neonMagenta,
-    digits: Color(0xFFFFFFFF),
-    dark: true,
-    deco: DialDeco.neon,
-  ),
-  'cosmic': DialSkin(
-    face: Color(0xFF2A1866),
-    faceEdge: Color(0xFF07071F),
-    track: Color(0xFF2E2766),
-    tick: Color(0xFFC9B8FF),
-    rim: Color(0xFF04041A),
-    digits: Color(0xFFFFFFFF),
-    dark: true,
-    deco: DialDeco.stars,
-  ),
-  'golden': DialSkin(
-    face: Color(0xFFFFEA8A),
-    faceEdge: Color(0xFFE0A800),
-    track: Color(0xFFD19E06),
-    tick: Color(0xFF7A5200),
-    rim: Color(0xFF7A5200),
-    digits: Color(0xFF5A3C00),
-    deco: DialDeco.shine,
-  ),
-  'rift': DialSkin(
-    face: Color(0xFF2B1747),
-    faceEdge: Color(0xFF0B0616),
-    track: Color(0xFF3A2559),
-    tick: Color(0xFF9FF7FF),
-    rim: Color(0xFF000000),
-    digits: Color(0xFFFFFFFF),
-    dark: true,
-    deco: DialDeco.rift,
-  ),
-  'spring': DialSkin(
-    face: Color(0xFFF4F1EA),
-    faceEdge: Color(0xFFD9D2C3),
-    track: Color(0xFFCFC6B4),
-    tick: Color(0xFF3D4A5C),
-    rim: Color(0xFF3D4A5C),
-    digits: Color(0xFF2B3442),
-    deco: DialDeco.spiral,
-  ),
-  'master': DialSkin(
-    face: Color(0xFFE9EEF5),
-    faceEdge: Color(0xFFB9C4D4),
-    track: Color(0xFFA9B6C8),
-    tick: Color(0xFF1F3A5F),
-    rim: Color(0xFF1F3A5F),
-    digits: Color(0xFF16304F),
-    deco: DialDeco.guilloche,
-  ),
-  'grandmaster': DialSkin(
-    face: Color(0xFF14365A),
-    faceEdge: Color(0xFF081A2E),
-    track: Color(0xFF244A72),
-    tick: Color(0xFFF2D27A),
-    rim: Color(0xFF040E1A),
-    digits: Color(0xFFFFF3D1),
-    dark: true,
-    deco: DialDeco.laurel,
-  ),
-  'hourglass': DialSkin(
-    face: Color(0xFFF6E7C8),
-    faceEdge: Color(0xFFD9B77E),
-    track: Color(0xFFCDA86C),
-    tick: Color(0xFF5B3A14),
-    rim: Color(0xFF5B3A14),
-    digits: Color(0xFF462C0E),
-    deco: DialDeco.hourglass,
-  ),
-  'calendar': DialSkin(
-    face: Color(0xFFFFFFFF),
-    faceEdge: Color(0xFFF1ECE4),
-    track: Color(0xFFE6DED2),
-    tick: Color(0xFF8A2E2E),
+    face: Color(0xFFFBFBFB),
+    faceEdge: Color(0xFFE1E4E8),
+    track: Color(0x14000000),
+    tick: Color(0xFF2B2D42),
     rim: Color(0xFF2B2D42),
     digits: Color(0xFF2B2D42),
-    deco: DialDeco.dateWindow,
+    bezel: 'sto_ramka',
+  ),
+  'atomic': DialSkin(
+    face: Color(0xFFFFF6F6),
+    faceEdge: Color(0xFFF7DADF),
+    track: Color(0x14000000),
+    tick: Color(0xFF7A2E45),
+    rim: Color(0xFF7A2E45),
+    digits: Color(0xFF7A2E45),
+    bezel: 'swi_ramka',
+  ),
+  'neon': DialSkin(
+    face: Color(0xFFA26A32),
+    faceEdge: Color(0xFF5C3714),
+    track: Color(0x14000000),
+    tick: Color(0xFFFFF6E8),
+    rim: Color(0xFFFFF6E8),
+    digits: Color(0xFFFFF6E8),
+    dark: true,
+    bezel: 'her_ramka',
+  ),
+  'cosmic': DialSkin(
+    face: Color(0xFF3A3A3A),
+    faceEdge: Color(0xFF1A1A1A),
+    track: Color(0x14000000),
+    tick: Color(0xFFFFF6E8),
+    rim: Color(0xFFFFF6E8),
+    digits: Color(0xFFFFF6E8),
+    dark: true,
+    bezel: 'bomba_ramka',
+  ),
+  'golden': DialSkin(
+    face: Color(0xFFF3F4F6),
+    faceEdge: Color(0xFFC9CED6),
+    track: Color(0x14000000),
+    tick: Color(0xFF2B2D42),
+    rim: Color(0xFF2B2D42),
+    digits: Color(0xFF2B2D42),
+    bezel: 'mechanizm_ramka',
+  ),
+  'rift': DialSkin(
+    face: Color(0xFF1F6E7C),
+    faceEdge: Color(0xFF0B2733),
+    track: Color(0x14000000),
+    tick: Color(0xFFE6FFFB),
+    rim: Color(0xFFE6FFFB),
+    digits: Color(0xFFE6FFFB),
+    dark: true,
+    bezel: 'prz_ramka',
+  ),
+  'spring': DialSkin(
+    face: Color(0xFFFFF4F2),
+    faceEdge: Color(0xFFF3D9D3),
+    track: Color(0x14000000),
+    tick: Color(0xFF5A2440),
+    rim: Color(0xFF5A2440),
+    digits: Color(0xFF5A2440),
+    bezel: 'pozytywka_ramka',
+  ),
+  'master': DialSkin(
+    face: Color(0xFFFFF8E6),
+    faceEdge: Color(0xFFEFDDB0),
+    track: Color(0x14000000),
+    tick: Color(0xFF4A3508),
+    rim: Color(0xFF4A3508),
+    digits: Color(0xFF4A3508),
+    bezel: 'zdz_ramka',
+  ),
+  'grandmaster': DialSkin(
+    face: Color(0xFFFBF6EA),
+    faceEdge: Color(0xFFE9DFC8),
+    track: Color(0x14000000),
+    tick: Color(0xFF3B2410),
+    rim: Color(0xFF3B2410),
+    digits: Color(0xFF3B2410),
+    bezel: 'szachy_ramka_tacka',
+  ),
+  'hourglass': DialSkin(
+    face: Color(0xFFFFF6E2),
+    faceEdge: Color(0xFFEEDDB4),
+    track: Color(0x14000000),
+    tick: Color(0xFF4A3006),
+    rim: Color(0xFF4A3006),
+    digits: Color(0xFF4A3006),
+    bezel: 'kle_ramka',
+  ),
+  'calendar': DialSkin(
+    face: Color(0xFFFFFDF8),
+    faceEdge: Color(0xFFF1E9DA),
+    track: Color(0x14000000),
+    tick: Color(0xFF2B2D42),
+    rim: Color(0xFF2B2D42),
+    digits: Color(0xFF2B2D42),
+    bezel: 'kalc_ramka',
+  ),
+  'bouquet': DialSkin(
+    face: Color(0xFFFFF3F5),
+    faceEdge: Color(0xFFF6D3DB),
+    track: Color(0x14000000),
+    tick: Color(0xFF5A2440),
+    rim: Color(0xFF5A2440),
+    digits: Color(0xFF5A2440),
+    bezel: 'bukiet_ramka',
+  ),
+  'finale': DialSkin(
+    face: Color(0xFFFFF8E2),
+    faceEdge: Color(0xFFF2D99A),
+    track: Color(0x14000000),
+    tick: Color(0xFF5A3C00),
+    rim: Color(0xFF5A3C00),
+    digits: Color(0xFF5A3C00),
+    bezel: 'pun_ramka',
   ),
 };
 
@@ -538,7 +562,8 @@ class DialPreview extends StatelessWidget {
 }
 
 class _PreviewPainter extends CustomPainter {
-  _PreviewPainter(this.skin, this.locked, this.progress);
+  _PreviewPainter(this.skin, this.locked, this.progress)
+    : super(repaint: SkinAssets.instance.version);
   final DialSkin skin;
   final bool locked;
   final double? progress;
@@ -578,6 +603,7 @@ class _PreviewPainter extends CustomPainter {
       _text(canvas, c, r, '?', Palette.outline.withValues(alpha: 0.45), 0.8);
       return;
     }
+    if (_paintArt(canvas, size)) return;
     paintDialFace(canvas, c, r, skin);
     final ring = r * 0.085;
     final inner = r - ring * 1.2;
@@ -611,6 +637,40 @@ class _PreviewPainter extends CustomPainter {
         ..color = skin.rim,
     );
     _text(canvas, c, r, '5.00', skin.digits, 0.36);
+  }
+
+  /// An art skin: the whole bezel fitted into the square, the face's
+  /// gradient under it and "5.00" on top. False until the bezel is loaded.
+  bool _paintArt(Canvas canvas, Size size) {
+    final n = skin.bezel;
+    if (n == null) return false;
+    final a = SkinAssets.instance;
+    final img = a[n], m = a.metaOf(n);
+    if (img == null || m == null) return false;
+    final bb = (m['bbox']! as List).cast<num>();
+    final w = img.width.toDouble(), h = img.height.toDouble();
+    final box = Rect.fromLTRB(bb[0] * w, bb[1] * h, bb[2] * w, bb[3] * h);
+    final sc = math.min(size.width / box.width, size.height / box.height);
+    final o = size.center(Offset.zero) - box.center * sc;
+    final c = o + Offset((m['cx']! as num) * w, (m['cy']! as num) * h) * sc;
+    final r = (m['r']! as num) * w * sc;
+    canvas.drawCircle(
+      c,
+      r * 1.02,
+      Paint()
+        ..shader = RadialGradient(
+          center: const Alignment(0, -0.3),
+          colors: [skin.face, skin.faceEdge ?? skin.face],
+        ).createShader(Rect.fromCircle(center: c, radius: r)),
+    );
+    canvas.drawImageRect(
+      img,
+      Rect.fromLTWH(0, 0, w, h),
+      Rect.fromLTWH(o.dx, o.dy, w * sc, h * sc),
+      Paint()..filterQuality = FilterQuality.medium,
+    );
+    _text(canvas, c, r, '5.00', skin.digits, 0.5);
+    return true;
   }
 
   void _text(Canvas canvas, Offset c, double r, String s, Color col, double k) {

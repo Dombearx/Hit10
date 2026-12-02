@@ -102,7 +102,7 @@ class _OfferDialog extends StatelessWidget {
       String detail,
     ) = switch (offer) {
       AdOffer.turbo => (
-        const EmojiArt('high_voltage', Color(0xFFB8F0E6)),
+        const EmojiArt('icons/ad_turbo', Color(0xFFB8F0E6)),
         l.adOfferTurboTitle,
         l.adOfferTurboReward(cfg.turboMultiplier.round(), minutes),
         l.adOfferTurboDetail((cfg.turboMaxStock / 3600).round()) +
@@ -111,19 +111,19 @@ class _OfferDialog extends StatelessWidget {
                 : ''),
       ),
       AdOffer.golden => (
-        const EmojiArt('glowing_star', Color(0xFFFFE6A7)),
+        const EmojiArt('icons/zloty_zegarek', Color(0xFFFFE6A7)),
         l.adOfferGoldenTitle,
         l.adOfferGoldenReward,
         l.adOfferGoldenDetail,
       ),
       AdOffer.bag => (
-        const EmojiArt('money_bag', Color(0xFFFFE6A7)),
+        const EmojiArt('icons/ad_bag', Color(0xFFFFE6A7)),
         l.adOfferBagTitle,
         '+${f.n(c.ads.bagAmount())}',
         l.adOfferBagDetail((cfg.bagProductionSeconds / 60).round()),
       ),
       // Rescue and offline say everything on their own buttons.
-      _ => (const EmojiArt('television', Colors.white), '', '', ''),
+      _ => (const EmojiArt('icons/ad_tv', Colors.white), '', '', ''),
     };
     return Dialog(
       backgroundColor: Colors.transparent,

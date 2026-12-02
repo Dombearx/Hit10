@@ -19,7 +19,7 @@ Future<bool> showCloudOffer(
   final here = c.state.lifetime;
   return showChoiceDialog(
     context,
-    art: const EmojiArt('package', Color(0xFFB4D8FF)),
+    art: const EmojiArt('icons/cloud', Color(0xFFB4D8FF)),
     title: l.cloudOfferTitle,
     body: l.cloudOfferBody(
       f.duration(offer.playSeconds),

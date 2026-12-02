@@ -26,20 +26,29 @@ Future<void> showChallenges(BuildContext context, GameController c) {
 
 /// The icon of each kind.
 const _art = {
-  ChallengeKind.great: EmojiArt('bullseye', Color(0xFFA7E0FF)),
-  ChallengeKind.greatWeek: EmojiArt('bullseye', Color(0xFFA7E0FF)),
-  ChallengeKind.streak: EmojiArt('fire', Color(0xFFFFC9A8)),
-  ChallengeKind.streakWeek: EmojiArt('fire', Color(0xFFFFC9A8)),
-  ChallengeKind.jackpot: EmojiArt('keycap_5', Color(0xFFFFE29A)),
-  ChallengeKind.jackpotWeek: EmojiArt('keycap_5', Color(0xFFFFE29A)),
-  ChallengeKind.perfectWindow: EmojiArt('high_voltage', Color(0xFFFFF0A0)),
-  ChallengeKind.perfect: EmojiArt('magnet', Color(0xFFB9A7FF)),
-  ChallengeKind.hitEarnings: EmojiArt('money_bag', Color(0xFFB8F0C0)),
-  ChallengeKind.buyClocks: EmojiArt('shopping_cart', Color(0xFFFFD36E)),
-  ChallengeKind.milestones: EmojiArt('glowing_star', Color(0xFFFFE6A7)),
-  ChallengeKind.skillLevels: EmojiArt('flexed_biceps', Color(0xFFFFC9DE)),
-  ChallengeKind.goldenWeek: EmojiArt('sparkles', Color(0xFFFFE6A7)),
-  ChallengeKind.springWeek: EmojiArt('gear', Color(0xFFD7C4FF)),
+  ChallengeKind.great: EmojiArt('icons/ch_great', Color(0xFFA7E0FF)),
+  ChallengeKind.greatWeek: EmojiArt('icons/ch_great', Color(0xFFA7E0FF)),
+  ChallengeKind.streak: EmojiArt('icons/ch_streak', Color(0xFFFFC9A8)),
+  ChallengeKind.streakWeek: EmojiArt('icons/ch_streak', Color(0xFFFFC9A8)),
+  ChallengeKind.jackpot: EmojiArt('icons/rowne_500', Color(0xFFFFE29A)),
+  ChallengeKind.jackpotWeek: EmojiArt('icons/rowne_500', Color(0xFFFFE29A)),
+  ChallengeKind.perfectWindow: EmojiArt(
+    'icons/ch_perfectWindow',
+    Color(0xFFFFF0A0),
+  ),
+  ChallengeKind.perfect: EmojiArt('icons/perfekt', Color(0xFFB9A7FF)),
+  ChallengeKind.hitEarnings: EmojiArt(
+    'icons/ch_hitEarnings',
+    Color(0xFFB8F0C0),
+  ),
+  ChallengeKind.buyClocks: EmojiArt('icons/kupno', Color(0xFFFFD36E)),
+  ChallengeKind.milestones: EmojiArt('icons/ch_milestones', Color(0xFFFFE6A7)),
+  ChallengeKind.skillLevels: EmojiArt(
+    'icons/ch_skillLevels',
+    Color(0xFFFFC9DE),
+  ),
+  ChallengeKind.goldenWeek: EmojiArt('icons/zloty_zegarek', Color(0xFFFFE6A7)),
+  ChallengeKind.springWeek: EmojiArt('icons/sprezyny', Color(0xFFD7C4FF)),
 };
 
 /// The icon of [c]'s kind.
@@ -250,7 +259,7 @@ class _Card extends StatelessWidget {
           ? '${l.challengeBonusPaid(f.n(pay.bonus))}\n'
                 '${l.traitGpsPaid(f.duration(pay.springSeconds))}'
           : l.challengeBonusPaid(f.n(pay.bonus)),
-      art: const EmojiArt('trophy', Color(0xFFFFE29A)),
+      art: const EmojiArt('icons/osiagniecia', Color(0xFFFFE29A)),
     );
   }
 }

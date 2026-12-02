@@ -71,40 +71,52 @@ import 'seasons_ui.dart';
 
 /// Badge emoji per category (docs/04 U-12).
 EmojiArt achievementArt(AchievementDef a) {
-  const bg = EmojiArt('money_bag', _gold);
+  const bg = EmojiArt('icons/a_earned', _gold);
   return switch (a.category) {
     AchievementCategory.earned => bg,
     AchievementCategory.owned || AchievementCategory.mastery => EmojiArt(
       generatorArt[a.generator]!.main,
       generatorArt[a.generator]!.background,
     ),
-    AchievementCategory.perfects => const EmojiArt('bullseye', _gold),
-    AchievementCategory.perfectStreak => const EmojiArt('fire', _peach),
-    AchievementCategory.combo => const EmojiArt('fire', _peach),
-    AchievementCategory.golden => const EmojiArt('glowing_star', _gold),
-    AchievementCategory.prestige => const EmojiArt('cyclone', _lilac),
+    AchievementCategory.perfects => const EmojiArt('icons/perfekt', _gold),
+    AchievementCategory.perfectStreak => const EmojiArt(
+      'icons/a_perfectStreak',
+      _peach,
+    ),
+    AchievementCategory.combo => const EmojiArt('icons/mnoznik', _peach),
+    AchievementCategory.golden => const EmojiArt('icons/zloty_zegarek', _gold),
+    AchievementCategory.prestige => const EmojiArt('icons/chronony', _lilac),
     AchievementCategory.mode => EmojiArt(
-      a.id == 'mode_fast' ? 'musical_note' : 'see_no_evil_monkey',
+      a.id == 'mode_fast' ? 'musical_note' : 'icons/blindfold',
       _lilac,
     ),
     AchievementCategory.season =>
       seasonLooks[a.id.substring('season_'.length)]?.art ??
           const EmojiArt('trophy', _gold),
-    AchievementCategory.hidden => const EmojiArt('trophy', _gold),
-    AchievementCategory.exact => const EmojiArt('bullseye', _peach),
-    AchievementCategory.rounds => const EmojiArt('stopwatch', _lilac),
-    AchievementCategory.income => const EmojiArt('high_voltage', _gold),
-    AchievementCategory.clocks => const EmojiArt('gear', _lilac),
-    AchievementCategory.skillLevels => const EmojiArt('flexed_biceps', _peach),
+    AchievementCategory.hidden => EmojiArt(
+      'icons/h_${a.id.substring('hidden_'.length)}',
+      _gold,
+    ),
+    AchievementCategory.exact => const EmojiArt('icons/rowne_500', _peach),
+    AchievementCategory.rounds => const EmojiArt('icons/a_rounds', _lilac),
+    AchievementCategory.income => const EmojiArt('icons/a_income', _gold),
+    AchievementCategory.clocks => const EmojiArt('icons/a_clocks', _lilac),
+    AchievementCategory.skillLevels => const EmojiArt(
+      'icons/ch_skillLevels',
+      _peach,
+    ),
     AchievementCategory.blindPerfects => const EmojiArt(
-      'see_no_evil_monkey',
+      'icons/a_blindPerfects',
       _lilac,
     ),
-    AchievementCategory.playTime => const EmojiArt('sun_with_face', _gold),
-    AchievementCategory.meta => const EmojiArt('trophy', _lilac),
-    AchievementCategory.daily => const EmojiArt('wrapped_gift', _peach),
-    AchievementCategory.shield => const EmojiArt('shield', _lilac),
-    AchievementCategory.feat => const EmojiArt('party_popper', _gold),
+    AchievementCategory.playTime => const EmojiArt('icons/a_playTime', _gold),
+    AchievementCategory.meta => const EmojiArt('icons/osiagniecia', _lilac),
+    AchievementCategory.daily => const EmojiArt('icons/a_daily', _peach),
+    AchievementCategory.shield => const EmojiArt('icons/tarcza', _lilac),
+    AchievementCategory.feat => EmojiArt(
+      'icons/f_${a.id.substring('feat_'.length)}',
+      _gold,
+    ),
   };
 }
 

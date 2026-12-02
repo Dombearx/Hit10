@@ -342,7 +342,7 @@ class _MilestoneBar extends StatelessWidget {
           // The auto buyer is filling this bar (docs/02 §9.3).
           if (c.state.autoBuyerOn && c.state.autoTarget == id) ...[
             Image.asset(
-              EmojiArt.path('shopping_cart'),
+              EmojiArt.path('icons/kupno'),
               key: Key('auto-target-$id'),
               width: 14,
               height: 14,
@@ -462,7 +462,7 @@ Widget? _bagButton(BuildContext context, GameController c) {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Image.asset(EmojiArt.path('television'), width: 18, height: 18),
+          Image.asset(EmojiArt.path('icons/ad_tv'), width: 18, height: 18),
           Text(
             l.adBag((c.balance.ads.bagProductionSeconds / 60).round()),
             style: const TextStyle(fontFamily: Fonts.display, fontSize: 11),

@@ -3763,62 +3763,119 @@ class AppLocalizationsPl extends AppLocalizations {
   String get dial_porcelain => 'Porcelana babci';
 
   @override
-  String get dial_porcelain_desc => 'Z serwisu na specjalne okazje. Nie upuść.';
+  String get dial_porcelain_desc =>
+      'Z serwisu na specjalne okazje. Pudło zostawia rysę, 5.00 skleja ją złotem.';
 
   @override
   String get dial_brass => 'Mosiądz';
 
   @override
-  String get dial_brass_desc => 'Błyszczy jak klamka w ratuszu.';
+  String get dial_brass_desc =>
+      'Błyszczy jak klamka w ratuszu. Po pudle matowieje.';
 
   @override
-  String get dial_station => 'Dworcowa';
+  String get dial_spring => 'Pozytywka';
 
   @override
-  String get dial_station_desc => 'Duża, żeby było widać opóźnienie z daleka.';
+  String get dial_spring_desc =>
+      'Kluczyk sam się nakręca, a dobre trafienie gra melodyjkę.';
 
   @override
-  String get dial_swiss => 'Szwajcarka';
+  String get dial_station => 'Ołtarz';
 
   @override
-  String get dial_swiss_desc => 'Czerwona, precyzyjna i trochę zadufana.';
+  String get dial_station_desc =>
+      'Cztery świece na mosiężnych spodkach i sernik. Pudło gasi jedną.';
 
   @override
-  String get dial_quartz => 'Kwarcówka';
+  String get dial_bouquet => 'Bukiet z 1974';
 
   @override
-  String get dial_quartz_desc => 'Zielone cyfry, jak w budziku z lat 80.';
+  String get dial_bouquet_desc =>
+      'Bluszcz, róże i stokrotki z ich pierwszej randki.';
 
   @override
-  String get dial_atomic => 'Atomowa';
+  String get dial_golden => 'Mechanizm';
+
+  @override
+  String get dial_golden_desc =>
+      'Kółka zębate na wierzchu. DOBRZE to dla niego za mało: zgrzyta.';
+
+  @override
+  String get dial_cosmic => 'Bomba';
+
+  @override
+  String get dial_cosmic_desc =>
+      'Lont pali się do 5.00. Pudło kończy się sadzą, 5.00 fajerwerkami.';
+
+  @override
+  String get dial_grandmaster => 'Zegar szachowy';
+
+  @override
+  String get dial_grandmaster_desc =>
+      'Skoczek i król na tacy, zbite figury liczą mnożnik.';
+
+  @override
+  String get dial_swiss => 'Scyzoryk';
+
+  @override
+  String get dial_swiss_desc =>
+      'Sześć narzędzi dookoła tarczy. Przy 5.00 otwierają się wszystkie.';
+
+  @override
+  String get dial_master => 'Zegarek Dziadka';
+
+  @override
+  String get dial_master_desc =>
+      'Kieszonkowy, z dewizką. Przy 5.00 zatrzaskuje wieczko.';
+
+  @override
+  String get dial_atomic => 'Świnka-skarbonka';
 
   @override
   String get dial_atomic_desc =>
-      'Świeci lekko na niebiesko. Podobno to normalne.';
+      'Każde dobre trafienie to moneta. Po pudle kicha.';
 
   @override
-  String get dial_neon => 'Neonówka';
+  String get dial_quartz => 'Stłuczony stoper';
 
   @override
-  String get dial_neon_desc => 'Do grania po północy.';
+  String get dial_quartz_desc =>
+      'Każde pudło to nowa rysa na szkiełku. 5.00 wymienia szybkę.';
 
   @override
-  String get dial_cosmic => 'Kosmiczna';
+  String get dial_neon => 'Herbata w pochmurny dzień';
 
   @override
-  String get dial_cosmic_desc => 'Gwiazdy w tle, sekundy na pierwszym planie.';
+  String get dial_neon_desc =>
+      'Nad filiżanką chmurka. Przy 5.00 wychodzi słońce.';
 
   @override
-  String get dial_golden => 'Złota';
+  String get dial_hourglass => 'Klepsydra Chronosa';
 
   @override
-  String get dial_golden_desc => 'Lita. No, prawie lita.';
+  String get dial_hourglass_desc =>
+      'Prawdziwy piasek. Przy 5.00 klepsydra robi trzy obroty.';
 
   @override
-  String get dial_rift => 'Pęknięta czasoprzestrzeń';
+  String get dial_calendar => 'Zrywany kalendarz';
 
   @override
-  String get dial_rift_desc => 'Przez szczelinę widać wczorajsze 5.00.';
+  String get dial_calendar_desc =>
+      'Dworcowe klapki z dzisiejszą datą. Przy 5.00 same się przerzucają.';
+
+  @override
+  String get dial_rift => 'Przedwieczny';
+
+  @override
+  String get dial_rift_desc => 'Drzemie za ramką. Lepiej go nie budzić pudłem.';
+
+  @override
+  String get dial_finale => 'Punkt piąta';
+
+  @override
+  String get dial_finale_desc =>
+      'Złoty zegarek Chronosa, herbata i sernik na półmisku.';
 
   @override
   String traitTier(String level) {
@@ -3910,4 +3967,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String perkDiscount(String pct) {
     return 'Zegarmistrz: perki −$pct';
   }
+
+  @override
+  String get testerAllDials => 'Tryb testera: wszystkie tarcze odblokowane';
 }

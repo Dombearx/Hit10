@@ -1,0 +1,698 @@
+{
+ "gen:p11": {
+  "at": "2026-12-01T13:38:45",
+  "choice": null,
+  "note": "chronos jest ok, ewenetualnie można raz spróobwać go zrobić tylko lekko groźniejszego. Ale babcię z 2 ołówkami to by warto byłop oprawić bo to dziwne",
+  "option": null
+ },
+ "gen:p12": {
+  "at": "2026-12-01T13:38:51",
+  "choice": "tak",
+  "note": null,
+  "option": null
+ },
+ "gen:p13": {
+  "at": "2026-12-01T13:39:52",
+  "choice": null,
+  "note": "Echo i ołtarz tak jak napisałeś dop oprawki. JEszcze jak wycinasz tło, to wytnij też to wewnątrz (np wewnątrz sznurka w drożyźnie, albo nad zegarkiem w szwajcarsiek precyzji bo tam zostało",
+  "option": null
+ },
+ "gen:p14": {
+  "at": "2026-12-01T13:40:01",
+  "choice": null,
+  "note": "są ok wszystkie",
+  "option": null
+ },
+ "gen:p15": {
+  "at": "2026-12-01T13:41:16",
+  "choice": null,
+  "note": "ta rysa jest słaba, mogła bybyć fajniejsza. ",
+  "option": null
+ },
+ "gen:p16": {
+  "at": "2026-12-01T13:42:57",
+  "choice": null,
+  "note": "zakleszczenia zębatek przy pudle w zasadzie nie widać - może mógłby z nich lecieć lekki dymek albo coś takiego?",
+  "option": null
+ },
+ "gen:p17": {
+  "at": "2026-12-01T13:43:58",
+  "choice": null,
+  "note": "lont mógłby się spalać tak jak leci zegar (ale też jakoś gasnąc jak jest znikanie żeby nie bylo wadomo po nim). No i jak jest udane ot to konfetti mało pasuje",
+  "option": null
+ },
+ "gen:p18": {
+  "at": "2026-12-01T13:44:55",
+  "choice": null,
+  "note": "złoty król jest źle wycięty. Koń się lekko rusza cały czas ale król nie - to powinno być spójne. Poświata musi być w kodzie, nie w grafice bowygląda źle i sztucznie",
+  "option": null
+ },
+ "gen:p37": {
+  "at": "2026-12-01T15:15:22",
+  "choice": null,
+  "note": "echo lepsze, ale może da sie je jescze fajniej pokazać? ",
+  "option": null
+ },
+ "gen:p38": {
+  "at": "2026-12-01T15:15:39",
+  "choice": null,
+  "note": "kukułka do poprawy, atomowy wygląda bardzo słabo, trzeba coś fajniejszego",
+  "option": null
+ },
+ "gen:p3x": {
+  "at": "2026-12-01T21:16:08",
+  "choice": null,
+  "note": "Pulsar A - spoko, ale wywal te strzałki imo\nEcho A - spoko\nAtomowy - żaden mi się nie podoba, chcę coś takiego, żeby wyglądało futurystycznie, jednoznacznie kojnarzyło się że atomowy i że to zegar. Bo normalnie zegar atomowy chyba nie wygląda za ciekawie? Zrób coś spoko, klika propozycji. Kukułka jest GIT",
+  "option": null
+ },
+ "gen:p3y": {
+  "at": "2026-12-01T21:42:26",
+  "choice": null,
+  "note": "reaktor 2 jest gites. ",
+  "option": null
+ },
+ "gen:p53": {
+  "at": "2026-12-01T22:37:51",
+  "choice": null,
+  "note": "Na co uważać: Podskok całej ramki nie może ruszać tarczy z cyframi. Skacze tylko ramka, a tarcza stoi. - a czemu? Po wyniku już imo może podskoczyć całość. Czy czegoś nie czaje?",
+  "option": null
+ },
+ "gen:p54": {
+  "at": "2026-12-01T22:38:43",
+  "choice": null,
+  "note": "a moze zamiast zrastania wymiana na nowe? Stare się podnosi i jest odrzucane na bok, a nowe podlatuje z drugiej strony i wchodzi na miejsce? ",
+  "option": null
+ },
+ "ico:a_clocks": {
+  "at": "2026-12-01T10:56:47",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:a_earned": {
+  "at": "2026-12-01T10:47:33",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:a_exact": {
+  "at": "2026-12-01T10:56:37",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:a_golden": {
+  "at": "2026-12-01T10:56:29",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:a_income": {
+  "at": "2026-12-01T10:56:44",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:a_mode": {
+  "at": "2026-12-01T11:30:39",
+  "choice": null,
+  "note": "Hmm, trzymałbym siętego ,że poziomy osiągnięć mają tę samą ikonkę ale z innymi otoczkami jednak, anie trzy różne. więc może coś z tą małpką i tyle",
+  "option": null
+ },
+ "ico:a_perfectStreak": {
+  "at": "2026-12-01T10:56:17",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:a_playTime": {
+  "at": "2026-12-01T11:29:48",
+  "choice": null,
+  "note": "klepsydra to do chronosa bardziej pasuje, więc jej bym tu nie dawał. A może jakiś stary zegar? Że czas powoli płynie? Ten stoper wszędzie to za dużo no i on się tez kojarzy z czymś szybkim",
+  "option": null
+ },
+ "ico:a_skillLevels": {
+  "at": "2026-12-01T10:56:49",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:ad_golden": {
+  "at": "2026-12-01T11:32:08",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:autoBuyer": {
+  "at": "2026-12-01T10:40:13",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:blindfold": {
+  "at": "2026-12-01T10:43:21",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:bulletTime": {
+  "at": "2026-12-01T10:38:49",
+  "choice": null,
+  "note": null,
+  "option": "B"
+ },
+ "ico:ch_goldenWeek": {
+  "at": "2026-12-01T10:47:28",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:ch_great": {
+  "at": "2026-12-01T10:46:06",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:ch_hitEarnings": {
+  "at": "2026-12-01T10:47:05",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:ch_jackpot": {
+  "at": "2026-12-01T10:46:24",
+  "choice": null,
+  "note": "5.00 brzmi spoko",
+  "option": null
+ },
+ "ico:ch_milestones": {
+  "at": "2026-12-01T10:47:18",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:ch_perfect": {
+  "at": "2026-12-01T10:47:11",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:ch_perfectWindow": {
+  "at": "2026-12-01T10:47:15",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:ch_skillLevels": {
+  "at": "2026-12-01T10:47:26",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:ch_springWeek": {
+  "at": "2026-12-01T10:47:30",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:ch_streak": {
+  "at": "2026-12-01T10:47:03",
+  "choice": null,
+  "note": "ognia - stopery brzmią dziwnie, nie wiem jak to będzie wyglądalo, może dwa stopery połączone łańcuchem? Albo po prostu łańcuch bo tych storperów mamy wszędzie nawalone, czasem trzeba coś innego",
+  "option": "A"
+ },
+ "ico:cloud": {
+  "at": "2026-12-01T11:32:16",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:combo": {
+  "at": "2026-12-01T10:37:47",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:daredevil": {
+  "at": "2026-12-01T10:41:03",
+  "choice": null,
+  "note": null,
+  "option": "B"
+ },
+ "ico:echo": {
+  "at": "2026-12-01T10:38:44",
+  "choice": null,
+  "note": "stoper z bladyn odbiciem jest spoko, ale często mamy stopery wszędzie więc fala dźwięku w górach będzie spoko",
+  "option": "A"
+ },
+ "ico:f_allPerks": {
+  "at": "2026-12-01T11:31:59",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:f_bothClocks": {
+  "at": "2026-12-01T11:31:56",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:f_dailyWeek": {
+  "at": "2026-12-01T11:31:53",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:f_goldenFast": {
+  "at": "2026-12-01T11:31:48",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:f_goldenFrenzy": {
+  "at": "2026-12-01T11:31:50",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:f_noHands": {
+  "at": "2026-12-01T11:32:03",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:f_offlineFull": {
+  "at": "2026-12-01T11:31:55",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:fastForward": {
+  "at": "2026-12-01T10:37:29",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:goldRush": {
+  "at": "2026-12-01T10:39:59",
+  "choice": null,
+  "note": "nie trzeba dodawac zegarka, jest spoko, przecież garcz wie w co gra xD",
+  "option": null
+ },
+ "ico:goldenTouch": {
+  "at": "2026-12-01T10:38:57",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:h_almost": {
+  "at": "2026-12-01T11:30:50",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:h_atomic": {
+  "at": "2026-12-01T11:31:45",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:h_boiledEgg": {
+  "at": "2026-12-01T11:31:25",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:h_fullCollection": {
+  "at": "2026-12-01T11:30:58",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:h_impatient": {
+  "at": "2026-12-01T11:30:43",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:h_midnight": {
+  "at": "2026-12-01T11:31:24",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:h_museum": {
+  "at": "2026-12-01T11:31:44",
+  "choice": null,
+  "note": "ten dzisiejszy to ten z choronsa stary? Bo on przez te kolumny mi się dosyćgrecko kojarzy, ale może w sumie jest spoko",
+  "option": "A"
+ },
+ "ico:h_nap": {
+  "at": "2026-12-01T11:30:49",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:h_punctual": {
+  "at": "2026-12-01T11:30:52",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:h_stubborn": {
+  "at": "2026-12-01T11:31:22",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:h_tenth": {
+  "at": "2026-12-01T11:30:56",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:habit": {
+  "at": "2026-12-01T10:39:14",
+  "choice": null,
+  "note": null,
+  "option": "B"
+ },
+ "ico:inflation": {
+  "at": "2026-12-01T10:43:16",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:insomnia": {
+  "at": "2026-12-01T10:43:33",
+  "choice": null,
+  "note": null,
+  "option": "B"
+ },
+ "ico:longNap": {
+  "at": "2026-12-01T10:39:18",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:magnet": {
+  "at": "2026-12-01T10:37:55",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:muscleMemory": {
+  "at": "2026-12-01T10:39:07",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:noGold": {
+  "at": "2026-12-01T10:45:55",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:okruchy": {
+  "at": "2026-12-01T09:42:01",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:power": {
+  "at": "2026-12-01T10:37:57",
+  "choice": null,
+  "note": "bardziej pasuje tutaj, lepiej w osiągnięciu zmienić",
+  "option": "A"
+ },
+ "ico:precision": {
+  "at": "2026-12-01T10:41:17",
+  "choice": null,
+  "note": null,
+  "option": "B"
+ },
+ "ico:s_fiveDay": {
+  "at": "2026-12-01T11:32:19",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:secondClock": {
+  "at": "2026-12-01T10:40:25",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:shieldRecharge": {
+  "at": "2026-12-01T10:40:03",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:shortFuse": {
+  "at": "2026-12-01T10:45:58",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "ico:ticking": {
+  "at": "2026-12-01T10:37:36",
+  "choice": null,
+  "note": null,
+  "option": "B"
+ },
+ "ico:unlockChronos": {
+  "at": "2026-12-01T10:40:50",
+  "choice": null,
+  "note": "mamy też skina i fabułę z tym ołtarzem - trzeba się postarać żebybyło spójnie (ale ikonka oczywiście znacznie uproszczona względem skina czy fabuły)",
+  "option": "A"
+ },
+ "plansza:herbata": {
+  "at": "2026-12-02T09:46:07",
+  "choice": null,
+  "note": "Przy 5.00 niech chmury zupełnie znikają (tak jak teraz przechodzą do przezroczystości, ale niech idą do pełnej) a potem jak nowa się pojawia to niech się też pojawia takim przejściem. ",
+  "option": null
+ },
+ "plansza:kalendarz": {
+  "at": "2026-12-02T09:43:40",
+  "choice": null,
+  "note": "Lepiej, ale efekt odrywania kartki jest słaby. Wygląda nierealistycznie i w ogóle sztucznie. Coś tu trzeba pokminić innego. Klapki lepiej chyba bym w to poszedł, ale ogólnie mało ciekawie wygląda teraz z tymi klapkami - coś trzeba poprawić tu żeby był fjaniiejszy z wyglądu ",
+  "option": null
+ },
+ "plansza:klepsydra": {
+  "at": "2026-12-02T09:47:21",
+  "choice": null,
+  "note": "A da się jeszcze mniejszy ten piasek? I trochę mniej go chyba. No i czasem gdzieś utykają te ziarenka. Teraz jest go tyle, że nigdy się cały nie przesypie",
+  "option": null
+ },
+ "plansza:przedwieczny": {
+  "at": "2026-12-02T12:11:47",
+  "choice": null,
+  "note": "Okrągłe macki po lewej mają w środku nie wycięte tło. Tak samo macki na głowie między sobą. I ta głową z tyłu niby spoko, ale może same macki mógłby jednak nachodzić na zegar z przodu? (Macki od głowy). Atrament mógłby się rozlewać na zegar a nie obok, albo i tu i tu albo losowo. Super nic nie robi (albo ja nie widzę) ",
+  "option": null
+ },
+ "plansza:punkt": {
+  "at": "2026-12-02T13:06:02",
+  "choice": null,
+  "note": "Okrągłe macki po lewej mają w środku nie wycięte tło. Tak samo macki na głowie między sobą. I ta głową z tyłu niby spoko, ale może same macki mógłby jednak nachodzić na zegar z przodu? (Macki od głowy). Atrament mógłby się rozlewać na zegar a nie obok, albo i tu i tu albo losowo. Super nic nie robi (albo ja nie widzę) ",
+  "option": null
+ },
+ "plansza:scyzoryk": {
+  "at": "2026-12-02T09:15:04",
+  "choice": null,
+  "note": "Super, a zrób jeszcze wersję z większymi narzędziami",
+  "option": null
+ },
+ "plansza:stoper": {
+  "at": "2026-12-02T09:45:53",
+  "choice": null,
+  "note": "Perfekt super. Przy 5.00 nowa klapka też ma mieć ten efekt wkładania jak przy perfekcie",
+  "option": null
+ },
+ "plansza:zegarek": {
+  "at": "2026-12-02T09:45:45",
+  "choice": null,
+  "note": "Idealnie - jeszcze łańcuszek nie jest połączony z zegarkiem i jest ucięty po prawej (przynajmniej na tym moim podglądzie)",
+  "option": null
+ },
+ "ramki": {
+  "at": "2026-12-01T09:31:37",
+  "choice": "tak",
+  "note": null,
+  "option": null
+ },
+ "skin:atomic": {
+  "at": "2026-12-01T08:56:37",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "skin:brass": {
+  "at": "2026-12-01T09:31:31",
+  "choice": "tak",
+  "note": null,
+  "option": "A"
+ },
+ "skin:calendar": {
+  "at": "2026-12-01T09:19:49",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "skin:classic": {
+  "at": "2026-12-01T09:31:27",
+  "choice": "tak",
+  "note": null,
+  "option": "A"
+ },
+ "skin:cosmic": {
+  "at": "2026-12-01T09:04:36",
+  "choice": null,
+  "note": "To z kwiatkami tez mi się podoba - może można to jeszcze gdzieś dac?",
+  "option": "A"
+ },
+ "skin:finale": {
+  "at": "2026-12-01T09:04:45",
+  "choice": "tak",
+  "note": null,
+  "option": null
+ },
+ "skin:golden": {
+  "at": "2026-12-01T08:56:35",
+  "choice": null,
+  "note": "z tym pudłem spoko, ale generalnie nie wiadomo jakiego skina kiedy ktoś użyje, więc nie róbmy na pewno skinów pod to, że będą w konkretnej pętli. Ale to, że dobrze jest tu słabe to spoko, tak może być bo to ogólnie nawiązuje do pętli",
+  "option": "A"
+ },
+ "skin:grandmaster": {
+  "at": "2026-12-01T08:54:52",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "skin:hourglass": {
+  "at": "2026-12-01T09:05:45",
+  "choice": null,
+  "note": "kelpsydra fajna - czy ona by nie była okrągła tylko miała rzecywiście kształt klespydry? To by było spoko",
+  "option": "A"
+ },
+ "skin:master": {
+  "at": "2026-12-01T08:54:27",
+  "choice": null,
+  "note": null,
+  "option": "B"
+ },
+ "skin:motywy": {
+  "at": "2026-12-01T09:31:07",
+  "choice": "tak",
+  "note": null,
+  "option": null
+ },
+ "skin:neon": {
+  "at": "2026-12-01T09:04:01",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "skin:porcelain": {
+  "at": "2026-12-01T09:31:30",
+  "choice": "tak",
+  "note": null,
+  "option": "A"
+ },
+ "skin:quartz": {
+  "at": "2026-12-01T09:03:47",
+  "choice": null,
+  "note": null,
+  "option": "B"
+ },
+ "skin:rift": {
+  "at": "2026-12-01T08:57:14",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "skin:spring": {
+  "at": "2026-12-01T08:42:25",
+  "choice": null,
+  "note": null,
+  "option": "B"
+ },
+ "skin:stare6": {
+  "at": "2026-12-01T09:07:29",
+  "choice": null,
+  "note": "Te skiny co mamy teraz są do wywalenia i tak jeszcze nie było premiery - na razie są tylko testy. ",
+  "option": null
+ },
+ "skin:station": {
+  "at": "2026-12-01T08:55:06",
+  "choice": null,
+  "note": null,
+  "option": "A"
+ },
+ "skin:swiss": {
+  "at": "2026-12-01T08:51:08",
+  "choice": null,
+  "note": null,
+  "option": "B"
+ },
+ "skin:wood": {
+  "at": "2026-12-01T09:31:28",
+  "choice": "tak",
+  "note": null,
+  "option": "A"
+ },
+ "skin:x_cat": {
+  "at": "2026-12-01T09:20:50",
+  "choice": null,
+  "note": null,
+  "option": "tak"
+ },
+ "skin:x_cinderella": {
+  "at": "2026-12-01T09:20:39",
+  "choice": "moze",
+  "note": "Dynai to halloweenowo bardziej niż kopciuszkowo. Czaję nawiązanie do karocy, ale imo bardziej halloween ta dynia by pasowała. ",
+  "option": "tak"
+ },
+ "skin:x_detective": {
+  "at": "2026-12-01T09:22:16",
+  "choice": null,
+  "note": null,
+  "option": "tak"
+ },
+ "skin:x_dracula": {
+  "at": "2026-12-01T09:22:13",
+  "choice": null,
+  "note": "Super, może być za granie aktywnie między 1 a 5 albo coś takiego. Za 5:00 w tych godzinach? Ukryte osiagnięcie?",
+  "option": "tak"
+ },
+ "skin:x_egg": {
+  "at": "2026-12-01T09:20:47",
+  "choice": null,
+  "note": null,
+  "option": "tak"
+ },
+ "skin:x_rabbit": {
+  "at": "2026-12-01T09:20:41",
+  "choice": null,
+  "note": null,
+  "option": "tak"
+ },
+ "skin:x_rolypoly": {
+  "at": "2026-12-01T09:20:55",
+  "choice": null,
+  "note": null,
+  "option": "tak"
+ },
+ "skin:x_timemachine": {
+  "at": "2026-12-01T09:22:19",
+  "choice": null,
+  "note": null,
+  "option": "tak"
+ },
+ "skin:x_west": {
+  "at": "2026-12-01T09:21:35",
+  "choice": null,
+  "note": "Fajne, ale trzeba za inne osiągnięcie to dać bo zegraek w sekudnę jest prosty - nie hcemy przesadzić z tym ile tych skinów gracz ostanie pierwszego dnia czy pierwszego tyogdnia imo",
+  "option": "tak"
+ }
+}

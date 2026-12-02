@@ -1,0 +1,1109 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plansza skinów</title>
+<style>
+:root{--paper:#FFF6E8;--card:#FFFDF8;--ink:#2B2D42;--muted:#6B6475;--line:#EADCC6;--accent:#FF3D7F;
+  --perf:#FFC300;--great:#2EC4B6;--good:#6C7BFF;--miss:#D6455D;--stage:#F3E9D8;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#17141D;--card:#221D2A;--ink:#F2ECF6;--muted:#ADA4BA;--line:#3A3248;--stage:#2A2333;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#17141D;--card:#221D2A;--ink:#F2ECF6;--muted:#ADA4BA;--line:#3A3248;--stage:#2A2333;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.45 Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:12px max(14px,env(safe-area-inset-left)) 60px}
+a{color:inherit}
+h1{font-size:20px;margin:4px 0 10px}
+.skins{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.skins button,.ctl button{font:700 14px inherit;font-family:inherit;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:999px;cursor:pointer}
+.skins button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.skins .t{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+@media(max-width:780px){.main{grid-template-columns:1fr}}
+.stage{background:var(--stage);border-radius:18px;padding:10px;display:grid;justify-items:center;gap:6px;position:sticky;top:8px}
+@media(max-width:780px){.stage{position:static}}
+canvas{width:100%;max-width:440px;aspect-ratio:1;touch-action:manipulation;cursor:pointer}
+.hint{font-size:13px;color:var(--muted);text-align:center}
+.ctl{display:grid;gap:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:8px}
+.box h2{font-size:14px;margin:0;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ctl button.big{background:var(--accent);color:#fff;border-color:var(--accent);font-size:16px;padding:10px 18px}
+.g-perf{border-color:var(--perf)!important}.g-great{border-color:var(--great)!important}.g-good{border-color:var(--good)!important}.g-miss{border-color:var(--miss)!important}
+.ctl button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+label.sl{display:flex;gap:8px;align-items:center;font-weight:700}
+input[type=range]{flex:1}
+.desc{font-size:14px}
+.desc dt{font-weight:800;font-size:12px;color:var(--muted);text-transform:uppercase;margin-top:6px}
+.desc dd{margin:0}
+.log{font-size:13px;color:var(--muted);min-height:1.4em}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* uwagi do skina: pływające okienko, nie zasłania przycisków wyniku na szerokim ekranie */
+#uwBtn{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:20;font:800 15px/1 inherit;font-family:inherit;
+  background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:13px 18px;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+#uwBtn .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-left:6px;vertical-align:2px}
+#uw{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(70px,calc(env(safe-area-inset-bottom) + 70px));left:auto;top:auto;margin:0;z-index:21;
+  width:min(380px,calc(100vw - 28px));background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#uw h2{font-size:16px;margin:0 30px 8px 0}
+#uw .x{position:absolute;right:8px;top:8px;border:0;background:none;color:var(--muted);font-size:22px;line-height:1;padding:4px 8px;cursor:pointer}
+#uw textarea{width:100%;min-height:150px;font:15px/1.4 inherit;font-family:inherit;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:8px;resize:vertical}
+#uw .row button{font:700 13px inherit;font-family:inherit;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px;border-radius:999px;cursor:pointer}
+#uw .row button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#uw .st{font-size:12px;color:var(--muted);min-height:1.3em}
+#uw .lab{font-size:12px;color:var(--muted);margin:8px 0 4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p><a href="./#wygenerowane">← wróć do przeglądu</a></p>
+  <h1>Plansza skinów</h1>
+  <div class="skins" id="skins"></div>
+  <div class="skins" id="szw" hidden></div>
+  <div class="main">
+    <div class="stage">
+      <canvas id="cv" width="880" height="880" aria-label="Tarcza ze skinem"></canvas>
+      <div class="hint" id="hint">Stuknij tarczę albo „Graj rundę”, żeby ruszył stoper. Stuknij jeszcze raz przy 5.00.</div>
+    </div>
+    <div class="ctl">
+      <div class="box">
+        <h2>Runda</h2>
+        <div class="row"><button class="big" id="play">Graj rundę</button></div>
+        <div class="log" id="log" aria-live="polite"></div>
+      </div>
+      <div class="box">
+        <h2>Wymuś wynik</h2>
+        <div class="row">
+          <button class="g-perf" data-res="perfect">PERFEKT</button>
+          <button class="g-perf" data-res="exact">Równe 5.00</button>
+          <button class="g-great" data-res="great">ŚWIETNIE</button>
+          <button class="g-good" data-res="good">DOBRZE</button>
+          <button class="g-miss" data-res="miss">PUDŁO</button>
+          <button class="g-miss" data-res="early">ZA WCZEŚNIE</button>
+        </div>
+      </div>
+      <div class="box">
+        <h2>Stan gry</h2>
+        <label class="sl">Mnożnik <input type="range" id="mult" min="1" max="5" step="0.25" value="1"><span id="multv">×1</span></label>
+        <div class="row">
+          <button data-tog="golden" aria-pressed="false">Złota Sekunda</button>
+          <button data-tog="frenzy" aria-pressed="false">Szał</button>
+          <button data-tog="blind" aria-pressed="false">Na ślepo</button>
+        </div>
+      </div>
+      <div class="box">
+        <h2>Podgląd</h2>
+        <div class="row">
+          <button data-tog="reduce" aria-pressed="false">Ograniczony ruch</button>
+          <button data-tog="sound" aria-pressed="true">Dźwięk</button>
+          <button id="theme">Jasne / ciemne tło</button>
+        </div>
+      </div>
+      <div class="box desc" id="desc"></div>
+    </div>
+  </div>
+</div>
+<button id="uwBtn" type="button" aria-haspopup="dialog" aria-controls="uw">✎ Uwagi</button>
+<dialog id="uw" aria-labelledby="uwT">
+  <button class="x" type="button" id="uwX" aria-label="Zamknij">×</button>
+  <h2 id="uwT">Uwagi</h2>
+  <div class="row" id="uwCh">
+    <button type="button" data-ch="tak">Przyjmuję</button>
+    <button type="button" data-ch="popraw">Do poprawki</button>
+  </div>
+  <div class="lab">Wstaw nagłówek (albo po prostu pisz):</div>
+  <div class="row" id="uwTag">
+    <button type="button">Spoczynek</button><button type="button">PERFEKT</button><button type="button">Równe 5.00</button><button type="button">Pudło</button><button type="button">Na ślepo</button><button type="button">Ramka</button>
+  </div>
+  <p class="lab"><label for="uwTxt">Uwagi do tego skina (zapisują się same, w opinie.json):</label></p>
+  <textarea id="uwTxt" placeholder="Np. Pudło: dłoń za mała, stuka za szybko."></textarea>
+  <div class="st" id="uwSt" aria-live="polite"></div>
+</dialog>
+<script src="skiny5.js"></script>
+<script src="skiny6.js"></script>
+<script>
+// Plansza testowa skinów. Warstwy jak w grze (docs/19 §5): części z tyłu → twarz (kod)
+// → pierścień postępu (kod) → ramka PNG → postacie → efekty (kod) → cyfry na samej górze.
+const BASE = '/out/partia1/cut/', BASE4 = '/out/partia4/cut/', BASE5 = '/out/partia5/cut/', BASE6 = '/out/partia6/cut/';
+const P4 = /^(mosiadz|pozytywka|oltarz|bukiet)_ramka$|^(poz|olt|buk)_/;   // partia 4: skiny rzadkie
+const IMG = {};
+const P5 = /^(scyzl?|zdz|swi|sto|her|kle|kal[a-d]?)_/;
+const P6 = /^(prz|pun)_/;   // partia 6: skiny legendarne (skiny6.js)   // partia 5: skiny epickie (zachowanie w skiny5.js)
+function img(n) { if (!IMG[n]) { IMG[n] = new Image(); IMG[n].src = (P6.test(n) ? BASE6 : P5.test(n) ? BASE5 : P4.test(n) ? BASE4 : BASE) + n + '.png'; } return IMG[n]; }
+const ok = i => i && i.complete && i.naturalWidth;
+
+const SKINS = [
+  {id: 'classic', name: 'Klasyczna', tier: 'zwykla', face: ['#ffffff', '#f2ece2'], dig: '#2B2D42', ring: '#2B2D42',
+   d: {exact: 'Dwa razy więcej gwiazdek.', spoczynek: 'Nic się nie rusza. Punkt odniesienia, rysowana kodem.', perfekt: 'Gwiazdki.', pudlo: 'Lekkie drgnięcie.'}},
+  {id: 'porcelana', name: 'Porcelana babci', tier: 'rzadka', bezel: 'porcelana_ramka', face: ['#ffffff', '#E6EEFB'], dig: '#1E3F7A',
+   d: {exact: 'Kintsugi: po glazurze ramki rozchodzą się złote żyłki i po chwili gasną. Zamiast gwiazdek.', spoczynek: 'Połysk przesuwa się po glazurze co kilka sekund (kod).', perfekt: '„Dzyń” filiżanki o spodek i niebieskie gwiazdki.', pudlo: 'Rysa pęka od brzegu z odpryskiem i rozgałęzia się, zatrzymuje się przed cyframi. Znika w następnej rundzie.'}},
+  {id: 'mosiadz', name: 'Mosiądz', tier: 'rzadka', bezel: 'mosiadz_ramka', face: ['#FFF8E6', '#F1E2BC'], dig: '#4A3508', p: 4,
+   d: {spoczynek: 'Co kilka sekund po ramce przelatuje błysk (kod).', perfekt: 'Ramka błyska jak świeżo wypolerowana, złote iskierki.', pudlo: 'Ramka na chwilę matowieje.', exact: 'Polerowanie na lustro: ramka rozbłyska, a dookoła po kolei zapala się dwanaście iskier.'}},
+  {id: 'pozytywka', name: 'Pozytywka', tier: 'rzadka', bezel: 'pozytywka_ramka', face: ['#FFF4F2', '#F3D9D3'], dig: '#5A2440', p: 4,
+   d: {spoczynek: 'Kluczyk widziany z góry (krawędzie skrzydełek i piasta, rysowany kodem) tkwi w gnieździe i co kilka sekund szybko nakręca się o pół obrotu, z lekkim dobiciem.',  perfekt: 'Trzy nutki wylatują z ramki, melodyjka pozytywki.', pudlo: 'Fałszywa nuta: krzywa, szara, z fałszywym dźwiękiem.', exact: 'Kluczyk nakręca się czterema szybkimi półobrotami, a cała melodyjka (sześć nut) wylatuje łukiem nad ramkę, z iskierkami.', blind: 'Kluczyk kręci się stale, bez związku z czasem rundy.'}},
+  {id: 'oltarz', name: 'Ołtarz', tier: 'rzadka', bezel: 'oltarz_ramka', face: ['#3A3F4A', '#1E222B'], dig: '#F4EBD8', p: 4,
+   d: {spoczynek: 'Cztery świece migoczą.', perfekt: 'Płomienie strzelają w górę, na ramce błyskają znaki kredą.', pudlo: 'Gaśnie jedna świeca (dymek). PERFEKT od razu ją zapala (knot łapie iskrę, płomień rośnie), a pozostałe zgaszone zapalają się same na starcie następnej rundy.', exact: 'Przywołanie: kredowa linia rozświetla się na całym obwodzie pod świecami i ciastem, płomienie strzelają po kolei dookoła, w górę idą smugi dymu.'}},
+  {id: 'bukiet', name: 'Bukiet z 1974', tier: 'rzadka', bezel: 'bukiet_ramka', face: ['#FFF3F5', '#F6D3DB'], dig: '#5A2440', p: 4,
+   d: {spoczynek: 'Ramka obrośnięta bluszczem, tulipanami, różami i stokrotkami (nie wieniec: gęsto po lewej na dole i po prawej u góry).', perfekt: 'W wolnym miejscu girlandy wyrasta dodatkowa róża, po chwili więdnie i znika (za każdym razem w innym miejscu).', pudlo: 'Z kwiatka spada płatek (po zewnętrznej stronie ramki).', exact: 'Wyrasta pięć kwiatów naraz dookoła ramki, róże na zmianę ze stokrotkami, a dookoła krążą płatki.'}},
+  {id: 'mechanizm', name: 'Mechanizm', tier: 'epicka', bezel: 'mechanizm_ramka', face: ['#F3F4F6', '#C9CED6'], dig: '#2B2D42',
+   d: {exact: 'Kółka wirują jak po nakręceniu i powoli zwalniają, rubiny zapalają się po kolei dookoła (dwa okrążenia).', spoczynek: 'Kółka za okienkami kręcą się, balans waha się w rytmie.', perfekt: 'Wszystkie kółka szarpią naprzód, błyska rubin.', pudlo: 'DOBRZE: zgrzyt, kółka szarpią i stają, z okienek leci trochę dymu. Pudło: to samo dłużej i mocniej.', blind: 'Gdy zegar znika, kółka stają, żeby nie odmierzały sekund.'}},
+  {id: 'bomba', name: 'Bomba', tier: 'epicka', bezel: 'bomba_ramka', face: ['#3A3A3A', '#1A1A1A'], dig: '#FFF6E8',
+   d: {exact: 'Zamiast rozbrojenia fajerwerki: pięć wystrzałów dookoła bomby, zawsze poza tarczą.', spoczynek: 'Lont czeka zgaszony, zapala się, gdy rusza stoper. Długość pełnego lontu pokazuje mnożnik.', perfekt: 'Bomba rozbrojona: iskra gaśnie z pyknięciem i smużką dymu, sypie złotymi iskierkami, potem od razu pojawia się nowy, dłuższy lont.', pudlo: 'Iskra gaśnie, puf dymu, sadza na brzegu tarczy. Lont wraca do krótkiego. Tarcza nigdy nie wybucha.', blind: 'Normalnie lont spala się razem z czasem (przy 5.00 iskra jest tuż przy czapce). Na ślepo pali się w losowym tempie, ze zrywami i zwolnieniami, i do 5.00 spala się losowo od 35% do 90%, więc nic nie podpowiada. Nie gaśnie, gdy zegar znika.', gold: 'Złota Sekunda: złota iskra. Szał: większa iskra. Poświata rysowana kodem.'}},
+  {id: 'szachy', name: 'Zegar szachowy', tier: 'legendarna', bezel: 'szachy_ramka', face: ['#FBF6EA', '#E9DFC8'], dig: '#3B2410',
+   d: {exact: 'Po ramce biegną dwie fale złotej szachownicy, skoczek przeskakuje łukiem nad tarczą i wraca, król na chwilę robi się złoty i kiwa głową, a zbite figury wjeżdżają po kolei aż do hetmana (mnożnik od razu ×5).', spoczynek: 'Skoczek i król stoją w tacce pod tarczą i patrzą na wynik, lekko kołysząc się na boki (wersja C).', perfekt: 'Skoczek skacze „L-ką”, król kiwa głową z uznaniem. W spoczynku obaj lekko się kołyszą.', pudlo: 'Król się chwieje, skoczek się wstydzi.', mult: 'Mnożnik: zbite figury w tacce (×2 pionek, ×3 goniec, ×4 wieża, ×5 hetman).', gold: 'Złota Sekunda: złoty król z poświatą rysowaną kodem. Szał: przewrócony król przeciwnika (szach-mat).'}},
+];
+// skiny epickie z partii 5: dane i zachowanie w skiny5.js (H5[id]: back, overFace, bezel, front, result, xf, box)
+const H5 = (window.SKINY5 && window.SKINY5.hooks) || {};
+if (window.SKINY5) SKINS.push(...window.SKINY5.skins);
+// ŚWIETNIE i DOBRZE: mniejsze reakcje niż PERFEKT (stopniowanie 5.00 > PERFEKT > ŚWIETNIE > DOBRZE > pudło)
+const MID = {
+  classic: ['Kilka turkusowych gwiazdek.', 'Dwie małe niebieskie gwiazdki.'],
+  porcelana: ['Kilka niebieskich gwiazdek i cichy dźwięk porcelany.', 'Ciche „dzyń”.'],
+  mosiadz: ['Błysk po mosiądzu i kilka gwiazdek.', 'Dwie gwiazdki.'],
+  pozytywka: ['Jedna nuta i jeden obrót kluczyka.', 'Sam tyk kluczyka.'],
+  oltarz: ['Płomienie świec podskakują (bez zapalania zgaszonej).', 'Smużka dymu z jednej świecy.'],
+  bukiet: ['Wyrasta mała stokrotka i znika.', 'Jeden płatek przeleci kawałek wokół ramki.'],
+  mechanizm: ['Kółka zaskakują, bez błysku rubinu.', 'Zgrzyt i kółko staje (pieczęć „Szwajcarska precyzja”: DOBRZE się nie liczy).'],
+  bomba: ['Kilka iskier z lontu.', 'Trzy iskierki.'],
+  szachy: ['Figura kiwa głową.', 'Cichy stuk.'],
+  scyzoryk: ['Nożyczki wychodzą do połowy i chowają się z kliknięciem.', 'Ostrze drgnie, klik.'],
+  zegarek: ['Jedna złota gwiazdka na kopercie.', 'Łańcuszek lekko się bujnie.'],
+  swinka: ['Moneta wpada do szpary, oczy szczęśliwe, bez podskoku.', 'Świnka mrugnie.'],
+  stoper: ['Jasny błysk przelatuje po szybce.', 'Tik koronki, stoper drgnie.'],
+  herbata: ['Słońce wychyla się zza chmurki tylko trochę.', 'Para się zawinie.'],
+  klepsydra: ['Kołysze się o kilka stopni, piasek się przesypuje.', 'Drgnie.'],
+  kalendarz: ['Klapki: jedność dnia przeskakuje raz w przód i wraca, dzwonek cicho dzyń. Kartka: róg trzepocze.', 'Klapka dnia drgnie. Kartka: róg lekko się uniesie.'],
+};
+SKINS.forEach(k => { if (MID[k.id]) { k.d.great = MID[k.id][0]; k.d.good = MID[k.id][1]; } });
+const TIERC = {zwykla: '#8D99AE', rzadka: '#2E8FD6', epicka: '#9B4DDB', legendarna: '#E08A00'};
+const TIERN = {zwykla: 'zwykła', rzadka: 'rzadka', epicka: 'epicka', legendarna: 'legendarna'};
+let META = {};
+[BASE, BASE4, BASE5, BASE6].forEach(b => fetch(b + 'meta.json').then(r => r.json()).then(m => Object.assign(META, m)).catch(() => {}));
+['poz_kluczyk', 'poz_nuta1', 'poz_nuta2', 'poz_nuta3', 'poz_falsz', 'poz_iskry', 'olt_swieca', 'olt_swieca_zgaszona', 'olt_plomien',
+ 'olt_plomien_duzy', 'olt_dym', 'olt_kreda', 'buk_tulipan', 'buk_paczek', 'buk_stokrotka', 'buk_roza', 'buk_platek_rozy', 'buk_platek_stokrotki', 'buk_bukiecik', 'poz_klucz_przod'].forEach(img);
+['mech_kolo_duze', 'mech_kolo_male', 'mech_kolo_stal', 'mech_balans', 'mech_wychwyt', 'mech_rubin',
+ 'bomba_lont1', 'bomba_lont2', 'bomba_lont3', 'bomba_lont1_droga', 'bomba_lont2_droga', 'bomba_lont3_droga', 'bomba_iskra', 'bomba_sadza', 'bomba_dym',
+ 'skoczek_patrzy', 'skoczek_skacze', 'skoczek_wstyd', 'krol_spokoj', 'krol_zadowolony', 'krol_chwieje',
+ 'fig_pionek', 'fig_goniec', 'fig_wieza', 'fig_hetman', 'krol_zloty', 'krol_mat'].forEach(img);
+SKINS.forEach(s => s.bezel && img(s.bezel));
+if (window.SKINY5) window.SKINY5.images.forEach(img);
+['szachy_ramka_podstawa', 'szachy_ramka_tacka'].forEach(img);
+// Zegar szachowy: wersje do porównania (1.12): gdzie stoją zbite figury
+const SZW = {obecna: {name: 'Obecna (figury pod tarczą)', bezel: 'szachy_ramka'}, a: {name: 'A: figury na ramce', bezel: 'szachy_ramka'},
+  b: {name: 'B: wszystko na podstawie', bezel: 'szachy_ramka_podstawa'}, c: {name: 'C: wszystko w tacce', bezel: 'szachy_ramka_tacka'}};
+
+// Bukiet: wolne miejsca na girlandzie, gdzie wyrastają dodatkowe kwiaty (kąty w radianach od osi X)
+const GROW_SPOTS = [-2.3, -1.6, .55, 1.25, 1.9];
+const CAKE = {x: .834, y: .853};   // ciasto na ramce Ołtarza (zmierzone na obrazku, w promieniach)
+const st = {wer: {}, szw: 'obecna', relit: {}, candlesOut: [], skin: SKINS[1], mult: 1, golden: false, frenzy: false, blind: false, reduce: matchMedia('(prefers-reduced-motion: reduce)').matches, sound: true,
+  running: false, t0: 0, shown: null, res: null, resAt: -9, crack: null, soot: 0, jam: 0, kick: 0, wobble: -9, hop: -9, nod: -9, shame: -9, ruby: -9, glint: 0, hideAt: 4};
+let parts = [];
+
+// ---------------------------------------------------------------- dźwięk (WebAudio, bez plików)
+let AC = null;
+function tone(f, d, type = 'sine', vol = .15, slide = 0) {
+  if (!st.sound) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime;
+    o.type = type; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(f * slide, t + d);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
+    o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d);
+  } catch (e) {}
+}
+function noise(d, vol = .2, lp = 800) {
+  if (!st.sound) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const n = AC.sampleRate * d, b = AC.createBuffer(1, n, AC.sampleRate), x = b.getChannelData(0);
+    for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
+    s.buffer = b; f.type = 'lowpass'; f.frequency.value = lp; g.gain.value = vol;
+    s.connect(f).connect(g).connect(AC.destination); s.start();
+  } catch (e) {}
+}
+const SND = {
+  porcelana: {perfect: () => { tone(2093, .5, 'sine', .12); tone(3136, .35, 'sine', .06); }, miss: () => tone(4200, .08, 'square', .03)},
+  mechanizm: {perfect: () => { for (let i = 0; i < 4; i++) setTimeout(() => tone(1800, .03, 'square', .06), i * 45); }, good: () => noise(.25, .25, 500), miss: () => noise(.18, .2, 300)},
+  bomba: {perfect: () => { noise(.06, .25, 3000); setTimeout(() => tone(1400, .25, 'sine', .07, .5), 40); }, miss: () => noise(.45, .35, 400)},
+  szachy: {perfect: () => { tone(900, .04, 'square', .08); setTimeout(() => tone(700, .05, 'square', .08), 120); }, miss: () => tone(180, .25, 'sawtooth', .06, .6)},
+  classic: {perfect: () => tone(1320, .2, 'sine', .1), miss: () => tone(200, .15, 'sine', .08)},
+};
+
+// ---------------------------------------------------------------- wynik
+const LABEL = {perfect: 'PERFEKT', exact: 'PERFEKT', great: 'ŚWIETNIE', good: 'DOBRZE', miss: 'PUDŁO', early: 'ZA WCZEŚNIE'};
+const COLOR = {perfect: '#FFC300', exact: '#FFC300', great: '#2EC4B6', good: '#6C7BFF', miss: '#D6455D', early: '#D6455D'};
+function result(kind, shown) {
+  const now = performance.now() / 1000, sk = st.skin.id;
+  st.burnAt = st.running ? fuseBurn((performance.now() - st.t0) / 1000) : .9;
+  st.running = false; st.res = kind; st.resAt = now;
+  st.shown = shown ?? {perfect: 5.01, exact: 5.00, great: 4.97, good: 5.05, miss: 5.31, early: 3.12}[kind];
+  const top = kind === 'perfect' || kind === 'exact', bad = kind === 'miss' || kind === 'early';
+  // mnożnik jak w grze (uproszczony): równe 5.00 od razu ×5, PERFEKT +0,5, ŚWIETNIE +0,25, pudło zrzuca do ×1
+  if (kind === 'exact') st.mult = 5; else if (top) st.mult = Math.min(5, st.mult + .5); else if (kind === 'great') st.mult = Math.min(5, st.mult + .25); else if (bad) st.mult = 1;
+  syncMult();
+  st.crack = null;
+  if (top) { st.soot = 0; }
+  const snd = SND[sk] || SND.classic, exact = kind === 'exact';
+  st.exactAt = exact ? now : -9;
+  if (exact && sk === 'szachy') [0, 140, 280].forEach(d => setTimeout(() => tone(900, .04, 'square', .08), d));
+  if (exact) { [1047, 1319, 1568, 2093].forEach((f, i) => setTimeout(() => tone(f, .7 - i * .08, 'triangle', .09), i * 70)); setTimeout(() => (snd.perfect || (() => {}))(), 300); }
+  else if (top) (snd.perfect || (() => {}))(); else if (kind === 'good') (snd.good || (() => {}))(); else if (bad) (snd.miss || (() => {}))();
+  const R = 1;
+  if (sk === 'porcelana') {
+    if (exact) st.kintsugi = makeKintsugi(now);
+    else if (top) burst('star', 14, '#2E5FB0');
+    if (bad) st.crack = makeCrack(now);
+    if (kind === 'great') { burst('star', 6, '#2E5FB0'); tone(2093, .3, 'sine', .06); }   // mała wersja PERFEKTU
+    if (kind === 'good') tone(2637, .12, 'sine', .035);
+  } else if (sk === 'mechanizm') {
+    if (exact) { st.kick = now; st.spin = now; }
+    else if (top) { st.kick = now; st.ruby = now; burst('star', 8, '#E0B44A'); }
+    if (kind === 'good') { st.jam = now + .9; st.jamHard = .5; }   // pieczęć „Szwajcarska precyzja”: DOBRZE się nie liczy, więc zgrzyt
+    if (kind === 'great') { st.kick = now; tone(1800, .03, 'square', .05); }   // kółka zaskakują, bez rubinu
+    if (bad) { st.jam = now + 1.6; st.jamHard = 1; }
+    // zgrzyt: od razu kilka kłębów z okienek w górnej połowie ramki
+    if (kind === 'good' || bad) for (let i = 0; i < (bad ? 5 : 2); i++) { const a = -Math.PI / 2 + (Math.random() - .5) * 2.6; burst('puff', 1, [Math.cos(a) * 1.18, Math.sin(a) * 1.18]); }
+  } else if (sk === 'bomba') {
+    if (exact) { burst('wisp', 1); [[-1.3, -1.4, 0], [1.3, -1.25, .28], [-1.45, .5, .55], [1.45, .6, .8], [0, 1.55, 1]].forEach(([x, y, d]) => setTimeout(() => firework(x, y), d * 1000)); }
+    else if (top) { burst('spark', 22); burst('wisp', 1); }
+    if (bad) { st.soot = 1; burst('smoke', 1); }
+    if (kind === 'great') { burst('spark', 9); noise(.04, .15, 3000); }
+    if (kind === 'good') burst('spark', 3);
+  } else if (sk === 'mosiadz') {
+    if (exact) st.polish = now;
+    else if (top) { st.flash = now; burst('star', 10, '#E0B44A'); }
+    if (bad) st.matte = now;
+    if (kind === 'great') { st.flash = now; burst('star', 4, '#E0B44A'); }
+    if (kind === 'good') burst('star', 2, '#E0B44A');
+  } else if (sk === 'pozytywka') {
+    const notes = exact ? 6 : top ? 3 : 0;
+    for (let i = 0; i < notes; i++) parts.push({type: 'note', n: ['poz_nuta1', 'poz_nuta2', 'poz_nuta3'][i % 3], age: -i * .16, life: 1.6, big: exact, i});
+    if (top) [1047, 1319, 1568, 1319, 1760, 2093].slice(0, notes).forEach((f, i) => setTimeout(() => tone(f, .45, 'sine', .08), i * 160));
+    if (top) { st.windAt = now; st.windN = exact ? 4 : 2; tone(2400, .03, 'square', .04); }
+    if (exact) burst('star', 12, '#E0B44A');
+    if (bad) { parts.push({type: 'sour', age: 0, life: 1.4}); tone(370, .5, 'sawtooth', .05, .94); }
+    if (kind === 'great') { parts.push({type: 'note', n: 'poz_nuta1', age: 0, life: 1.4, big: false, i: 0}); tone(1319, .45, 'sine', .07); st.windAt = now; st.windN = 1; }
+    if (kind === 'good') tone(2400, .03, 'square', .03);   // sam tyk kluczyka
+  } else if (sk === 'oltarz') {
+    if (exact) { st.summon = now; for (let i = 0; i < 4; i++) parts.push({type: 'altsmoke', k: i, age: -i * .15, life: 1.6}); }
+    else if (top) st.flare = now;
+    if (kind === 'great') st.flare = now;   // płomienie podskakują, ale bez zapalania zgaszonej świecy
+    if (kind === 'good') { parts.push({type: 'altsmoke', k: Math.floor(Math.random() * 4), age: 0, life: 1}); tone(660, .15, 'sine', .03); }   // smużka dymu z jednej świecy
+    if (top && st.candlesOut.length) { const i = st.candlesOut.shift(); st.relit[i] = now; }   // PERFEKT od razu zapala zgaszoną świecę
+    if (bad && st.candlesOut.length < 3) { const left = [0, 1, 2, 3].filter(i => !st.candlesOut.includes(i)); st.candlesOut.push(left[Math.floor(Math.random() * left.length)]); noise(.3, .12, 600); }
+  } else if (sk === 'bukiet') {
+    if (exact) { st.grow = GROW_SPOTS.map((a, i) => ({a, n: i % 2 ? 'buk_roza' : 'buk_stokrotka', at: now + i * .15, life: 2.6})); for (let i = 0; i < 16; i++) parts.push({type: 'orbit', n: i % 2 ? 'buk_platek_rozy' : 'buk_platek_stokrotki', a0: i / 16 * Math.PI * 2, age: -i * .03, life: 2.4}); }
+    else if (top) { st.growI = ((st.growI ?? -1) + 1) % GROW_SPOTS.length; st.grow = [{a: GROW_SPOTS[st.growI], n: 'buk_roza', at: now, life: 1.6}]; }
+    if (bad) parts.push({type: 'petal', n: Math.random() < .5 ? 'buk_platek_rozy' : 'buk_platek_stokrotki', age: 0, life: 2});
+    if (kind === 'great') { st.growI = ((st.growI ?? -1) + 1) % GROW_SPOTS.length; st.grow = [{a: GROW_SPOTS[st.growI], n: 'buk_stokrotka', at: now, life: 1.2}]; }   // mała stokrotka zamiast róży
+    if (kind === 'good') parts.push({type: 'orbit', n: 'buk_platek_stokrotki', a0: Math.random() * Math.PI * 2, age: 0, life: .9});   // jeden płatek przeleci kawałek wokół ramki
+  } else if (sk === 'szachy') {
+    if (exact) { st.hop = now; st.bigHop = true; st.nod = now + .6; st.capsAt = now; }
+    else if (top) { st.hop = now; st.bigHop = false; st.nod = now; burst('star', 10, '#C08A2A'); }
+    if (kind === 'great') st.nod = now;
+    if (kind === 'good') tone(900, .03, 'square', .04);
+    if (bad) { st.wobble = now; st.shame = now; }
+  } else if (H5[sk]) {
+    H5[sk].result(kind, now, api5(now));
+  } else {
+    if (top) burst('star', exact ? 24 : 12, '#FFC300');
+    if (kind === 'great') burst('star', 6, '#2EC4B6');
+    if (kind === 'good') burst('star', 2, '#6C7BFF');
+  }
+  document.getElementById('log').textContent = `${LABEL[kind]} (${st.shown.toFixed(2)}) · mnożnik ×${st.mult.toFixed(2).replace(/\.?0+$/, '')}`;
+}
+// Bomba przy 5.00: zamiast wybuchu fajerwerki, zawsze poza tarczą
+function firework(x, y) {
+  const cols = ['#FFC21A', '#FF4F73', '#2FB8F0', '#57C93A', '#B566FF'], c = cols[Math.floor(Math.random() * cols.length)];
+  const n = st.reduce ? 8 : 26;
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2, v = 1.1 + Math.random() * .25;
+    parts.push({type: 'fw', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: .9 + Math.random() * .3, age: 0, s: .02, color: c});
+  }
+  if (st.sound) noise(.12, .18, 2500);
+}
+// Porcelana przy 5.00: złote żyłki kintsugi po glazurze ramki
+function makeKintsugi(now) {
+  const veins = [];
+  for (let i = 0; i < 7; i++) {
+    let a = (i / 7) * Math.PI * 2 + Math.random() * .5, r = 1.03;
+    const pts = [[Math.cos(a) * r, Math.sin(a) * r]];
+    while (r < 1.24) { r += .04 + Math.random() * .03; a += (Math.random() - .5) * .12; pts.push([Math.cos(a) * r, Math.sin(a) * r]); }
+    veins.push({pts, d: i * .07});
+  }
+  return {at: now, veins};
+}
+// Kluczyk Pozytywki: gniazdo jest od przodu, więc patrzymy wzdłuż trzonka na motylka. Obrót wokół osi
+// trzonka to wtedy zwykły obrót obrazka wokół piasty (pivot z meta), osadzonej w środku otworu gniazda.
+// Ruch: szybkie pół obrotu z ease-out i zatrzymanie (poza do pozy), lekkie dobicie po zatrzymaniu.
+function drawKey(now, C) {
+  const g = META.pozytywka_gniazdo || {x: 1.18, y: 0};
+  let turns = 0, tw = .32, settleAt = -9;
+  if (!st.reduce) {
+    const ws = now - (st.windAt ?? -9), n = st.windN || 0;
+    if (ws < n * .2 + .25) { tw = .2; turns = Math.min(n, ws / tw); settleAt = (st.windAt ?? -9) + n * tw; }
+    else { const per = 2.6, e = now % per; turns = Math.min(1, e / tw); settleAt = now - e + tw; }
+  }
+  const whole = Math.floor(turns), frac = turns - whole, ease = 1 - Math.pow(1 - frac, 3);
+  const se = now - settleAt, settle = se > 0 && se < .25 ? Math.sin(se / .25 * Math.PI) * Math.exp(-se * 8) * .12 : 0;   // dobicie
+  const ang = (whole + ease) * Math.PI + settle;
+  // widok z góry, wzdłuż trzonka: skrzydełka leżą w płaszczyźnie trzonka, więc widać ich górne krawędzie
+  // (mosiężna belka z szerszymi, zaokrąglonymi końcami) i piastę pośrodku. Rysowane kodem, żeby obrót
+  // wokół osi był dokładny, a światło stało w miejscu (z lewej u góry).
+  const L = R * .36, t = R * .055, e = R * .085, ink = '#3B2410', lw = Math.max(1.5, R * .014);
+  ctx.save(); ctx.translate(C + g.x * R, CY + g.y * R);
+  ctx.save(); ctx.translate(R * .012, R * .02); ctx.rotate(ang); ctx.fillStyle = 'rgba(40,20,10,.28)';   // cień na ramce
+  ctx.beginPath(); ctx.roundRect(-L, -t, 2 * L, 2 * t, t); ctx.fill(); ctx.restore();
+  ctx.rotate(ang);
+  const body = () => { ctx.beginPath(); ctx.roundRect(-L, -t, 2 * L, 2 * t, t);
+    for (const sx of [-1, 1]) { ctx.moveTo(sx * (L - e) + e, 0); ctx.ellipse(sx * (L - e), 0, e, e * .9, 0, 0, Math.PI * 2); } };
+  ctx.fillStyle = '#B07A3A'; body(); ctx.fill();
+  // blask po stronie zwróconej do światła (lewy górny róg ekranu), cień po drugiej
+  const sgn = (.6 * Math.sin(ang) - .8 * Math.cos(ang)) > 0 ? 1 : -1;
+  ctx.save(); body(); ctx.clip();
+  ctx.fillStyle = 'rgba(255,226,160,.75)'; ctx.fillRect(-L - e, sgn > 0 ? -t * 2.2 : t * .25, 2 * (L + e), t * 1.95);
+  ctx.fillStyle = 'rgba(70,40,15,.35)'; ctx.fillRect(-L - e, sgn > 0 ? t * .35 : -t * 2.2, 2 * (L + e), t * 1.85);
+  ctx.restore();
+  ctx.strokeStyle = ink; ctx.lineWidth = lw; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.roundRect(-L, -t, 2 * L, 2 * t, t); ctx.stroke();
+  for (const sx of [-1, 1]) {
+    ctx.beginPath(); ctx.ellipse(sx * (L - e), 0, e, e * .9, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = 'rgba(40,20,10,.45)'; ctx.beginPath(); ctx.ellipse(sx * (L - e), 0, e * .55, t * .45, 0, 0, Math.PI * 2); ctx.fill();   // otwór w skrzydełku widziany z góry
+  }
+  ctx.rotate(-ang);   // piasta: okrągła, światło stałe
+  const hg = ctx.createRadialGradient(-R * .02, -R * .02, R * .005, 0, 0, R * .065);
+  hg.addColorStop(0, '#FFE2A0'); hg.addColorStop(.6, '#C08A45'); hg.addColorStop(1, '#7A4E22');
+  ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(0, 0, R * .075, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = ink; ctx.lineWidth = lw; ctx.stroke();
+  ctx.restore();
+}
+// strefa cyfr i napisu wyniku: rysa nigdy do niej nie wchodzi
+const noCrack = (x, y) => (Math.abs(x) < .74 && Math.abs(y) < .36) || (Math.abs(x) < .5 && y > .28 && y < .58) || x * x + y * y < .3;
+function makeCrack(now) {
+  // pęka od brzegu (odprysk), idzie zygzakiem do środka i rozgałęzia się
+  let a0, tries = 0;
+  do { a0 = Math.random() * Math.PI * 2; } while (Math.abs(Math.sin(a0)) < .45 && ++tries < 20);   // raczej z góry lub z dołu, tam jest miejsce
+  const main = [[Math.cos(a0) * 1.01, Math.sin(a0) * 1.01]];
+  let x = main[0][0], y = main[0][1], dir = a0 + Math.PI;
+  for (let i = 0; i < 12; i++) {
+    dir += (Math.random() - .5) * .9;
+    const step = .06 + Math.random() * .05, nx = x + Math.cos(dir) * step, ny = y + Math.sin(dir) * step;
+    if (noCrack(nx, ny)) break;
+    x = nx; y = ny; main.push([x, y]);
+    dir += ((a0 + Math.PI) - dir) * .35;   // wraca w stronę środka
+  }
+  const branches = [];
+  for (let b = 0; b < 3 && main.length > 2; b++) {
+    const k = 1 + Math.floor(Math.random() * (main.length - 2)), [bx, by] = main[k];
+    let d = Math.atan2(main[k][1] - main[k - 1][1], main[k][0] - main[k - 1][0]) + (Math.random() < .5 ? -1 : 1) * (.6 + Math.random() * .5);
+    const br = [[bx, by]]; let px = bx, py = by;
+    for (let i = 0; i < 2 + Math.floor(Math.random() * 2); i++) {
+      d += (Math.random() - .5) * .7;
+      const nx = px + Math.cos(d) * (.04 + Math.random() * .04), ny = py + Math.sin(d) * (.04 + Math.random() * .04);
+      if (noCrack(nx, ny) || nx * nx + ny * ny > 1.02) break;
+      px = nx; py = ny; br.push([px, py]);
+    }
+    if (br.length > 1) branches.push({at: k / main.length, pts: br});
+  }
+  return {at: now, main, branches, a0};
+}
+function drawCrack(now) {
+  const c = st.crack, p = st.reduce ? 1 : Math.min(1, (now - c.at) / .28);
+  const line = (pts, frac, w) => {
+    const n = Math.max(1, Math.ceil((pts.length - 1) * frac)); if (frac <= 0) return;
+    for (const [col, lw, off] of [['rgba(255,255,255,.9)', w * .7, w * .5], ['rgba(28,44,92,.85)', w, 0]]) {
+      ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.beginPath();
+      for (let i = 0; i <= n; i++) { const [x, y] = pts[i]; i ? ctx.lineTo(C + x * R + off, CY + y * R + off) : ctx.moveTo(C + x * R + off, CY + y * R + off); }
+      ctx.stroke();
+    }
+  };
+  ctx.save(); ctx.beginPath(); ctx.arc(C, CY, R * 1.02, 0, Math.PI * 2); ctx.clip();
+  // odprysk przy brzegu: jaśniejszy klin szkliwa z ciemną krawędzią
+  const a = c.a0, ex = C + Math.cos(a) * R, ey = CY + Math.sin(a) * R, t = a + Math.PI / 2;
+  ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.strokeStyle = 'rgba(28,44,92,.7)'; ctx.lineWidth = 1.5; ctx.beginPath();
+  ctx.moveTo(ex + Math.cos(t) * R * .07, ey + Math.sin(t) * R * .07); ctx.lineTo(ex - Math.cos(a) * R * .08 + Math.cos(t) * R * .01, ey - Math.sin(a) * R * .08 + Math.sin(t) * R * .01);
+  ctx.lineTo(ex - Math.cos(t) * R * .05, ey - Math.sin(t) * R * .05); ctx.closePath(); ctx.fill(); ctx.stroke();
+  line(c.main, p, R * .022);
+  for (const b of c.branches) line(b.pts, Math.max(0, (p - b.at) / (1 - b.at)), R * .013);
+  ctx.restore();
+}
+function startRound() {
+  if (st.running) return stopRound();
+  st.running = true; st.t0 = performance.now(); st.res = null; st.shown = null; st.crack = null;
+  // Ołtarz: zgaszone świece zapalają się same na starcie rundy, po kolei, z animacją
+  { st.candlesOut.slice().forEach((i, k) => setTimeout(() => { st.candlesOut = st.candlesOut.filter(j => j !== i); st.relit[i] = performance.now() / 1000; }, k * 180)); }
+  st.hideAt = 3.6 + Math.random() * .6;
+  // Na ślepo: lont pali się w losowym tempie (zrywy i zwolnienia) i kończy w losowym miejscu,
+  // więc nie podpowiada czasu. Tablica: ile lontu spłonęło co 0,05 s.
+  st.fuseProfile = null;
+  if (st.blind) {
+    const prof = [0], dt = .05; let v = .6 + Math.random(), next = 0, acc = 0;
+    for (let i = 1; i <= 160; i++) {
+      if (i * dt >= next) { v = .15 + Math.random() * 1.9; next = i * dt + .3 + Math.random() * .8; }
+      acc += v * dt; prof.push(acc);
+    }
+    const goal = .35 + Math.random() * .55;   // ile spłonie do 5.00: od 35% do 90%
+    const k = goal / prof[100];
+    st.fuseProfile = prof.map(x => Math.min(.97, x * k));
+  }
+  document.getElementById('log').textContent = 'Stoper ruszył…';
+  document.getElementById('play').textContent = 'STOP';
+}
+function stopRound() {
+  const t = (performance.now() - st.t0) / 1000, e = t - 5;
+  document.getElementById('play').textContent = 'Graj rundę';
+  const a = Math.abs(e);
+  const k = a < .005 ? 'exact' : a < .015 ? 'perfect' : a < .03 ? 'great' : a < .05 ? 'good' : e < -1 ? 'early' : 'miss';
+  result(k, a < .005 ? 5 : t);
+}
+
+// ---------------------------------------------------------------- cząstki (kod)
+function burst(type, n, color) {
+  if (st.reduce && type !== 'smoke') n = Math.min(n, 6);
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, v = .5 + Math.random() * .9;
+    if (type === 'smoke') parts.push({type, x: 0, y: -.15, vx: 0, vy: -.05, life: 1.1, age: 0, s: .55});
+    else if (type === 'spark') { parts.push({type, atTip: true, x: 0, y: 0, vx: Math.cos(a) * v * .7, vy: Math.sin(a) * v * .7 - .6, life: .5 + Math.random() * .5, age: 0, s: .02 + Math.random() * .02}); }
+    else if (type === 'wisp') { parts.push({type, atTip: true, x: 0, y: 0, vx: 0, vy: -.2, life: 1.3, age: 0, s: .2}); }
+    else if (type === 'puff') parts.push({type, x: color[0], y: color[1], vx: color[0] * .35, vy: color[1] * .3 - .35, life: .9 + Math.random() * .4, age: 0, s: .12 + Math.random() * .06, rot: Math.random() * 6});
+    else parts.push({type, x: Math.cos(a) * .9, y: Math.sin(a) * .9, vx: Math.cos(a) * v * .6, vy: Math.sin(a) * v * .6 - (type === 'confetti' ? .5 : 0),
+      life: .9 + Math.random() * .5, age: 0, s: .04 + Math.random() * .04, rot: Math.random() * 6, color: color || ['#FF3D7F', '#FFC300', '#2EC4B6', '#6C7BFF', '#fff'][i % 5]});
+  }
+}
+function star(ctx, x, y, r) {
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+  ctx.closePath(); ctx.fill();
+}
+
+// ---------------------------------------------------------------- rysowanie
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const S = cv.width, C = S / 2;
+let R = S * .3;   // promień twarzy tarczy; dopasowany tak, żeby ramka z dodatkami się mieściła
+const EXTRA = {bomba: .75, szachy: .5};
+// skiny z częścią wystającą w bok: tarcza przesunięta o shift·R, a całość musi się zmieścić w ext·R od środka
+const WIDE = {pozytywka: {shift: -.12, ext: 1.6}};
+let CXs = S / 2;   // środek tarczy w tej klatce (drawBezel)
+function fitR(sk) {
+  const m = META[sk.bezel];
+  if (!m) return S * .3;
+  const bb = m.bbox || [0, 0, 1, 1];
+  let ext = Math.max(m.cx - bb[0], bb[2] - m.cx, m.cy - bb[1], bb[3] - m.cy) / m.r + (EXTRA[sk.id] || 0) * .5;
+  if (WIDE[sk.id]) ext = Math.max(ext, WIDE[sk.id].ext);   // części wystające w bok (kluczyk Pozytywki)
+  return Math.min(S * .3, S * .47 / ext);
+}
+let CY = C;
+function drawImg(n, x, y, h, rot = 0, alpha = 1, anchorY = .5, glowColor = null, glow = 0) {
+  const i = IMG[n]; if (!ok(i)) return;
+  const w = h * i.naturalWidth / i.naturalHeight;
+  ctx.save(); ctx.globalAlpha *= alpha; ctx.translate(x, y); ctx.rotate(rot);
+  if (glow > 0) { ctx.shadowColor = glowColor; ctx.shadowBlur = glow; }   // poświata z kodu, nie z obrazka
+  ctx.drawImage(i, -w / 2, -h * anchorY, w, h); ctx.restore();
+}
+// Lont spala się wzdłuż sznurka, także po zawijasach: mapa <lont>_droga.png (tools/art/lont_droga.py)
+// ma w kanale R drogę od podstawy (1..255). Zostaje to, co ma drogę <= 1 − spalone; iskra siedzi
+// na środku pasa pikseli o drodze równej progowi.
+const DROGA = {};
+// Lont rysowany kodem wzdłuż linii środka (bomba_lont_drogi.json z lont_droga.py), w stylu malowanego:
+// kontur #3B2410, sznurek, połysk i ukośny splot. Dalsza część sznurka leży na wierzchu, więc po jej
+// spaleniu widać całą nitkę pod spodem (malowany obrazek tego miejsca nie miał). lont=obraz: stary.
+let DROGI = null;
+fetch(BASE + 'bomba_lont_drogi.json').then(r => r.json()).then(d => DROGI = d).catch(() => {});
+function drawRope(d, x0, y0, w, h, keep, from = 0) {   // from: rysuj dopiero od tej drogi (0..1)
+  const P = d.pts.map(p => [x0 + p[0] * w, y0 + p[1] * h]), r = d.r * w * .8, o = r * .32;
+  const L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+  const end = L[L.length - 1] * keep; let n = 1;
+  while (n < P.length - 1 && L[n] < end) n++;
+  const f = L[n] > L[n - 1] ? Math.min(1, (end - L[n - 1]) / (L[n] - L[n - 1])) : 1;
+  const Q = P.slice(0, n); Q.push([P[n - 1][0] + (P[n][0] - P[n - 1][0]) * f, P[n - 1][1] + (P[n][1] - P[n - 1][1]) * f]);
+  if (end <= 0) return P[0];
+  const seg = (j, wd, col, dx = 0, dy = 0) => { ctx.strokeStyle = col; ctx.lineWidth = wd; ctx.beginPath(); ctx.moveTo(Q[j - 1][0] + dx, Q[j - 1][1] + dy); ctx.lineTo(Q[j][0] + dx, Q[j][1] + dy); ctx.stroke(); };
+  const per = r * 1.7;
+  const body = j => {
+    if (j < 1) return;
+    seg(j, r * 2, '#C29B6C');
+    seg(j, r * .8, '#9E7650', r * .45, r * .45);      // cień od dołu
+    seg(j, r * .55, '#F0D9AA', -r * .38, -r * .38);    // połysk od góry
+  };
+  // splot: ukośne kreski co „per” wzdłuż sznurka; rysowane jeszcze raz dla kilku poprzednich
+  // odcinków, bo każdy następny odcinek zamalowuje końce kresek
+  const twist = j => {
+    if (j < 1) return;
+    const a = Q[j - 1], b = Q[j], len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, tx = (b[0] - a[0]) / len, ty = (b[1] - a[1]) / len;
+    const s0 = L[j - 1], s1 = s0 + len;
+    ctx.strokeStyle = '#4A2C14'; ctx.lineWidth = r * .24;
+    for (let s = Math.ceil(s0 / per) * per; s < s1; s += per) {
+      const k = (s - s0) / len, cx = a[0] + (b[0] - a[0]) * k, cy = a[1] + (b[1] - a[1]) * k;
+      ctx.beginPath();
+      ctx.moveTo(cx - ty * r * .97 + tx * r * .55, cy + tx * r * .97 + ty * r * .55);
+      ctx.lineTo(cx + ty * r * .97 - tx * r * .55, cy - tx * r * .97 - ty * r * .55); ctx.stroke();
+    }
+  };
+  ctx.lineCap = 'round';
+  // zaokrąglone końce konturu odcinka j zamalowują sznurek do r + o wstecz, a sznurek kreski splotu
+  // do ok. 2 r wstecz, więc te kawałki rysujemy od nowa (punkty są gęste, co ok. 1,5 px)
+  let kb = 1, k0 = 1;
+  const fromL = from * L[L.length - 1];
+  for (let j = 1; j < Q.length; j++) {
+    if (L[j] < fromL) continue;   // wcześniejsze kawałki dostają tylko sznurek z okna niżej, bez konturu (bez szwu)
+    seg(j, r * 2 + o * 2, '#3B2410');
+    while (L[kb] < L[j] - (r + o) * 1.15) kb++;
+    while (L[k0] < L[j] - r * 2.4) k0++;
+    for (let k = kb; k <= j; k++) body(k);
+    for (let k = k0; k <= j; k++) twist(k);
+  }
+  return Q[Q.length - 1];
+}
+function fuseBurnt(n, keep) {
+  let d = DROGA[n];
+  if (!d) {
+    const i = IMG[n], m = IMG[n + '_droga']; if (!ok(i) || !ok(m)) return null;
+    try {
+      const W = i.naturalWidth, H = i.naturalHeight, c = document.createElement('canvas'); c.width = W; c.height = H;
+      const g = c.getContext('2d'); g.drawImage(i, 0, 0); const px = g.getImageData(0, 0, W, H);
+      g.clearRect(0, 0, W, H); g.drawImage(m, 0, 0, W, H); const pm = g.getImageData(0, 0, W, H).data;
+      const par = new Float32Array(W * H).fill(2);
+      for (let k = 0; k < W * H; k++) if (pm[k * 4 + 3] > 0 && pm[k * 4] > 0) par[k] = (pm[k * 4] - 1) / 254;
+      d = DROGA[n] = {W, H, c, g, src: new Uint8ClampedArray(px.data), out: px, par, q: -1, tip: [1, 0]};
+    } catch (e) { DROGA[n] = d = null; return null; }
+  }
+  const q = Math.round(keep * 400) / 400;
+  if (q !== d.q) {
+    const {W, H, par, src, out} = d, o = out.data; let sx = 0, sy = 0, k = 0;
+    for (let p = 0; p < W * H; p++) {
+      const on = par[p] <= q; o[p * 4] = src[p * 4]; o[p * 4 + 1] = src[p * 4 + 1]; o[p * 4 + 2] = src[p * 4 + 2]; o[p * 4 + 3] = on ? src[p * 4 + 3] : 0;
+      if (Math.abs(par[p] - q) < .012 && src[p * 4 + 3] > 120) { sx += p % W; sy += (p / W) | 0; k++; }
+    }
+    d.g.putImageData(out, 0, 0); d.q = q;
+    if (k) d.tip = [sx / k / W, sy / k / H];
+  }
+  return d;
+}
+// do 5.00 spala się 85% lontu, po 5.00 dopala się do końca przy 5.9
+const fuseBurn = t => {
+  const p = st.fuseProfile;
+  if (p) { const i = Math.min(p.length - 2, Math.max(0, t / .05)), j = Math.floor(i); return p[j] + (p[j + 1] - p[j]) * (i - j); }
+  return t <= 5 ? t / 5 * .85 : Math.min(1, .85 + (t - 5) * .17);
+};
+function drawBezel(n) {
+  const i = IMG[n], m = META[n]; if (!ok(i) || !m) return;
+  const sc = R / (m.r * i.naturalWidth), w = i.naturalWidth * sc, h = i.naturalHeight * sc;
+  ctx.drawImage(i, CXs - m.cx * w, CY - m.cy * h, w, h);
+}
+function frame() {   // ten sam zegar co result(), żeby czasy efektów się zgadzały
+  const now = performance.now() / 1000;
+  const sk = st.skin;
+  if (sk.id === 'szachy') { sk.bezel = SZW[st.szw].bezel; EXTRA.szachy = 'bc'.includes(st.szw) ? .15 : .5; }
+  R = fitR(sk); CY = C + (EXTRA[sk.id] || 0) * R * .35;
+  CXs = C + (WIDE[sk.id] ? WIDE[sk.id].shift * R : 0);
+  const hk = H5[sk.id];
+  if (hk && hk.bezelFor) sk.bezel = hk.bezelFor(st.wer[sk.id] || hk.wer0);
+  if (hk) fit5(sk, hk);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, S, S);
+  // ruch całości (podskok Świnki, przechył Klepsydry): po wyniku może ruszać się wszystko razem z cyframi
+  const x = hk && hk.xf && !st.reduce ? hk.xf(now, api5(now)) : null;
+  if (x) { ctx.translate(CXs + (x.dx || 0) * R, CY + (x.dy || 0) * R); ctx.rotate(x.rot || 0); ctx.scale(x.sx || 1, x.sy || 1); ctx.translate(-CXs, -CY); }
+  frameBody(now, sk, CXs);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  requestAnimationFrame(frame);
+}
+// Ramki partii 5 mają różne kształty (wysoka Klepsydra, szeroka Świnka): prostokąt ramki w promieniach
+// tarczy, poszerzony o to, co wystaje (hk.box), i całość wyśrodkowana na planszy.
+function fit5(sk, hk) {
+  const m = META[sk.bezel], i = IMG[sk.bezel]; if (!m || !ok(i)) return;
+  const bb = m.bbox, a = i.naturalHeight / i.naturalWidth;
+  let l = -(m.cx - bb[0]) / m.r, r = (bb[2] - m.cx) / m.r, t = -(m.cy - bb[1]) * a / m.r, b = (bb[3] - m.cy) * a / m.r;
+  const box = typeof hk.box === 'function' ? hk.box(st.wer[sk.id] || hk.wer0) : hk.box;   // może zależeć od wersji
+  if (box) { l = Math.min(l, box[0]); r = Math.max(r, box[1]); t = Math.min(t, box[2]); b = Math.max(b, box[3]); }
+  R = Math.min(S * .3, S * .47 / Math.max((r - l) / 2, (b - t) / 2));
+  CXs = C - (l + r) / 2 * R; CY = C - (t + b) / 2 * R;
+}
+function api5(now, extra) {
+  return Object.assign({ctx, S, C: CXs, CY, R, now, st, IMG, META, ok, drawImg, drawBezel, burst, tone, noise, star, parts: () => parts, addPart: p => parts.push(p)}, extra || {});
+}
+function frameBody(now, sk, CX) {
+  const C = CX;
+  const tAnim = st.reduce ? 0 : now;
+  if (!H5[sk.id]) ctx.clearRect(0, 0, S, S);
+  const since = now - st.resAt;
+  const t = st.running ? (performance.now() - st.t0) / 1000 : (st.shown ?? 0);
+  // Na ślepo: zegar znika w chwili losowanej z 3,6–4,2 s, jak w grze
+  const hid = st.blind && st.running && t >= st.hideAt, hidK = hid ? Math.min(1, (t - st.hideAt) / .35) : 0;
+
+  // 1) części z tyłu
+  if (sk.id === 'mechanizm') {
+    const jam = now < st.jam, kick = Math.max(0, 1 - (now - st.kick) / .35);
+    const frozen = st.reduce || hid || jam;
+    const base = frozen ? 0 : tAnim * .6;
+    const spin = Math.max(0, 1 - (now - (st.spin || -9)) / 1.8);   // 5.00: kółka wirują i powoli zwalniają
+    st.mechA = (st.mechA || 0) + (frozen ? 0 : .01 + kick * .25 + (st.reduce ? 0 : spin * spin * .3));
+    const jit = jam && !st.reduce ? (Math.random() - .5) * .09 * (st.jamHard || 1) : 0;
+    // zakleszczenie: z okienek ramki (górna połowa) bucha trochę dymu
+    if (jam && !st.reduce && Math.random() < .3 * (st.jamHard || 1)) {
+      const a = -Math.PI / 2 + (Math.random() - .5) * 2.4; burst('puff', 1, [Math.cos(a) * 1.18, Math.sin(a) * 1.18]);
+    }
+    ctx.fillStyle = '#3A2E22'; ctx.beginPath(); ctx.arc(C, CY, R * 1.32, 0, Math.PI * 2); ctx.fill();
+    const g = [['mech_kolo_duze', 0, .5, 1], ['mech_kolo_male', .8, .3, -2.2], ['mech_kolo_stal', 1.6, .42, 1.4], ['mech_wychwyt', 2.4, .38, -1.8],
+      ['mech_kolo_duze', 3.15, .46, -1], ['mech_kolo_male', 3.9, .3, 2.4], ['mech_kolo_stal', 4.7, .44, 1.6], ['mech_wychwyt', 5.5, .36, -1.5]];
+    for (const [n, a, sz, sp] of g) {
+      const rr = R * 1.16;
+      drawImg(n, C + Math.cos(a - Math.PI / 2) * rr, CY + Math.sin(a - Math.PI / 2) * rr, R * sz, st.mechA * sp + jit);
+    }
+  }
+  const h5 = H5[sk.id], a5 = h5 ? api5(now, {t, hid, since}) : null;
+  if (h5 && h5.back) h5.back(a5);
+  // 2) twarz
+  const gr = ctx.createRadialGradient(C, CY - R * .3, R * .1, C, CY, R);
+  gr.addColorStop(0, sk.face[0]); gr.addColorStop(1, sk.face[1]);
+  ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(C, CY, R * 1.02, 0, Math.PI * 2); ctx.fill();
+  if (sk.id === 'mechanizm') {   // balans w środku pod cyframi, delikatny
+    const sw = st.reduce || hid || now < st.jam ? 0 : Math.sin(tAnim * 5) * .5;
+    drawImg('mech_balans', C, CY + R * .52, R * .42, sw, .35);
+  }
+  if (sk.id === 'bomba' && st.soot > 0) drawImg('bomba_sadza', C + R * .66, CY + R * .62, R * .42, .3, .6);
+  // 3) pierścień postępu (kod); znika razem z cyframi
+  if (!hid) {
+    ctx.lineWidth = R * .045; ctx.lineCap = 'round';
+    ctx.strokeStyle = 'rgba(0,0,0,.08)'; ctx.beginPath(); ctx.arc(C, CY, R * .93, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = st.golden ? '#FFC300' : st.frenzy ? `hsl(${(now * 200) % 360} 90% 60%)` : '#2EC4B6';
+    ctx.beginPath(); ctx.arc(C, CY, R * .93, -Math.PI / 2, -Math.PI / 2 + Math.min(1, t / 5) * Math.PI * 2); ctx.stroke();
+  }
+  if (h5 && h5.overFace) h5.overFace(a5);
+  // rysa porcelany (nad twarzą, pod ramką)
+  if (sk.id === 'porcelana' && st.crack) drawCrack(now);
+  // 4) ramka PNG
+  if (sk.id === 'mosiadz') {
+    const mt = Math.max(0, 1 - (now - (st.matte ?? -9)) / 1.2), fl = Math.max(0, 1 - (now - (st.flash ?? -9)) / .5), po = Math.max(0, 1 - (now - (st.polish ?? -9)) / 1.4);
+    ctx.save();
+    if (mt > 0) ctx.filter = `saturate(${1 - .7 * mt}) brightness(${1 - .25 * mt})`;
+    else if (fl > 0 || po > 0) ctx.filter = `brightness(${1 + .35 * Math.max(fl, po)})`;
+    drawBezel(sk.bezel); ctx.restore();
+    // błysk przelatuje po ramce co kilka sekund (jak w Porcelanie), przy 5.00 trzy szybkie
+    const per = po > 0 ? .45 : 3.5, ph = ((st.reduce ? 0 : now) % per) / (per === 3.5 ? 1.1 : .45);
+    if (!st.reduce && !hid && ph < 1) {
+      ctx.save(); ctx.beginPath(); ctx.arc(C, CY, R * 1.42, 0, Math.PI * 2); ctx.arc(C, CY, R * 1.02, 0, Math.PI * 2, true); ctx.clip('evenodd');
+      ctx.globalCompositeOperation = 'source-atop';
+      const x = C - R * 1.5 + ph * R * 3, lg = ctx.createLinearGradient(x - R * .2, 0, x + R * .2, 0);
+      lg.addColorStop(0, 'rgba(255,248,220,0)'); lg.addColorStop(.5, 'rgba(255,248,220,.75)'); lg.addColorStop(1, 'rgba(255,248,220,0)');
+      ctx.fillStyle = lg; ctx.fillRect(x - R * .2, 0, R * .4, S); ctx.restore();
+    }
+    if (po > 0 && !st.reduce) for (let i = 0; i < 12; i++) {   // dwanaście iskier po kolei dookoła
+      const k = 1 - Math.abs((1 - po) * 1.4 - i * .08) / .12; if (k <= 0) continue;
+      const a = -Math.PI / 2 + i / 12 * Math.PI * 2;
+      ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = '#FFE8A0'; ctx.shadowColor = '#FFD34D'; ctx.shadowBlur = R * .08;
+      star(ctx, C + Math.cos(a) * R * 1.22, CY + Math.sin(a) * R * 1.22, R * .07); ctx.restore();
+    }
+  } else if (sk.id === 'bukiet') {
+    // pasek biegnie POD bluszczem (jak pod szkłem), ale tam, gdzie chowa się pod liśćmi, lekko
+    // prześwituje: ten sam pasek nałożony na ramkę półprzezroczyście (bez podkładu, bez śladu toru)
+    drawBezel(sk.bezel);
+    if (!hid && t > 0) {
+      ctx.save(); ctx.lineCap = 'round'; ctx.globalAlpha = .42; ctx.lineWidth = R * .045;
+      ctx.strokeStyle = st.golden ? '#FFC300' : st.frenzy ? `hsl(${(now * 200) % 360} 90% 60%)` : '#2EC4B6';
+      ctx.beginPath(); ctx.arc(C, CY, R * .93, -Math.PI / 2, -Math.PI / 2 + Math.min(1, t / 5) * Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+  } else if (h5) { if (h5.bezel) h5.bezel(a5); else drawBezel(sk.bezel); }
+  else if (sk.bezel) { drawBezel(sk.bezel); if (sk.id === 'pozytywka') drawKey(now, C); }
+  else { ctx.lineWidth = R * .09; ctx.strokeStyle = sk.ring; ctx.beginPath(); ctx.arc(C, CY, R * 1.05, 0, Math.PI * 2); ctx.stroke(); }
+  if (sk.id === 'porcelana' && st.kintsugi && now - st.kintsugi.at < 3.2) {
+    const e = now - st.kintsugi.at, fadeK = e > 2.4 ? 1 - (e - 2.4) / .8 : 1;
+    ctx.save(); ctx.globalAlpha = fadeK; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.shadowColor = '#FFD34D'; ctx.shadowBlur = R * .06;
+    for (const v of st.kintsugi.veins) {
+      const p = st.reduce ? 1 : Math.max(0, Math.min(1, (e - v.d) / .35)); if (!p) continue;
+      const n = Math.max(1, Math.ceil((v.pts.length - 1) * p));
+      for (const [col, w] of [['#8A5A00', R * .03], ['#FFD34D', R * .018]]) {
+        ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath();
+        for (let i = 0; i <= n; i++) { const [x, y] = v.pts[i]; i ? ctx.lineTo(C + x * R, CY + y * R) : ctx.moveTo(C + x * R, CY + y * R); }
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+  // połysk porcelany: pasek światła przesuwa się po pierścieniu co kilka sekund
+  if (sk.id === 'porcelana' && !st.reduce && !hid) {
+    const p = (tAnim % 4) / 1.2;
+    if (p < 1) {
+      ctx.save(); ctx.beginPath(); ctx.arc(C, CY, R * 1.24, 0, Math.PI * 2); ctx.arc(C, CY, R * 1.02, 0, Math.PI * 2, true); ctx.clip('evenodd');
+      const x = C - R * 1.4 + p * R * 2.8, lg = ctx.createLinearGradient(x - R * .2, 0, x + R * .2, 0);
+      lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(.5, 'rgba(255,255,255,.6)'); lg.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = lg; ctx.fillRect(x - R * .2, 0, R * .4, S); ctx.restore();
+    }
+  }
+  // 5.00 w Mechanizmie: rubiny zapalają się po kolei dookoła, dwa okrążenia
+  if (sk.id === 'mechanizm' && now - (st.spin || -9) < 1.6) {
+    const e = now - st.spin;
+    [-Math.PI / 2, 0, Math.PI / 2, Math.PI].forEach((a, i) => {
+      for (const lap of [0, .6]) {
+        const k = 1 - Math.abs(e - lap - i * .12) / .18; if (k <= 0) continue;
+        ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = '#ff4060'; ctx.shadowColor = '#ff4060'; ctx.shadowBlur = R * .25;
+        ctx.beginPath(); ctx.arc(C + Math.cos(a) * R * 1.17, CY + Math.sin(a) * R * 1.17, R * .06, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      }
+    });
+  }
+  // rubin mechanizmu
+  if (sk.id === 'mechanizm' && now - st.ruby < .6) {
+    const k = 1 - (now - st.ruby) / .6;
+    ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = '#ff4060'; ctx.shadowColor = '#ff4060'; ctx.shadowBlur = 30;
+    ctx.beginPath(); ctx.arc(C, CY - R * 1.17, R * .05 * (1 + k), 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+  // 5.00 w Szachach: po obwodzie ramki biegną dwie fale złotych i ciemnych pól szachownicy
+  if (sk.id === 'szachy' && now - (st.exactAt ?? -9) < 2) {
+    const e = now - st.exactAt, n = 32;
+    for (let i = 0; i < n; i++) {
+      let k = 0;
+      for (const w of [0, .7]) { const x = (e - w) * 1.4 - i / n; if (x > 0 && x < .35) k = Math.max(k, Math.sin(x / .35 * Math.PI)); }
+      if (st.reduce) k = e < 1.2 ? 1 : 0;
+      if (k <= 0) continue;
+      const a = -Math.PI / 2 + i / n * Math.PI * 2, x = C + Math.cos(a) * R * 1.14, y = CY + Math.sin(a) * R * 1.14, z = R * .13;
+      ctx.save(); ctx.globalAlpha = k * (e > 1.6 ? (2 - e) / .4 : 1); ctx.translate(x, y); ctx.rotate(a);
+      ctx.fillStyle = i % 2 ? '#FFD34D' : '#3B2410'; ctx.shadowColor = '#FFC83D'; ctx.shadowBlur = i % 2 ? R * .08 : 0;
+      ctx.fillRect(-z / 2, -z / 2, z, z); ctx.restore();
+    }
+  }
+  // 5) postacie i ruchome części na ramce
+  if (sk.id === 'bomba') {
+    const m = Math.round(st.mult * 4) / 4, n = m < 2 ? 'bomba_lont1' : m < 3.5 ? 'bomba_lont2' : 'bomba_lont3';
+    const capY = CY - R * 1.66;
+    const fl = IMG[n]; let tipX = C, tipY = capY;
+    // ile lontu spłonęło: w trakcie rundy razem z czasem, po wyniku stoi, potem jest nowy
+    // pali się tylko, gdy stoper chodzi; po zatrzymaniu spalony kawałek zostaje na chwilę,
+    // potem od razu nowy, pełny lont, zgaszony do następnej rundy
+    const sparkOn = st.running;
+    let burn = st.running ? fuseBurn(t) : st.res && since < 1.5 ? st.burnAt : 0;
+    const fade = 1;   // Na ślepo lont nie gaśnie: pali się w losowym tempie (st.fuseProfile), więc nie zdradza czasu
+    const ropeCode = DROGI && DROGI[n] && st.lont !== 'obraz';
+    const fb = ok(fl) ? (ropeCode ? true : fuseBurnt(n, 1 - burn)) : null;
+    if (fb) {
+      const h = R * (n === 'bomba_lont1' ? .45 : n === 'bomba_lont2' ? .5 : .62), w = h * fl.naturalWidth / fl.naturalHeight;
+      // lont wyrasta z otworu w czapce: lewy dolny róg obrazka w otworze; spala się od końca (prawa strona)
+      // koniec lontu schodzi do czarnego otworu; poniżej środka otworu widać go tylko w otworze
+      // (przednia krawędź czapki go zasłania)
+      const hx = C + R * .075, hy = CY - R * 1.593;
+      const x0 = C - w * .08 + R * .05, y0 = capY - h * .9 + R * .14;
+      ctx.save(); ctx.globalAlpha = fade;
+      ctx.beginPath(); ctx.rect(0, 0, S, hy); ctx.ellipse(hx, hy, R * .2, R * .04, 0, 0, Math.PI * 2); ctx.clip();
+      if (ropeCode) {
+        // w otworze przycinamy tylko początek lontu (wychodzi z dziury); reszta bez przycinania,
+        // żeby pętla, która zahacza o czapkę, leżała na niej, a nie wpadała do bomby
+        const d = DROGI[n], base = Math.min(1, d.r * 5 / d.len), keep = 1 - burn;
+        let e = drawRope(d, x0, y0, w, h, Math.min(keep, base + .02)); ctx.restore();
+        if (keep > base) { ctx.save(); ctx.globalAlpha = fade; e = drawRope(d, x0, y0, w, h, keep, base); ctx.restore(); }
+        tipX = e[0]; tipY = e[1];
+      }
+      else { ctx.drawImage(fb.c, x0, y0, w, h); ctx.restore(); tipX = x0 + w * fb.tip[0]; tipY = y0 + h * fb.tip[1]; }
+    }
+    st.tip = [(tipX - C) / R, (tipY - CY) / R];
+    for (const p of parts) if (p.atTip) { p.x += st.tip[0]; p.y += st.tip[1]; p.atTip = false; }
+    if (sparkOn && fade > 0) {
+      const fz = st.reduce ? 1 : 1 + Math.sin(now * 30) * .12 + Math.random() * .1;
+      const big = st.frenzy ? 1.6 : 1;
+      if (st.golden) { ctx.save(); ctx.filter = 'hue-rotate(-15deg) saturate(1.6) brightness(1.2)'; }
+      drawImg('bomba_iskra', tipX, tipY, R * .32 * fz * big, 0, fade, .5, st.golden ? '#FFD34D' : '#FF9A2E', R * (.25 + .08 * Math.sin(now * 20)));
+      if (st.golden) ctx.restore();
+    }
+  }
+  if (sk.id === 'oltarz') {
+    const fl = now - (st.flare ?? -9), su = now - (st.summon ?? -9);
+    // 5.00: kredowa linia rozświetla się na całym obwodzie
+    if (su < 2) {
+      const k = su < .9 ? su / .9 : 1, f = su > 1.5 ? (2 - su) / .5 : 1;
+      ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = R * .02; ctx.shadowColor = '#FFFFFF'; ctx.shadowBlur = R * .12; ctx.globalAlpha = f;
+      ctx.beginPath(); ctx.arc(C, CY, R * 1.2, -Math.PI / 2, -Math.PI / 2 + k * Math.PI * 2); ctx.stroke(); ctx.restore();
+      if (su > .9 && !st.reduce) for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; drawImg('olt_kreda', C + Math.cos(a) * R * 1.2, CY + Math.sin(a) * R * 1.2, R * .16, 0, f); }
+      // ciasto i talerzyki z ramki rysujemy jeszcze raz na wierzchu linii
+      const m = META[sk.bezel], bi = IMG[sk.bezel];
+      if (m && ok(bi)) {
+        const sc = R / (m.r * bi.naturalWidth), w = bi.naturalWidth * sc, h = bi.naturalHeight * sc;
+        // ciasto i cztery mosiężne talerzyki pod świecami: wycinki ramki na wierzchu linii
+        ctx.save(); ctx.beginPath(); ctx.arc(C + CAKE.x * R, CY + CAKE.y * R, R * .2, 0, Math.PI * 2);
+        for (const a of [-Math.PI / 2, 0, Math.PI / 2, Math.PI]) { const x = C + Math.cos(a) * R * 1.33, y = CY + Math.sin(a) * R * 1.33; ctx.moveTo(x + R * .19, y); ctx.arc(x, y, R * .19, 0, Math.PI * 2); }
+        ctx.clip();
+        ctx.drawImage(bi, C - m.cx * w, CY - m.cy * h, w, h); ctx.restore();
+      }
+    }
+    [-Math.PI / 2, 0, Math.PI / 2, Math.PI].forEach((a, i) => {
+      const x = C + Math.cos(a) * R * 1.33, y = CY + Math.sin(a) * R * 1.33 + R * .02;
+      if (st.candlesOut.includes(i)) { drawImg('olt_swieca_zgaszona', x, y, R * .46, 0, 1, .92); return; }
+      const lit = now - (st.relit[i] ?? -9);
+      if (lit < .5 && !st.reduce) {   // zapalanie: knot łapie iskrę, płomień rośnie z odbiciem
+        drawImg('olt_swieca_zgaszona', x, y, R * .46, 0, 1, .92);
+        const p = lit / .5, gs = p < .7 ? p / .7 * 1.25 : 1.25 - (p - .7) / .3 * .25;
+        drawImg('olt_plomien', x, y - R * .37, R * .22 * gs, 0, 1, .9, '#FFB347', R * .15 * gs);
+        if (lit < .15) drawImg('olt_kreda', x, y - R * .38, R * .2, lit * 10, 1 - lit / .15);
+        return;
+      }
+      // migotanie: lekkie wahanie i drganie płomienia, ciepła poświata z kodu
+      const fz = st.reduce ? 0 : Math.sin(now * 9 + i * 2) * .04 + (Math.random() - .5) * .03;
+      drawImg('olt_swieca', x, y, R * .46, fz, 1, .92, '#FFB347', R * (.12 + (st.reduce ? 0 : .04 * Math.sin(now * 13 + i))));
+      const big = fl < .6 ? 1 - fl / .6 : 0, sq = su - i * .18, sb = sq > 0 && sq < .7 ? 1 - sq / .7 : 0;
+      const k = Math.max(big, sb);
+      if (k > 0) drawImg('olt_plomien_duzy', x, y - R * .4, R * (.3 + .35 * k), 0, k, .95);
+    });
+    // znaki kredą błyskają przy PERFEKCIE
+    if (fl < .7) for (const a of [-2.4, -.8, .7, 2.2]) drawImg('olt_kreda', C + Math.cos(a) * R * 1.2, CY + Math.sin(a) * R * 1.2, R * .3, 0, 1 - fl / .7);
+  }
+  if (sk.id === 'bukiet') {
+    // ramka obrośnięta bluszczem i kwiatami (jeden obraz); ruch dają kwiaty wyrastające przy PERFEKCIE
+    // PERFEKT: w wolnym miejscu girlandy wyrasta dodatkowy kwiat, po chwili więdnie i znika
+    for (const g of st.grow || []) {
+      const e = now - g.at; if (e < 0 || e > g.life) continue;
+      const pin = Math.min(1, e / .35), pout = Math.max(0, (e - (g.life - .4)) / .4);
+      const sc = st.reduce ? 1 - pout : (pin < 1 ? pin + .18 * Math.sin(pin * Math.PI) : 1) * (1 - pout);
+      drawImg(g.n, C + Math.cos(g.a) * R * 1.26, CY + Math.sin(g.a) * R * 1.26, R * .3 * sc, Math.sin(now * 1.6 + g.a) * .06, 1 - pout * .3, .5);
+    }
+  }
+  if (sk.id === 'szachy') {
+    // skoczek na lewym górnym brzegu, król na prawym
+    // wersje B i C: skoczek i król stoją na podstawie / w tacce po bokach, nie przy przyciskach
+    const fl = st.szw === 'b' ? 1.47 : st.szw === 'c' ? 1.67 : 0;   // C: stopy figur schowane za przednią krawędzią tacki
+    const kx = C - R * (fl ? 1.25 : 1.02), ky = fl ? CY + R * (fl - .1) : CY - R * .78, gx = C + R * (fl ? 1.25 : 1.04), gy = fl ? CY + R * (fl - .07) : CY - R * .78;
+    const hop = now - st.hop, sh = now - st.shame;
+    let kn = 'skoczek_patrzy', dx = 0, dy = 0;
+    if (st.bigHop && hop < 1.6) {
+      // 5.00: skoczek przeskakuje łukiem nad tarczą na środek góry, obraca się w powietrzu i wraca
+      kn = 'skoczek_skacze';
+      if (!st.reduce) {
+        const p = hop / 1.6, q = p < .4 ? p / .4 : p < .6 ? 1 : (1 - p) / .4, e = q * q * (3 - 2 * q);
+        // na podstawie skacze nisko po półce do środka (z dołu łuk na górę przeleciałby przez cyfry)
+        if (fl) { dx = (C - kx) * e; dy = -Math.sin(e * Math.PI) * R * .3; }
+        else { dx = (C - kx) * e; dy = (CY - R * 1.12 - ky) * e - Math.sin(e * Math.PI) * R * .25; }
+        if (p >= .4 && p < .6) dy -= Math.sin((p - .4) / .2 * Math.PI) * R * .08;
+      }
+    } else if (!st.bigHop && hop < .9) {
+      kn = 'skoczek_skacze';
+      if (!st.reduce) { const p = hop / .9; dy = -Math.sin(Math.min(1, p / .6) * Math.PI) * R * .45 * (p < .6 ? 1 : 0); if (p >= .6) { dx = Math.sin((p - .6) / .4 * Math.PI) * R * .12; } }
+    } else if (sh < 1.6) kn = 'skoczek_wstyd';
+    let kr = 0;   // w spoczynku przestępuje z nogi na nogę: kołysze się na boki wokół podstawy
+    if (kn === 'skoczek_patrzy' && !st.reduce && !hid) kr = Math.sin(now * 2) * .05;
+    drawImg(kn, kx + dx, ky + dy, R * .82, kr, 1, .88);
+    let kg = 'krol_spokoj', rot = 0, kdy = 0;
+    const wb = now - st.wobble, nd = now - st.nod;
+    // w spoczynku król kołysze się jak skoczek (inna faza, żeby nie szli w takt)
+    if (!st.reduce && !hid) { rot = Math.sin(now * 2 + 1.7) * .045; }
+    const exK = now - (st.exactAt ?? -9) < 2.4;   // 5.00: król na chwilę złoty i kiwa głową
+    if (st.golden || exK) { kg = 'krol_zloty'; if (exK && !st.reduce) rot = Math.sin((now - st.exactAt) * 9) * .06; }
+    else if (wb < 1.6) { kg = 'krol_chwieje'; rot = st.reduce ? 0 : Math.sin(wb * 14) * .18 * (1 - wb / 1.6); }
+    else if (nd < 1.2) { kg = 'krol_zadowolony'; rot = st.reduce ? 0 : Math.sin(nd * 9) * .06; }
+    const glow = st.golden || exK ? R * (.18 + (st.reduce ? 0 : .06 * Math.sin(now * 4))) : 0;
+    drawImg(kg, gx, gy + kdy, R * .88, rot, 1, .92, '#FFC83D', glow);
+    if (st.frenzy) drawImg('krol_mat', fl ? C + R * 1.58 : C + R * 1.22, fl ? CY + R * (fl - .07) : CY + R * 1.15, fl ? R * .32 : R * .4, 0, 1, fl ? .9 : .5);
+    // zbite figury = mnożnik, pod tarczą (nigdy na cyfrach)
+    const caps = ['fig_pionek', 'fig_goniec', 'fig_wieza', 'fig_hetman'].slice(0, Math.max(0, Math.floor(st.mult) - 1));
+    caps.forEach((n, i) => {
+      // przy 5.00 zbite figury wjeżdżają z boku jedna po drugiej, pod tarczą, nigdy przez cyfry
+      let dx = 0, dy = 0, a = 1;
+      const e = now - (st.capsAt || -9) - .2 - i * .18;
+      if (e < .4 && !st.reduce) { if (e < 0) a = 0; else { const p = e / .4; dx = (1 - p) * (1 - p) * R * 1.4; dy = -Math.sin(p * Math.PI) * R * .12; a = Math.min(1, p * 3); } }
+      if (st.szw === 'a') {
+        // A: stoją na dolnym łuku ramki, po obu stronach szachownicowej plakietki
+        const ang = Math.PI / 2 + (i % 2 ? -1 : 1) * (.36 + Math.floor(i / 2) * .3), rr = R * 1.27;
+        drawImg(n, C + Math.cos(ang) * rr + dx, CY + Math.sin(ang) * rr + dy, R * .38, 0, a, .9);
+      } else if (st.szw === 'b') {   // B: w rzędzie na półce podstawy
+        drawImg(n, C - (caps.length - 1) * R * .2 + i * R * .4 + dx, CY + R * 1.47 + dy, R * .46, 0, a, .92);
+      } else if (st.szw === 'c') {   // C: w tacce
+        drawImg(n, C - (caps.length - 1) * R * .2 + i * R * .4 + dx, CY + R * 1.67 + dy, R * .46, 0, a, .92);
+      } else drawImg(n, C - (caps.length - 1) * R * .16 + i * R * .32 + dx, CY + R * 1.5 + dy, R * .34, 0, a, .6);
+    });
+    // C: przednia krawędź tacki jeszcze raz na wierzchu, więc figury stoją w tacce, nie przed nią
+    if (st.szw === 'c') { ctx.save(); ctx.beginPath(); ctx.rect(0, CY + R * 1.555, S, S); ctx.clip(); drawBezel(sk.bezel); ctx.restore(); }
+  }
+  if (h5 && h5.front) h5.front(a5);
+  // 6) efekty
+  // prawdziwy czas między klatkami (telefony 120 Hz), z limitem po powrocie do karty
+  const dt = Math.min(.05, Math.max(0, now - (st.lastNow || now))); st.lastNow = now;
+  parts = parts.filter(p => (p.age += dt) < p.life);
+  for (const p of parts) {
+    if (p.atTip) continue;
+    const k = p.age / p.life;
+    if (p.type === 'smoke') {
+      drawImg('bomba_dym', C + R * .1, CY - R * 1.55 - p.age * R * .35, R * (.45 + k * .4), 0, 1 - k);
+      continue;
+    }
+    if (p.type === 'wisp') {   // smużka po zgaszonej iskrze
+      drawImg('bomba_dym', C + p.x * R + Math.sin(p.age * 5) * R * .03, CY + p.y * R - p.age * R * .3, R * (.16 + k * .18), 0, .7 * (1 - k));
+      continue;
+    }
+    if (p.type === 'puff') {   // dym z zakleszczonych kółek, z dala od cyfr
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      // malowany kłąb (ten sam styl co dym bomby), szary gradient ginął na stali
+      drawImg('bomba_dym', C + p.x * R, CY + p.y * R, R * (p.s * 1.6 + k * .22), p.rot || 0, .9 * (1 - k * k));
+      continue;
+    }
+    if (p.type === 'note') {   // nutki pozytywki: wylatują z lewej górnej części ramki łukiem w górę
+      if (p.age < 0) continue;
+      const q = p.age / p.life, a = -2.1 + (p.big ? p.i * .25 : p.i * .35), r = R * (1.35 + q * (p.big ? .6 : .45));
+      drawImg(p.n, C + Math.cos(a) * r, CY + Math.sin(a) * r - q * R * .2, R * (p.big ? .24 : .2), Math.sin(p.age * 6) * .2, 1 - q * q);
+      continue;
+    }
+    if (p.type === 'sour') {   // fałszywa nuta: chwieje się nad ramką po prawej
+      drawImg('poz_falsz', C + R * 1.15, CY - R * 1.25 - k * R * .15, R * .26, Math.sin(p.age * 18) * .3 * (1 - k), 1 - k * k);
+      continue;
+    }
+    if (p.type === 'altsmoke') {   // dym od świec przy 5.00: zawsze na zewnątrz ramki, nigdy przez cyfry
+      if (p.age < 0) continue;
+      const a = [-Math.PI / 2, 0, Math.PI / 2, Math.PI][p.k], r = R * (1.55 + p.age * .3);
+      drawImg('olt_dym', C + Math.cos(a) * r + Math.sin(p.age * 3) * R * .04, CY + Math.sin(a) * r - p.age * R * .1, R * (.22 + k * .15), 0, .8 * (1 - k));
+      continue;
+    }
+    if (p.type === 'petal') {   // płatek spada z kwiatka po zewnętrznej stronie ramki (z dala od cyfr)
+      drawImg(p.n, C - R * 1.5 + Math.sin(p.age * 3) * R * .08, CY + R * .55 + p.age * R * .6, R * .2, p.age * 2, 1 - Math.max(0, k - .7) / .3);
+      continue;
+    }
+    if (p.type === 'orbit') {   // 5.00: płatki krążą dookoła ramki
+      if (p.age < 0) continue;
+      const a = p.a0 + p.age * 1.4, r = R * (1.55 + .08 * Math.sin(p.age * 4 + p.a0));
+      drawImg(p.n, C + Math.cos(a) * r, CY + Math.sin(a) * r, R * .12, a * 2, Math.min(1, (1 - k) * 2));
+      continue;
+    }
+    if (p.type === 'fw') {   // fajerwerk: smuga z oporem powietrza i lekką grawitacją
+      p.vx *= Math.pow(.25, dt); p.vy = p.vy * Math.pow(.25, dt) + .5 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      ctx.save(); ctx.globalAlpha = 1 - k * k; ctx.strokeStyle = p.color; ctx.lineWidth = R * .022; ctx.lineCap = 'round';
+      ctx.shadowColor = p.color; ctx.shadowBlur = R * .06;
+      ctx.beginPath(); ctx.moveTo(C + p.x * R, CY + p.y * R); ctx.lineTo(C + (p.x - p.vx * .12) * R, CY + (p.y - p.vy * .12) * R); ctx.stroke(); ctx.restore();
+      continue;
+    }
+    if (p.type === 'spark') {   // złote iskierki z rozbrojonego lontu, z grawitacją
+      p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 1.6 * dt;
+      ctx.save(); ctx.globalAlpha = 1 - k; ctx.strokeStyle = k < .4 ? '#FFF2B0' : '#FFB020'; ctx.lineWidth = Math.max(1.5, p.s * R * .5); ctx.lineCap = 'round';
+      ctx.shadowColor = '#FFB020'; ctx.shadowBlur = R * .05;
+      ctx.beginPath(); ctx.moveTo(C + p.x * R, CY + p.y * R); ctx.lineTo(C + (p.x - p.vx * .06) * R, CY + (p.y - p.vy * .06) * R); ctx.stroke(); ctx.restore();
+      continue;
+    }
+    p.x += p.vx * dt; p.y += p.vy * dt; if (p.type === 'confetti') p.vy += .9 * dt;
+    ctx.save(); ctx.globalAlpha = 1 - k; ctx.fillStyle = p.color;
+    const x = C + p.x * R, y = CY + p.y * R;
+    if (p.type === 'star') star(ctx, x, y, p.s * R * 1.2);
+    else { ctx.translate(x, y); ctx.rotate(p.rot + p.age * 8); ctx.fillRect(-p.s * R * .6, -p.s * R * .3, p.s * R * 1.2, p.s * R * .6); }
+    ctx.restore();
+  }
+  const ex = now - (st.exactAt ?? -9);
+  // 7) cyfry zawsze na wierzchu
+  let txt = st.running ? t.toFixed(2) : st.shown != null ? st.shown.toFixed(2) : '5.00';
+  if (hid) txt = '?.??';
+  ctx.fillStyle = sk.dig; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const exactOn = st.res === 'exact' && ex < 2.5, pop = exactOn && !st.reduce ? 1 + .14 * Math.max(0, 1 - ex / .35) * Math.sin(Math.min(1, ex / .35) * Math.PI) : 1;
+  ctx.font = `800 ${R * .52 * pop}px Nunito, system-ui, sans-serif`;
+  if (exactOn) {
+    // złote cyfry z cienkim konturem w kolorze tarczy, żeby były czytelne na każdej twarzy
+    ctx.lineWidth = R * .03; ctx.strokeStyle = sk.dig; ctx.lineJoin = 'round'; ctx.strokeText(txt, C, CY - R * .04);
+    ctx.fillStyle = '#F2B200'; ctx.fillText(txt, C, CY - R * .04);
+    if (!st.reduce && ex < 1.2) {   // błysk przelatuje po cyfrach (wypełnia tylko litery)
+      const x = C - R * .9 + (ex / 1.2) * R * 1.8, lg = ctx.createLinearGradient(x - R * .25, 0, x + R * .25, 0);
+      lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(.5, 'rgba(255,255,255,.85)'); lg.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = lg; ctx.fillText(txt, C, CY - R * .04);
+    }
+  } else ctx.fillText(txt, C, CY - R * .04);
+  if (st.res && since < 1.6) {
+    ctx.font = `800 ${R * .17}px Nunito, system-ui, sans-serif`;
+    ctx.fillStyle = COLOR[st.res]; ctx.globalAlpha = Math.min(1, 2 - since);
+    ctx.fillText(LABEL[st.res], C, CY + R * .42); ctx.globalAlpha = 1;
+  }
+  if (st.golden || st.frenzy) {
+    ctx.font = `800 ${R * .12}px Nunito, system-ui, sans-serif`; ctx.fillStyle = st.golden ? '#C08A00' : '#FF3D7F';
+    ctx.fillText(st.golden ? 'ZŁOTA SEKUNDA' : 'SZAŁ', C, CY - R * .5);
+  }
+}
+requestAnimationFrame(frame);
+
+// ---------------------------------------------------------------- sterowanie
+function syncMult() { document.getElementById('mult').value = st.mult; document.getElementById('multv').textContent = '×' + (+st.mult).toFixed(2).replace(/\.?0+$/, ''); }
+function renderSkins() {
+  document.getElementById('skins').innerHTML = SKINS.map(s => `<button data-skin="${s.id}" aria-pressed="${s === st.skin}"><span class="t" style="background:${TIERC[s.tier]}"></span>${s.name}</button>`).join('');
+  const w = document.getElementById('szw'), hw = H5[st.skin.id] && H5[st.skin.id].wersje;
+  w.style.display = st.skin.id === 'szachy' || hw ? '' : 'none';
+  // wersje do porównania: Zegar szachowy (SZW) i skiny partii 5 z hw (np. Kalendarz A / B)
+  w.innerHTML = hw ? Object.entries(hw).map(([k, v]) => `<button data-wer="${k}" aria-pressed="${k === (st.wer[st.skin.id] || H5[st.skin.id].wer0)}">${v}</button>`).join('')
+    : Object.entries(SZW).map(([k, v]) => `<button data-szw="${k}" aria-pressed="${k === st.szw}">${v.name}</button>`).join('');
+  const d = st.skin.d;
+  document.getElementById('desc').innerHTML = `<h2>${st.skin.name} · ${TIERN[st.skin.tier]}</h2><dl>
+    <dt>Spoczynek</dt><dd>${d.spoczynek}</dd><dt>PERFEKT</dt><dd>${d.perfekt}</dd>${d.exact ? `<dt>Równe 5.00</dt><dd>${d.exact} Do tego złote cyfry z błyskiem i akord.</dd>` : ''}${d.great ? `<dt>ŚWIETNIE</dt><dd>${d.great}</dd>` : ''}${d.good ? `<dt>DOBRZE</dt><dd>${d.good}</dd>` : ''}<dt>Pudło</dt><dd>${d.pudlo}</dd>
+    ${d.blind ? `<dt>Na ślepo i znikanie</dt><dd>${d.blind}</dd>` : ''}${d.mult ? `<dt>Mnożnik</dt><dd>${d.mult}</dd>` : ''}${d.gold ? `<dt>Złota Sekunda i Szał</dt><dd>${d.gold}</dd>` : ''}</dl>`;
+}
+document.getElementById('skins').addEventListener('click', e => {
+  const b = e.target.closest('[data-skin]'); if (!b) return;
+  st.skin = SKINS.find(s => s.id === b.dataset.skin); st.crack = null; st.soot = 0; parts = [];
+  try { history.replaceState(null, '', '#' + st.skin.id); } catch (e) {}
+  renderSkins();
+});
+document.getElementById('szw').addEventListener('click', e => {
+  const bw = e.target.closest('[data-wer]');
+  if (bw) { st.wer[st.skin.id] = bw.dataset.wer; parts = []; renderSkins(); try { history.replaceState(null, '', '#' + st.skin.id + '?wersja=' + bw.dataset.wer); } catch (e) {} return; }
+  const b = e.target.closest('[data-szw]'); if (!b) return;
+  st.szw = b.dataset.szw; renderSkins();
+  try { history.replaceState(null, '', '#szachy?wersja=' + st.szw); } catch (e) {}
+});
+document.querySelectorAll('[data-res]').forEach(b => b.onclick = () => result(b.dataset.res));
+document.querySelectorAll('[data-tog]').forEach(b => {
+  const k = b.dataset.tog; b.setAttribute('aria-pressed', !!st[k]);
+  b.onclick = () => { st[k] = !st[k]; b.setAttribute('aria-pressed', st[k]); if (k === 'golden' && st[k]) { st.frenzy = false; document.querySelector('[data-tog=frenzy]').setAttribute('aria-pressed', false); } if (k === 'frenzy' && st[k]) { st.golden = false; document.querySelector('[data-tog=golden]').setAttribute('aria-pressed', false); } };
+});
+document.getElementById('mult').oninput = e => { st.mult = +e.target.value; syncMult(); };
+document.getElementById('play').onclick = startRound;
+cv.addEventListener('pointerdown', startRound);
+document.getElementById('theme').onclick = () => {
+  const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme = dark ? 'light' : 'dark';
+};
+// Adres: plansza.html#szachy?mult=3&stan=golden&wynik=miss (do linków i zrzutów)
+// ---- uwagi do skina prosto z planszy: klucz plansza:<id> w opinie.json (ten sam serwer co przegląd)
+const UW = {op: {}, timer: 0};
+const uw = document.getElementById('uw'), uwTxt = document.getElementById('uwTxt'), uwSt = document.getElementById('uwSt');
+const uwKey = () => 'plansza:' + st.skin.id;
+function uwFill() {
+  const e = UW.op[uwKey()] || {};
+  document.getElementById('uwT').textContent = 'Uwagi: ' + st.skin.name;
+  uwTxt.value = e.note || '';
+  document.querySelectorAll('#uwCh [data-ch]').forEach(b => b.setAttribute('aria-pressed', e.choice === b.dataset.ch));
+  const has = !!(e.note || e.choice);
+  document.getElementById('uwBtn').innerHTML = '✎ Uwagi' + (has ? '<span class="dot" aria-label="są zapisane uwagi"></span>' : '');
+  uwSt.textContent = e.at ? 'Zapisane ' + e.at.replace('T', ' ') : '';
+}
+function uwSave(now) {
+  const key = uwKey(), e = UW.op[key] = {...(UW.op[key] || {}), note: uwTxt.value.trim() ? uwTxt.value : null};
+  clearTimeout(UW.timer); uwSt.textContent = 'Zapisuję…';
+  UW.timer = setTimeout(async () => {
+    try {
+      const r = await fetch('/api/opinie', {method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({id: key, choice: e.choice || null, option: null, note: e.note || null})});
+      e.at = new Date().toLocaleTimeString('pl-PL'); uwSt.textContent = r.ok ? 'Zapisano ' + e.at : 'Nie zapisano (błąd serwera)';
+      if (key === uwKey()) { const has = !!(e.note || e.choice); document.getElementById('uwBtn').innerHTML = '✎ Uwagi' + (has ? '<span class="dot" aria-label="są zapisane uwagi"></span>' : ''); }
+    } catch (err) { uwSt.textContent = 'Brak połączenia z serwerem, nie zapisano'; }
+  }, now ? 0 : 700);
+}
+fetch('/api/opinie').then(r => r.json()).then(o => { UW.op = o || {}; uwFill(); }).catch(() => {});
+document.getElementById('uwBtn').onclick = () => { if (uw.open) { uwSave(true); uw.close(); } else { uwFill(); uw.show(); uwTxt.focus(); } };
+document.getElementById('uwX').onclick = () => { uwSave(true); uw.close(); };
+uw.addEventListener('keydown', e => { if (e.key === 'Escape') { uwSave(true); uw.close(); } e.stopPropagation(); });
+uwTxt.addEventListener('input', () => uwSave());
+document.getElementById('uwCh').addEventListener('click', e => {
+  const b = e.target.closest('[data-ch]'); if (!b) return;
+  const o = UW.op[uwKey()] = UW.op[uwKey()] || {};
+  o.choice = o.choice === b.dataset.ch ? null : b.dataset.ch; uwFill(); uwTxt.value = o.note || uwTxt.value; uwSave(true);
+});
+document.getElementById('uwTag').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const v = uwTxt.value, pre = v && !v.endsWith('\n') ? '\n' : '';
+  uwTxt.value = v + pre + b.textContent + ': '; uwTxt.focus(); uwTxt.setSelectionRange(uwTxt.value.length, uwTxt.value.length); uwSave();
+});
+// przy zmianie skina okienko pokazuje uwagi nowego (poprzednie zapisane od razu)
+document.getElementById('skins').addEventListener('click', e => { if (e.target.closest('[data-skin]')) { if (UW.timer) uwSave(true); setTimeout(uwFill, 0); } }, true);
+const [hSkin, hq] = location.hash.slice(1).split('?');
+const fromHash = SKINS.find(s => s.id === hSkin);
+if (fromHash) st.skin = fromHash;
+renderSkins(); syncMult();
+if (hq) {
+  const q = new URLSearchParams(hq);
+  if (q.get('lont')) st.lont = q.get('lont');
+  if (q.get('wersja') && SZW[q.get('wersja')]) { st.szw = q.get('wersja'); renderSkins(); }
+  if (q.get('wersja') && H5[st.skin.id]) { st.wer[st.skin.id] = q.get('wersja'); renderSkins(); }   // także wersje bez przełącznika
+  if (q.get('mult')) { st.mult = +q.get('mult'); syncMult(); }
+  (q.get('stan') || '').split(',').filter(Boolean).forEach(k => { st[k] = true; const b = document.querySelector(`[data-tog="${k}"]`); if (b) b.setAttribute('aria-pressed', true); });
+  // czas=3.2: runda w toku od tej chwili (do zrzutów lontu i znikania)
+  if (q.get('czas')) setTimeout(() => { startRound(); st.t0 = performance.now() - q.get('czas') * 1000; if (q.get('znika')) st.hideAt = +q.get('znika'); }, 300);
+  if (q.get('wynik')) setTimeout(() => { const m = st.mult; result(q.get('wynik')); if (q.get('mult')) { st.mult = Math.max(st.mult, m); syncMult(); } }, 400);
+}
+</script>
+</body>
+</html>

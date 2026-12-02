@@ -27,5 +27,9 @@ w tych plikach.
 | [16-fabula.md](docs/16-fabula.md) | fabuła: przesłanka, głosy postaci, zasady pisania, gdzie i kiedy pojawia się historia, format scen w tłumaczeniach |
 | [17-tarcze.md](docs/17-tarcze.md) | tarcze zegara: kiedy i za co, porównanie z innymi grami, symulacje 7 graczy z pętlami (propozycja) |
 | [18-cechy-zegarow.md](docs/18-cechy-zegarow.md) | cechy zegarów za tytuły mistrzowskie: symulacje ok. 40 cech, budżet, wybrany zestaw i jego wpływ na pętle (propozycja) |
+| [19-grafika-decyzje.md](docs/19-grafika-decyzje.md) | grafika: styl, decyzje, które skiny do których tarcz |
+| [20-grafika-plan.md](docs/20-grafika-plan.md) | grafika: plan partii i dziennik kosztów generowania |
+| [21-grafika-przekazanie.md](docs/21-grafika-przekazanie.md) | grafika: stan prac, narzędzia przeglądu, przeniesienie do gry |
+| [22-skiny-dobre-praktyki.md](docs/22-skiny-dobre-praktyki.md) | dobre praktyki tworzenia skinów i scen (z iteracji 1–2.12.2026) |
 
 [`design/`](design/README.md) to symulator balansu użyty do ustalenia liczb w 03.

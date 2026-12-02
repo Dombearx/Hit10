@@ -13,8 +13,12 @@ class EmojiArt {
   /// Asset path below `assets/`. All icons are our own generated art
   /// (docs/10, tools/art/); a bare name (`trophy`) and one with its folder
   /// (`art/grandpa`) both resolve to `assets/art/`.
-  static String file(String name) =>
-      name.contains('/') ? '$name.png' : 'art/$name.png';
+  /// `icons/<id>` are the painted icons of docs/21 (WebP, one per idea).
+  static String file(String name) => name.startsWith('icons/')
+      ? '$name.webp'
+      : name.contains('/')
+      ? '$name.png'
+      : 'art/$name.png';
 
   static String path(String name) => 'assets/${file(name)}';
 }
@@ -38,38 +42,38 @@ const generatorArt = <String, EmojiArt>{
 };
 
 const skillArt = <String, EmojiArt>{
-  'power': EmojiArt('flexed_biceps', Color(0xFFFFC9DE)),
-  'fastForward': EmojiArt('fast_forward_button', Color(0xFFA7E0FF)),
-  'ticking': EmojiArt('bell', Color(0xFFFFE29A)),
-  'wideEye': EmojiArt('eagle', Color(0xFFFFD36E)),
-  'combo': EmojiArt('fire', Color(0xFFFFB38A)),
-  'magnet': EmojiArt('magnet', Color(0xFFFFC2A8)),
-  'echo': EmojiArt('speaker_high_volume', Color(0xFFB9A7FF)),
-  'bulletTime': EmojiArt('bullseye', Color(0xFFA7D8FF)),
-  'luck': EmojiArt('four_leaf_clover', Color(0xFF9BE7C4)),
-  'shield': EmojiArt('shield', Color(0xFFB4D8FF)),
-  'goldenTouch': EmojiArt('sparkles', Color(0xFFFFE6A7)),
+  'power': EmojiArt('icons/power', Color(0xFFFFC9DE)),
+  'fastForward': EmojiArt('icons/fastForward', Color(0xFFA7E0FF)),
+  'ticking': EmojiArt('icons/ticking', Color(0xFFFFE29A)),
+  'wideEye': EmojiArt('icons/wideEye', Color(0xFFFFD36E)),
+  'combo': EmojiArt('icons/mnoznik', Color(0xFFFFB38A)),
+  'magnet': EmojiArt('icons/magnet', Color(0xFFFFC2A8)),
+  'echo': EmojiArt('icons/echo', Color(0xFFB9A7FF)),
+  'bulletTime': EmojiArt('icons/bulletTime', Color(0xFFA7D8FF)),
+  'luck': EmojiArt('icons/luck', Color(0xFF9BE7C4)),
+  'shield': EmojiArt('icons/tarcza', Color(0xFFB4D8FF)),
+  'goldenTouch': EmojiArt('icons/goldenTouch', Color(0xFFFFE6A7)),
 };
 
 const perkArt = <String, EmojiArt>{
-  'headStart': EmojiArt('rocket', Color(0xFFE2D2FF)),
-  'muscleMemory1': EmojiArt('brain', Color(0xFFE2D2FF)),
-  'muscleMemory2': EmojiArt('brain', Color(0xFFE2D2FF)),
-  'muscleMemory3': EmojiArt('brain', Color(0xFFE2D2FF)),
-  'habit1': EmojiArt('locked', Color(0xFFE2D2FF)),
-  'habit2': EmojiArt('locked', Color(0xFFE2D2FF)),
-  'longNap1': EmojiArt('sleeping_face', Color(0xFFE2D2FF)),
-  'longNap2': EmojiArt('sleeping_face', Color(0xFFE2D2FF)),
-  'deepSleep1': EmojiArt('bed', Color(0xFFE2D2FF)),
-  'deepSleep2': EmojiArt('bed', Color(0xFFE2D2FF)),
-  'goldRush': EmojiArt('pick', Color(0xFFE2D2FF)),
-  'shieldRecharge': EmojiArt('shield', Color(0xFFE2D2FF)),
-  'comboFloor': EmojiArt('parachute', Color(0xFFE2D2FF)),
-  'autoBuyer': EmojiArt('shopping_cart', Color(0xFFE2D2FF)),
-  'daredevil': EmojiArt('smiling_face_with_sunglasses', Color(0xFFE2D2FF)),
-  'unlockSchrodinger': EmojiArt('package', Color(0xFFE2D2FF)),
-  'secondClock': EmojiArt('stopwatch', Color(0xFFE2D2FF)),
-  'unlockChronos': EmojiArt('classical_building', Color(0xFFE2D2FF)),
+  'headStart': EmojiArt('icons/headStart', Color(0xFFE2D2FF)),
+  'muscleMemory1': EmojiArt('icons/muscleMemory', Color(0xFFE2D2FF)),
+  'muscleMemory2': EmojiArt('icons/muscleMemory', Color(0xFFE2D2FF)),
+  'muscleMemory3': EmojiArt('icons/muscleMemory', Color(0xFFE2D2FF)),
+  'habit1': EmojiArt('icons/habit', Color(0xFFE2D2FF)),
+  'habit2': EmojiArt('icons/habit', Color(0xFFE2D2FF)),
+  'longNap1': EmojiArt('icons/longNap', Color(0xFFE2D2FF)),
+  'longNap2': EmojiArt('icons/longNap', Color(0xFFE2D2FF)),
+  'deepSleep1': EmojiArt('icons/deepSleep', Color(0xFFE2D2FF)),
+  'deepSleep2': EmojiArt('icons/deepSleep', Color(0xFFE2D2FF)),
+  'goldRush': EmojiArt('icons/goldRush', Color(0xFFE2D2FF)),
+  'shieldRecharge': EmojiArt('icons/shieldRecharge', Color(0xFFE2D2FF)),
+  'comboFloor': EmojiArt('icons/comboFloor', Color(0xFFE2D2FF)),
+  'autoBuyer': EmojiArt('icons/autoBuyer', Color(0xFFE2D2FF)),
+  'daredevil': EmojiArt('icons/daredevil', Color(0xFFE2D2FF)),
+  'unlockSchrodinger': EmojiArt('icons/unlockSchrodinger', Color(0xFFE2D2FF)),
+  'secondClock': EmojiArt('icons/secondClock', Color(0xFFE2D2FF)),
+  'unlockChronos': EmojiArt('icons/unlockChronos', Color(0xFFE2D2FF)),
 };
 
 String generatorName(AppLocalizations l, String id) => switch (id) {
@@ -289,12 +293,12 @@ const _sealGold = Color(0xFFFFD86E);
 const _ruleLilac = Color(0xFFE2D2FF);
 
 const _ruleIcons = <String, String>{
-  'blindfold': 'see_no_evil_monkey',
-  'inflation': 'money_bag',
-  'noGold': 'sun_with_face',
-  'shortFuse': 'fire',
-  'precision': 'bullseye',
-  'insomnia': 'sleeping_face',
+  'blindfold': 'icons/blindfold',
+  'inflation': 'icons/inflation',
+  'noGold': 'icons/noGold',
+  'shortFuse': 'icons/shortFuse',
+  'precision': 'icons/precision',
+  'insomnia': 'icons/insomnia',
 };
 
 /// A loop rule's icon; its seal is the same icon on gold.

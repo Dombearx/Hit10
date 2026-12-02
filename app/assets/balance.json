@@ -642,7 +642,9 @@
     {"id": "rift", "seal": "insomnia"},
     {"id": "neon", "seal": "noGold"},
     {"id": "cosmic", "seal": "shortFuse"},
+    {"id": "finale", "loops": 7},
     {"id": "hourglass", "chronosInLoop": 100},
+    {"id": "bouquet", "dailyClaims": 30},
     {"id": "calendar", "dailyClaims": 100}
   ]
 }

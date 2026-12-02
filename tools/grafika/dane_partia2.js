@@ -1,0 +1,30 @@
+// Partia 2 (docs/20-grafika-plan.md), wygenerowana 1.12.2026: portrety z minami do fabuły.
+// Flux 3 z arkuszem postaci (out/postacie/flux3_cast.png) jako referencją, poprawki min edycją Nano Banana 2.1.
+window.PARTIA2 = {
+  nr: 2, katalog: 'partia2', koszt: 0.37, zmianyNaglowek: 'Poprawki',
+  opis: 'Portrety z minami do scen fabuły (rodzina „Fabuła”, Flux 3). Miny dobrane do didaskaliów w scenach: Dziadek ziewa i szepcze, Babcia patrzy na czwartą filiżankę, Chronos nieruchomieje i patrzy w okno. Dziadek jest wszędzie bez brody, z samym wąsem, jak w przyjętym interfejsie.',
+  pozycje: [
+    {id: 'p21_postacie', nr: '2.1', tytul: 'Arkusz postaci do fabuły (wzór dla scen)', org: 'p21_postacie_v2', koszt: 0.038,
+      cut: [], zmiany: 'Twoja uwaga: broda ujednolicona. Dziadek bez brody, z samym wąsem i gładkim podbródkiem, tak jak w interfejsie. Babcia i Chronos bez zmian. Ten arkusz jest teraz wzorem dla scen w partii 7 (out/postacie/flux3_cast_v2.png).',
+      dobre: 'Edycja zostawiła styl Fluxa: kontury, fakturę gwaszu i papier.',
+      uwagi: 'Długa broda zostaje znakiem rozpoznawczym Chronosa, więc Dziadek łatwiej się od niego odróżnia.'},
+    {id: 'p22_dziadek', nr: '2.2a', tytul: 'Dziadek: 4 miny', org: 'p22_miny_dziadek_v3', org2: 'p22_miny_dziadek_v2', org3: 'p22_miny_dziadek', koszt: 0.125, duze: true,
+      cut: ['portret_dziadek_spokojny', 'portret_dziadek_ziewa', 'portret_dziadek_szept', 'portret_dziadek_zdumiony'],
+      nazwy: ['spokojny', 'ziewa', 'szepcze (do ciebie)', 'zdumiony („Niemożliwe”)'],
+      zmiany: 'Twoja uwaga: bez brody we wszystkich czterech minach, sam wąs ($0,038). Wcześniej dorysowałem okulary, które Flux zgubił przy ziewaniu i szepcie. Starsze wersje to kolejne oryginały.',
+      dobre: 'Ten sam Dziadek co w arkuszu: wąs, łysina, kardigan, zegarek na łańcuszku. Okulary zjeżdżające z nosa przy zdumieniu to dobry szczegół.',
+      uwagi: 'Teraz zgadza się z Dziadkiem z interfejsu i z poprawionym arkuszem postaci.'},
+    {id: 'p22_babcia', nr: '2.2b', tytul: 'Babcia: 4 miny', org: 'p22_miny_babcia_v2', org2: 'p22_miny_babcia', koszt: 0.086, duze: true,
+      cut: ['portret_babcia_ciepla', 'portret_babcia_wie_swoje', 'portret_babcia_tesknota', 'portret_babcia_smiech'],
+      nazwy: ['ciepła', 'wie swoje („Zmierz mu, dziecko”)', 'tęsknota (czwarta filiżanka)', 'śmiech'],
+      zmiany: 'W pierwszej wersji „ciepła” i „wie swoje” wyglądały prawie tak samo, a tęsknota jak senność. Obie miny przerobione edycją ($0,038).',
+      dobre: 'Jeden ołówek w koku we wszystkich czterech. Tęsknota jest cicha, nie płaczliwa.',
+      uwagi: 'Fartuch ma kolor papieru i na dole nie ma konturu, więc wycinanie domyka dół popiersia osobno.'},
+    {id: 'p22_chronos', nr: '2.2c', tytul: 'Chronos: 4 miny', org: 'p22_miny_chronos_v3', org2: 'p22_miny_chronos_v2', org3: 'p22_miny_chronos', koszt: 0.125, duze: true,
+      cut: ['portret_chronos_surowy', 'portret_chronos_obrazony', 'portret_chronos_zaskoczony', 'portret_chronos_wzruszony'],
+      nazwy: ['surowy', 'obrażony', 'zaskoczony (nieruchomieje)', 'wzruszony mimo woli'],
+      zmiany: 'W pierwszej wersji obrażony i wzruszony wyglądali tak samo, po prostu zmartwiony. Teraz obrażony odwraca nos z zamkniętymi oczami. Twoja uwaga o wzruszonym: zamiast łzy ($0,038) jest dumny bóg, który próbuje to ukryć. Patrzy w bok, ma lekko wilgotne oczy, rumieniec i zaciśnięty uśmiech pod wąsem. Ta edycja zmieniła też obrażonego, więc obrażony jest z poprzedniej wersji, a wzruszony z nowej.',
+      dobre: 'Ma otwarte oczy, więc miny się czytają (w arkuszu do fabuły stoi z zamkniętymi). Surowy pasuje do poprawionego Chronosa z interfejsu.',
+      uwagi: 'Obrażony ma ręce skrzyżowane i jest ucięty przy brzegu kadru. W dialogu i tak stoi przy krawędzi, więc nie przeszkadza.'},
+  ],
+};

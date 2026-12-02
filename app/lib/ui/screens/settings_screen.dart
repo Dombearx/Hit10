@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -237,6 +238,7 @@ class _Settings extends ConsumerWidget {
             ),
           ],
         ),
+        if (Features.testerTools || kDebugMode) _TesterTap(controller: c),
       ],
     );
   }
@@ -710,4 +712,55 @@ class _Action extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Tester tool: the game's name at the bottom; 7 quick taps unlock every
+/// dial face (Features.testerTools).
+class _TesterTap extends StatefulWidget {
+  const _TesterTap({required this.controller});
+  final GameController controller;
+
+  @override
+  State<_TesterTap> createState() => _TesterTapState();
+}
+
+class _TesterTapState extends State<_TesterTap> {
+  static const _taps = 7;
+  int _count = 0;
+  DateTime _last = DateTime(0);
+
+  void _tap() {
+    final now = DateTime.now();
+    _count = now.difference(_last) < const Duration(seconds: 1)
+        ? _count + 1
+        : 1;
+    _last = now;
+    if (_count < _taps) return;
+    _count = 0;
+    widget.controller.unlockAllDials();
+    showGameSnack(
+      ScaffoldMessenger.of(context),
+      key: const Key('tester-dials'),
+      text: AppLocalizations.of(context).testerAllDials,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    key: const Key('set-tester'),
+    behavior: HitTestBehavior.opaque,
+    onTap: _tap,
+    child: Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: Text(
+        AppLocalizations.of(context).appTitle,
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w700,
+          color: Palette.outline.withValues(alpha: 0.4),
+        ),
+      ),
+    ),
+  );
 }

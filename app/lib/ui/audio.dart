@@ -87,6 +87,35 @@ class Sfx {
     }
   }
 
+  final _synth = <String, AudioSource>{};
+  final _synthLoading = <String>{};
+
+  /// A short sound made in code (the art skins' tones and noises, docs/22):
+  /// [make] builds a WAV the first time [key] is asked for; the first call
+  /// only loads it, later calls play at once.
+  void playSynth(String key, Uint8List Function() make, {double gain = 1}) {
+    if (!_ready || !enabled) return;
+    final src = _synth[key];
+    if (src != null) {
+      try {
+        SoLoud.instance.play(src, volume: volume * gain);
+      } on Object catch (e) {
+        debugPrint('Sfx synth failed: $e');
+      }
+      return;
+    }
+    if (!_synthLoading.add(key)) return;
+    SoLoud.instance
+        .loadMem('synth_$key.wav', make())
+        .then((s) {
+          _synth[key] = s;
+          SoLoud.instance.play(s, volume: volume * gain);
+        })
+        .catchError((Object e) {
+          debugPrint('Sfx synth load failed: $e');
+        });
+  }
+
   // --------------------------------------------------------------- music --
 
   /// 0–1; the music plays this loud (U-20: quiet by default).

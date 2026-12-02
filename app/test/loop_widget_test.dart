@@ -80,7 +80,7 @@ void main() {
     expect(find.text('Czas pokonany!'), findsOneWidget);
     expect(find.text('Rozdział 1: Wezwany'), findsOneWidget);
     // The first loop has no seal: its face comes with the chapter.
-    expect(find.text('Tarcza zegara: Dworcowa'), findsOneWidget);
+    expect(find.text('Tarcza zegara: Ołtarz'), findsOneWidget);
     // What Chronos brings next, its seal still a mystery.
     expect(find.text('Szwajcarska precyzja'), findsOneWidget);
     expect(find.text('Pieczęć za jej ukończenie: ???'), findsOneWidget);
@@ -196,7 +196,7 @@ void main() {
     expect(find.text('5 stopni mistrzostwa'), findsOneWidget);
     expect(find.text('2 z 5'), findsOneWidget);
     expect(find.text('Zdobądź Chronosa'), findsOneWidget);
-    expect(find.text('100 dni z odebraną dzienną premią'), findsOneWidget);
+    expect(find.text('30 dni z odebraną dzienną premią'), findsOneWidget);
     // The feat stays a mystery until the first Chronos.
     expect(find.text('100 Chronosów w jednej pętli'), findsNothing);
     c.state.loopsDone = 1;

@@ -109,7 +109,7 @@ class _ComboMeterState extends State<ComboMeter>
                     child: Opacity(
                       opacity: steps > 0 ? 1 : 0.3,
                       child: Image.asset(
-                        EmojiArt.path('fire'),
+                        EmojiArt.path('icons/mnoznik'),
                         width: _flame,
                         height: _flame,
                       ),
@@ -135,7 +135,7 @@ class _ComboMeterState extends State<ComboMeter>
                   child: Opacity(
                     opacity: i < c.state.shieldCharges ? 1 : 0.25,
                     child: Image.asset(
-                      EmojiArt.path('shield'),
+                      EmojiArt.path('icons/tarcza'),
                       width: 20,
                       height: 20,
                     ),
