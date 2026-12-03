@@ -242,6 +242,10 @@ void registerQaHook(GameController c) {
       if (m['perfects'] case final num v) c.state.lifetime.perfects = v.toInt();
       if (m['earnedTotal'] case final num v) c.state.earnedTotal = v.toDouble();
       if (m['playSeconds'] case final num v) c.state.playSeconds = v.toDouble();
+      // Lifetime play (challenges unlock a while after the tutorial).
+      if (m['secondsPlayed'] case final num v) {
+        c.state.lifetime.secondsPlayed = v.toDouble();
+      }
       if (m['combo'] case final num v) c.state.comboStreak = v.toInt();
       if (m['tipsSeen'] case final List<dynamic> t) {
         c.state.tipsSeen.addAll(t.cast<String>());
