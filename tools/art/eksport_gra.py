@@ -42,6 +42,8 @@ SKIN_PARTS = {
     'partia8': '''drewniak_ramka drw_dzieciol drw_dzieciol_stuk drw_wior drw_zoladz drw_lisc drw_trociny''',
     # skiny na dwa zegary (świnka, ołtarz) i ozdoby lontów Y
     'partia9': '''swi_para_ramka olt_para_ramka kle_medalion_ramka bomba_y4_ozdoba bomba_y5_ozdoba''',
+    # łańcuszek Zegarka Dziadka w częściach (3.12.2026)
+    'partia10': '''zdz_lan_ogniwo zdz_lan_klamra zdz_lan_belka''',
 }
 MAX_BEZEL, MAX_PART = 1024, 512
 

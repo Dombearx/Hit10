@@ -11,7 +11,6 @@ import '../format.dart';
 import '../game_controller.dart';
 import '../providers.dart';
 import '../theme.dart';
-import '../screens/sheet.dart';
 import 'ad_offer_sheet.dart';
 import 'burst.dart';
 import 'buy_button.dart';
@@ -26,123 +25,25 @@ String clockText(double seconds) {
       : '$m:${s.toString().padLeft(2, '0')}';
 }
 
-/// Turbo and Golden-second tiles beside the clock (U-22). They sit outside
-/// the tap area of the arena so nobody hits an ad by accident.
-class AdTile extends ConsumerWidget {
-  const AdTile({
+/// Turbo ×2 or the Golden second as one small round button over the arena
+/// (owner, 3.12.2026: no names, small). A 📺 badge says an ad can be
+/// watched now; Turbo running shows a ring that empties with its time and
+/// the time under it; a cooldown shows its time instead. They sit outside
+/// the tap area of the clock so nobody hits an ad by accident (U-22).
+class AdOfferButton extends ConsumerWidget {
+  const AdOfferButton({
     super.key,
     required this.controller,
     required this.offer,
-    this.onPick,
   });
   final GameController controller;
+
+  /// [AdOffer.turbo] or [AdOffer.golden].
   final AdOffer offer;
 
-  /// Called instead of opening the offer (the Bonuses sheet closes first).
-  final void Function(AdOffer offer)? onPick;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final c = controller;
-    if (!c.ads.unlocked) return const SizedBox.shrink();
-    final l = AppLocalizations.of(context);
-    final adsProvider = ref.watch(rewardedAdsProvider);
-    final now = c.wallMs();
-    Widget tile(AdOffer o, String label, Key key) {
-      final can = c.ads.available(o, now) && adsProvider.isReady;
-      if (c.ads.available(o, now)) c.adOfferShown(o);
-      final cd = c.ads.cooldownLeftMs(o, now);
-      final sub = cd > 0
-          ? l.adCooldown(clockText(cd / 1000))
-          : !can && o == AdOffer.turbo
-          ? l.adFull
-          // "Cloudy day": no golden second in this loop (R-PETLA-4).
-          : o == AdOffer.golden && c.engine.goldenBlocked
-          ? '☁ ${l.rule_noGold}'
-          : null;
-      return GestureDetector(
-        key: key,
-        onTap: !can
-            ? null
-            : onPick != null
-            ? () => onPick!(o)
-            : () => unawaited(offerAd(context, c, o, adsProvider)),
-        child: Opacity(
-          opacity: can ? 1 : 0.55,
-          child: Container(
-            padding: const EdgeInsets.fromLTRB(6, 4, 10, 4),
-            decoration: BoxDecoration(
-              color: o == AdOffer.turbo ? Palette.great : Palette.perfect,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: Palette.outline, width: 2),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (cd == 0 && !adsProvider.isReady && adsProvider.isLoading)
-                  const SizedBox(
-                    width: 22,
-                    height: 22,
-                    child: Padding(
-                      padding: EdgeInsets.all(3),
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2.5,
-                        color: Palette.outline,
-                      ),
-                    ),
-                  )
-                else
-                  Image.asset(
-                    EmojiArt.path('television'),
-                    width: 22,
-                    height: 22,
-                  ),
-                const SizedBox(width: 4),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      label,
-                      style: const TextStyle(
-                        fontFamily: Fonts.display,
-                        fontSize: 12,
-                        color: Palette.outline,
-                        height: 1.1,
-                      ),
-                    ),
-                    if (sub != null)
-                      Text(
-                        sub,
-                        style: const TextStyle(fontSize: 10, height: 1.1),
-                      ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ),
-      );
-    }
-
-    return offer == AdOffer.turbo
-        ? tile(
-            AdOffer.turbo,
-            c.state.turboLeft > 0
-                ? l.adTurboLeft(clockText(c.state.turboLeft))
-                : l.adTurbo,
-            const Key('ad-turbo'),
-          )
-        : tile(AdOffer.golden, l.adGolden, const Key('ad-golden'));
-  }
-}
-
-/// One Bonuses button in the arena's corner (variant A, 2.12.2026): the
-/// count of offers ready, and a sheet with Turbo and the Golden second.
-/// Turbo's time left shows among the effect chips under the balance.
-class BonusButton extends ConsumerWidget {
-  const BonusButton({super.key, required this.controller});
-  final GameController controller;
+  /// As big as the round header buttons (owner, 3.12.2026).
+  static const size = 38.0;
+  static const _captionH = 18.0;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -153,126 +54,127 @@ class BonusButton extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final ads = ref.watch(rewardedAdsProvider);
     final now = c.wallMs();
-    final ready = [
-      AdOffer.turbo,
-      AdOffer.golden,
-    ].where((o) => c.ads.available(o, now) && ads.isReady).length;
-    return Semantics(
-      button: true,
-      label: l.bonusTitle,
-      excludeSemantics: true,
-      child: GestureDetector(
-        key: const Key('open-bonus'),
-        onTap: () => unawaited(_open(context, ads)),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Stack(
-              clipBehavior: Clip.none,
-              children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  padding: const EdgeInsets.all(6),
-                  decoration: BoxDecoration(
-                    color: ready > 0
-                        ? Palette.perfect
-                        : Colors.white.withValues(alpha: 0.6),
-                    shape: BoxShape.circle,
-                    border: Border.all(color: Palette.outline, width: 2),
-                  ),
-                  child: Image.asset(EmojiArt.path('television')),
-                ),
-                if (ready > 0)
-                  Positioned(
-                    right: -4,
-                    top: -4,
-                    child: Container(
-                      key: const Key('bonus-count'),
-                      width: 19,
-                      height: 19,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: Palette.accent,
-                        shape: BoxShape.circle,
-                        border: Border.all(color: Palette.outline, width: 2),
-                      ),
-                      child: Text(
-                        '$ready',
-                        style: const TextStyle(
-                          fontFamily: Fonts.display,
-                          fontSize: 10,
-                          color: Colors.white,
-                          height: 1,
-                        ),
-                      ),
-                    ),
-                  ),
-              ],
+    final turbo = offer == AdOffer.turbo;
+    final avail = c.ads.available(offer, now);
+    if (avail) c.adOfferShown(offer);
+    final can = avail && ads.isReady;
+    final loading = avail && !ads.isReady && ads.isLoading;
+    final cd = c.ads.cooldownLeftMs(offer, now);
+    final left = turbo ? c.state.turboLeft : 0.0;
+    final active = left > 0;
+    // "Cloudy day": no golden second in this loop (R-PETLA-4).
+    final cloudy = !turbo && c.engine.goldenBlocked;
+    final caption = active
+        ? clockText(left)
+        : cd > 0
+        ? clockText(cd / 1000)
+        : cloudy
+        ? '☁'
+        : turbo
+        ? '×2'
+        : null;
+    final ring = (left / c.balance.ads.turboMaxStock).clamp(0.0, 1.0);
+    final button = Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Container(
+          width: size,
+          height: size,
+          padding: const EdgeInsets.all(5),
+          decoration: BoxDecoration(
+            color: active
+                ? Palette.paper
+                : can
+                ? Palette.perfect
+                : Colors.white.withValues(alpha: 0.6),
+            shape: BoxShape.circle,
+            border: Border.all(color: Palette.outline, width: 2),
+          ),
+          child: Image.asset(
+            EmojiArt.path(turbo ? 'high_voltage' : 'glowing_star'),
+          ),
+        ),
+        // Turbo's time left of the most it can stock.
+        if (active)
+          Positioned.fill(
+            child: CircularProgressIndicator(
+              key: Key('${offer.name}-ring'),
+              value: ring,
+              strokeWidth: 4,
+              color: Palette.perfectDeep,
+              backgroundColor: Palette.perfect.withValues(alpha: 0.35),
             ),
-            const SizedBox(height: 2),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 5),
+          ),
+        if (can || loading)
+          Positioned(
+            right: -6,
+            top: -6,
+            child: Container(
+              key: Key('${offer.name}-tv'),
+              width: 19,
+              height: 19,
+              padding: const EdgeInsets.all(2),
               decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.85),
-                borderRadius: BorderRadius.circular(8),
+                color: Colors.white,
+                shape: BoxShape.circle,
                 border: Border.all(color: Palette.outline, width: 1.5),
               ),
-              child: Text(
-                l.bonusTitle,
-                style: const TextStyle(
-                  fontFamily: Fonts.display,
-                  fontSize: 11,
-                  color: Palette.outline,
-                ),
-              ),
+              child: can
+                  ? Image.asset(EmojiArt.path('television'))
+                  : const CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: Palette.outline,
+                    ),
             ),
-          ],
-        ),
-      ),
+          ),
+      ],
     );
-  }
-
-  Future<void> _open(BuildContext context, RewardedAds ads) async {
-    final c = controller;
-    c.pause(); // a running round must not end while the player chooses
-    final l = AppLocalizations.of(context);
-    final picked = await showSmallSheet<AdOffer>(
-      context,
-      builder: (sheet) => ListenableBuilder(
-        listenable: c,
-        builder: (sheet, _) => Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              l.bonusTitle,
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontFamily: Fonts.display, fontSize: 24),
-            ),
-            const SizedBox(height: 12),
-            for (final o in const [AdOffer.turbo, AdOffer.golden])
-              Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: Center(
-                  child: Transform.scale(
-                    scale: 1.5,
-                    child: AdTile(
-                      controller: c,
-                      offer: o,
-                      onPick: (o) => Navigator.of(sheet).pop(o),
+    return Semantics(
+      button: true,
+      label: turbo ? l.adTurbo : l.adGolden,
+      value: caption,
+      excludeSemantics: true,
+      child: GestureDetector(
+        key: Key('ad-${offer.name}'),
+        onTap: can ? () => unawaited(offerAd(context, c, offer, ads)) : null,
+        child: Opacity(
+          opacity: can || active ? 1 : 0.6,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              button,
+              // The caption's place is kept when there is none, so the
+              // pause button under the Golden second never jumps.
+              if (caption == null)
+                const SizedBox(height: _captionH + 2)
+              else
+                Container(
+                  height: _captionH,
+                  alignment: Alignment.center,
+                  margin: const EdgeInsets.only(top: 2),
+                  padding: const EdgeInsets.symmetric(horizontal: 5),
+                  decoration: BoxDecoration(
+                    color: active
+                        ? Palette.perfectDeep
+                        : Colors.white.withValues(alpha: 0.85),
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: Palette.outline, width: 1.5),
+                  ),
+                  child: Text(
+                    caption,
+                    style: TextStyle(
+                      fontFamily: Fonts.display,
+                      fontSize: 11,
+                      height: 1,
+                      color: active ? Colors.white : Palette.outline,
                     ),
                   ),
                 ),
-              ),
-            const SizedBox(height: 8),
-          ],
+            ],
+          ),
         ),
       ),
     );
-    if (picked != null && context.mounted) {
-      await offerAd(context, c, picked, ads);
-    }
   }
 }
 

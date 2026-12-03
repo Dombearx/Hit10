@@ -229,7 +229,7 @@ class SpringBadge extends StatelessWidget {
           key: const Key('open-springs'),
           onTap: () => showSpringsSheet(context, c),
           child: Container(
-            height: 36,
+            height: 38,
             width: width,
             padding: const EdgeInsets.fromLTRB(3, 2, 8, 2),
             decoration: BoxDecoration(

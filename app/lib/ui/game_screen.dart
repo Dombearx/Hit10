@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../ads/rewarded_ads.dart';
 import '../arena/arena_game.dart';
+import '../engine/ad_offers.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../model/challenges.dart';
 import '../model/grading.dart';
@@ -568,31 +569,50 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                                     ),
                                   ),
                                 ),
-                                // Variant A (2.12.2026): one Bonuses button in the
-                                // arena's top left, the pause button in its top
-                                // right; both swallow their own taps.
+                                // Turbo ×2 in the arena's top left, the Golden
+                                // second over the pause button in its top
+                                // right (owner, 3.12.2026); all swallow
+                                // their own taps.
                                 Positioned(
-                                  left: 8,
-                                  top: 6,
+                                  left: 10,
+                                  top: 8,
                                   child: _ownTaps(
                                     ListenableBuilder(
                                       listenable: _slow,
-                                      builder: (context, _) =>
-                                          BonusButton(controller: controller),
+                                      builder: (context, _) => AdOfferButton(
+                                        controller: controller,
+                                        offer: AdOffer.turbo,
+                                      ),
                                     ),
                                   ),
                                 ),
                                 Positioned(
                                   right: 10,
                                   top: 8,
-                                  child: _ownTaps(
-                                    ListenableBuilder(
-                                      listenable: controller,
-                                      builder: (context, _) => PauseButton(
-                                        controller: controller,
-                                        size: 38,
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.end,
+                                    children: [
+                                      _ownTaps(
+                                        ListenableBuilder(
+                                          listenable: _slow,
+                                          builder: (context, _) =>
+                                              AdOfferButton(
+                                                controller: controller,
+                                                offer: AdOffer.golden,
+                                              ),
+                                        ),
                                       ),
-                                    ),
+                                      const SizedBox(height: 4),
+                                      _ownTaps(
+                                        ListenableBuilder(
+                                          listenable: controller,
+                                          builder: (context, _) => PauseButton(
+                                            controller: controller,
+                                            size: 38,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
                                 // A 5-second offer: floats over the arena's foot so
@@ -871,81 +891,91 @@ class _Header extends StatelessWidget {
                       ],
                     ),
                   ),
-                  KeyedSubtree(
-                    key: CoachTargets.prestige,
-                    child: _icon(
-                      'cyclone',
-                      l.prestigeTitle,
-                      const Key('open-prestige'),
-                      onPrestige,
-                      glow: controller.engine.canPrestige(),
-                    ),
-                  ),
-                  const SizedBox(width: 6),
-                  // Stats, help and settings (a downloaded update shows a
-                  // dot here and on the settings row inside).
-                  ValueListenableBuilder<bool>(
-                    valueListenable: appUpdateReady,
-                    builder: (context, ready, child) =>
-                        AlertDot(show: ready, child: child!),
-                    child: Semantics(
-                      button: true,
-                      label: l.menuTitle,
-                      excludeSemantics: true,
-                      child: GestureDetector(
-                        key: const Key('open-menu'),
-                        onTap: onMenu,
-                        child: Container(
-                          width: 38,
-                          height: 38,
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.6),
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: Palette.outline,
-                              width: 2,
-                            ),
-                          ),
-                          child: const Icon(
-                            Icons.menu_rounded,
-                            color: Palette.outline,
-                            size: 24,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                ],
-              ),
-              // Challenges and the season as small badges, not during the
-              // tutorial (one new thing at a time); on the left, not in the
-              // middle of everything (owner, 3.12.2026).
-              if (done)
-                Padding(
-                  padding: const EdgeInsets.only(top: 2, left: 10),
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Row(
+                  // Chronons and the menu; today's challenges right under
+                  // them (owner, 3.12.2026: the left keeps the springs).
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           KeyedSubtree(
+                            key: CoachTargets.prestige,
+                            child: _icon(
+                              'cyclone',
+                              l.prestigeTitle,
+                              const Key('open-prestige'),
+                              onPrestige,
+                              glow: controller.engine.canPrestige(),
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          // Stats, help and settings (a downloaded update
+                          // shows a dot here and on the settings row inside).
+                          ValueListenableBuilder<bool>(
+                            valueListenable: appUpdateReady,
+                            builder: (context, ready, child) =>
+                                AlertDot(show: ready, child: child!),
+                            child: Semantics(
+                              button: true,
+                              label: l.menuTitle,
+                              excludeSemantics: true,
+                              child: GestureDetector(
+                                key: const Key('open-menu'),
+                                onTap: onMenu,
+                                child: Container(
+                                  width: 38,
+                                  height: 38,
+                                  decoration: BoxDecoration(
+                                    color: Colors.white.withValues(alpha: 0.6),
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                      color: Palette.outline,
+                                      width: 2,
+                                    ),
+                                  ),
+                                  child: const Icon(
+                                    Icons.menu_rounded,
+                                    color: Palette.outline,
+                                    size: 24,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      if (done)
+                        Padding(
+                          padding: EdgeInsets.only(
+                            top: controller.state.challenges.isEmpty ? 0 : 5,
+                          ),
+                          child: KeyedSubtree(
                             key: CoachTargets.challenges,
                             child: ChallengeBadge(
                               controller: controller,
                               onTap: () => showChallenges(context, controller),
+                              width: 38 + 6 + 38,
                             ),
                           ),
-                          if (controller.state.challenges.isNotEmpty &&
-                              controller.season != null)
-                            const SizedBox(width: 6),
-                          SeasonBadge(
-                            controller: controller,
-                            onTap: () => showSeasonDialog(context, controller),
-                          ),
-                        ],
+                        ),
+                    ],
+                  ),
+                  const SizedBox(width: 10),
+                ],
+              ),
+              // The season as a small badge, on the right under the
+              // challenges; not during the tutorial (one new thing at a time).
+              if (done && controller.season != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 4, right: 10),
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: SeasonBadge(
+                        controller: controller,
+                        onTap: () => showSeasonDialog(context, controller),
                       ),
                     ),
                   ),

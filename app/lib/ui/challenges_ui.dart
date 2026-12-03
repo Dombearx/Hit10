@@ -334,9 +334,14 @@ class ChallengeBadge extends StatelessWidget {
     super.key,
     required this.controller,
     required this.onTap,
+    this.width,
   });
   final GameController controller;
   final VoidCallback onTap;
+
+  /// As wide as the two header buttons above it, like the springs badge
+  /// on the left (owner, 3.12.2026).
+  final double? width;
 
   @override
   Widget build(BuildContext context) {
@@ -349,8 +354,9 @@ class ChallengeBadge extends StatelessWidget {
       key: const Key('open-challenges'),
       onTap: onTap,
       child: Container(
-        height: 40,
-        padding: const EdgeInsets.fromLTRB(4, 3, 10, 3),
+        height: 38,
+        width: width,
+        padding: const EdgeInsets.fromLTRB(3, 2, 8, 2),
         decoration: BoxDecoration(
           color: ready
               ? Palette.perfect.withValues(alpha: 0.9)
@@ -358,16 +364,21 @@ class ChallengeBadge extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: Palette.outline, width: 2),
         ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Image.asset(EmojiArt.path('bullseye'), width: 30, height: 30),
-            const SizedBox(width: 4),
-            Text(
-              ready ? '!' : '$done/${daily.length}',
-              style: const TextStyle(fontFamily: Fonts.display, fontSize: 14),
-            ),
-          ],
+        // Shrinks rather than overflows (large text), like the springs.
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Image.asset(EmojiArt.path('bullseye'), width: 28, height: 28),
+              const SizedBox(width: 4),
+              Text(
+                ready ? '!' : '$done/${daily.length}',
+                style: const TextStyle(fontFamily: Fonts.display, fontSize: 18),
+              ),
+            ],
+          ),
         ),
       ),
     );
