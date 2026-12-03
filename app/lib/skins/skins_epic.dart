@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/painting.dart';
@@ -167,7 +168,7 @@ class PocketWatchSkin extends ArtSkin {
         dig: hex('#4A3508'),
         box: const [-2.75, 2.5, -2.15, 1.5],
       );
-  static const _hinge = Offset(-1.4, 0), _chain = Offset(.3, -1.85);
+  static const _hinge = Offset(-1.4, 0);
   static const _lidH = 2.8, _win = .97, _lidOpen = .42;
   String? ev;
   double evAt = -9;
@@ -224,11 +225,39 @@ class PocketWatchSkin extends ArtSkin {
     return null;
   }
 
-  @override
-  void back(SkinFrame f) {
-    final now = f.now, i = f.img('zdz_lancuszek');
-    if (i == null) return;
-    var sw = f.idle
+  // The chain (owner, 3.12.2026): painted parts cut from one generated
+  // chain (tools/art/partia10_cut.py) and laid along a curve in code, so it
+  // always hangs from the bow and sways. A spring-ring clasp hooks round the
+  // bow: drawn whole behind the bezel, then its half on the bow's side again
+  // in front, so the bow's band seems to pass through it. Links are tiles of
+  // one period each (cut through the edge-on links, so they join); a T-bar
+  // with its last ring ends the chain. In R from the face's centre; the
+  // bow's band measured from the bezel's pixels.
+  static const _bow = Offset(0, -1.693), _bowRx = .362, _bowRy = .289;
+
+  /// One link tile's length along the chain, and the clasp's outer radius.
+  static const _period = .39, _claspR = .25;
+
+  /// Where the clasp sits on the band (upper right), the way out of the bow
+  /// there, and the band's direction.
+  static const _claspT = -.62;
+  static final _claspAt = Offset(
+        _bow.dx + _bowRx * math.cos(_claspT),
+        _bow.dy + _bowRy * math.sin(_claspT),
+      ),
+      _claspDir = _unit(
+        Offset(math.cos(_claspT) / _bowRx, math.sin(_claspT) / _bowRy),
+      ),
+      _bandDir = _unit(
+        Offset(-_bowRx * math.sin(_claspT), _bowRy * math.cos(_claspT)),
+      );
+  static Offset _unit(Offset o) => o / o.distance;
+
+  /// The chain's start, where it leaves the clasp.
+  static final _chainStart = _claspAt + _claspDir * (_claspR * .85);
+
+  double _sway(double now, bool idle) {
+    var sw = idle
         ? math.sin(now * 1.7) * .06 + math.sin(now * 2.9 + 1) * .015
         : 0.0;
     if (ev == 'shake') sw += .25 * wobble(now - evAt, 8, 2);
@@ -236,38 +265,141 @@ class PocketWatchSkin extends ArtSkin {
       sw += .1 * math.sin((now - evAt) * 8) * math.exp(-(now - evAt) * 2);
     }
     if (ev == 'close') sw += .25 * wobble(now - evAt - .42, 9, 2.5);
-    final h = 3.24 * f.R, w = h * i.width / i.height, c = f.c;
+    return sw;
+  }
+
+  /// [img] with the point ([ax], [ay]) of it (fractions) at [p] (R), [w] R
+  /// wide, its downward axis turned to [ang].
+  void _piece(
+    SkinFrame f,
+    ui.Image img,
+    Offset p,
+    double ang,
+    double w,
+    double ax,
+    double ay, [
+    double stretch = 1,
+  ]) {
+    final c = f.c, R = f.R, W = w * R, H = W * img.height / img.width * stretch;
     c.save();
-    c.translate(f.cx + _chain.dx * f.R, f.cy + _chain.dy * f.R);
-    c.rotate(-.14 + sw);
-    c.translate(-w * .13, -h * .105);
-    final clip = Path();
-    const poly = [
-      (-.1, -.1),
-      (.5, -.1),
-      (.5, .66),
-      (.52, .74),
-      (.62, .765),
-      (1.1, .765),
-      (1.1, 1.1),
-      (-.1, 1.1),
-    ];
-    for (var k = 0; k < poly.length; k++) {
-      k == 0
-          ? clip.moveTo(w * poly[k].$1, h * poly[k].$2)
-          : clip.lineTo(w * poly[k].$1, h * poly[k].$2);
-    }
-    c.clipPath(clip..close());
+    c.translate(f.cx + p.dx * R, f.cy + p.dy * R);
+    c.rotate(ang - math.pi / 2);
     f.image(
-      i,
-      Rect.fromLTWH(0, 0, i.width.toDouble(), i.height.toDouble()),
-      Rect.fromLTWH(0, 0, w, h),
+      img,
+      Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble()),
+      Rect.fromLTWH(-W * ax, -H * ay, W, H),
+    );
+    c.restore();
+  }
+
+  /// The clasp round the bow's band: whole (behind the bezel), or with
+  /// [front] only its half on the bow's top side, over the band.
+  void _clasp(SkinFrame f, {required bool front}) {
+    final img = f.img('zdz_lan_klamra');
+    if (img == null) return;
+    final m = f.meta('zdz_lan_klamra'),
+        cc = (m?['c'] as List?)?.cast<num>() ?? const [.53, .55],
+        ro = (m?['r_out'] as num?)?.toDouble() ?? .466,
+        c = f.c,
+        R = f.R;
+    c.save();
+    if (front) {
+      // The half-plane on the bow's top side of the line across the band.
+      final o = _claspAt, d = _bandDir, n = Offset(-d.dy, d.dx), big = 3.0;
+      Offset px(Offset q) => Offset(f.cx + q.dx * R, f.cy + q.dy * R);
+      c.clipPath(
+        Path()
+          ..moveTo(px(o + n * big).dx, px(o + n * big).dy)
+          ..lineTo(px(o + n * big - d * big).dx, px(o + n * big - d * big).dy)
+          ..lineTo(px(o - n * big - d * big).dx, px(o - n * big - d * big).dy)
+          ..lineTo(px(o - n * big).dx, px(o - n * big).dy)
+          ..close(),
+      );
+    }
+    // The ring's chain side (lower right in the picture) faces the chain.
+    final ang = math.atan2(_claspDir.dy, _claspDir.dx) - .87 + math.pi / 2;
+    _piece(
+      f,
+      img,
+      _claspAt,
+      ang,
+      _claspR / ro,
+      cc[0].toDouble(),
+      cc[1].toDouble(),
     );
     c.restore();
   }
 
   @override
+  void back(SkinFrame f) {
+    final tile = f.img('zdz_lan_ogniwo'), bar = f.img('zdz_lan_belka');
+    if (tile == null || bar == null) return;
+    final sw = _sway(f.now, f.idle), s0 = _chainStart;
+    Offset turn(Offset p, double k) {
+      final d = p - s0, a = sw * k;
+      return s0 +
+          Offset(
+            d.dx * math.cos(a) - d.dy * math.sin(a),
+            d.dx * math.sin(a) + d.dy * math.cos(a),
+          );
+    }
+
+    final c1 = turn(s0 + const Offset(.45, -.1), .3),
+        c2 = turn(const Offset(1.82, -1.55), .75),
+        e = turn(const Offset(1.7, -.62), 1);
+    Offset at(double t) {
+      final u = 1 - t;
+      return s0 * (u * u * u) +
+          c1 * (3 * u * u * t) +
+          c2 * (3 * u * t * t) +
+          e * (t * t * t);
+    }
+
+    // Tile centres every period along the curve, each turned along it.
+    const n = 160;
+    final pts = <(Offset, double)>[];
+    var prev = at(0), run = 0.0, next = _period * .5;
+    Offset? end;
+    for (var i = 1; i <= n; i++) {
+      final q = at(i / n), d = (q - prev).distance;
+      run += d;
+      final a = math.atan2(q.dy - prev.dy, q.dx - prev.dx);
+      while (run >= next) {
+        final p = Offset.lerp(prev, q, 1 - (run - next) / d)!;
+        pts.add((p, a));
+        next += _period;
+      }
+      prev = q;
+    }
+    // The chain ends half a period past the last tile's centre.
+    final tw = _period * tile.width / tile.height;
+    for (final (p, a) in pts) {
+      // A little longer than a period: neighbours overlap, no seam.
+      _piece(f, tile, p, a, tw, .5, .5, 1.06);
+    }
+    if (pts.isNotEmpty) {
+      final (p, a) = pts.last;
+      end = p + Offset(math.cos(a), math.sin(a)) * (_period * .5);
+    }
+    final m = f.meta('zdz_lan_belka'),
+        tx = (m?['top_x'] as num?)?.toDouble() ?? .509;
+    // The T-bar's picture is as many px per R as the tiles.
+    // It hangs level from its ring, swinging a little with the chain.
+    _piece(
+      f,
+      bar,
+      end ?? e,
+      math.pi / 2 + sw * .4,
+      tw * bar.width / tile.width,
+      tx,
+      0,
+    );
+    _clasp(f, front: false);
+  }
+
+  @override
   void front(SkinFrame f) {
+    _clasp(f, front: true);
     final now = f.now, t = ev != null ? now - evAt : 99.0, c = f.c, R = f.R;
     final k = lid(now), ak = k.abs();
     const lw = _lidH * 1.036;
@@ -1034,6 +1166,42 @@ class _Grain {
   int c = 0;
 }
 
+/// The grains sorted into cells of one grain's width, rebuilt each pass in
+/// flat lists (a map of lists cost a phone a frame when the pile was full).
+/// Cells line up with whole multiples of the width, as the map's keys did,
+/// so the grains meet in the same order; a grain off the grid counts in
+/// the edge cell.
+class _Cells {
+  static const nx = 68, ny = 184, ox = 34, oy = 92;
+  final start = Int32List(nx * ny + 1);
+  Int32List cell = Int32List(0), order = Int32List(0);
+
+  void build(List<_Grain> p, double D) {
+    if (cell.length != p.length) {
+      cell = Int32List(p.length);
+      order = Int32List(p.length);
+    }
+    start.fillRange(0, start.length, 0);
+    for (var i = 0; i < p.length; i++) {
+      final q = p[i];
+      final k = at((q.x / D).floor(), (q.y / D).floor());
+      cell[i] = k;
+      start[k + 1]++;
+    }
+    for (var k = 0; k < nx * ny; k++) {
+      start[k + 1] += start[k];
+    }
+    final fill = Int32List.fromList(start);
+    for (var i = 0; i < p.length; i++) {
+      order[fill[cell[i]]++] = i;
+    }
+  }
+
+  /// The cell of whole-width coordinates (i, j), clamped to the grid.
+  static int at(int i, int j) =>
+      (i + ox).clamp(0, nx - 1) * ny + (j + oy).clamp(0, ny - 1);
+}
+
 class HourglassSkin extends ArtSkin {
   HourglassSkin()
     : super(
@@ -1176,11 +1344,78 @@ class HourglassSkin extends ArtSkin {
   int flowDir = 0;
   double flowLeft = 0;
 
+  final _cells = _Cells();
+
+  /// Steps in a row in which no grain moved (the sand has settled), and the
+  /// pull it settled under: the sand sleeps until the pull changes.
+  int _still = 0;
+  double _sgx = 0, _sgy = 0, _scf = 0;
+  bool _moved = false;
+
+  /// [dt] of physics in steps of 1/120 s, at most 3 a frame: a slow frame
+  /// slows the sand down instead of making the next frame slower still.
+  /// Settled sand under the same pull is not stepped at all.
+  void _simulate(_Bulbs o, double gx, double gy, double dt, [double cf = 0]) {
+    if (_still >= _sleepAfter) {
+      if ((gx - _sgx).abs() + (gy - _sgy).abs() + (cf - _scf).abs() < 1e-3) {
+        return;
+      }
+      _still = 0;
+    }
+    final n = math.max(1, (dt * 120).round()), h = dt / n;
+    for (var i = 0; i < math.min(n, 3); i++) {
+      _step(o, gx, gy, h, cf);
+      if (_moved || (gx - _sgx).abs() + (gy - _sgy).abs() > 1e-3) {
+        _still = 0;
+      } else if (++_still == _sleepAfter) {
+        for (final q in _pts!) {
+          q.px = q.x;
+          q.py = q.y;
+        }
+      }
+      _sgx = gx;
+      _sgy = gy;
+      _scf = cf;
+    }
+  }
+
+  static const _sleepAfter = 60, _restMove = 4e-4;
+
+  final _xy = [Float32List(0), Float32List(0), Float32List(0)];
+
+  /// The grains as round points, one draw per colour (cheaper than a path
+  /// of hundreds of ovals, here and again in the screen's backdrop).
+  void _grains(Canvas c, double R, double rr, Paint Function(int) paint) {
+    final p = _pts!, cnt = [0, 0, 0];
+    for (final q in p) {
+      cnt[q.c]++;
+    }
+    for (var k = 0; k < 3; k++) {
+      if (_xy[k].length != cnt[k] * 2) _xy[k] = Float32List(cnt[k] * 2);
+      cnt[k] = 0;
+    }
+    for (final q in p) {
+      final xy = _xy[q.c], i = cnt[q.c]++ * 2;
+      xy[i] = q.x * R;
+      xy[i + 1] = q.y * R;
+    }
+    for (var k = 0; k < 3; k++) {
+      c.drawRawPoints(
+        ui.PointMode.points,
+        _xy[k],
+        paint(k)
+          ..strokeWidth = rr * 2
+          ..strokeCap = StrokeCap.round,
+      );
+    }
+  }
+
   /// One physics step; [cf] adds a pull away from the middle (a spin's
   /// centrifugal force, per R, in units of gravity).
   void _step(_Bulbs o, double gx, double gy, double dt, [double cf = 0]) {
     const g = _g, d2max = 4 * g * g, D = 2 * g;
     final p = _pts!, acc = _grav * dt * dt;
+    _moved = false;
     for (final q in p) {
       final vx = (q.x - q.px) * .996, vy = (q.y - q.py) * .996;
       q.px = q.x;
@@ -1207,22 +1442,26 @@ class HourglassSkin extends ArtSkin {
           tokens -= 1;
           flowDir = down;
           flowLeft = .25;
+          _moved = true;
         }
       }
     }
+    final cells = _cells, start = cells.start;
     for (var it = 0; it < 3; it++) {
-      final grid = <int, List<_Grain>>{};
+      cells.build(p, D);
+      final order = cells.order;
       for (final q in p) {
-        final k = ((q.x / D).floor() + 2048) * 4096 + (q.y / D).floor() + 2048;
-        (grid[k] ??= []).add(q);
-      }
-      for (final q in p) {
-        final ci = (q.x / D).floor() + 2048, cj = (q.y / D).floor() + 2048;
+        final ci = ((q.x / D).floor() + _Cells.ox).clamp(0, _Cells.nx - 1),
+            cj = ((q.y / D).floor() + _Cells.oy).clamp(0, _Cells.ny - 1);
         for (var di = -1; di <= 1; di++) {
+          final i = ci + di;
+          if (i < 0 || i >= _Cells.nx) continue;
           for (var dj = -1; dj <= 1; dj++) {
-            final b = grid[(ci + di) * 4096 + cj + dj];
-            if (b == null) continue;
-            for (final r in b) {
+            final j = cj + dj;
+            if (j < 0 || j >= _Cells.ny) continue;
+            final k = i * _Cells.ny + j;
+            for (var m = start[k], e = start[k + 1]; m < e; m++) {
+              final r = p[order[m]];
               if (identical(r, q)) continue;
               final dx = r.x - q.x, dy = r.y - q.y, dd = dx * dx + dy * dy;
               if (dd >= d2max || dd < 1e-12) continue;
@@ -1260,6 +1499,14 @@ class HourglassSkin extends ArtSkin {
         }
       }
     }
+    if (!_moved) {
+      for (final q in p) {
+        if ((q.x - q.px).abs() + (q.y - q.py).abs() > _restMove) {
+          _moved = true;
+          break;
+        }
+      }
+    }
   }
 
   @override
@@ -1272,26 +1519,13 @@ class HourglassSkin extends ArtSkin {
     final dtF = _last < 0 ? 0.0 : math.min(.05, math.max(0.0, now - _last));
     _last = now;
     if (!f.v.hid && !reduce && dtF > 0) {
-      final n = math.max(1, (dtF / (1 / 120)).round());
-      for (var i = 0; i < n; i++) {
-        _step(o, math.sin(th), math.cos(th), dtF / n);
-      }
+      _simulate(o, math.sin(th), math.cos(th), dtF);
     }
     final gold = now - goldAt < 3.5, c = f.c, R = f.R, rr = _g * 1.6 * R;
     c.save();
     c.translate(f.cx, f.cy);
     c.rotate(r);
-    for (var k = 0; k < 3; k++) {
-      final path = Path();
-      for (final p in _pts!) {
-        if (p.c == k) {
-          path.addOval(
-            Rect.fromCircle(center: Offset(p.x * R, p.y * R), radius: rr),
-          );
-        }
-      }
-      c.drawPath(path, f.fill((gold ? _gold : _sand)[k]));
-    }
+    _grains(c, R, rr, (k) => f.fill((gold ? _gold : _sand)[k]));
     c.restore();
     if (gold && !reduce && rng.nextDouble() < .35) {
       final p = _pts![rng.nextInt(_pts!.length)],
@@ -1414,11 +1648,8 @@ class HourglassPair extends HourglassSkin {
     _last = now;
     _spin(dt);
     if (!f.v.hid && !reduce && dt > 0) {
-      final n = math.max(1, (dt / (1 / 120)).round());
       final cf = math.min(w * w, 150) * .15 / HourglassSkin._grav;
-      for (var i = 0; i < n; i++) {
-        _step(o, math.sin(th), math.cos(th), dt / n, cf);
-      }
+      _simulate(o, math.sin(th), math.cos(th), dt, cf);
     }
     flowLeft = math.max(0, flowLeft - dt);
     c.save();
@@ -1441,20 +1672,12 @@ class HourglassPair extends HourglassSkin {
     // sand
     final gold = now - goldAt < 3.5, rr = HourglassSkin._g * 1.6 * R;
     c.translate(g.cx, g.cy);
-    for (var k = 0; k < 3; k++) {
-      final path = Path();
-      for (final p in _pts!) {
-        if (p.c == k) {
-          path.addOval(
-            Rect.fromCircle(center: Offset(p.x * R, p.y * R), radius: rr),
-          );
-        }
-      }
-      c.drawPath(
-        path,
-        g.fill((gold ? HourglassSkin._gold : HourglassSkin._sand)[k]),
-      );
-    }
+    _grains(
+      c,
+      R,
+      rr,
+      (k) => g.fill((gold ? HourglassSkin._gold : HourglassSkin._sand)[k]),
+    );
     // The stream through the neck while sand falls.
     if (flowLeft > 0 && flowDir != 0) {
       final top = flowDir > 0 ? o.wylotA : o.wylotB,

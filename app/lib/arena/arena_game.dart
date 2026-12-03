@@ -1334,14 +1334,15 @@ extension on Dial {
     final round = ctrl.clocks[index].round;
     final calm = stage.reduceMotion;
     canvas.save();
-    // Parts past the dial's half of the arena are cut: they never cover the
-    // other clock or the strip under the arena. A pair version draws one
-    // picture across both halves and cuts it itself.
-    canvas.clipRect(
-      art.pair != null
-          ? Rect.fromLTWH(0, 0, stage.size.x, stage.size.y)
-          : stage.slotOf(index),
-    );
+    // A skin is never cut at the arena's top or bottom: a jump at 5.00 may
+    // run over the header for a moment (owner, 3.12.2026). With two clocks
+    // parts past the dial's half are cut so they never cover the other
+    // clock; a pair version draws one picture across both halves and cuts
+    // it itself.
+    if (stage.slotOf(index).width < stage.size.x && art.pair == null) {
+      final s = stage.slotOf(index), big = stage.size.y * 4;
+      canvas.clipRect(Rect.fromLTRB(s.left, -big, s.right, s.bottom + big));
+    }
     if (_zone > 0) {
       final aura = r * 1.9;
       canvas.drawCircle(
