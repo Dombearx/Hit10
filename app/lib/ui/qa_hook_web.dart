@@ -320,6 +320,17 @@ void registerQaHook(GameController c) {
       }
       if (m['dial'] case final String d) c.setDial(d);
       if (m['tutorialDone'] == true) c.finishTutorial();
+      // Everything on at once (UI checks with every strip full).
+      if (m['skills'] case final Map<String, dynamic> o) {
+        for (final e in o.entries) {
+          c.state.skills[e.key] = (e.value as num).toInt();
+        }
+        c.state.shieldCharges = c.engine.maxShieldCharges();
+      }
+      if (m['modeBlind'] case final bool on) c.setMode(blind: on);
+      if (m['autoBuyerOn'] case final bool on) c.setMode(autoBuyer: on);
+      // Today's challenges now, not at the next round's start.
+      if (m.containsKey('secondsPlayed')) c.syncChallenges();
     }).toJS,
   );
   // Coach marks (R-TUT-1/2): what is shown, where, pinned to what.

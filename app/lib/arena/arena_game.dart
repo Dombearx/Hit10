@@ -409,10 +409,11 @@ class ArenaGame extends FlameGame {
         (stage.centerOf(i), stage.radiusOf(i) * 1.12 + 3),
     ];
     final skins = [for (var i = 0; i < n; i++) stage.skinRectOf(i)];
-    // The Turbo button top left; the Golden second and pause top right.
+    // The Turbo button top left; the pause and the Golden second in one
+    // row top right.
     final corners = [
       const Rect.fromLTWH(0, 0, 66, 84),
-      Rect.fromLTWH(this.size.x - 64, 0, 64, 132),
+      Rect.fromLTWH(this.size.x - 108, 0, 108, 84),
     ];
     final arena = Rect.fromLTWH(4, 4, this.size.x - 8, this.size.y - 8);
     final half = whole
@@ -529,19 +530,19 @@ class Stage extends Component {
   /// One dial in the middle of what is left, or two side by side
   /// (docs/02 §9.2). With a painted skin (docs/22) the face stays in the
   /// middle of its slot across, and the whole skin sits in the middle of
-  /// the height under the pause button: equal room above and below it.
+  /// the height: equal room above and below it. Two clocks too, a pair
+  /// skin as well (owner, 3.12.2026: on the arena's foot they left a
+  /// wide empty band over them); the corner buttons are one low row, and
+  /// the earning bubbles fly in the room under the faces.
   Vector2 centerOf(int i) {
     final y = _top + (size.y - _top) * 0.5;
-    // Two clocks stand on the arena's foot, a little above COMBO, not in
-    // the middle of its height (owner, 3.12.2026): the Turbo and Golden
-    // second buttons get the room above them.
     final two = _count == 2;
     final pl = _pairLayout;
     if (pl != null) {
       // A pair version: one picture across the arena, the faces left and
-      // right of its middle, the whole picture on the arena's foot.
+      // right of its middle, the whole picture in the middle of the height.
       final r = radiusOf(i), b = pl.box;
-      final want = size.y - twoClocksFoot - b[3] * r;
+      final want = _top + (size.y - _top) / 2 - (b[2] + b[3]) / 2 * r;
       final lo = _top + r * 1.1, hi = size.y - r * 1.1;
       return Vector2(
         size.x / 2 + (i == 0 ? -pl.sep : pl.sep) * r,
@@ -550,11 +551,7 @@ class Stage extends Component {
     }
     final plain = _count == 1
         ? Vector2(size.x / 2, y)
-        : Vector2(
-            size.x * (i == 0 ? 0.26 : 0.74),
-            // The face and its shadow (1.07 r), under the buttons' row.
-            math.max(y, size.y - twoClocksFoot - radiusOf(i) * 1.07),
-          );
+        : Vector2(size.x * (i == 0 ? 0.26 : 0.74), y);
     final b = _artBox;
     // A crown on the plain face (Klasyczna): a little lower, so it clears
     // the arena's top.
@@ -565,20 +562,15 @@ class Stage extends Component {
     }
     final rect = _slot(i), r = radiusOf(i);
     final top = rect.top + _top, bottom = rect.bottom;
-    final want = two
-        ? bottom - twoClocksFoot - b[3] * r
-        : (top + bottom) / 2 - (b[2] + b[3]) / 2 * r;
-    // The face and the ring around it (1.1 r) stay under the pause button
-    // and in the arena even when the skin is too tall to fit.
+    final want = (top + bottom) / 2 - (b[2] + b[3]) / 2 * r;
+    // The face and the ring around it (1.1 r) stay in the arena even
+    // when the skin is too tall to fit.
     final lo = top + r * 1.1, hi = bottom - r * 1.1;
     return Vector2(
       rect.center.dx,
       lo > hi ? (lo + hi) / 2 : want.clamp(lo, hi),
     );
   }
-
-  /// The gap under two clocks, above the COMBO line.
-  static const twoClocksFoot = 10.0;
 
   /// The face's radius. A painted skin shrinks it until the whole skin
   /// fits (owner, 2.12.2026: a skin is never cut); the arena is roomy

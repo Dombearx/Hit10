@@ -7,7 +7,7 @@ import '../game_controller.dart';
 import '../theme.dart';
 import 'res_text.dart';
 
-/// One line over the shop: what to aim for next, with its progress as the
+/// One line under the header, over the dials: what to aim for next, with its progress as the
 /// pill's fill (R-TUT-7), for the whole game.
 class NextGoalBar extends StatelessWidget {
   const NextGoalBar({super.key, required this.controller, required this.onTap});

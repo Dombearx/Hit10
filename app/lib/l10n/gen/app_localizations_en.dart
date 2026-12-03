@@ -1305,7 +1305,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String help_modes(String blindMult) {
-    return 'Toggles above the shop change the rules of a round. Each appears only once unlocked:\n• Blind — the digits and the ring vanish near the end of the round; hits are worth $blindMult.\n• Second clock — two stopwatches at once.\n• Auto-buyer — buys the clock you pick up to its next milestone.';
+    return 'Toggles above the clock change the rules of a round. Each appears only once unlocked:\n• Blind — the digits and the ring vanish near the end of the round; hits are worth $blindMult.\n• Second clock — two stopwatches at once.\n• Auto-buyer — buys the clock you pick up to its next milestone.';
   }
 
   @override

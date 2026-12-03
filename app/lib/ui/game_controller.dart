@@ -1719,7 +1719,7 @@ class GameController extends ChangeNotifier {
 
   // --------------------------------------------------------- next goal --
 
-  /// The one thing to aim for next, shown over the shop (R-TUT-7a): only
+  /// The one thing to aim for next, shown over the dials (R-TUT-7a): only
   /// the road to Chronos, never another perk or the moment of a paradox.
   /// Until the first paradox it starts with the first clock's first bonus.
   /// Then each new clock; with every clock within reach bought, the

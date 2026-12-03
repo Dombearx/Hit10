@@ -79,8 +79,11 @@ class _ComboMeterState extends State<ComboMeter>
             : 8 * (1 - k) * (k * 40).remainder(2) - 4 * (1 - k);
         return Transform.translate(offset: Offset(dx, 0), child: child);
       },
-      child: SizedBox(
+      // The goal bar's side margins: a full row (streak, price, shields)
+      // shrinks a little rather than reaching the screen's edges.
+      child: Container(
         height: 30,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
         // At full heat (big label, shields) the row can outgrow a narrow
         // phone: shrink it instead of overflowing.
         child: FittedBox(
@@ -143,18 +146,34 @@ class _ComboMeterState extends State<ComboMeter>
                 ),
                 t,
               ],
-              for (var i = 0; i < shields; i++)
-                Padding(
-                  padding: const EdgeInsets.only(left: 4),
-                  child: Opacity(
-                    opacity: i < c.state.shieldCharges ? 1 : 0.25,
-                    child: Image.asset(
-                      EmojiArt.path('icons/tarcza'),
-                      width: 20,
-                      height: 20,
-                    ),
+              // One shield and the charges left, not a shield per charge:
+              // five of them took the whole width (owner, 3.12.2026).
+              if (shields > 0) ...[
+                const SizedBox(width: 8),
+                Opacity(
+                  key: const Key('combo-shields'),
+                  opacity: c.state.shieldCharges > 0 ? 1 : 0.35,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Image.asset(
+                        EmojiArt.path('icons/tarcza'),
+                        width: 20,
+                        height: 20,
+                      ),
+                      const SizedBox(width: 2),
+                      Text(
+                        '${c.state.shieldCharges}/$shields',
+                        style: const TextStyle(
+                          fontFamily: Fonts.display,
+                          fontSize: 14,
+                          color: Palette.outline,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
+              ],
             ],
           ),
         ),

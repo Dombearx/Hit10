@@ -13,6 +13,7 @@ import 'package:hit10/ui/app.dart';
 import 'package:hit10/ui/game_controller.dart';
 import 'package:hit10/ui/game_screen.dart';
 import 'package:hit10/ui/providers.dart';
+import 'package:hit10/ui/widgets/mode_row.dart';
 
 import 'helpers.dart';
 
@@ -67,12 +68,14 @@ void main() {
     Size window, {
     double text = 1,
     String lang = 'pl',
+    void Function(GameController)? onController,
   }) async {
     final c = GameController(
       balance: balance,
       state: everything(),
       store: MemorySaveStore(),
     )..checkOffline();
+    onController?.call(c);
     tester.view.physicalSize = window * 3;
     tester.view.devicePixelRatio = 3;
     tester.platformDispatcher.textScaleFactorTestValue = text;
@@ -134,5 +137,65 @@ void main() {
     final shop = tester.getSize(find.byKey(const Key('shop-list'))).height;
     expect(shop, greaterThanOrEqualTo(ArenaShopLayout.minShopHeight - 1));
     expect(a.height, greaterThanOrEqualTo(Stage.minArenaHeight - 1));
+  });
+
+  testWidgets('the dials right over the shop, what is read over them', (
+    tester,
+  ) async {
+    // Owner, 3.12.2026: the dials are tapped all the time, so they sit
+    // low, where a thumb reaches; goal, modes and combo go over them.
+    final a = await pumpArena(tester, const Size(393, 780));
+    final info = tester.getRect(find.byKey(const Key('info-strip')));
+    final goal = tester.getRect(find.byKey(const Key('next-goal-newClock')));
+    final modes = tester.getRect(find.byKey(const Key('mode-row')));
+    final combo = tester.getRect(find.byKey(const Key('combo')));
+    final shop = tester.getRect(find.byKey(const Key('shop-list')));
+    expect(info.bottom, lessThanOrEqualTo(a.top + 0.5));
+    expect(goal.bottom, lessThanOrEqualTo(modes.top + 0.5));
+    expect(modes.bottom, lessThanOrEqualTo(combo.top + 0.5));
+    expect(a.bottom + ArenaShopLayout.shopGap, lessThanOrEqualTo(shop.top));
+    // The arena reaches past the screen's middle, into a thumb's reach.
+    expect(a.bottom, greaterThan(780 * 0.6));
+  });
+
+  testWidgets('a switch waiting for the next round keeps its height', (
+    tester,
+  ) async {
+    // The mode row sits over the dials: a taller chip would move them.
+    Widget chip(String? note) => MaterialApp(
+      home: Center(
+        child: ModeChip(
+          key: const Key('chip'),
+          label: 'Na ślepo ×3',
+          note: note,
+          color: Colors.white,
+          textColor: Colors.black,
+        ),
+      ),
+    );
+    await tester.pumpWidget(chip(null));
+    final plain = tester.getSize(find.byKey(const Key('chip'))).height;
+    await tester.pumpWidget(chip('od następnej rundy'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(tester.getSize(find.byKey(const Key('chip'))).height, plain);
+  });
+
+  testWidgets('effects coming and going do not move the dials', (tester) async {
+    // The status line over the arena keeps its height: Frenzy starts and
+    // "Na start!" runs out in the middle of play.
+    late GameController c;
+    final on = await pumpArena(
+      tester,
+      const Size(393, 780),
+      onController: (x) => c = x,
+    );
+    expect(find.byKey(const Key('chip-frenzy')), findsOneWidget);
+    c.engine.frenzyLeft = 0;
+    c.state.warmUpHits = 0;
+    c.notifyListeners();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byKey(const Key('chip-frenzy')), findsNothing);
+    expect(find.byKey(const Key('chip-warmup')), findsNothing);
+    expect(tester.getRect(find.byKey(const Key('arena'))), on);
   });
 }
