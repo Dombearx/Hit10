@@ -45,6 +45,10 @@ wyglądać, brzmieć i reagować.
   pełne tarcze, dwa zegary), także na 360 px. Między areną a zakładkami
   sklepu 8 px przerwy: chybione nisko stuknięcie nie trafia w sklep.
   Sklep zostaje zawsze widoczny: „stukam i kupuję, gdy mnie stać”.
+  Dwa zegary (także skin w wersji pary) stoją na środku wysokości areny,
+  chmurki zarobków latają pod nimi. Przyciski w rogach areny to jeden
+  niski rząd: Turbo po lewej, pauza i Złota Sekunda po prawej (pauza pod
+  Złotą Sekundą wchodziła na róg wyśrodkowanej deski).
 - **U-1a:** **Tarcze nigdy za małe.** Nad areną stoją cel, tryby i combo,
   pod nią zakładki sklepu; z reszty wysokości arena dostaje połowę, ale nie mniej
   niż tyle, by tarcza miała promień 64 px (cyfry ok. 28 px), także przy dwóch

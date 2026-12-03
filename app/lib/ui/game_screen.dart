@@ -567,10 +567,10 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                                     ),
                                   ),
                                 ),
-                                // Turbo ×2 in the arena's top left, the Golden
-                                // second over the pause button in its top
-                                // right (owner, 3.12.2026); all swallow
-                                // their own taps.
+                                // Turbo ×2 in the arena's top left, the pause
+                                // and the Golden second in its top right
+                                // (owner, 3.12.2026); all swallow their own
+                                // taps.
                                 Positioned(
                                   left: 10,
                                   top: 8,
@@ -587,9 +587,28 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                                 Positioned(
                                   right: 10,
                                   top: 8,
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.end,
+                                  // One low row, the pause left of the
+                                  // Golden second (owner, 3.12.2026): under
+                                  // it, it stood on the corner of a pair
+                                  // skin centred in the arena.
+                                  child: Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
+                                      Padding(
+                                        padding: const EdgeInsets.only(top: 4),
+                                        child: _ownTaps(
+                                          ListenableBuilder(
+                                            listenable: controller,
+                                            builder: (context, _) =>
+                                                PauseButton(
+                                                  controller: controller,
+                                                  size: 38,
+                                                ),
+                                          ),
+                                        ),
+                                      ),
+                                      const SizedBox(width: 8),
                                       _ownTaps(
                                         ListenableBuilder(
                                           listenable: _slow,
@@ -598,16 +617,6 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                                                 controller: controller,
                                                 offer: AdOffer.golden,
                                               ),
-                                        ),
-                                      ),
-                                      const SizedBox(height: 4),
-                                      _ownTaps(
-                                        ListenableBuilder(
-                                          listenable: controller,
-                                          builder: (context, _) => PauseButton(
-                                            controller: controller,
-                                            size: 38,
-                                          ),
                                         ),
                                       ),
                                     ],
