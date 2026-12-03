@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:js_interop';
 import 'dart:js_interop_unsafe';
+import 'dart:ui' as ui;
 
 import 'package:flutter/scheduler.dart';
 
@@ -65,6 +66,8 @@ void registerQaHook(GameController c) {
       final s = g.stage;
       return jsonEncode({
         'size': [g.size.x, g.size.y],
+        // How much of the arena the skins cover (the bubbles' cover map).
+        'cover': s.coveredPart(ui.Rect.fromLTWH(0, 0, g.size.x, g.size.y)),
         'dials': [
           for (var i = 0; i < s.dials.length; i++)
             {
@@ -73,6 +76,23 @@ void registerQaHook(GameController c) {
             },
         ],
       });
+    }).toJS,
+  );
+  // Part of a rectangle the skins cover (bubble placement checks).
+  api.setProperty(
+    'coverAt'.toJS,
+    ((JSNumber x, JSNumber y, JSNumber w, JSNumber h) {
+      final s = ArenaGame.current?.stage;
+      return (s?.coveredPart(
+                ui.Rect.fromLTWH(
+                  x.toDartDouble,
+                  y.toDartDouble,
+                  w.toDartDouble,
+                  h.toDartDouble,
+                ),
+              ) ??
+              -1)
+          .toJS;
     }).toJS,
   );
   api.setProperty('tapNow'.toJS, (() => c.onPointerDown(Duration.zero)).toJS);

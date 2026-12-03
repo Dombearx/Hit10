@@ -8,28 +8,61 @@ import 'baked.dart';
 import '../ui/theme.dart';
 
 /// "Grandpa: 10.00! +12" bubble that floats up beside the dial
-/// (docs/04 §3, "Trafienie generatora").
+/// (docs/04 §3, "Trafienie generatora"). The arena places it with
+/// [moveTo] once it knows its [bubbleSize].
 class GeneratorPopup extends PositionComponent {
   GeneratorPopup({
     required this.emoji,
     required String time,
     required String reward,
     required Tier tier,
-    required Vector2 at,
     required double scale,
   }) : _scaleK = scale,
        _time = _painter(time, _tierColor(tier), 15 * scale),
        _reward = _painter(reward, Palette.outline, 13 * scale),
-       // Under the dials: a bubble goes behind a painted skin, not over it.
-       super(position: at.clone(), anchor: Anchor.center, priority: -1);
+       super(anchor: Anchor.center, priority: -1);
 
   static const life = 1.6;
+
+  /// How far it floats up over its [life], in px at scale 1.
+  static const rise = _speed * life;
+  static const _speed = 26.0;
+
+  /// [rise] at this bubble's scale.
+  double get risePx => rise * _scaleK;
+
+  /// Part of [rise] it really floats: less in a low, narrow strip.
+  double _riseK = 1;
+
+  /// The bubble's width and height on screen.
+  Vector2 get bubbleSize {
+    final (w, h) = _box;
+    return Vector2(w + 4, h + 4);
+  }
+
+  (double, double) get _box {
+    final icon = 24 * _scaleK;
+    final pad = 6 * _scaleK;
+    final textW = _time.width > _reward.width ? _time.width : _reward.width;
+    return (
+      pad * 3 + icon + textW,
+      pad * 2 + _time.height + _reward.height * 0.85,
+    );
+  }
+
+  /// Where it starts, and how much of [rise] it floats. Always behind
+  /// the dials: a painted skin comes first (owner, 3.12.2026).
+  void moveTo(Vector2 at, {double riseK = 1}) {
+    position.setFrom(at);
+    _riseK = riseK;
+  }
+
   final ui.Image? emoji;
   final double _scaleK;
   final TextPainter _time;
   final TextPainter _reward;
   double _t = 0;
-  final _bg = Paint()..color = const Color(0xF2FFFFFF);
+  final _bg = Paint()..color = const Color(0xFFFFFFFF);
   final _border = Paint()
     ..color = Palette.outline
     ..style = PaintingStyle.stroke
@@ -61,7 +94,7 @@ class GeneratorPopup extends PositionComponent {
   @override
   void update(double dt) {
     _t += dt;
-    position.y -= 26 * dt * _scaleK;
+    position.y -= _speed * _riseK * dt * _scaleK;
     final leaving = _leaving;
     if (leaving != null) _leaving = leaving + dt;
     if (_t >= life || (_leaving ?? 0) >= _fadeOut) removeFromParent();
@@ -80,9 +113,7 @@ class GeneratorPopup extends PositionComponent {
   Baked _bake() {
     final icon = 24 * _scaleK;
     final pad = 6 * _scaleK;
-    final textW = _time.width > _reward.width ? _time.width : _reward.width;
-    final w = pad * 3 + icon + textW;
-    final h = pad * 2 + _time.height + _reward.height * 0.85;
+    final (w, h) = _box;
     return Baked(w + 4, h + 4, (canvas) {
       canvas.translate(2, 2);
       final r = RRect.fromRectAndRadius(
@@ -112,6 +143,7 @@ class GeneratorPopup extends PositionComponent {
     var alpha = k < 0.1 ? k / 0.1 : (k > 0.7 ? (1 - k) / 0.3 : 1.0);
     final leaving = _leaving;
     if (leaving != null) alpha *= (1 - leaving / _fadeOut).clamp(0.0, 1.0);
+    alpha *= 0.94;
     final pop = k < 0.12 ? 0.7 + 0.3 * (k / 0.12) : 1.0;
     final baked = _baked ??= _bake();
     canvas.save();

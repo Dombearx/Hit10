@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flame/components.dart' hide Timer;
@@ -333,39 +334,164 @@ class ArenaGame extends FlameGame {
 
   void _spawnPopup(ShowcaseHit hit) {
     _popupLeft = !_popupLeft;
-    final n = controller.clocks.length;
-    final c = stage.centerOf(_popupLeft ? 0 : n - 1);
-    final r = stage.radiusOf(0);
-    // Bubbles live in the margins beside the dial, never on it (playtest:
-    // they distracted from the tap area). About 104 px wide at scale 1;
-    // shrunk to fit the margin, down to a still readable size.
-    final margin = _popupLeft ? c.x - r : size.x - (c.x + r);
-    final scale = math.min(
-      (r / 150).clamp(0.8, 1.4),
-      math.max(0.55, (margin - 8) / 104),
-    );
-    final half = 52 * scale;
-    final x = (_popupLeft ? c.x - r - 4 - half : c.x + r + 4 + half).clamp(
-      half + 4,
-      size.x - half - 4,
-    );
-    // Beside the dial's middle and lower part, clear of the offer tiles in
-    // the arena's top corners; they float up ~0.27 r.
-    final y = c.y + r * (-0.1 + 0.8 * _rng.nextDouble());
     final side = _popupLeft ? 0 : 1;
-    _popups[side]?.dismiss();
-    final popup = _popups[side] = GeneratorPopup(
-      emoji: _emoji[generatorArt[hit.generator]?.main],
-      time: formatStopwatch(hit.gameTime),
-      reward: hit.tier == Tier.miss
-          ? '—'
-          : '+${formatNumber(hit.reward, decimalSeparator: labels.decimalSeparator)}',
-      tier: hit.tier,
-      at: Vector2(x, y),
-      scale: scale,
-    );
-    stage.add(popup);
+    final scale = (stage.radiusOf(0) / 150).clamp(0.7, 1.3);
+    final two = controller.clocks.length > 1;
+    // Two clocks leave no room beside the faces: under them, floating only
+    // a little (owner, 3.12.2026: "maybe lower"). Then anywhere, and last
+    // a smaller bubble that stays put (two plain dials fill the arena).
+    for (final (k, riseK, below) in [
+      if (two) (1.0, 0.3, true),
+      (1.0, 1.0, false),
+      (0.8, 0.0, false),
+    ]) {
+      final popup = GeneratorPopup(
+        emoji: _emoji[generatorArt[hit.generator]?.main],
+        time: formatStopwatch(hit.gameTime),
+        reward: hit.tier == Tier.miss
+            ? '—'
+            : '+${formatNumber(hit.reward, decimalSeparator: labels.decimalSeparator)}',
+        tier: hit.tier,
+        scale: scale * k,
+      );
+      final size = popup.bubbleSize, rise = popup.risePx * riseK;
+      var spot = _popupSpot(side, size, rise, below: below);
+      if (spot == null) continue;
+      // Hidden behind its skin on its own side (Przedwieczny's tentacles):
+      // a clear place on the other side is better.
+      if (spot.$2 > 0.03) {
+        final alt = _popupSpot(side, size, rise, below: below, whole: true);
+        if (alt != null && alt.$2 < spot.$2 - 0.03) spot = alt;
+      }
+      final at = spot.$1;
+      final path = Rect.fromLTRB(
+        at.x - size.x / 2,
+        at.y - size.y / 2 - rise,
+        at.x + size.x / 2,
+        at.y + size.y / 2,
+      );
+      // The older bubble on this side goes, and so does the other side's
+      // when the new one would cover it (both in one gap between dials).
+      for (final (i, old) in _popups.indexed) {
+        if (old == null) continue;
+        final o = Rect.fromCenter(
+          center: old.position.toOffset(),
+          width: old.bubbleSize.x,
+          height: old.bubbleSize.y,
+        );
+        if (i == side || o.overlaps(path)) old.dismiss();
+      }
+      _popups[side] = popup..moveTo(at, riseK: riseK);
+      stage.add(popup);
+      return;
+    }
   }
+
+  /// Where a bubble of [size] that floats [rise] px up may start on
+  /// [side] (the left or right half of the arena, or the [whole] arena),
+  /// and the part of it a skin hides there. With [below], only under the
+  /// dial's face.
+  ///
+  /// Bubbles never cover a dial's face and ring (playtest: they distracted
+  /// from the tap area) or the buttons in the arena's top corners. They
+  /// stay behind the skins (owner, 3.12.2026: the skin comes first, the
+  /// bubbles are extras), so they go where a skin hides the least of them.
+  (Vector2, double)? _popupSpot(
+    int side,
+    Vector2 size,
+    double rise, {
+    bool below = false,
+    bool whole = false,
+  }) {
+    final n = controller.clocks.length;
+    final faces = [
+      for (var i = 0; i < n; i++)
+        (stage.centerOf(i), stage.radiusOf(i) * 1.12 + 3),
+    ];
+    final skins = [for (var i = 0; i < n; i++) stage.skinRectOf(i)];
+    // The Turbo button top left; the Golden second and pause top right.
+    final corners = [
+      const Rect.fromLTWH(0, 0, 66, 84),
+      Rect.fromLTWH(this.size.x - 64, 0, 64, 132),
+    ];
+    final arena = Rect.fromLTWH(4, 4, this.size.x - 8, this.size.y - 8);
+    final half = whole
+        ? Rect.fromLTRB(0, 0, this.size.x, this.size.y)
+        : side == 0
+        ? Rect.fromLTRB(0, 0, this.size.x / 2, this.size.y)
+        : Rect.fromLTRB(this.size.x / 2, 0, this.size.x, this.size.y);
+    final home = faces[side == 0 ? 0 : n - 1].$1;
+    bool hitsFace(Rect b) => faces.any((f) {
+      final p = Offset(
+        f.$1.x.clamp(b.left, b.right),
+        f.$1.y.clamp(b.top, b.bottom),
+      );
+      return (p - Offset(f.$1.x, f.$1.y)).distance < f.$2;
+    });
+    // (where, distance from the dial, part of the path under a skin)
+    final spots = <(Vector2, double, double)>[];
+    const step = 6.0;
+    for (var y = half.top + size.y / 2; y < half.bottom; y += step) {
+      for (var x = half.left + size.x / 2; x < half.right; x += step) {
+        // Everything it passes over while it floats up.
+        final path = Rect.fromLTRB(
+          x - size.x / 2,
+          y - size.y / 2 - rise,
+          x + size.x / 2,
+          y + size.y / 2,
+        );
+        if (!_contains(arena, path) ||
+            (below && y < home.y) ||
+            corners.any(path.overlaps) ||
+            hitsFace(path)) {
+          continue;
+        }
+        // What the skins really hide there, measured from the drawn
+        // pixels; their boxes until the first measurement.
+        // The start counts on its own too: the bubble is clearest there.
+        final start = Rect.fromCenter(
+          center: Offset(x, y),
+          width: size.x,
+          height: size.y,
+        );
+        final p0 = stage.coveredPart(path), p1 = stage.coveredPart(start);
+        var hidden = p0 == null || p1 == null ? null : math.max(p0, p1);
+        if (hidden == null) {
+          var a = 0.0;
+          for (final s in skins) {
+            if (s == null || !s.overlaps(path)) continue;
+            final o = s.intersect(path);
+            a += o.width * o.height;
+          }
+          hidden = a / (path.width * path.height);
+        }
+        spots.add((Vector2(x, y), (Vector2(x, y) - home).length, hidden));
+      }
+    }
+    if (spots.isEmpty) return null;
+    // As little under the skin as there is (clear background when there
+    // is enough of it), then near the dial, in a random place among the
+    // nearest.
+    final least = spots.map((s) => s.$3).reduce(math.min);
+    var pool = [
+      for (final s in spots)
+        if (s.$3 <= least + 0.04) s,
+    ];
+    final clear = [
+      for (final s in spots)
+        if (s.$3 == 0) s,
+    ];
+    if (clear.length >= 6) pool = clear;
+    pool.sort((a, b) => a.$2.compareTo(b.$2));
+    final pick = pool[_rng.nextInt(math.max(1, pool.length ~/ 3))];
+    return (pick.$1, pick.$3);
+  }
+
+  static bool _contains(Rect outer, Rect inner) =>
+      inner.left >= outer.left &&
+      inner.top >= outer.top &&
+      inner.right <= outer.right &&
+      inner.bottom <= outer.bottom;
 
   @override
   void onRemove() {
@@ -472,6 +598,32 @@ class Stage extends Component {
     return math.min(classic, fit);
   }
 
+  /// What dial [i]'s painted skin covers on screen, whole (Klepsydra's
+  /// bulbs too), cut to its slot; null for a face drawn in code.
+  Rect? skinRectOf(int i) {
+    final id = game.controller.econ.dialId;
+    final pl = _pairLayout;
+    final c = centerOf(i), r = radiusOf(i);
+    if (pl != null) {
+      final b = pl.box, mid = size.x / 2;
+      final cy = c.y;
+      return Rect.fromLTRB(
+        mid + b[0] * r,
+        cy + b[2] * r,
+        mid + b[1] * r,
+        cy + b[3] * r,
+      );
+    }
+    final b = artLayoutBoxes[id];
+    if (b == null) return null;
+    return Rect.fromLTRB(
+      c.x + b[0] * r,
+      c.y + b[2] * r,
+      c.x + b[1] * r,
+      c.y + b[3] * r,
+    ).intersect(_slot(i));
+  }
+
   /// The space one dial gets: the whole arena, or its half with two clocks.
   /// A painted skin is clipped to it, so it never covers the other clock.
   Rect slotOf(int i) => _slot(i);
@@ -573,11 +725,141 @@ class Stage extends Component {
       ..speed = reduceMotion ? 0.6 : 1;
     if (_shake > 0) _shake = math.max(0, _shake - dt);
     if (_wobble > 0) _wobble = math.max(0, _wobble - dt);
+    _updateCover(dt);
+  }
+
+  // ------------------------------------------- what the skins cover --
+
+  /// One pixel of the cover map per this many arena pixels.
+  static const _coverStep = 4.0;
+
+  /// Opaque cover-map pixels summed from the top left (a summed-area
+  /// table, [_coverW] + 1 wide), or null before the first measurement.
+  Int32List? _cover;
+  int _coverW = 0, _coverH = 0;
+  Object? _coverKey;
+  double _measureIn = -1;
+  int _measuresLeft = 0;
+  bool _measureNow = false;
+
+  /// The face, the clocks, the arena or a golden round changed: measure
+  /// again a moment later, and once more when the skin's pictures have
+  /// surely loaded.
+  void _updateCover(double dt) {
+    final key = Object.hash(
+      game.controller.econ.dialId,
+      _count,
+      size.x.round(),
+      size.y.round(),
+      game.controller.engine.goldenRound,
+    );
+    if (key != _coverKey) {
+      _coverKey = key;
+      _cover = null;
+      _measureIn = 0.5;
+      _measuresLeft = 2;
+    } else if (_measureIn > 0) {
+      _measureIn -= dt;
+      if (_measureIn <= 0) _measureNow = true;
+    }
+  }
+
+  /// Part of [r] that the skins drawn now hide (0 = all clear), or null
+  /// while not measured.
+  double? coveredPart(Rect r) {
+    final t = _cover;
+    if (t == null) return null;
+    int col(double x) => (x / _coverStep).round().clamp(0, _coverW);
+    int row(double y) => (y / _coverStep).round().clamp(0, _coverH);
+    final x0 = col(r.left), x1 = col(r.right);
+    final y0 = row(r.top), y1 = row(r.bottom);
+    final area = (x1 - x0) * (y1 - y0);
+    if (area <= 0) return 0;
+    final w = _coverW + 1;
+    final n = t[y1 * w + x1] - t[y0 * w + x1] - t[y1 * w + x0] + t[y0 * w + x0];
+    return n / area;
+  }
+
+  /// Draws the arena as usual, but the skins and effects go through a
+  /// picture first, which is shrunk into the cover map: no part is drawn
+  /// twice, so a skin's animation and sounds do not notice. Bubbles and
+  /// the golden clock stay out of the map.
+  void _renderMeasured(Canvas canvas) {
+    _measureNow = false;
+    final key = _coverKey;
+    final w = (size.x / _coverStep).ceil(), h = (size.y / _coverStep).ceil();
+    final small = ui.PictureRecorder();
+    final sc = Canvas(small)..scale(1 / _coverStep);
+    ui.PictureRecorder? seg;
+    Canvas? segCanvas;
+    void flush() {
+      final s = seg;
+      if (s == null) return;
+      segCanvas = null;
+      final pic = s.endRecording();
+      canvas.drawPicture(pic);
+      sc.drawPicture(pic);
+      pic.dispose();
+      seg = null;
+    }
+
+    for (final c in children) {
+      if (c is GeneratorPopup || c is GoldenClock) {
+        flush();
+        c.renderTree(canvas);
+      } else {
+        c.renderTree(segCanvas ??= Canvas(seg = ui.PictureRecorder()));
+      }
+    }
+    flush();
+    final pic = small.endRecording();
+    pic.toImage(w, h).then((img) async {
+      final bytes = await img.toByteData();
+      img.dispose();
+      pic.dispose();
+      if (bytes == null || key != _coverKey) return;
+      // Grown by a few pixels: skins sway (Przedwieczny's tentacles), and
+      // a bubble just touching one looks tucked under it.
+      const grow = 2;
+      final opaque = Uint8List(w * h);
+      for (var y = 0; y < h; y++) {
+        for (var x = 0; x < w; x++) {
+          if (bytes.getUint8((y * w + x) * 4 + 3) <= 60) continue;
+          for (
+            var yy = math.max(0, y - grow);
+            yy <= math.min(h - 1, y + grow);
+            yy++
+          ) {
+            for (
+              var xx = math.max(0, x - grow);
+              xx <= math.min(w - 1, x + grow);
+              xx++
+            ) {
+              opaque[yy * w + xx] = 1;
+            }
+          }
+        }
+      }
+      final t = Int32List((w + 1) * (h + 1));
+      for (var y = 0; y < h; y++) {
+        var run = 0;
+        for (var x = 0; x < w; x++) {
+          if (opaque[y * w + x] == 1) run++;
+          t[(y + 1) * (w + 1) + x + 1] = t[y * (w + 1) + x + 1] + run;
+        }
+      }
+      _cover = t;
+      _coverW = w;
+      _coverH = h;
+      if (--_measuresLeft > 0) _measureIn = 2;
+    });
   }
 
   @override
   void renderTree(Canvas canvas) {
-    if (_shake > 0) {
+    if (_measureNow && _shake <= 0) {
+      _renderMeasured(canvas);
+    } else if (_shake > 0) {
       final k = _shake / _shakeDur;
       canvas.save();
       canvas.translate(
