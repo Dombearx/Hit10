@@ -11,7 +11,6 @@ import '../engine/ad_offers.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../model/challenges.dart';
 import '../model/grading.dart';
-import '../skins/art_dial.dart';
 import 'diagnostics_panel.dart';
 import 'format.dart';
 import 'game_controller.dart';
@@ -523,7 +522,6 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                       // gives way first (U-1a).
                       Expanded(
                         child: ArenaShopLayout(
-                          roomy: hasArtSkin(controller.econ.dialId),
                           arena: Listener(
                             key: const Key('arena'),
                             behavior: HitTestBehavior.opaque,
@@ -1219,17 +1217,14 @@ class ArenaShopLayout extends StatelessWidget {
     required this.arena,
     required this.middle,
     this.shop,
-    this.roomy = false,
   });
   final Widget arena;
 
-  /// A painted skin is chosen (docs/22): its bezel and parts need room
-  /// around the face, so the arena takes a bit more of the height.
-  final bool roomy;
-
-  /// The arena's share of the height left with the shop open.
-  static const share = 0.5;
-  static const roomyShare = 0.63;
+  /// The arena's share of the height left with the shop open. The same
+  /// for every face (owner, 3.12.2026: it used to grow for a painted
+  /// skin, so COMBO and the shop moved with the chosen skin); painted
+  /// skins need the room around the face.
+  static const share = 0.63;
   final Widget middle;
 
   /// The shop list; null when folded away.
@@ -1247,7 +1242,7 @@ class ArenaShopLayout extends StatelessWidget {
     Widget part(Widget child) =>
         Semantics(container: true, explicitChildNodes: true, child: child);
     return CustomMultiChildLayout(
-      delegate: _ArenaShopDelegate(hasShop: shop != null, roomy: roomy),
+      delegate: _ArenaShopDelegate(hasShop: shop != null),
       children: [
         LayoutId(id: _Part.arena, child: part(arena)),
         LayoutId(id: _Part.middle, child: middle),
@@ -1267,9 +1262,8 @@ class ArenaShopLayout extends StatelessWidget {
 enum _Part { arena, middle, shop }
 
 class _ArenaShopDelegate extends MultiChildLayoutDelegate {
-  _ArenaShopDelegate({required this.hasShop, this.roomy = false});
+  _ArenaShopDelegate({required this.hasShop});
   final bool hasShop;
-  final bool roomy;
 
   @override
   void performLayout(Size size) {
@@ -1282,7 +1276,7 @@ class _ArenaShopDelegate extends MultiChildLayoutDelegate {
     var arena = rest;
     if (hasShop) {
       arena = math.max(
-        rest * (roomy ? ArenaShopLayout.roomyShare : ArenaShopLayout.share),
+        rest * ArenaShopLayout.share,
         math.min(Stage.minArenaHeight, rest - ArenaShopLayout.minShopHeight),
       );
       arena = arena.clamp(0.0, rest);
@@ -1303,6 +1297,5 @@ class _ArenaShopDelegate extends MultiChildLayoutDelegate {
   }
 
   @override
-  bool shouldRelayout(_ArenaShopDelegate old) =>
-      old.hasShop != hasShop || old.roomy != roomy;
+  bool shouldRelayout(_ArenaShopDelegate old) => old.hasShop != hasShop;
 }
