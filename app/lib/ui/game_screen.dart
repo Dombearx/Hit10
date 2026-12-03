@@ -632,30 +632,14 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                               ],
                             ),
                           ),
-                          middle: Column(
+                          // Read while playing, over the dials: the goal
+                          // nearest the header, the combo nearest the dial.
+                          info: Column(
+                            key: const Key('info-strip'),
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              ListenableBuilder(
-                                key: CoachTargets.combo,
-                                listenable: controller,
-                                builder: (context, _) => ComboMeter(
-                                  controller: controller,
-                                  // What the next 5.00 pays, beside the streak
-                                  // that multiplies it (variant A).
-                                  trailing: controller.state.tutorialDone
-                                      ? _PerfectPrice(
-                                          controller: controller,
-                                          f: Fmt.of(context, controller),
-                                        )
-                                      : null,
-                                ),
-                              ),
-                              ListenableBuilder(
-                                key: CoachTargets.modeRow,
-                                listenable: _slow,
-                                builder: (context, _) =>
-                                    ModeRow(controller: controller),
-                              ),
+                              // Air under the header's "/s" line.
+                              const SizedBox(height: 6),
                               ListenableBuilder(
                                 listenable: _slow,
                                 builder: (context, _) => NextGoalBar(
@@ -677,6 +661,32 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                                   },
                                 ),
                               ),
+                              ListenableBuilder(
+                                key: CoachTargets.modeRow,
+                                listenable: _slow,
+                                builder: (context, _) =>
+                                    ModeRow(controller: controller),
+                              ),
+                              ListenableBuilder(
+                                key: CoachTargets.combo,
+                                listenable: controller,
+                                builder: (context, _) => ComboMeter(
+                                  controller: controller,
+                                  // What the next 5.00 pays, beside the streak
+                                  // that multiplies it (variant A).
+                                  trailing: controller.state.tutorialDone
+                                      ? _PerfectPrice(
+                                          controller: controller,
+                                          f: Fmt.of(context, controller),
+                                        )
+                                      : null,
+                                ),
+                              ),
+                            ],
+                          ),
+                          middle: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
                               ListenableBuilder(
                                 listenable: _slow,
                                 builder: (context, _) => _ShopHeader(
@@ -1206,32 +1216,46 @@ class _PerfectPrice extends StatelessWidget {
   }
 }
 
-/// The arena, the strip under it (combo, modes, goal, shop tabs) and the
-/// shop list (U-1, U-1a). The strip takes its own height; of the rest the
-/// arena gets half, or all of it with the shop folded, but never less
-/// than [Stage.minArenaHeight] while the shop list can give way down to
-/// about one card. Chips, goals and effects used to shrink only the dials.
+/// The game's screen under the header, top to bottom (owner, 3.12.2026):
+/// [info] (goal, modes, combo), the arena, [middle] (the shop's tabs) and
+/// the shop list (U-1, U-1a). The dials are tapped hundreds of times a
+/// session, so they sit right over the shop, where a thumb reaches
+/// without stretching; what is only read or seldom tapped goes over them,
+/// the combo nearest, in sight while timing. The strips take their own
+/// height; of the rest the arena gets [share], or all of it with the shop
+/// folded, but never less than [Stage.minArenaHeight] while the shop list
+/// can give way down to about one card.
 class ArenaShopLayout extends StatelessWidget {
   const ArenaShopLayout({
     super.key,
+    required this.info,
     required this.arena,
     required this.middle,
     this.shop,
   });
+
+  /// Over the arena: what the player reads while playing.
+  final Widget info;
   final Widget arena;
+
+  /// Under the arena: the shop's tabs and amounts.
+  final Widget middle;
+
+  /// The shop list; null when folded away.
+  final Widget? shop;
 
   /// The arena's share of the height left with the shop open. The same
   /// for every face (owner, 3.12.2026: it used to grow for a painted
   /// skin, so COMBO and the shop moved with the chosen skin); painted
   /// skins need the room around the face.
   static const share = 0.63;
-  final Widget middle;
-
-  /// The shop list; null when folded away.
-  final Widget? shop;
 
   /// What the shop list keeps when the arena needs room: one card and a bit.
   static const minShopHeight = 96.0;
+
+  /// Between the arena and the shop's tabs: a thumb that misses the dial
+  /// low lands on nothing rather than on a shop button.
+  static const shopGap = 8.0;
 
   @override
   Widget build(BuildContext context) {
@@ -1244,6 +1268,7 @@ class ArenaShopLayout extends StatelessWidget {
     return CustomMultiChildLayout(
       delegate: _ArenaShopDelegate(hasShop: shop != null),
       children: [
+        LayoutId(id: _Part.info, child: info),
         LayoutId(id: _Part.arena, child: part(arena)),
         LayoutId(id: _Part.middle, child: middle),
         if (shop != null)
@@ -1259,7 +1284,7 @@ class ArenaShopLayout extends StatelessWidget {
   }
 }
 
-enum _Part { arena, middle, shop }
+enum _Part { info, arena, middle, shop }
 
 class _ArenaShopDelegate extends MultiChildLayoutDelegate {
   _ArenaShopDelegate({required this.hasShop});
@@ -1268,11 +1293,15 @@ class _ArenaShopDelegate extends MultiChildLayoutDelegate {
   @override
   void performLayout(Size size) {
     final w = size.width;
-    final mid = layoutChild(
-      _Part.middle,
-      BoxConstraints(maxWidth: w, minWidth: w, maxHeight: size.height),
+    BoxConstraints strip() =>
+        BoxConstraints(maxWidth: w, minWidth: w, maxHeight: size.height);
+    final info = layoutChild(_Part.info, strip());
+    final mid = layoutChild(_Part.middle, strip());
+    const gap = ArenaShopLayout.shopGap;
+    final rest = (size.height - info.height - mid.height - gap).clamp(
+      0.0,
+      double.infinity,
     );
-    final rest = (size.height - mid.height).clamp(0.0, double.infinity);
     var arena = rest;
     if (hasShop) {
       arena = math.max(
@@ -1281,13 +1310,15 @@ class _ArenaShopDelegate extends MultiChildLayoutDelegate {
       );
       arena = arena.clamp(0.0, rest);
     }
-    // Whole pixels: the chips below stay on round positions.
+    // Whole pixels: the dials and the chips stay on round positions.
     arena = arena.floorToDouble();
+    final top = info.height.ceilToDouble();
+    positionChild(_Part.info, Offset.zero);
     layoutChild(_Part.arena, BoxConstraints.tight(Size(w, arena)));
-    positionChild(_Part.arena, Offset.zero);
-    positionChild(_Part.middle, Offset(0, arena));
+    positionChild(_Part.arena, Offset(0, top));
+    positionChild(_Part.middle, Offset(0, top + arena + gap));
     if (hasShop) {
-      final shopTop = arena + mid.height;
+      final shopTop = top + arena + gap + mid.height;
       layoutChild(
         _Part.shop,
         BoxConstraints.tight(Size(w, math.max(0, size.height - shopTop))),

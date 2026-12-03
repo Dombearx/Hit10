@@ -2208,7 +2208,7 @@ abstract class AppLocalizations {
   /// No description provided for @help_modes.
   ///
   /// In en, this message translates to:
-  /// **'Toggles above the shop change the rules of a round. Each appears only once unlocked:\n• Blind — the digits and the ring vanish near the end of the round; hits are worth {blindMult}.\n• Second clock — two stopwatches at once.\n• Auto-buyer — buys the clock you pick up to its next milestone.'**
+  /// **'Toggles above the clock change the rules of a round. Each appears only once unlocked:\n• Blind — the digits and the ring vanish near the end of the round; hits are worth {blindMult}.\n• Second clock — two stopwatches at once.\n• Auto-buyer — buys the clock you pick up to its next milestone.'**
   String help_modes(String blindMult);
 
   /// No description provided for @help_season_t.

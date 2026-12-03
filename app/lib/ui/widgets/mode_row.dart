@@ -134,24 +134,41 @@ class ModeChip extends StatelessWidget {
       ),
     );
     if (note != null) {
+      // Two tight lines in the chip's own 36: the row sits over the dials
+      // (ArenaShopLayout), and a taller chip would move them.
       text = Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          text,
+          Text(
+            label,
+            key: labelKey,
+            maxLines: 1,
+            softWrap: false,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontFamily: Fonts.display,
+              fontSize: 13,
+              height: 1,
+              color: textColor,
+            ),
+          ),
           Text(
             note!,
             key: const Key('mode-note'),
             maxLines: 1,
             softWrap: false,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(fontSize: 10, color: textColor),
+            style: TextStyle(fontSize: 10, height: 1, color: textColor),
           ),
         ],
       );
     }
     return AnimatedContainer(
       duration: const Duration(milliseconds: 150),
-      // 36 high: a finger's target without crowding the arena.
+      // 36 high: a finger's target without crowding the arena. A note
+      // fits in it too (at the normal text size), so the dials under the
+      // row don't move when a switch waits for the next round. Larger
+      // text may grow it: never clipped.
       constraints: const BoxConstraints(minHeight: 36),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(

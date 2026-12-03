@@ -10,13 +10,13 @@ wyglądać, brzmieć i reagować.
 │ ⚙   🏆   [ 12.4M Tików ]   ⏳ │  ← pasek: ustawienia, osiągnięcia, saldo, prestiż
 │        +38.2K / s             │     dochód na sekundę
 │  [Szał 0:54] [Gorąca ręka]    │  ← aktywne efekty
-│                               │
+│ [ Cel: nowy zegar — Babcia ]  │  ← cel
+│  [Na ślepo]                   │  ← tryby (po odblokowaniu)
+│   COMBO ×2.3  🔥 seria 13     │  ← combo, tuż nad tarczą
 │        ╭───────────╮          │
 │       │   09.87    │          │  ← ARENA (Flame): tarcza z pierścieniem
 │       │    ●●●○    │          │     postępu, cyfry, cząsteczki
 │        ╰───────────╯          │
-│   COMBO ×2.3  🔥 seria 13     │
-│  [Na ślepo]                   │  ← tryby (po odblokowaniu)
 │  ░ dziadek: 10.02! +3 ░       │  ← „trafienia” generatorów lecące z boku
 ├───────────────────────────────┤
 │  Zegary │ Umiejętności        │  ← zakładki sklepu
@@ -29,8 +29,18 @@ wyglądać, brzmieć i reagować.
 
 - **U-1:** Arena zajmuje ok. 45–50% wysokości. Cały jej obszar przyjmuje
   dotknięcia, a sklep nie.
-- **U-1a:** **Tarcze nigdy za małe.** Pod areną stoją combo, tryby, cel
-  i zakładki sklepu; z reszty wysokości arena dostaje połowę, ale nie mniej
+- **U-1b:** **Tarcza pod kciukiem** (3.12.2026). Zegar stuka się setki razy
+  na sesję, więc stoi tuż nad sklepem: środek tarczy ok. 45% wysokości
+  ekranu, arena kończy się ok. 2/3 w dół, tam gdzie kciuk sięga bez
+  wyciągania. Nad nią to, co się czyta, a klika rzadko: cel przy
+  nagłówku, tryby, combo najbliżej tarczy (widać je kątem oka przy
+  stukaniu). Pas nad areną nie zmienia wysokości w trakcie gry (chip
+  z dopiskiem „od następnej rundy” mieści się w 36 px), bo każda zmiana
+  przesuwałaby tarczę w chwili celowania. Między areną a zakładkami
+  sklepu 8 px przerwy: chybione nisko stuknięcie nie trafia w sklep.
+  Sklep zostaje zawsze widoczny: „stukam i kupuję, gdy mnie stać”.
+- **U-1a:** **Tarcze nigdy za małe.** Nad areną stoją cel, tryby i combo,
+  pod nią zakładki sklepu; z reszty wysokości arena dostaje połowę, ale nie mniej
   niż tyle, by tarcza miała promień 64 px (cyfry ok. 28 px), także przy dwóch
   zegarach. Ustępuje lista sklepu, do jednej karty (96 px). Dopiero gdy i
   to nie wystarcza (okno niższe niż ok. 650 px przy wszystkich trybach

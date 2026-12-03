@@ -94,7 +94,13 @@ void main() {
                 expect(r.left, greaterThanOrEqualTo(0), reason: '$key $r');
                 expect(r.right, lessThanOrEqualTo(width), reason: '$key $r');
                 expect(r.bottom, lessThanOrEqualTo(740), reason: '$key $r');
-                expect(r.height, greaterThanOrEqualTo(36), reason: '$key $r');
+                // A finger high, give or take float rounding (the row now
+                // sits at a fractional y over the dials).
+                expect(
+                  r.height,
+                  greaterThanOrEqualTo(36 - 1e-6),
+                  reason: '$key $r',
+                );
                 // Tappable where it is drawn: not under another widget.
                 expect(f.hitTestable(), findsOneWidget, reason: key);
               }

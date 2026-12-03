@@ -264,8 +264,8 @@ class _CoachOverlayState extends State<CoachOverlay>
     final width = (size.width - 24).clamp(0.0, 320.0);
     final hole = rect?.inflate(8);
     // Below the target when it sits in the top half, above otherwise —
-    // but never up over the dial: a target right under the arena (combo,
-    // upgrades, toggles) gets its bubble below it (onboarding playtest).
+    // but never up over the dial: a target right under the arena (shop
+    // tabs, upgrades) gets its bubble below it (onboarding playtest).
     final bubbleH = _bubbleH.clamp(40.0, 120.0);
     // The dial ends a little above the arena's foot.
     final underArena =

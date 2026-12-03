@@ -384,7 +384,7 @@
   "help_golden_t": "Złota Sekunda",
   "help_golden": "Średnio co {interval} przez ekran przelatuje złoty zegarek. Złap go, a dostaniesz Złotą Sekundę: następna runda będzie złota.\nTrafienie w złotej rundzie daje losową nagrodę:\n• Szał (45%) — cały dochód {frenzyMult} przez {frenzyTime}\n• Fart (45%) — od razu Tiki za {luckyTime} pracy zegarów\n• Gorąca ręka (10%) — przez {hotTime} każde trafienie liczy się jak PERFEKT i daje {hotMult} Tików\nSiła nagrody zależy od oceny: PERFEKT 100%, ŚWIETNIE 60%, DOBRZE 30%, pudło nic.",
   "help_modes_t": "Przełączniki",
-  "help_modes": "Przełączniki nad sklepem zmieniają zasady rundy. Każdy pojawia się dopiero po odblokowaniu:\n• Na ślepo — cyfry i pasek znikają pod koniec rundy; trafienia są warte {blindMult}.\n• Drugi zegar — dwa stopery naraz.\n• Auto-kupiec — kupuje wskazany zegar do najbliższego progu.",
+  "help_modes": "Przełączniki nad zegarem zmieniają zasady rundy. Każdy pojawia się dopiero po odblokowaniu:\n• Na ślepo — cyfry i pasek znikają pod koniec rundy; trafienia są warte {blindMult}.\n• Drugi zegar — dwa stopery naraz.\n• Auto-kupiec — kupuje wskazany zegar do najbliższego progu.",
   "help_season_t": "Wydarzenia",
   "help_season": "W czasie wydarzeń złoty zegarek zmienia wygląd. Każde wydarzenie ma swoje wyzwania — za ich ukończenie dostajesz na stałe motyw tego wydarzenia.",
   "help_prestige_t": "Paradoks czasowy",

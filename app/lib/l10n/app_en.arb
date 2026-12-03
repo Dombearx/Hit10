@@ -1109,7 +1109,7 @@
     }
   },
   "help_modes_t": "Toggles",
-  "help_modes": "Toggles above the shop change the rules of a round. Each appears only once unlocked:\n• Blind — the digits and the ring vanish near the end of the round; hits are worth {blindMult}.\n• Second clock — two stopwatches at once.\n• Auto-buyer — buys the clock you pick up to its next milestone.",
+  "help_modes": "Toggles above the clock change the rules of a round. Each appears only once unlocked:\n• Blind — the digits and the ring vanish near the end of the round; hits are worth {blindMult}.\n• Second clock — two stopwatches at once.\n• Auto-buyer — buys the clock you pick up to its next milestone.",
   "@help_modes": {
     "placeholders": {
       "blindMult": {
