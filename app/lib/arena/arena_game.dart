@@ -581,9 +581,9 @@ class Stage extends Component {
   static const twoClocksFoot = 10.0;
 
   /// The face's radius. A painted skin shrinks it until the whole skin
-  /// fits (owner, 2.12.2026: a skin is never cut); the arena grows for a
-  /// painted skin instead (ArenaShopLayout.roomyShare), so the face stays
-  /// about 60% of the plain one or more on a phone.
+  /// fits (owner, 2.12.2026: a skin is never cut); the arena is roomy
+  /// for every face (ArenaShopLayout.share), so the face stays about 60%
+  /// of the plain one or more on a phone.
   double radiusOf(int i) {
     final h = size.y - _top;
     final classic = _count == 1
