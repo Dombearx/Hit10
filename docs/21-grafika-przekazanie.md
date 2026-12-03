@@ -132,8 +132,11 @@ grafikę razem ok. $4,9.
    klapka z szybką pośrodku), Klepsydra (jedna w tle z otwartą szyjką, tarcze w ramkach
    `kle_medalion_ramka`, trafienia ją rozkręcają, `ArtSkin.underlay`). Grafiki: partia 9
    (`partia9_jobs.py`, `partia9_cut.py`, $0,12). Podgląd: `tools/art/out/uklad/dwa_v1.jpg`.
-   Zostały (bez generowania): Szachy (wspólna taca), Kalendarz (jedna tablica), Punkt
-   piąta (jeden Chronos), Przedwieczny (jedna głowa), Bukiet (girlanda).
+   3.12: także Szachy (dwie ramki na jednej tacy z trzech kawałków, skoczek z lewej, król
+   z prawej, zbite figury pośrodku), Kalendarz (jedna tablica pośrodku, pierścienie z
+   odbitej dolnej połowy), Punkt piąta (skrzydło na zewnątrz każdego wieńca, jeden Chronos
+   i jeden talerz pośrodku), Przedwieczny (jedna głowa pośrodku, prawy pierścień odbity),
+   Bukiet (lewy wieniec odbity, girlanda pośrodku). Podgląd: `tools/art/out/uklad/dwa_v2.jpg`.
 
 ## Zasady wypracowane w tej rozmowie
 
