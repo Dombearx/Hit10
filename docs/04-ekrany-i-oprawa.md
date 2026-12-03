@@ -9,10 +9,10 @@ wyglądać, brzmieć i reagować.
 ┌───────────────────────────────┐
 │ ⚙   🏆   [ 12.4M Tików ]   ⏳ │  ← pasek: ustawienia, osiągnięcia, saldo, prestiż
 │        +38.2K / s             │     dochód na sekundę
-│  [Szał 0:54] [Gorąca ręka]    │  ← aktywne efekty
+│ [Pętla 12] [Szał 0:54]        │  ← wiersz stanu: pętla i efekty (stała wysokość)
 │ [ Cel: nowy zegar — Babcia ]  │  ← cel
-│  [Na ślepo]                   │  ← tryby (po odblokowaniu)
-│   COMBO ×2.3  🔥 seria 13     │  ← combo, tuż nad tarczą
+│ [Na ślepo] [Drugi] [Auto]     │  ← przełączniki (po odblokowaniu), jeden rząd
+│  COMBO ×2.3 🔥 seria · 🛡 3/5  │  ← combo, tuż nad tarczą
 │        ╭───────────╮          │
 │       │   09.87    │          │  ← ARENA (Flame): tarcza z pierścieniem
 │       │    ●●●○    │          │     postępu, cyfry, cząsteczki
@@ -34,9 +34,15 @@ wyglądać, brzmieć i reagować.
   ekranu, arena kończy się ok. 2/3 w dół, tam gdzie kciuk sięga bez
   wyciągania. Nad nią to, co się czyta, a klika rzadko: cel przy
   nagłówku, tryby, combo najbliżej tarczy (widać je kątem oka przy
-  stukaniu). Pas nad areną nie zmienia wysokości w trakcie gry (chip
-  z dopiskiem „od następnej rundy” mieści się w 36 px), bo każda zmiana
-  przesuwałaby tarczę w chwili celowania. Między areną a zakładkami
+  stukaniu). Pas nad areną nie zmienia wysokości w trakcie gry, bo każda
+  zmiana przesuwałaby tarczę w chwili celowania: wiersz stanu (pętla,
+  Szał, Gorąca ręka, „Na start!”) ma stałe 36 px, pusty jest odstępem pod
+  nagłówkiem, a efekty zmniejszają się do jednej linii; chip
+  z dopiskiem „od następnej rundy” mieści się w 36 px. Tarcze osłony
+  w combo jako jedna ikona z liczbą („🛡 3/5”), nie ikona na ładunek.
+  UI sprawdza się zrzutami ze wszystkim włączonym naraz (wyzwania,
+  sprężyny, pętla z zasadami, efekty, wszystkie przełączniki, seria,
+  pełne tarcze, dwa zegary), także na 360 px. Między areną a zakładkami
   sklepu 8 px przerwy: chybione nisko stuknięcie nie trafia w sklep.
   Sklep zostaje zawsze widoczny: „stukam i kupuję, gdy mnie stać”.
 - **U-1a:** **Tarcze nigdy za małe.** Nad areną stoją cel, tryby i combo,

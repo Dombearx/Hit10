@@ -8,7 +8,7 @@ import '../theme.dart';
 import 'auto_buyer.dart';
 
 /// Risk modes, second clock and auto buyer, shown once unlocked
-/// (docs/02 §7, §9). Changes apply from the next round, Blind switched on
+/// (docs/02 §7, §9). The loop's chip is [LoopChip], in the status line. Changes apply from the next round, Blind switched on
 /// before 4.00 at once (R-TRYB-1).
 class ModeRow extends StatelessWidget {
   const ModeRow({super.key, required this.controller});
@@ -44,29 +44,6 @@ class ModeRow extends StatelessWidget {
           onTap: () => c.setMode(secondClock: !s.secondClockOn),
         ),
       if (s.perks.contains('autoBuyer')) AutoBuyerChip(controller: c),
-      // The loop and its rules, after the switches: a tap says what they
-      // change (R-PETLA-4). The rules by their pictures, as in the
-      // Chronicle: their names took a row of their own and squeezed the
-      // dials (screen readers still hear them).
-      if (s.loop > 1)
-        _Toggle(
-          key: const Key('loop-chip'),
-          label: l.loopNumber(s.loop),
-          semantics: s.loopRules.isEmpty
-              ? null
-              : '${l.loopNumber(s.loop)} · ${s.loopRules.map((r) => ruleName(l, r)).join(' + ')}',
-          leading: [
-            for (final r in s.loopRules)
-              Image.asset(
-                EmojiArt.path(ruleArt(r).main),
-                key: Key('loop-chip-rule-$r'),
-                width: 18,
-                height: 18,
-              ),
-          ],
-          on: false,
-          onTap: () => showChronicle(context, c),
-        ),
     ];
     if (chips.isEmpty) return const SizedBox.shrink();
     // Wrapped, not scrolled: every switch stays in sight whichever ones
@@ -90,6 +67,43 @@ class ModeRow extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// The loop and its rules (R-PETLA-4), from the second loop on: a tap says
+/// what they change. In the status line over the dials, with the effects
+/// (owner, 3.12.2026: with every switch unlocked the mode row took two
+/// lines). The rules by their pictures, as in the Chronicle: their names
+/// took a row of their own and squeezed the dials (screen readers still
+/// hear them).
+class LoopChip extends StatelessWidget {
+  const LoopChip({super.key, required this.controller});
+  final GameController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = controller;
+    final s = c.state;
+    final l = AppLocalizations.of(context);
+    if (s.loop <= 1) return const SizedBox.shrink();
+    return _Toggle(
+      key: const Key('loop-chip'),
+      label: l.loopNumber(s.loop),
+      semantics: s.loopRules.isEmpty
+          ? null
+          : '${l.loopNumber(s.loop)} · ${s.loopRules.map((r) => ruleName(l, r)).join(' + ')}',
+      leading: [
+        for (final r in s.loopRules)
+          Image.asset(
+            EmojiArt.path(ruleArt(r).main),
+            key: Key('loop-chip-rule-$r'),
+            width: 18,
+            height: 18,
+          ),
+      ],
+      on: false,
+      onTap: () => showChronicle(context, c),
     );
   }
 }
@@ -170,7 +184,7 @@ class ModeChip extends StatelessWidget {
       // row don't move when a switch waits for the next round. Larger
       // text may grow it: never clipped.
       constraints: const BoxConstraints(minHeight: 36),
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(12),

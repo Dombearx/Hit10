@@ -5,11 +5,15 @@ import '../../model/number_format.dart';
 import '../format.dart';
 import '../game_controller.dart';
 import '../theme.dart';
+import 'mode_row.dart';
 
 /// Active golden-second effects with a countdown (R-ZLOTA-4).
 class EffectChips extends StatelessWidget {
   const EffectChips({super.key, required this.controller});
   final GameController controller;
+
+  /// A mode chip's height: a finger's target.
+  static const slotHeight = 36.0;
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +29,7 @@ class EffectChips extends StatelessWidget {
     final frenzy = l.chipFrenzy(
       formatNumber(controller.balance.golden.effect('frenzy').multiplier),
     );
+    final loop = controller.state.loop > 1;
     final chips = <Widget>[
       if (e.frenzyLeft > 0 || e.frenzyLastRound)
         _Chip(
@@ -55,10 +60,53 @@ class EffectChips extends StatelessWidget {
           color: Palette.great,
         ),
     ];
-    if (chips.isEmpty) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.only(top: 2, bottom: 2),
-      child: Wrap(spacing: 6, children: chips),
+    // A line of its own height whether or not an effect is on: it sits
+    // over the dials (ArenaShopLayout), and Frenzy starting or "Na start!"
+    // running out mid-play must not move them. Empty, it is the air under
+    // the header. The loop's chip first, at full size (a finger's target):
+    // it lasts, the effects come and go and shrink to the line's height
+    // and the width left.
+    return ConstrainedBox(
+      key: const Key('effect-slot'),
+      constraints: const BoxConstraints(minHeight: slotHeight),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        child: LayoutBuilder(
+          builder: (context, box) => Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (loop)
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: chips.isEmpty
+                        ? box.maxWidth
+                        : box.maxWidth * 0.45,
+                  ),
+                  child: LoopChip(controller: controller),
+                ),
+              if (loop && chips.isNotEmpty) const SizedBox(width: 6),
+              if (chips.isNotEmpty)
+                Flexible(
+                  child: SizedBox(
+                    height: slotHeight,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          for (final (i, c) in chips.indexed) ...[
+                            if (i > 0) const SizedBox(width: 6),
+                            c,
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

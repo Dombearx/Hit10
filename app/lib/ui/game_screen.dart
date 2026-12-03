@@ -638,8 +638,17 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                             key: const Key('info-strip'),
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              // Air under the header's "/s" line.
+                              // Air under the header (the springs' badge
+                              // reaches as low as the "/s" line).
                               const SizedBox(height: 6),
+                              // Frenzy, Hot hand, "Na start!": a slot of
+                              // fixed height, the air under the header's
+                              // "/s" line while none is on.
+                              ListenableBuilder(
+                                listenable: controller,
+                                builder: (context, _) =>
+                                    EffectChips(controller: controller),
+                              ),
                               ListenableBuilder(
                                 listenable: _slow,
                                 builder: (context, _) => NextGoalBar(
@@ -988,7 +997,6 @@ class _Header extends StatelessWidget {
                     ),
                   ),
                 ),
-              EffectChips(controller: controller),
             ],
           );
         },

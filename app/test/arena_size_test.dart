@@ -68,12 +68,14 @@ void main() {
     Size window, {
     double text = 1,
     String lang = 'pl',
+    void Function(GameController)? onController,
   }) async {
     final c = GameController(
       balance: balance,
       state: everything(),
       store: MemorySaveStore(),
     )..checkOffline();
+    onController?.call(c);
     tester.view.physicalSize = window * 3;
     tester.view.devicePixelRatio = 3;
     tester.platformDispatcher.textScaleFactorTestValue = text;
@@ -176,5 +178,24 @@ void main() {
     await tester.pumpWidget(chip('od następnej rundy'));
     await tester.pump(const Duration(milliseconds: 300));
     expect(tester.getSize(find.byKey(const Key('chip'))).height, plain);
+  });
+
+  testWidgets('effects coming and going do not move the dials', (tester) async {
+    // The status line over the arena keeps its height: Frenzy starts and
+    // "Na start!" runs out in the middle of play.
+    late GameController c;
+    final on = await pumpArena(
+      tester,
+      const Size(393, 780),
+      onController: (x) => c = x,
+    );
+    expect(find.byKey(const Key('chip-frenzy')), findsOneWidget);
+    c.engine.frenzyLeft = 0;
+    c.state.warmUpHits = 0;
+    c.notifyListeners();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byKey(const Key('chip-frenzy')), findsNothing);
+    expect(find.byKey(const Key('chip-warmup')), findsNothing);
+    expect(tester.getRect(find.byKey(const Key('arena'))), on);
   });
 }
