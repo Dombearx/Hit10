@@ -117,8 +117,8 @@ grafikę razem ok. $4,9.
    gradient. Wszystkie malowane tarcze mają 10 bladych kresek w kolorze cyfr
    (`ArtSkin.tickColor`). Nowa góra ekranu to wariant A (makiety w
    `tools/art/out/uklad/makiety.jpg`): osiągnięcia i tarcze z lewej, saldo i K/s pośrodku,
-   paradoks i menu ☰ (statystyki, pomoc, ustawienia) z prawej, plakietki (wyzwania,
-   sprężyny, sezon) z lewej pod osiągnięciami (3.12);
+   paradoks i menu ☰ (statystyki, pomoc, ustawienia) z prawej, sprężyny tuż pod
+   osiągnięciami i tarczami, tej samej szerokości, kropki obok liczby; wyzwania i sezon z lewej (3.12);
    na arenie przycisk „Bonusy” (Turbo i Złota Sekunda w okienku) i pauza w rogach, cena 5.00
    w linii COMBO.
 9. **Dwa zegary (2–3.12.2026)**: zwykłe skiny to dwie kopie; zaawansowane dostają wersje

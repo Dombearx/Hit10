@@ -793,17 +793,36 @@ class _Header extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const SizedBox(width: 10),
-                  _icon(
-                    'trophy',
-                    l.achievementsTitle,
-                    const Key('open-achievements'),
-                    onAchievements,
-                  ),
-                  const SizedBox(width: 6),
-                  // Stopwatch faces (docs/12 §3.3).
-                  DialButton(
-                    controller: controller,
-                    onTap: () => showDialsSheet(context, controller),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          _icon(
+                            'trophy',
+                            l.achievementsTitle,
+                            const Key('open-achievements'),
+                            onAchievements,
+                          ),
+                          const SizedBox(width: 6),
+                          // Stopwatch faces (docs/12 §3.3).
+                          DialButton(
+                            controller: controller,
+                            onTap: () => showDialsSheet(context, controller),
+                          ),
+                        ],
+                      ),
+                      // Mainsprings right under the two buttons, as wide
+                      // as both (owner, 3.12.2026); not in the tutorial.
+                      if (done && controller.econ.springsUnlocked)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 5),
+                          child: SpringBadge(
+                            controller: controller,
+                            width: 38 + 6 + 38,
+                          ),
+                        ),
+                    ],
                   ),
                   Expanded(
                     child: Column(
@@ -899,10 +918,9 @@ class _Header extends StatelessWidget {
                   const SizedBox(width: 10),
                 ],
               ),
-              // Challenges, Mainsprings and the season as small badges, not
-              // during the tutorial (one new thing at a time); on the left
-              // under the achievements and the face, not in the middle of
-              // everything (owner, 3.12.2026).
+              // Challenges and the season as small badges, not during the
+              // tutorial (one new thing at a time); on the left, not in the
+              // middle of everything (owner, 3.12.2026).
               if (done)
                 Padding(
                   padding: const EdgeInsets.only(top: 2, left: 10),
@@ -920,11 +938,8 @@ class _Header extends StatelessWidget {
                               onTap: () => showChallenges(context, controller),
                             ),
                           ),
-                          if (controller.state.challenges.isNotEmpty)
-                            const SizedBox(width: 6),
-                          SpringBadge(controller: controller),
-                          if (controller.season != null &&
-                              controller.econ.springsUnlocked)
+                          if (controller.state.challenges.isNotEmpty &&
+                              controller.season != null)
                             const SizedBox(width: 6),
                           SeasonBadge(
                             controller: controller,
