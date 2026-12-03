@@ -4,6 +4,28 @@ import '../../l10n/gen/app_localizations.dart';
 import '../game_controller.dart';
 import '../theme.dart';
 
+/// A short sheet over the game (the ☰ menu, the bonuses): as tall as its
+/// content, in the look of [showGameSheet].
+Future<T?> showSmallSheet<T>(
+  BuildContext context, {
+  required Widget Function(BuildContext context) builder,
+}) => showModalBottomSheet<T>(
+  context: context,
+  backgroundColor: Colors.transparent,
+  builder: (context) => Container(
+    decoration: BoxDecoration(
+      color: const Color(0xFFFFF6E8),
+      borderRadius: const BorderRadius.vertical(top: Radius.circular(26)),
+      border: Border.all(color: Palette.outline, width: 3),
+    ),
+    padding: const EdgeInsets.fromLTRB(12, 14, 12, 10),
+    child: Material(
+      type: MaterialType.transparency,
+      child: SafeArea(top: false, child: builder(context)),
+    ),
+  ),
+);
+
 /// Full-height sheet over the game; opening it pauses the round
 /// (R-RUNDA-8, U-4).
 Future<void> showGameSheet(

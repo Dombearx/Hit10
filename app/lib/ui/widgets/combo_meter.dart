@@ -11,8 +11,11 @@ import 'burst.dart';
 /// shield charges. Shakes red when the multiplier breaks. The streak shows
 /// only while a "streak" challenge is on, counted from zero (docs/15).
 class ComboMeter extends StatefulWidget {
-  const ComboMeter({super.key, required this.controller});
+  const ComboMeter({super.key, required this.controller, this.trailing});
   final GameController controller;
+
+  /// Shown after the multiplier, past a dot (the 5.00 price).
+  final Widget? trailing;
 
   @override
   State<ComboMeter> createState() => _ComboMeterState();
@@ -128,6 +131,17 @@ class _ComboMeterState extends State<ComboMeter>
                     color: Palette.outline.withValues(alpha: 0.7),
                   ),
                 ),
+              ],
+              if (widget.trailing case final t?) ...[
+                Text(
+                  '  ·  ',
+                  style: TextStyle(
+                    fontFamily: Fonts.display,
+                    fontSize: 15,
+                    color: Palette.outline.withValues(alpha: 0.5),
+                  ),
+                ),
+                t,
               ],
               for (var i = 0; i < shields; i++)
                 Padding(

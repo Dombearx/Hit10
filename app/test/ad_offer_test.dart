@@ -66,6 +66,9 @@ void main() {
   ) async {
     final ads = FakeRewardedAds(delay: Duration.zero);
     final c = await pumpGame(tester, played(), ads);
+    await tester.tap(find.byKey(const Key('open-bonus')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(find.byKey(const Key('ad-turbo')));
     await tester.pumpAndSettle();
     expect(find.text('×2 Tików przez 30 min'), findsOneWidget);
@@ -74,6 +77,9 @@ void main() {
     expect(ads.shown, 0);
     expect(c.state.turboLeft, 0);
 
+    await tester.tap(find.byKey(const Key('open-bonus')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(find.byKey(const Key('ad-turbo')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('ad-watch')));
@@ -128,8 +134,17 @@ void main() {
       for (final e in a.events)
         if (e.$1 == 'ad_offer_shown') e.$2['offer'],
     ];
+    // Turbo and the Golden second sit in the Bonuses sheet (variant A):
+    // shown when it opens, not before.
+    expect(shown(), isNot(contains('turbo')));
+    await tester.tap(find.byKey(const Key('open-bonus')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     expect(shown(), containsAll(['turbo', 'golden']));
     expect(shown(), isNot(contains('spring')));
+    await tester.tapAt(const Offset(20, 20)); // outside: the sheet closes
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(find.byKey(const Key('open-springs')));
     await tester.pumpAndSettle();
     await tester.pump(const Duration(seconds: 2));
@@ -155,6 +170,9 @@ void main() {
   testWidgets('an interrupted ad gives nothing and says so', (tester) async {
     final ads = FakeRewardedAds(delay: Duration.zero, grant: false);
     final c = await pumpGame(tester, played(), ads);
+    await tester.tap(find.byKey(const Key('open-bonus')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(find.byKey(const Key('ad-turbo')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('ad-watch')));
@@ -217,6 +235,9 @@ void main() {
     await tester.tap(find.byKey(const Key('arena')));
     await tester.pump(const Duration(milliseconds: 400));
     expect(c.round.phase, RoundPhase.running);
+    await tester.tap(find.byKey(const Key('open-bonus')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(find.byKey(const Key('ad-turbo')));
     await tester.pumpAndSettle();
     expect(c.state.comboStreak, 5);

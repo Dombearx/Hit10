@@ -6,13 +6,16 @@ import 'package:flutter/painting.dart';
 import 'art_skin.dart';
 import 'skin_assets.dart';
 import 'skins_classic.dart';
+import 'skins_pair.dart';
 import 'skins_epic.dart';
 import 'skins_legend.dart';
 import 'skins_rare.dart';
+import 'skins_wood.dart';
 
 /// The painted skin of a game dial id, or null for a face drawn in code
 /// (classic, wood). docs/19 §5 maps the game's ids to the chosen skins.
 ArtSkin? createArtSkin(String id) => switch (id) {
+  'wood' => WoodSkin(),
   'porcelain' => PorcelainSkin(),
   'brass' => BrassSkin(),
   'spring' => MusicBoxSkin(),
@@ -31,6 +34,29 @@ ArtSkin? createArtSkin(String id) => switch (id) {
   'rift' => ElderSkin(),
   'finale' => FiveOClockSkin(),
   _ => null,
+};
+
+/// Two clocks: the pair version of [id]'s skin, one picture across both
+/// dials (owner, 2.12.2026), or null: each dial gets a copy of the skin.
+ArtSkin? createPairSkin(String id) => switch (id) {
+  'atomic' => PiggyPair(),
+  'station' => AltarPair(),
+  'cosmic' => BombPair(),
+  'master' => WatchPair(),
+  'hourglass' => HourglassPair(),
+  _ => null,
+};
+
+/// Pair versions laid out by the arena: the faces [sep] R left and right
+/// of the middle, the whole picture's box in R from the middle (left,
+/// right, top, bottom), with what the reactions need around it.
+const artPairLayouts = <String, ({double sep, List<double> box})>{
+  'atomic': (sep: 1.474, box: [-3.85, 3.65, -2.3, 1.8]),
+  'station': (sep: 1.579, box: [-3.2, 3.2, -2.15, 1.66]),
+  'cosmic': (sep: 1.55, box: [-2.97, 2.98, -2.92, 1.42]),
+  'master': (sep: 1.62, box: [-3.0, 3.0, -2.2, 1.4]),
+  // Only the dials in their winged rings: the hourglass is behind the screen.
+  'hourglass': (sep: 1.62, box: [-3.0, 3.0, -1.98, 1.98]),
 };
 
 /// Whether [id] has a painted skin (the arena then gets a bit more room).
@@ -66,19 +92,62 @@ List<double>? artBoxOf(String id) {
   return [l, rr, t, b];
 }
 
+/// The space a skin takes at rest and while a round runs, in dial radii
+/// from the face's centre: left, right, top, bottom. Measured from the
+/// pixels (test/art_layout_test.dart keeps it honest); the reactions may
+/// reach further for a moment and are cut at the arena's edge. The arena
+/// lays dials out by it: the face in the middle, the whole skin on screen.
+/// Klepsydra counts only its middle: its bulbs are drawn whole behind the
+/// screen ([ArtSkin.backdrop]).
+const artLayoutBoxes = <String, List<double>>{
+  'wood': [-1.4, 1.4, -1.85, 1.4],
+  'porcelain': [-1.38, 1.38, -1.53, 1.40],
+  'brass': [-1.38, 1.40, -1.82, 1.42],
+  'spring': [-1.38, 1.55, -1.53, 1.38],
+  'station': [-1.55, 1.55, -1.75, 1.57],
+  'bouquet': [-1.90, 1.88, -1.82, 1.78],
+  'golden': [-1.73, 1.73, -2.23, 1.73],
+  'cosmic': [-1.42, 1.43, -2.03, 1.42],
+  'grandmaster': [-1.88, 1.88, -1.53, 1.83],
+  'swiss': [-1.67, 1.67, -1.78, 1.65],
+  'master': [-2.58, 2.57, -2.13, 1.38],
+  'atomic': [-2.33, 2.40, -1.73, 1.77],
+  'quartz': [-1.38, 1.38, -2.03, 1.38],
+  'neon': [-1.70, 1.87, -1.82, 1.70],
+  'hourglass': [-1.90, 1.92, -3.75, 3.78],
+  'calendar': [-1.55, 1.45, -2.47, 1.47],
+  'rift': [-1.85, 1.52, -1.58, 1.38],
+  'finale': [-2.80, 2.80, -2.23, 1.87],
+};
+
+/// The box the arena fits: [artLayoutBoxes], Klepsydra cut to its middle.
+List<double>? artLayoutBoxOf(String id) =>
+    id == 'hourglass' ? const [-1.90, 1.92, -1.45, 1.45] : artLayoutBoxes[id];
+
 /// One dial's painted skin: keeps the skin's state between frames and draws
 /// its layers in the test board's order (docs/22 §3): back, face, progress
 /// ring, overFace, bezel, front, particles. The digits come later, on top.
 class ArtDial {
   ArtSkin? skin;
   String? _id;
+  SkinPair? _pair;
 
   /// The skin for [id] (made again when the player picks another face), or
-  /// null when [id] has none or its bezel is not loaded yet.
-  ArtSkin? sync(String id, SynthPlayer player) {
-    if (id != _id) {
+  /// null when [id] has none or its bezel is not loaded yet. With [pair]
+  /// (two clocks) the pair version for dial [side].
+  ArtSkin? sync(String id, SynthPlayer player, {SkinPair? pair, int side = 0}) {
+    if (id != _id || !identical(pair, _pair)) {
       _id = id;
-      skin = createArtSkin(id)?..player = player;
+      _pair = pair;
+      final s = pair == null ? createArtSkin(id) : createPairSkin(id);
+      skin = s?..player = player;
+      if (s != null && pair != null) {
+        s
+          ..side = side
+          ..pair = pair
+          ..sep = artPairLayouts[id]!.sep;
+        pair.skins[side] = s;
+      }
     }
     final s = skin;
     if (s == null || SkinAssets.instance[s.bezelName] == null) return null;
@@ -147,6 +216,17 @@ class ArtDial {
           R * .1,
         ),
     );
+    // Ten second ticks like the plain face, faint, in the skin's own ink
+    // (owner, 2.12.2026: keep them on every face).
+    final tick = Paint()
+      ..strokeWidth = R * .022
+      ..strokeCap = StrokeCap.round
+      ..color = s.tickColor;
+    for (var i = 0; i < 10; i++) {
+      final a = -math.pi / 2 + i * math.pi / 5;
+      final d = Offset(math.cos(a), math.sin(a));
+      canvas.drawLine(c + d * (R * .79), c + d * (R * .85), tick);
+    }
     if (!v.hid) {
       canvas.drawCircle(
         c,
@@ -164,6 +244,17 @@ class ArtDial {
     s.drawParts(f);
     canvas.restore();
   }
+
+  /// The skin's [ArtSkin.underlay] (for the screen's backdrop).
+  static void paintUnderlay(
+    Canvas canvas,
+    ArtSkin s,
+    Offset c,
+    double R,
+    double now,
+  ) => s.underlay(
+    SkinFrame(canvas, c.dx, c.dy, R, now, s.view, SkinAssets.instance),
+  );
 
   /// Applies the skin's whole-dial movement to the digits as well.
   static void withXf(

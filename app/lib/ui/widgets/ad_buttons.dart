@@ -11,6 +11,7 @@ import '../format.dart';
 import '../game_controller.dart';
 import '../providers.dart';
 import '../theme.dart';
+import '../screens/sheet.dart';
 import 'ad_offer_sheet.dart';
 import 'burst.dart';
 import 'buy_button.dart';
@@ -27,9 +28,18 @@ String clockText(double seconds) {
 
 /// Turbo and Golden-second tiles beside the clock (U-22). They sit outside
 /// the tap area of the arena so nobody hits an ad by accident.
-class AdCornerButtons extends ConsumerWidget {
-  const AdCornerButtons({super.key, required this.controller});
+class AdTile extends ConsumerWidget {
+  const AdTile({
+    super.key,
+    required this.controller,
+    required this.offer,
+    this.onPick,
+  });
   final GameController controller;
+  final AdOffer offer;
+
+  /// Called instead of opening the offer (the Bonuses sheet closes first).
+  final void Function(AdOffer offer)? onPick;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -52,9 +62,11 @@ class AdCornerButtons extends ConsumerWidget {
           : null;
       return GestureDetector(
         key: key,
-        onTap: can
-            ? () => unawaited(offerAd(context, c, o, adsProvider))
-            : null,
+        onTap: !can
+            ? null
+            : onPick != null
+            ? () => onPick!(o)
+            : () => unawaited(offerAd(context, c, o, adsProvider)),
         child: Opacity(
           opacity: can ? 1 : 0.55,
           child: Container(
@@ -113,19 +125,154 @@ class AdCornerButtons extends ConsumerWidget {
       );
     }
 
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        tile(
-          AdOffer.turbo,
-          c.state.turboLeft > 0
-              ? l.adTurboLeft(clockText(c.state.turboLeft))
-              : l.adTurbo,
-          const Key('ad-turbo'),
+    return offer == AdOffer.turbo
+        ? tile(
+            AdOffer.turbo,
+            c.state.turboLeft > 0
+                ? l.adTurboLeft(clockText(c.state.turboLeft))
+                : l.adTurbo,
+            const Key('ad-turbo'),
+          )
+        : tile(AdOffer.golden, l.adGolden, const Key('ad-golden'));
+  }
+}
+
+/// One Bonuses button in the arena's corner (variant A, 2.12.2026): the
+/// count of offers ready, and a sheet with Turbo and the Golden second.
+/// Turbo's time left shows among the effect chips under the balance.
+class BonusButton extends ConsumerWidget {
+  const BonusButton({super.key, required this.controller});
+  final GameController controller;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final c = controller;
+    if (!c.ads.unlocked || !c.state.tutorialDone) {
+      return const SizedBox.shrink();
+    }
+    final l = AppLocalizations.of(context);
+    final ads = ref.watch(rewardedAdsProvider);
+    final now = c.wallMs();
+    final ready = [
+      AdOffer.turbo,
+      AdOffer.golden,
+    ].where((o) => c.ads.available(o, now) && ads.isReady).length;
+    return Semantics(
+      button: true,
+      label: l.bonusTitle,
+      excludeSemantics: true,
+      child: GestureDetector(
+        key: const Key('open-bonus'),
+        onTap: () => unawaited(_open(context, ads)),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Container(
+                  width: 44,
+                  height: 44,
+                  padding: const EdgeInsets.all(6),
+                  decoration: BoxDecoration(
+                    color: ready > 0
+                        ? Palette.perfect
+                        : Colors.white.withValues(alpha: 0.6),
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Palette.outline, width: 2),
+                  ),
+                  child: Image.asset(EmojiArt.path('television')),
+                ),
+                if (ready > 0)
+                  Positioned(
+                    right: -4,
+                    top: -4,
+                    child: Container(
+                      key: const Key('bonus-count'),
+                      width: 19,
+                      height: 19,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: Palette.accent,
+                        shape: BoxShape.circle,
+                        border: Border.all(color: Palette.outline, width: 2),
+                      ),
+                      child: Text(
+                        '$ready',
+                        style: const TextStyle(
+                          fontFamily: Fonts.display,
+                          fontSize: 10,
+                          color: Colors.white,
+                          height: 1,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 2),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 5),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.85),
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: Palette.outline, width: 1.5),
+              ),
+              child: Text(
+                l.bonusTitle,
+                style: const TextStyle(
+                  fontFamily: Fonts.display,
+                  fontSize: 11,
+                  color: Palette.outline,
+                ),
+              ),
+            ),
+          ],
         ),
-        tile(AdOffer.golden, l.adGolden, const Key('ad-golden')),
-      ],
+      ),
     );
+  }
+
+  Future<void> _open(BuildContext context, RewardedAds ads) async {
+    final c = controller;
+    c.pause(); // a running round must not end while the player chooses
+    final l = AppLocalizations.of(context);
+    final picked = await showSmallSheet<AdOffer>(
+      context,
+      builder: (sheet) => ListenableBuilder(
+        listenable: c,
+        builder: (sheet, _) => Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              l.bonusTitle,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontFamily: Fonts.display, fontSize: 24),
+            ),
+            const SizedBox(height: 12),
+            for (final o in const [AdOffer.turbo, AdOffer.golden])
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: Center(
+                  child: Transform.scale(
+                    scale: 1.5,
+                    child: AdTile(
+                      controller: c,
+                      offer: o,
+                      onPick: (o) => Navigator.of(sheet).pop(o),
+                    ),
+                  ),
+                ),
+              ),
+            const SizedBox(height: 8),
+          ],
+        ),
+      ),
+    );
+    if (picked != null && context.mounted) {
+      await offerAd(context, c, picked, ads);
+    }
   }
 }
 

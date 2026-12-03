@@ -61,6 +61,16 @@ void main() {
           'open-prestige',
           'open-challenges',
         ]) {
+          // Stats, help and settings sit behind the ☰ menu.
+          if (const [
+            'open-settings',
+            'open-help',
+            'open-stats',
+          ].contains(sheet)) {
+            await tester.tap(find.byKey(const Key('open-menu')));
+            await tester.pump();
+            await tester.pump(const Duration(milliseconds: 400));
+          }
           await tester.tap(find.byKey(Key(sheet)));
           await tester.pump(); // the sheet's route starts
           await tester.pump(const Duration(milliseconds: 600));

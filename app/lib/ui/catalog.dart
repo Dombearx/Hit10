@@ -14,14 +14,65 @@ class EmojiArt {
   /// (docs/10, tools/art/); a bare name (`trophy`) and one with its folder
   /// (`art/grandpa`) both resolve to `assets/art/`.
   /// `icons/<id>` are the painted icons of docs/21 (WebP, one per idea).
-  static String file(String name) => name.startsWith('icons/')
-      ? '$name.webp'
-      : name.contains('/')
-      ? '$name.png'
-      : 'art/$name.png';
+  /// An old emoji name with a painted counterpart resolves to it (the
+  /// dictionary of docs/21: one picture per idea), so no screen keeps the
+  /// old look by accident.
+  static String file(String name) {
+    final n = _painted[name] ?? name;
+    return n.startsWith('icons/')
+        ? '$n.webp'
+        : n.contains('/')
+        ? '$n.png'
+        : 'art/$n.png';
+  }
 
   static String path(String name) => 'assets/${file(name)}';
 }
+
+/// Old emoji names → the painted icon for the same idea (docs/21, the
+/// icon dictionary in tools/grafika/dane_ikony.js).
+const _painted = <String, String>{
+  'coin': 'icons/tiki',
+  'cyclone': 'icons/chronony',
+  'gear': 'icons/ustawienia',
+  'trophy': 'icons/osiagniecia',
+  'bar_chart': 'icons/statystyki',
+  'red_question_mark': 'icons/pomoc',
+  'shopping_cart': 'icons/kupno',
+  'television': 'icons/ad_tv',
+  'high_voltage': 'icons/ad_turbo',
+  'bullseye': 'icons/perfekt',
+  'keycap_5': 'icons/rowne_500',
+  'fire': 'icons/mnoznik',
+  'glowing_star': 'icons/zloty_zegarek',
+  'sparkles': 'icons/goldenTouch',
+  'flexed_biceps': 'icons/power',
+  'see_no_evil_monkey': 'icons/blindfold',
+  'wrapped_gift': 'icons/a_daily',
+  'classical_building': 'icons/unlockChronos',
+  'locked': 'icons/zablokowane',
+  'bell': 'icons/notify',
+  'shield': 'icons/tarcza',
+  'magnet': 'icons/magnet',
+  'heart_with_ribbon': 'icons/s_valentine',
+  'hatching_chick': 'icons/s_easter',
+  'jack_o_lantern': 'icons/s_halloween',
+  'party_popper': 'icons/s_newYear',
+  'art/grandpa': 'icons/gen_grandpa',
+  'art/grandma': 'icons/gen_grandma',
+  'art/cuckoo': 'icons/gen_cuckoo',
+  'art/metronome': 'icons/gen_metronome',
+  'art/watchmaker': 'icons/gen_watchmaker',
+  'art/sprintJudge': 'icons/gen_sprintJudge',
+  'art/stationClock': 'icons/gen_stationClock',
+  'art/quartz': 'icons/gen_quartz',
+  'art/atomic': 'icons/gen_atomic',
+  'art/gps': 'icons/gen_gps',
+  'art/pulsar': 'icons/gen_pulsar',
+  'art/timeMachine': 'icons/gen_timeMachine',
+  'art/schrodinger': 'icons/gen_schrodinger',
+  'art/chronos': 'icons/gen_chronos',
+};
 
 // Generated art (docs/10, tools/art/); the whole group is swapped at once.
 const generatorArt = <String, EmojiArt>{

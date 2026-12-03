@@ -1051,6 +1051,9 @@ class HourglassSkin extends ArtSkin {
   List<_Grain>? _pts;
   _Bulbs? _b;
 
+  @override
+  bool get backdrop => true;
+
   _Bulbs? _bulbs(SkinAssets a) {
     if (_b != null) return _b;
     final o = a.bulbs;
@@ -1168,15 +1171,22 @@ class HourglassSkin extends ArtSkin {
     return out;
   }
 
-  void _step(_Bulbs o, double gx, double gy, double dt) {
+  /// Which way sand fell through the neck lately (1 down, -1 up) and for
+  /// how much longer it shows as a stream (the pair version's open neck).
+  int flowDir = 0;
+  double flowLeft = 0;
+
+  /// One physics step; [cf] adds a pull away from the middle (a spin's
+  /// centrifugal force, per R, in units of gravity).
+  void _step(_Bulbs o, double gx, double gy, double dt, [double cf = 0]) {
     const g = _g, d2max = 4 * g * g, D = 2 * g;
     final p = _pts!, acc = _grav * dt * dt;
     for (final q in p) {
       final vx = (q.x - q.px) * .996, vy = (q.y - q.py) * .996;
       q.px = q.x;
       q.py = q.y;
-      q.x += vx + gx * acc;
-      q.y += vy + gy * acc;
+      q.x += vx + (gx + q.x * cf) * acc;
+      q.y += vy + (gy + q.y * cf) * acc;
     }
     final down = gy > .35
         ? 1
@@ -1195,6 +1205,8 @@ class HourglassSkin extends ArtSkin {
           q.px = q.x;
           q.py = q.y - down * .012;
           tokens -= 1;
+          flowDir = down;
+          flowLeft = .25;
         }
       }
     }
@@ -1308,6 +1320,220 @@ class HourglassSkin extends ArtSkin {
     f.c.translate(-f.cx, -f.cy);
     f.drawBezel(bezelName);
     f.c.restore();
+  }
+}
+
+/// Klepsydra on two clocks (owner, 2.12.2026): one hourglass in the middle,
+/// whole and faint behind the screen as with one clock, its glass neck in
+/// view; the two dials sit beside it in the winged rings cut from it. Every
+/// hit spins it: the left dial pushes its side up, the right one its side
+/// down, so both turn it the same way and a quick run of hits from both
+/// sets it whirling, sand flung to the ends; the spin dies out like a
+/// top's. A miss brakes it. Calm mode: it stays upright.
+class HourglassPair extends HourglassSkin {
+  /// The hourglass's turn and spin (rad, rad/s), kept by the right dial.
+  double th = 0, w = 0;
+
+  HourglassPair get _keeper =>
+      side == 1 ? this : (mate as HourglassPair?) ?? this;
+
+  @override
+  bool get backdrop => false;
+
+  @override
+  bool get hasUnderlay => side == 1;
+
+  @override
+  double rot(double now) => _keeper.th;
+
+  @override
+  XForm? xf(double now) => null;
+
+  @override
+  void result(String kind, double now) {
+    final k = _keeper;
+    evAt = now;
+    switch (kind) {
+      case 'exact':
+        k.w += 12;
+        k.goldAt = now;
+        later(.3, () => tone(1320, .2, 'sine', .1));
+      case 'perfect':
+        k.w += 6.5;
+        tone(1320, .2, 'sine', .1);
+      case 'great':
+        k.w += 3.5;
+      case 'good':
+        k.w += 1.5;
+      default:
+        // A miss brakes the spin, or jerks a still glass the wrong way.
+        k.w = k.w.abs() > 2.5 ? k.w * .35 : k.w - 2;
+        tone(200, .15, 'sine', .08);
+    }
+  }
+
+  void _spin(double dt) {
+    if (reduce) {
+      th = 0;
+      w = 0;
+      return;
+    }
+    // Slow: it settles upright or upside down; fast: only friction.
+    final slow = w.abs() < 2.5;
+    w += -6 * math.sin(2 * th) * dt;
+    w *= math.exp(-(slow ? 1.6 : .45) * dt);
+    w = w.clamp(-22.0, 22.0);
+    th += w * dt;
+    if (th.abs() > math.pi * 2) th %= math.pi * 2;
+  }
+
+  @override
+  void back(SkinFrame f) {}
+
+  @override
+  void bezel(SkinFrame f) => f.drawBezel('kle_medalion_ramka');
+
+  /// Clip that leaves out the ring and the wings round the old face.
+  static Path _middle(SkinFrame g) {
+    final c = Offset(g.cx, g.cy), R = g.R;
+    return Path.combine(
+      PathOperation.union,
+      Path()..addOval(Rect.fromCircle(center: c, radius: R * 1.37)),
+      Path()
+        ..addRect(Rect.fromCenter(center: c, width: R * 2.4, height: R * 3.96)),
+    );
+  }
+
+  @override
+  void underlay(SkinFrame f) {
+    final o = _bulbs(f.assets);
+    if (o == null) return;
+    final g = f.moved(toMid), now = f.now, c = g.c, R = g.R;
+    _pts ??= _init(o);
+    final dt = _last < 0 ? 0.0 : math.min(.05, math.max(0.0, now - _last));
+    _last = now;
+    _spin(dt);
+    if (!f.v.hid && !reduce && dt > 0) {
+      final n = math.max(1, (dt / (1 / 120)).round());
+      final cf = math.min(w * w, 150) * .15 / HourglassSkin._grav;
+      for (var i = 0; i < n; i++) {
+        _step(o, math.sin(th), math.cos(th), dt / n, cf);
+      }
+    }
+    flowLeft = math.max(0, flowLeft - dt);
+    c.save();
+    c.translate(g.cx, g.cy);
+    c.rotate(th);
+    c.translate(-g.cx, -g.cy);
+    // The hourglass without its face ring: the neck is open now.
+    c.save();
+    c.clipPath(
+      Path.combine(
+        PathOperation.difference,
+        Path()
+          ..addRect(Rect.fromCircle(center: Offset(g.cx, g.cy), radius: R * 9)),
+        _middle(g),
+      ),
+    );
+    g.drawBezel(bezelName);
+    c.restore();
+    _neck(g);
+    // sand
+    final gold = now - goldAt < 3.5, rr = HourglassSkin._g * 1.6 * R;
+    c.translate(g.cx, g.cy);
+    for (var k = 0; k < 3; k++) {
+      final path = Path();
+      for (final p in _pts!) {
+        if (p.c == k) {
+          path.addOval(
+            Rect.fromCircle(center: Offset(p.x * R, p.y * R), radius: rr),
+          );
+        }
+      }
+      c.drawPath(
+        path,
+        g.fill((gold ? HourglassSkin._gold : HourglassSkin._sand)[k]),
+      );
+    }
+    // The stream through the neck while sand falls.
+    if (flowLeft > 0 && flowDir != 0) {
+      final top = flowDir > 0 ? o.wylotA : o.wylotB,
+          bot = flowDir > 0 ? o.wylotB : o.wylotA;
+      final col = (gold ? HourglassSkin._gold : HourglassSkin._sand)[0];
+      for (var i = 0; i < 18; i++) {
+        final q = ((i / 18) + now * 2.2) % 1;
+        final y = top + (bot - top) * q;
+        c.drawCircle(
+          Offset(math.sin(i * 7.1) * .02 * R, y * R),
+          rr * .9,
+          g.fill(col.withValues(alpha: math.min(1, flowLeft * 6))),
+        );
+      }
+    }
+    c.restore();
+  }
+
+  /// The open glass neck: from the bulbs' ends to a thin tube, a brass
+  /// collar in the middle.
+  void _neck(SkinFrame g) {
+    final c = g.c, R = g.R;
+    Offset p(double x, double y) => g.at(x, y);
+    Path side(double s) => Path()
+      ..moveTo(p(s * 1.05, -1.98).dx, p(s * 1.05, -1.98).dy)
+      ..quadraticBezierTo(
+        p(s * .2, -1.93).dx,
+        p(s * .2, -1.93).dy,
+        p(s * .09, -1.7).dx,
+        p(s * .09, -1.7).dy,
+      )
+      ..lineTo(p(s * .09, 1.7).dx, p(s * .09, 1.7).dy)
+      ..quadraticBezierTo(
+        p(s * .2, 1.93).dx,
+        p(s * .2, 1.93).dy,
+        p(s * 1.05, 1.98).dx,
+        p(s * 1.05, 1.98).dy,
+      );
+    final right = side(1);
+    final fill = Path()
+      ..moveTo(p(-1.05, -1.98).dx, p(-1.05, -1.98).dy)
+      ..addPath(side(-1), Offset.zero)
+      ..close();
+    c.drawPath(
+      Path.combine(
+        PathOperation.union,
+        fill,
+        Path()..addRect(
+          Rect.fromLTRB(
+            p(-.09, -1.7).dx,
+            p(0, -1.7).dy,
+            p(.09, 1.7).dx,
+            p(0, 1.7).dy,
+          ),
+        ),
+      ),
+      g.fill(rgba(225, 220, 245, .22)),
+    );
+    final ink = g.stroke(hex('#4A2E10'), R * .045, cap: StrokeCap.round);
+    c.drawPath(side(-1), ink);
+    c.drawPath(right, ink);
+    c.drawLine(
+      p(-.035, -1.6),
+      p(-.035, 1.6),
+      g.stroke(rgba(255, 255, 255, .45), R * .025, cap: StrokeCap.round),
+    );
+    final collar = Rect.fromCenter(
+      center: p(0, 0),
+      width: R * .36,
+      height: R * .16,
+    );
+    final rr = RRect.fromRectAndRadius(collar, Radius.circular(R * .06));
+    c.drawRRect(rr, g.fill(hex('#C8963E')));
+    c.drawRRect(rr, g.stroke(hex('#4A2E10'), R * .035));
+    c.drawLine(
+      p(-.13, -.03),
+      p(.13, -.03),
+      g.stroke(hex('#F2D58A'), R * .025, cap: StrokeCap.round),
+    );
   }
 }
 

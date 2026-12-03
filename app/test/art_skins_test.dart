@@ -15,7 +15,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   const ids = [
-    'porcelain', 'brass', 'spring', 'station', 'bouquet', 'golden', //
+    'wood', 'porcelain', 'brass', 'spring', 'station', 'bouquet', 'golden', //
     'cosmic', 'grandmaster', 'swiss', 'master', 'atomic', 'quartz',
     'neon', 'hourglass', 'calendar', 'rift', 'finale',
   ];
@@ -64,7 +64,7 @@ void main() {
 
   test('a skin made for an unknown id is none', () {
     expect(createArtSkin('classic'), isNull);
-    expect(createArtSkin('wood'), isNull);
+    expect(createArtSkin('plastic'), isNull);
     expect(hasArtSkin('neon'), isTrue);
   });
 

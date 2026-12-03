@@ -221,6 +221,13 @@ class SkinFrame {
 
   Offset at(double x, double y) => Offset(cx + x * R, cy + y * R);
 
+  /// The same frame centred [dx], [dy] R away (a pair skin draws its shared
+  /// picture from the middle between the two faces).
+  SkinFrame moved(double dx, [double dy = 0]) =>
+      SkinFrame(c, cx + dx * R, cy + dy * R, R, now, v, assets)
+        ..ga = ga
+        ..drawRing = drawRing;
+
   static final _paint = Paint()..filterQuality = FilterQuality.medium;
 
   /// Draws [image] into [dst] with alpha, an optional colour filter and blur.
@@ -400,6 +407,14 @@ class SkinFrame {
   }
 }
 
+/// Two clocks with a pair version of the skin (owner, 2.12.2026): the two
+/// dials' skins draw one picture across both and see each other here.
+class SkinPair {
+  SkinPair(this.id);
+  final String id;
+  final skins = List<ArtSkin?>.filled(2, null);
+}
+
 typedef SynthPlayer = void Function(
   String key,
   Uint8List Function() make,
@@ -432,6 +447,29 @@ abstract class ArtSkin {
 
   /// Set by the game: plays a synthesized sound.
   SynthPlayer? player;
+
+  /// A pair version (two clocks): [side] 0 is the left dial, [pair] links
+  /// the two skins, the faces sit [sep] R left and right of the middle.
+  int side = 0;
+  SkinPair? pair;
+  double sep = 0;
+
+  /// The other dial's skin of a pair.
+  ArtSkin? get mate => pair?.skins[1 - side];
+
+  /// The middle between the two faces, in R from this face.
+  double get toMid => side == 0 ? sep : -sep;
+
+  /// Clips to this dial's half of a pair (left or right of the middle).
+  void clipHalf(SkinFrame f) {
+    final m = f.cx + toMid * f.R, big = f.R * 40;
+    f.c.clipRect(
+      side == 0
+          ? Rect.fromLTRB(m - big, f.cy - big, m, f.cy + big)
+          : Rect.fromLTRB(m, f.cy - big, m + big, f.cy + big),
+    );
+  }
+
   SkinView view = SkinView();
   double now = 0;
 
@@ -440,6 +478,18 @@ abstract class ArtSkin {
   void overFace(SkinFrame f) {}
   void bezel(SkinFrame f) => f.drawBezel(bezelName);
   void front(SkinFrame f) {}
+
+  /// The faint second ticks on the face: the digit colour, see-through.
+  Color get tickColor => dig.withValues(alpha: .28);
+
+  /// Too tall for the arena (Klepsydra, 7.5 R): the game also draws the
+  /// whole skin faintly behind the rest of the screen (owner, 2.12.2026).
+  bool get backdrop => false;
+
+  /// A layer drawn only behind the whole screen, faint (the pair
+  /// Klepsydra's hourglass), never in the arena.
+  bool get hasUnderlay => false;
+  void underlay(SkinFrame f) {}
 
   /// kind: exact, perfect, great, good, miss, early.
   void result(String kind, double now) {}

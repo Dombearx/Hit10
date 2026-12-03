@@ -41,14 +41,14 @@ const seasonLooks = <String, SeasonLook>{
   ),
   'summer': SeasonLook(
     badge: 'icons/s_summer',
-    item: 'sun_with_face',
+    item: 'icons/s_summer',
     bgTop: Color(0xFFFFE680),
     bgBottom: Color(0xFF5CC8F2),
     tint: Color(0xFFFFF3B0),
   ),
   'fiveDay': SeasonLook(
     badge: 'icons/s_fiveDay',
-    item: 'keycap_5',
+    item: 'icons/s_fiveDay',
     bgTop: Color(0xFFB8F0E6),
     bgBottom: Color(0xFF6C9BFF),
     tint: Color(0xFFD8F5FF),
@@ -62,7 +62,7 @@ const seasonLooks = <String, SeasonLook>{
   ),
   'christmas': SeasonLook(
     badge: 'icons/s_christmas',
-    item: 'wrapped_gift',
+    item: 'icons/s_christmas',
     bgTop: Color(0xFFC9EED9),
     bgBottom: Color(0xFFE96565),
     tint: Color(0xFFDDF5E6),

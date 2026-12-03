@@ -8,10 +8,8 @@ abstract final class Features {
   static const calibration = bool.fromEnvironment('FEATURE_CALIBRATION');
 
   /// Tester tools (2.12.2026): tapping the game's name at the bottom of the
-  /// settings 7 times unlocks every dial face. On in the test APK and the
-  /// QA web build (and in debug), off in the Play build.
-  static const testerTools =
-      calibration ||
-      bool.fromEnvironment('FEATURE_TESTER') ||
-      bool.fromEnvironment('QA');
+  /// settings 7 times unlocks every dial face. On in every build for now,
+  /// the Play one included (the owner tests there, 2.12.2026); before the
+  /// public launch build with `--dart-define=NO_TESTER=true` or drop it.
+  static const testerTools = !bool.fromEnvironment('NO_TESTER');
 }

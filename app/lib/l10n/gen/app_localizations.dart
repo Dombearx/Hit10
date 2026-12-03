@@ -2241,10 +2241,22 @@ abstract class AppLocalizations {
   /// **'Icons at the top'**
   String get help_icons_t;
 
+  /// No description provided for @menuTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu'**
+  String get menuTitle;
+
+  /// No description provided for @bonusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonuses'**
+  String get bonusTitle;
+
   /// No description provided for @help_icons.
   ///
   /// In en, this message translates to:
-  /// **'• Trophy — achievements (each: +1% income)\n• Chart — statistics\n• Dial — the stopwatch look\n• Question mark — this help\n• Gear — settings\n• Swirl — time paradox\n• Spiral — Mainsprings'**
+  /// **'• Trophy — achievements (each: +1% income)\n• Dial — the stopwatch look\n• Swirl — time paradox\n• Menu ☰ — statistics, help and settings\n• TV (on the arena) — bonuses for an ad\n• Spiral — Mainsprings'**
   String get help_icons;
 
   /// No description provided for @notificationTitle.

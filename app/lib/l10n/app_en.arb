@@ -1122,7 +1122,9 @@
   "help_prestige_t": "Time paradox",
   "help_prestige": "Once you've earned enough Ticks, the swirl at the top lights up. Rewinding time resets your Ticks, clocks and skills. In return you get:\n• Chronons — a permanent multiplier on all income; their number grows with the Ticks earned in the loop\n• Shards of time — as many as Chronons; they pay for perks",
   "help_icons_t": "Icons at the top",
-  "help_icons": "• Trophy — achievements (each: +1% income)\n• Chart — statistics\n• Dial — the stopwatch look\n• Question mark — this help\n• Gear — settings\n• Swirl — time paradox\n• Spiral — Mainsprings",
+  "menuTitle": "Menu",
+  "bonusTitle": "Bonuses",
+  "help_icons": "• Trophy — achievements (each: +1% income)\n• Dial — the stopwatch look\n• Swirl — time paradox\n• Menu ☰ — statistics, help and settings\n• TV (on the arena) — bonuses for an ad\n• Spiral — Mainsprings",
   "notificationTitle": "Your clocks collected {amount} Ticks!",
   "@notificationTitle": {
     "placeholders": {

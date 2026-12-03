@@ -1320,8 +1320,14 @@ class AppLocalizationsPl extends AppLocalizations {
   String get help_icons_t => 'Ikony u góry';
 
   @override
+  String get menuTitle => 'Menu';
+
+  @override
+  String get bonusTitle => 'Bonusy';
+
+  @override
   String get help_icons =>
-      '• Puchar — osiągnięcia (każde: +1% dochodu)\n• Wykres — statystyki\n• Tarcza — wygląd stopera\n• Znak zapytania — ta pomoc\n• Zębatka — ustawienia\n• Wir — paradoks czasowy\n• Spirala — Sprężyny';
+      '• Puchar — osiągnięcia (każde: +1% dochodu)\n• Tarcza — wygląd stopera\n• Wir — paradoks czasowy\n• Menu ☰ — statystyki, pomoc i ustawienia\n• Telewizor (na arenie) — bonusy za reklamę\n• Spirala — Sprężyny';
 
   @override
   String notificationTitle(String amount) {

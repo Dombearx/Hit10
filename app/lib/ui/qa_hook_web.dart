@@ -11,6 +11,7 @@ import '../engine/round_engine.dart';
 
 import 'package:flutter/widgets.dart';
 
+import '../arena/arena_game.dart';
 import 'game_controller.dart';
 import 'widgets/coach.dart';
 
@@ -44,6 +45,34 @@ void registerQaHook(GameController c) {
       // Slow every animation (Flame's too, it runs on a Ticker) so slow
       // high-DPR screenshots still catch the effects mid-flight.
       timeDilation = on.toDart ? 25 : 1;
+    }).toJS,
+  );
+  // A skin reaction on one dial, without a round (skin previews).
+  api.setProperty(
+    'skinFx'.toJS,
+    ((JSNumber clock, JSString kind) {
+      final d = ArenaGame.current?.stage.dials;
+      final i = clock.toDartInt;
+      if (d != null && i < d.length) d[i].qaSkinResult(kind.toDart);
+    }).toJS,
+  );
+  // Where the arena and its dials are (layout checks).
+  api.setProperty(
+    'layout'.toJS,
+    (() {
+      final g = ArenaGame.current;
+      if (g == null || !g.isLoaded) return '{}';
+      final s = g.stage;
+      return jsonEncode({
+        'size': [g.size.x, g.size.y],
+        'dials': [
+          for (var i = 0; i < s.dials.length; i++)
+            {
+              'c': [s.centerOf(i).x, s.centerOf(i).y],
+              'r': s.radiusOf(i),
+            },
+        ],
+      });
     }).toJS,
   );
   api.setProperty('tapNow'.toJS, (() => c.onPointerDown(Duration.zero)).toJS);
@@ -238,6 +267,16 @@ void registerQaHook(GameController c) {
         c.state.seals.addAll(r.cast<String>());
       }
       if (m['springs'] case final num v) c.state.springs = v.toInt();
+      // Two clocks side by side (layout previews).
+      if (m['twoClocks'] case final bool on) {
+        c.state.perks.add('secondClock');
+        c.setMode(secondClock: on);
+      }
+      // A dial face by id, every face unlocked first (skin previews).
+      if (m['dial'] case final String d) {
+        c.unlockAllDials();
+        c.setDial(d);
+      }
       if (m['clockLevels'] case final Map<String, dynamic> o) {
         for (final e in o.entries) {
           c.state.clockLevels[e.key] = (e.value as num).toInt();

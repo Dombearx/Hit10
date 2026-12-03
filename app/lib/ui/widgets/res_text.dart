@@ -29,11 +29,24 @@ class ResIcon extends StatelessWidget {
       height: size,
       excludeFromSemantics: true,
     ),
-    Res.shard => SizedBox.square(
-      dimension: size,
-      child: const CustomPaint(painter: _ShardPainter()),
+    // The painted shard of a watch glass (docs/21), the star while loading.
+    Res.shard => Image.asset(
+      EmojiArt.path('icons/okruchy'),
+      width: size,
+      height: size,
+      excludeFromSemantics: true,
+      errorBuilder: (_, _, _) => SizedBox.square(
+        dimension: size,
+        child: const CustomPaint(painter: _ShardPainter()),
+      ),
     ),
-    Res.spring => SpringIcon(size: size),
+    Res.spring => Image.asset(
+      EmojiArt.path('icons/sprezyny'),
+      width: size,
+      height: size,
+      excludeFromSemantics: true,
+      errorBuilder: (_, _, _) => SpringIcon(size: size),
+    ),
   };
 }
 
