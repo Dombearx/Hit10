@@ -501,7 +501,11 @@ void main() {
   testWidgets('the ? button opens the help', (tester) async {
     final s = GameState()..tutorialDone = true;
     await pump(tester, s);
+    await tester.tap(find.byKey(const Key('open-menu')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(find.byKey(const Key('open-help')));
+    await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Jak grać'), findsOneWidget);
     // The list is longer than the sheet: drag the button well into view.
@@ -520,7 +524,11 @@ void main() {
   testWidgets('help draws each top icon next to its line', (tester) async {
     final s = GameState()..tutorialDone = true;
     await pump(tester, s);
+    await tester.tap(find.byKey(const Key('open-menu')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(find.byKey(const Key('open-help')));
+    await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     final title = find.text('Ikony u góry');
     await tester.ensureVisible(title);
@@ -529,7 +537,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.byKey(const Key('help-icons')), findsOneWidget);
-    for (var i = 0; i < 7; i++) {
+    for (var i = 0; i < 6; i++) {
       expect(find.byKey(Key('help-icon-$i')), findsOneWidget);
     }
     expect(find.textContaining('Puchar — osiągnięcia'), findsOneWidget);
@@ -619,7 +627,11 @@ void main() {
   testWidgets('help hides what the player has not met yet', (tester) async {
     final s = GameState()..tutorialDone = true;
     await pump(tester, s);
+    await tester.tap(find.byKey(const Key('open-menu')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(find.byKey(const Key('open-help')));
+    await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.byKey(const Key('help-chronos')), findsOneWidget);
     // No paradox, Mainsprings or loops yet: "???" instead.
@@ -647,7 +659,11 @@ void main() {
       ..prestiges = 1
       ..chronons = 3;
     await pump(tester, s);
+    await tester.tap(find.byKey(const Key('open-menu')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(find.byKey(const Key('open-help')));
+    await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     await tester.dragUntilVisible(
       find.byKey(const Key('help-gear')),

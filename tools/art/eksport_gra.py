@@ -39,6 +39,9 @@ SKIN_PARTS = {
         pun_kawalek1 pun_kawalek2 pun_kawalek3 pun_kawalek4 pun_kawalek1_ugryziony pun_kawalek2_ugryziony
         pun_kawalek3_ugryziony pun_kawalek4_ugryziony
         pun_chronos_spokojny pun_chronos_zadowolony pun_chronos_brew pun_chronos_zachwyt pun_chronos_oczy''',
+    'partia8': '''drewniak_ramka drw_dzieciol drw_dzieciol_stuk drw_wior drw_zoladz drw_lisc drw_trociny''',
+    # skiny na dwa zegary (świnka, ołtarz) i ozdoby lontów Y
+    'partia9': '''swi_para_ramka olt_para_ramka kle_medalion_ramka bomba_y4_ozdoba bomba_y5_ozdoba''',
 }
 MAX_BEZEL, MAX_PART = 1024, 512
 
@@ -64,7 +67,9 @@ meta['_sizes'] = {k: list(v) for k, v in sizes.items()}
 json.dump(meta, open(SK / 'meta.json', 'w'), separators=(',', ':'))
 # mapa baniek Klepsydry i linie środka lontów Bomby (dane, nie obrazki)
 (SK / 'kle_banki.json').write_text((OUT / 'partia5' / 'cut' / 'kle_banki.json').read_text())
-(SK / 'bomba_lont_drogi.json').write_text((OUT / 'partia1' / 'cut' / 'bomba_lont_drogi.json').read_text())
+fuses = json.load(open(OUT / 'partia1' / 'cut' / 'bomba_lont_drogi.json'))
+fuses.update(json.load(open(OUT / 'partia9' / 'cut' / 'bomba_y_drogi.json')))   # lonty Y dwóch bomb
+(SK / 'bomba_lont_drogi.json').write_text(json.dumps(fuses, separators=(',', ':')))
 
 # sceny fabuły (partia 7, wersje końcowe 1280×720) pod nazwami z StoryArt
 ST = APP / 'story'
@@ -85,6 +90,19 @@ IC.mkdir(exist_ok=True)
 for p in ('partia1', 'partia3'):
     for f in sorted((OUT / p / 'cut').glob('ico_*.png')):
         webp(f, IC / (f.stem[4:] + '.webp'), 256)
+
+# ikony zegarów (partia 3, wybrane warianty z 3.10 i 3.11) pod identyfikatorami gry
+ZEGARY = {
+    'grandpa': 'zeg_grandpa', 'grandma': 'zeg_grandma', 'cuckoo': 'zeg_cuckoo',
+    'metronome': 'zeg_metronome', 'watchmaker': 'zeg_watchmaker', 'sprintJudge': 'zeg_sprintJudge',
+    'stationClock': 'zeg_stationClock', 'quartz': 'zeg_quartz', 'atomic': 'zeg_atomic_reaktor2',
+    'gps': 'zeg_gps', 'pulsar': 'zeg_pulsar_obrecz', 'timeMachine': 'zeg_timeMachine',
+    'schrodinger': 'zeg_schrodinger', 'chronos': 'zeg_chronos',
+}
+for gid, src in ZEGARY.items():
+    webp(OUT / 'partia3' / 'cut' / f'{src}.png', IC / f'gen_{gid}.webp', 256)
+# Echo: wybrany wariant A z 3.10 (moneta i jej odbicia), nie wersja z partii 1
+webp(OUT / 'partia3' / 'cut' / 'ico_echo_monety.png', IC / 'echo.webp', 256)
 
 tot = sum(f.stat().st_size for d in (SK, ST, PO, IC) for f in d.iterdir())
 print(f'{len(sizes)} części skinów, {len(SCENES)} scen, ikony i portrety: {tot / 1e6:.1f} MB')

@@ -6,7 +6,7 @@ import 'package:flame/components.dart' hide Timer;
 import 'package:flame/game.dart';
 import 'package:flutter/animation.dart';
 import 'package:flutter/painting.dart';
-import 'package:flutter/widgets.dart' show WidgetsBinding;
+import 'package:flutter/widgets.dart' show ValueNotifier, WidgetsBinding;
 
 import '../engine/game_engine.dart';
 import '../engine/round_engine.dart';
@@ -78,6 +78,10 @@ class ArenaLabels {
 
 /// The stopwatch arena (docs/04 §1, §3). Pure drawing: all game decisions
 /// happen in [GameController]; this only reads it and reacts to feedback.
+/// One dial's whole skin for the screen's backdrop and its face (arena
+/// coordinates), which the arena draws itself.
+typedef SkinBackdropPic = ({ui.Picture pic, Rect face});
+
 class ArenaGame extends FlameGame {
   ArenaGame(this.controller, this.labels);
 
@@ -87,11 +91,32 @@ class ArenaGame extends FlameGame {
   late final Stage stage;
   StreamSubscription<HitFeedback>? _sub;
 
+  /// Skins drawn whole behind the screen ([ArtSkin.backdrop]), one picture
+  /// per dial in arena coordinates; null when none. Told to listeners in
+  /// the next update, outside the paint phase.
+  final backdrop = ValueNotifier<List<SkinBackdropPic>?>(null);
+  final _backdropNext = <int, SkinBackdropPic>{};
+  bool _backdropDirty = false;
+
+  /// A dial hands over this frame's whole skin for [backdrop].
+  void setBackdrop(int dial, SkinBackdropPic? pic) {
+    if (pic == null) {
+      if (_backdropNext.remove(dial) == null) return;
+    } else {
+      _backdropNext[dial] = pic;
+    }
+    _backdropDirty = true;
+  }
+
   @override
   Color backgroundColor() => const Color(0x00000000);
 
+  /// The arena on screen, for the QA hook's layout readout.
+  static ArenaGame? current;
+
   @override
   Future<void> onLoad() async {
+    current = this;
     Baked.devicePixelRatio =
         WidgetsBinding.instance.platformDispatcher.views.first.devicePixelRatio;
     images.prefix = 'assets/';
@@ -277,6 +302,12 @@ class ArenaGame extends FlameGame {
 
   @override
   void update(double dt) {
+    if (_backdropDirty) {
+      _backdropDirty = false;
+      backdrop.value = _backdropNext.isEmpty
+          ? null
+          : _backdropNext.values.toList(growable: false);
+    }
     controller.tick();
     if (!asleep) {
       if (_still) {
@@ -363,63 +394,83 @@ class Stage extends Component {
   Vector2 get size => game.size;
   int get _count => game.controller.clocks.length;
 
-  /// Height kept free at the arena's top for the pause button and the
-  /// Turbo / Golden ad tiles (U-22, U-29): the dial never goes under them
-  /// (playtest: on short screens the tiles covered the dial's top).
-  static const adTilesInset = 48.0;
+  /// A thin margin at the arena's top. The pause button and the Turbo /
+  /// Golden tiles moved up into the header (owner, 2.12.2026), so nothing
+  /// floats over the dial any more.
+  static const adTilesInset = 6.0;
   double get _top => game.controller.state.tutorialDone ? adTilesInset : 0;
 
   /// One dial in the middle of what is left, or two side by side
-  /// (docs/02 §9.2). A painted skin (docs/22) keeps the same face size
-  /// and moves the dial so its bezel and parts use the free space, but the
-  /// face itself never leaves its slot.
+  /// (docs/02 §9.2). With a painted skin (docs/22) the face stays in the
+  /// middle of its slot across, and the whole skin sits in the middle of
+  /// the height under the pause button: equal room above and below it.
   Vector2 centerOf(int i) {
     final y = _top + (size.y - _top) * 0.5;
+    final pl = _pairLayout;
+    if (pl != null) {
+      // A pair version: one picture across the arena, the faces left and
+      // right of its middle, the whole picture centred in the height.
+      final r = radiusOf(i), b = pl.box;
+      final want = (_top + size.y) / 2 - (b[2] + b[3]) / 2 * r;
+      final lo = _top + r * 1.1, hi = size.y - r * 1.1;
+      return Vector2(
+        size.x / 2 + (i == 0 ? -pl.sep : pl.sep) * r,
+        lo > hi ? (lo + hi) / 2 : want.clamp(lo, hi),
+      );
+    }
     final plain = _count == 1
         ? Vector2(size.x / 2, y)
         : Vector2(size.x * (i == 0 ? 0.26 : 0.74), y);
     final b = _artBox;
-    if (b == null) return plain;
+    // A crown on the plain face (Klasyczna): a little lower, so it clears
+    // the arena's top.
+    if (b == null) {
+      return dialSkin(game.controller.econ.dialId).crown
+          ? plain + Vector2(0, radiusOf(i) * 0.08)
+          : plain;
+    }
     final rect = _slot(i), r = radiusOf(i);
-    double keep(double want, double lo, double hi) =>
-        lo > hi ? (lo + hi) / 2 : want.clamp(lo, hi);
-    // The face and the ring around it (1.1 r) stay inside the slot.
+    final top = rect.top + _top, bottom = rect.bottom;
+    final want = (top + bottom) / 2 - (b[2] + b[3]) / 2 * r;
+    // The face and the ring around it (1.1 r) stay under the pause button
+    // and in the arena even when the skin is too tall to fit.
+    final lo = top + r * 1.1, hi = bottom - r * 1.1;
     return Vector2(
-      keep(
-        rect.center.dx - (b[0] + b[1]) / 2 * r,
-        rect.left + r * 1.1,
-        rect.right - r * 1.1,
-      ),
-      keep(
-        rect.center.dy - (b[2] + b[3]) / 2 * r,
-        rect.top + r * 1.1,
-        rect.bottom - r * 1.1,
-      ),
+      rect.center.dx,
+      lo > hi ? (lo + hi) / 2 : want.clamp(lo, hi),
     );
   }
 
-  /// The face's radius. A painted skin may shrink it only down to
-  /// [artMinShare] of the plain face, so a skin never makes the digits
-  /// harder to read (U-1a); what still does not fit is cut at the slot's
-  /// edge (see [slotOf]).
+  /// The face's radius. A painted skin shrinks it until the whole skin
+  /// fits (owner, 2.12.2026: a skin is never cut); the arena grows for a
+  /// painted skin instead (ArenaShopLayout.roomyShare), so the face stays
+  /// about 60% of the plain one or more on a phone.
   double radiusOf(int i) {
     final h = size.y - _top;
     final classic = _count == 1
         ? math.min(size.x * 0.40, h * heightShare)
         : math.min(size.x * 0.23, h * heightShare);
+    final pl = _pairLayout;
+    if (pl != null) {
+      final b = pl.box;
+      return math.min(
+        math.min(size.x * 0.25, h * heightShare),
+        math.min(
+          size.x * 0.96 / (2 * math.max(-b[0], b[1])),
+          h * 0.96 / (b[3] - b[2]),
+        ),
+      );
+    }
     final b = _artBox;
-    if (b == null || artMinShare >= 1) return classic;
+    if (b == null) return classic;
     final rect = _slot(i);
+    // The face is centred across, so the wider side counts twice.
     final fit = math.min(
-      rect.width * 0.94 / (b[1] - b[0]),
-      rect.height * 0.94 / (b[3] - b[2]),
+      rect.width * 0.96 / (2 * math.max(-b[0], b[1])),
+      h * 0.96 / (b[3] - b[2]),
     );
-    return math.min(classic, math.max(fit, classic * artMinShare));
+    return math.min(classic, fit);
   }
-
-  /// How small a painted skin may make the face, as a share of the plain
-  /// one: 1 = never smaller (the owner's call, 2.12.2026).
-  static const artMinShare = 1.0;
 
   /// The space one dial gets: the whole arena, or its half with two clocks.
   /// A painted skin is clipped to it, so it never covers the other clock.
@@ -431,7 +482,20 @@ class Stage extends Component {
   }
 
   /// The chosen face's painted box in dial radii, or null (drawn in code).
-  List<double>? get _artBox => artBoxOf(game.controller.econ.dialId);
+  List<double>? get _artBox => artLayoutBoxOf(game.controller.econ.dialId);
+
+  /// Two clocks and a pair version of the chosen skin: its layout.
+  ({double sep, List<double> box})? get _pairLayout =>
+      _count == 2 ? artPairLayouts[game.controller.econ.dialId] : null;
+
+  SkinPair? _pair;
+
+  /// The link between the two dials' skins of a pair version, or null.
+  SkinPair? pairFor(String id) {
+    if (_count != 2 || !artPairLayouts.containsKey(id)) return _pair = null;
+    if (_pair?.id != id) _pair = SkinPair(id);
+    return _pair;
+  }
 
   /// Radius per height left under the ad tiles, one dial or two: two
   /// dials side by side are limited by the width, not by a smaller share
@@ -489,12 +553,20 @@ class Stage extends Component {
     _shakeDur = seconds;
   }
 
-  double wobbleOffset(int clock) => _wobble <= 0 || clock != _wobbleClock
+  /// A pair version (one picture across both dials) does not wobble: its
+  /// halves would come apart.
+  double wobbleOffset(int clock) =>
+      _wobble <= 0 || clock != _wobbleClock || _pairLayout != null
       ? 0
       : math.sin(_wobble * 60) * 10 * (_wobble / 0.35);
 
+  /// Seconds since the arena started: every dial's clock, so the two
+  /// skins of a pair version compare their moments on one time line.
+  double clock = 0;
+
   @override
   void update(double dt) {
+    clock += dt;
     if (dials.length != _count) _syncDials();
     particles
       ..density = reduceMotion ? 1 / 3 : 1
@@ -831,6 +903,12 @@ class Dial extends Component {
 
   final Stage stage;
 
+  @override
+  void onRemove() {
+    stage.game.setBackdrop(index, null);
+    super.onRemove();
+  }
+
   /// Which stopwatch this face shows (0, or 1 for the second clock).
   final int index;
   double _flash = 0;
@@ -888,7 +966,7 @@ class Dial extends Component {
 
   @override
   void update(double dt) {
-    _time += dt;
+    _time = stage.clock;
     if (_flash > 0) _flash = math.max(0, _flash - dt);
     _art.skin?.tick(_time);
   }
@@ -899,9 +977,12 @@ class Dial extends Component {
 
   ArtSkin? get _artSkin {
     final ctrl = stage.game.controller;
+    final id = ctrl.econ.dialId;
     return _art.sync(
-      ctrl.econ.dialId,
+      id,
       (key, make, gain) => ctrl.sfx.playSynth(key, make, gain: gain),
+      pair: stage.pairFor(id),
+      side: index,
     );
   }
 
@@ -924,6 +1005,12 @@ class Dial extends Component {
   }
 
   void artRoundStart() => _artSkin?.roundStart(_time);
+
+  /// QA previews: plays a skin reaction ([kind] as in [ArtSkin.result]).
+  void qaSkinResult(String kind) {
+    if (kind == 'exact') _exactAt = _time;
+    _artSkin?.result(kind, _time);
+  }
 
   /// Glyph painters per (size, colour); a handful of combinations exist
   /// (digit colours per tier, the fast-forward ghost), so layout happens
@@ -1015,6 +1102,9 @@ class Dial extends Component {
     // The chosen face (docs/12 §3.3); a golden round keeps its own look.
     final skin = golden ? dialSkins['classic']! : dialSkin(ctrl.econ.dialId);
     final art = _artSkin;
+    if (art == null || (!art.backdrop && !art.hasUnderlay)) {
+      stage.game.setBackdrop(index, null);
+    }
     if (art != null) {
       final v = art.view
         ..mult = engine.comboMultiplier().clamp(1.0, 5.0)
@@ -1072,6 +1162,7 @@ class Dial extends Component {
       );
     }
 
+    if (skin.crown) paintCrown(canvas, c, r, skin.rim);
     canvas.drawCircle(c.translate(0, r * 0.07), r, _shadow);
     paintDialFace(
       canvas,
@@ -1244,8 +1335,13 @@ extension on Dial {
     final calm = stage.reduceMotion;
     canvas.save();
     // Parts past the dial's half of the arena are cut: they never cover the
-    // other clock or the strip under the arena.
-    canvas.clipRect(stage.slotOf(index));
+    // other clock or the strip under the arena. A pair version draws one
+    // picture across both halves and cuts it itself.
+    canvas.clipRect(
+      art.pair != null
+          ? Rect.fromLTWH(0, 0, stage.size.x, stage.size.y)
+          : stage.slotOf(index),
+    );
     if (_zone > 0) {
       final aura = r * 1.9;
       canvas.drawCircle(
@@ -1279,8 +1375,8 @@ extension on Dial {
       );
     }
     final gold = ((t - (target - 1)) / 1).clamp(0.0, 1.0);
-    _art.paint(
-      canvas,
+    void paintSkin(Canvas to) => _art.paint(
+      to,
       art,
       c,
       r,
@@ -1288,6 +1384,29 @@ extension on Dial {
       target > 0 ? t / target : 0,
       ring: Dial._heat(gold),
     );
+    if (art.backdrop) {
+      // Drawn once, shown twice: here cut to the slot, and whole and faint
+      // behind the screen (game_screen's backdrop layer).
+      // The arena keeps the face in full colour; the rest of the skin is
+      // all the faint backdrop, so it looks the same everywhere.
+      final rec = ui.PictureRecorder();
+      paintSkin(Canvas(rec));
+      final pic = rec.endRecording();
+      final face = Rect.fromCircle(center: c, radius: r * 1.12);
+      canvas.save();
+      canvas.clipPath(Path()..addOval(face));
+      canvas.drawPicture(pic);
+      canvas.restore();
+      stage.game.setBackdrop(index, (pic: pic, face: face));
+    } else {
+      paintSkin(canvas);
+    }
+    if (art.hasUnderlay) {
+      // Drawn only behind the screen, faint (the pair Klepsydra).
+      final rec = ui.PictureRecorder();
+      ArtDial.paintUnderlay(Canvas(rec), art, c, r, _time);
+      stage.game.setBackdrop(index, (pic: rec.endRecording(), face: Rect.zero));
+    }
     if (ctrl.coachTiming && !v.blind) _drawCoach(canvas, c, r, t, running);
     canvas.restore();
 

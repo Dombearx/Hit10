@@ -5,11 +5,13 @@ import '../../l10n/gen/app_localizations.dart';
 import '../game_controller.dart';
 import '../theme.dart';
 
-/// ⏸ / ▶ above the dial (docs/04 U-29): stops the stopwatch on purpose
-/// (no penalty, the streak stays), or starts the next round.
+/// ⏸ / ▶ over the arena, between the income and the 5.00 price (docs/04
+/// U-29): stops the stopwatch on purpose (no penalty, the streak stays),
+/// or starts the next round.
 class PauseButton extends StatelessWidget {
-  const PauseButton({super.key, required this.controller});
+  const PauseButton({super.key, required this.controller, this.size = 40});
   final GameController controller;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
@@ -25,8 +27,8 @@ class PauseButton extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: c.togglePause,
         child: Container(
-          width: 40,
-          height: 40,
+          width: size,
+          height: size,
           decoration: BoxDecoration(
             color: stopped
                 ? Palette.perfect
@@ -37,7 +39,7 @@ class PauseButton extends StatelessWidget {
           child: Icon(
             stopped ? Icons.play_arrow_rounded : Icons.pause_rounded,
             color: Palette.outline,
-            size: 26,
+            size: size * 0.65,
           ),
         ),
       ),

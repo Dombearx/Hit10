@@ -203,8 +203,11 @@ class _ReservePips extends StatelessWidget {
 /// Header pill: ready Mainsprings, the next one winding (R-SPR-1/2) and
 /// what exact hits can still wind (R-SPR-3/4).
 class SpringBadge extends StatelessWidget {
-  const SpringBadge({super.key, required this.controller});
+  const SpringBadge({super.key, required this.controller, this.width});
   final GameController controller;
+
+  /// As wide as the two header buttons above it (owner, 3.12.2026).
+  final double? width;
 
   @override
   Widget build(BuildContext context) {
@@ -226,8 +229,9 @@ class SpringBadge extends StatelessWidget {
           key: const Key('open-springs'),
           onTap: () => showSpringsSheet(context, c),
           child: Container(
-            height: 40,
-            padding: const EdgeInsets.fromLTRB(4, 3, 10, 3),
+            height: 36,
+            width: width,
+            padding: const EdgeInsets.fromLTRB(3, 2, 8, 2),
             decoration: BoxDecoration(
               color: glow
                   ? const Color(0xFFFFE08A)
@@ -235,58 +239,57 @@ class SpringBadge extends StatelessWidget {
               borderRadius: BorderRadius.circular(20),
               border: Border.all(color: Palette.outline, width: 2),
             ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Opacity(
-                  // Nothing to wind with hits right now.
-                  opacity: h.empty ? 0.55 : 1,
-                  child: SpringIcon(
-                    size: 30,
-                    fraction: c.engine.springFraction(),
-                  ),
-                ),
-                const SizedBox(width: 4),
-                Column(
-                  mainAxisSize: MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      count,
-                      key: const Key('springs-count'),
-                      style: const TextStyle(
-                        fontFamily: Fonts.display,
-                        fontSize: 16,
-                        height: 1.05,
-                      ),
+            // The count with the reserve beside it, not under it.
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.center,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Opacity(
+                    // Nothing to wind with hits right now.
+                    opacity: h.empty ? 0.55 : 1,
+                    child: SpringIcon(
+                      size: 28,
+                      fraction: c.engine.springFraction(),
                     ),
-                    const SizedBox(height: 1.5),
-                    if (h.full)
-                      Text(
-                        l.springsBadgeMax,
-                        key: const Key('springs-max'),
-                        style: TextStyle(
-                          fontSize: 7.5,
-                          height: 1,
-                          fontWeight: FontWeight.w900,
-                          color: Palette.outline.withValues(alpha: 0.8),
-                        ),
-                      )
-                    else
-                      _ReservePips(h),
-                  ],
-                ),
-                // The reserve is empty and an ad can fill it (R-SPR-3b).
-                if (c.ads.available(AdOffer.spring, c.wallMs())) ...[
-                  const SizedBox(width: 4),
-                  Image.asset(
-                    EmojiArt.path('icons/ad_tv'),
-                    key: const Key('springs-ad-hint'),
-                    width: 16,
-                    height: 16,
                   ),
+                  const SizedBox(width: 5),
+                  Text(
+                    count,
+                    key: const Key('springs-count'),
+                    style: const TextStyle(
+                      fontFamily: Fonts.display,
+                      fontSize: 18,
+                      height: 1.05,
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  if (h.full)
+                    Text(
+                      l.springsBadgeMax,
+                      key: const Key('springs-max'),
+                      style: TextStyle(
+                        fontSize: 9,
+                        height: 1,
+                        fontWeight: FontWeight.w900,
+                        color: Palette.outline.withValues(alpha: 0.8),
+                      ),
+                    )
+                  else
+                    _ReservePips(h),
+                  // The reserve is empty and an ad can fill it (R-SPR-3b).
+                  if (c.ads.available(AdOffer.spring, c.wallMs())) ...[
+                    const SizedBox(width: 4),
+                    Image.asset(
+                      EmojiArt.path('icons/ad_tv'),
+                      key: const Key('springs-ad-hint'),
+                      width: 16,
+                      height: 16,
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ),

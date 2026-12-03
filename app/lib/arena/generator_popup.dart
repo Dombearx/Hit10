@@ -20,7 +20,8 @@ class GeneratorPopup extends PositionComponent {
   }) : _scaleK = scale,
        _time = _painter(time, _tierColor(tier), 15 * scale),
        _reward = _painter(reward, Palette.outline, 13 * scale),
-       super(position: at.clone(), anchor: Anchor.center);
+       // Under the dials: a bubble goes behind a painted skin, not over it.
+       super(position: at.clone(), anchor: Anchor.center, priority: -1);
 
   static const life = 1.6;
   final ui.Image? emoji;

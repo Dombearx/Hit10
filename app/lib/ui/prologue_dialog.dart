@@ -68,7 +68,7 @@ Future<void> showPrologue(BuildContext context, GameController c) {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Image.asset(
-                              EmojiArt.path('chronos'),
+                              EmojiArt.path('art/chronos'),
                               width: 22,
                               height: 22,
                             ),

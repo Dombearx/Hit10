@@ -96,12 +96,44 @@ grafikę razem ok. $4,9.
    na skiny: `createArtSkin`. Nowe tarcze: `bouquet` (30 dni z premią), `finale`
    (7 pętli). Portrety wybiera `storyPortrait` (didaskalia, potem interpunkcja).
    Ikony: `EmojiArt('icons/<id>')`. Kropki sprężyny poprawione (4,6 px, kontur).
-6. **Rozmiar tarczy ze skinem (do decyzji)**: tarcza ma taki sam promień jak bez skina
-   (`Stage.artMinShare = 1`), arena dostaje 58% wysokości zamiast 50%, a to, co się nie
-   mieści, jest przycinane do połowy areny danego zegara. Skiny potrzebują 2,8–7,5 R
-   (Klepsydra 7,5 R wysokości, Scyzoryk 5,5 R), więc na telefonie widać głównie ramkę,
-   a ruchome części są częściowo ucięte. `artMinShare < 1` pozwala tarczy zmaleć do
-   tego ułamka, żeby więcej skina się zmieściło.
+6. **Rozmiar tarczy ze skinem (decyzja 2.12.2026)**: skin zawsze widać w całości, tarcza
+   maleje tak, żeby skin zawsze zmieścił się cały (`Stage.radiusOf`); za to arena ze skinem dostaje 63% wysokości, więc na telefonie tarcza ma co najmniej ok. 56% zwykłej (Punkt piąta, Mechanizm, Kalendarz), większość 65–80%. Tarcza stoi na środku
+   areny w poziomie, a cały skin na środku w pionie (równe odstępy nad i pod). Miejsce
+   skina w spoczynku i w trakcie rundy jest zmierzone z pikseli (`artLayoutBoxes`
+   w `art_dial.dart`, pilnuje tego `test/art_layout_test.dart`). Reakcje mogą na chwilę
+   wyjść dalej i są cięte na brzegu areny. Pauza, Turbo i Złota Sekunda przeszły do
+   nagłówka (Turbo i Złota Sekunda obok licznika Tiki, pauza między K/s a ceną 5.00), a
+   arena przy skinie dostaje 60% wysokości. Klepsydra (7,5 R) rysuje się cała jako
+   półprzezroczyste tło ekranu (`ArtSkin.backdrop`, `SkinBackdrop`); arena rysuje
+   w pełnym kolorze tylko jej tarczę. Dymki zegarów są pod tarczą.
+7. **Ikony**: wszystkie wybrane w przeglądzie są w grze, także 14 zegarów (`gen_*`,
+   warianty z kart 3.10 i 3.11). Stare nazwy emoji, które mają malowany odpowiednik,
+   kierują do niego w `EmojiArt.file` (`_painted` w `catalog.dart`); pilnuje tego
+   `test/icons_test.dart`.
+
+8. **Drewniak, Klasyczna i kreski (2.12.2026)**: Drewniak jest teraz malowany (partia 8,
+   `skins_wood.dart`, dzięcioł stuka w koronkę co sekundę rundy, w trybie Na ślepo nie).
+   Klasyczna ma koronkę i przyciski rysowane kodem (`paintCrown`, `DialSkin.crown`) i ciepły
+   gradient. Wszystkie malowane tarcze mają 10 bladych kresek w kolorze cyfr
+   (`ArtSkin.tickColor`). Nowa góra ekranu to wariant A (makiety w
+   `tools/art/out/uklad/makiety.jpg`): osiągnięcia i tarcze z lewej, saldo i K/s pośrodku,
+   paradoks i menu ☰ (statystyki, pomoc, ustawienia) z prawej, sprężyny tuż pod
+   osiągnięciami i tarczami, tej samej szerokości, kropki obok liczby; wyzwania i sezon z lewej (3.12);
+   na arenie przycisk „Bonusy” (Turbo i Złota Sekunda w okienku) i pauza w rogach, cena 5.00
+   w linii COMBO.
+9. **Dwa zegary (2–3.12.2026)**: zwykłe skiny to dwie kopie; zaawansowane dostają wersje
+   na parę (`skins_pair.dart`, `HourglassPair` w `skins_epic.dart`): jeden obraz na obie
+   tarcze, każda tarcza ma swój obiekt skina (`side`), widzą się przez `SkinPair`
+   (`ArtSkin.mate`). Układ: `artPairLayouts` w `art_dial.dart` (tarcze ±sep R od środka
+   areny, pudełko całości), `Stage.pairFor`; wspólny zegar sceny `Stage.clock`.
+   Zrobione: Świnka (jedna świnia, `swi_para_ramka`), Ołtarz (jedna płyta, ∞ z kredy
+   przy dwóch 5.00 w 10 s, `olt_para_ramka`), Bomba (lont Y rysowany kodem, linie z
+   `bomba_y1–5`, węzeł i obejma jako `bomba_y4/5_ozdoba`), Zegarek Dziadka (wspólna
+   klapka z szybką pośrodku), Klepsydra (jedna w tle z otwartą szyjką, tarcze w ramkach
+   `kle_medalion_ramka`, trafienia ją rozkręcają, `ArtSkin.underlay`). Grafiki: partia 9
+   (`partia9_jobs.py`, `partia9_cut.py`, $0,12). Podgląd: `tools/art/out/uklad/dwa_v1.jpg`.
+   Zostały (bez generowania): Szachy (wspólna taca), Kalendarz (jedna tablica), Punkt
+   piąta (jeden Chronos), Przedwieczny (jedna głowa), Bukiet (girlanda).
 
 ## Zasady wypracowane w tej rozmowie
 

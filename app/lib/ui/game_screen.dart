@@ -45,6 +45,8 @@ import 'widgets/res_text.dart';
 import 'widgets/effect_chips.dart';
 import 'widgets/mode_row.dart';
 import 'widgets/pause_button.dart';
+import 'widgets/skin_backdrop.dart';
+import 'screens/sheet.dart';
 import 'widgets/springs.dart';
 import 'widgets/toasts.dart';
 import 'widgets/frenzy_background.dart';
@@ -99,6 +101,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   /// Pointers that landed on a widget over the arena (offer tiles): the
   /// arena's own listener must not take them as a round tap.
   final _uiPointers = <int>{};
+  final _arenaKey = GlobalKey();
 
   Widget _ownTaps(Widget child) =>
       Listener(onPointerDown: (e) => _uiPointers.add(e.pointer), child: child);
@@ -484,6 +487,13 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               constraints: const BoxConstraints(maxWidth: 560),
               child: Stack(
                 children: [
+                  // Klepsydra drawn whole and faint behind everything
+                  // (ArtSkin.backdrop); nothing when another face is on.
+                  Positioned.fill(
+                    child: IgnorePointer(
+                      child: SkinBackdrop(game: arena, arenaKey: _arenaKey),
+                    ),
+                  ),
                   Column(
                     children: [
                       const SizedBox(height: 6),
@@ -492,7 +502,6 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                         onSecretTap: _onSecretTap,
                         onAchievements: () =>
                             showAchievements(context, controller),
-                        onStats: () => showStats(context, controller),
                         onPrestige: () {
                           // Only when up: opening it earlier must not
                           // use up the new-loop tip.
@@ -501,8 +510,12 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                           }
                           _openPerks();
                         },
-                        onSettings: () => showSettings(context, controller),
-                        onHelp: () => showHelp(context, controller),
+                        onMenu: () => showMenuSheet(
+                          context,
+                          onStats: () => showStats(context, controller),
+                          onHelp: () => showHelp(context, controller),
+                          onSettings: () => showSettings(context, controller),
+                        ),
                       ),
                       // The arena keeps a dial-sized minimum however many
                       // chips, goals and effects sit under it; the shop list
@@ -550,37 +563,34 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                                     onTap: () =>
                                         controller.onPointerDown(Duration.zero),
                                     child: RepaintBoundary(
+                                      key: _arenaKey,
                                       child: GameWidget(game: arena),
                                     ),
                                   ),
                                 ),
-                                // Offer tiles float over the arena's top corners but
-                                // swallow their own taps (U-22).
+                                // Variant A (2.12.2026): one Bonuses button in the
+                                // arena's top left, the pause button in its top
+                                // right; both swallow their own taps.
                                 Positioned(
                                   left: 8,
-                                  right: 8,
-                                  top: 4,
+                                  top: 6,
                                   child: _ownTaps(
                                     ListenableBuilder(
                                       listenable: _slow,
-                                      builder: (context, _) => AdCornerButtons(
-                                        controller: controller,
-                                      ),
+                                      builder: (context, _) =>
+                                          BonusButton(controller: controller),
                                     ),
                                   ),
                                 ),
-                                // The pause button (U-29): top middle, between the
-                                // ad tiles, in the band the dial keeps free.
                                 Positioned(
-                                  top: 4,
-                                  left: 0,
-                                  right: 0,
-                                  child: Center(
-                                    child: _ownTaps(
-                                      ListenableBuilder(
-                                        listenable: controller,
-                                        builder: (context, _) =>
-                                            PauseButton(controller: controller),
+                                  right: 10,
+                                  top: 8,
+                                  child: _ownTaps(
+                                    ListenableBuilder(
+                                      listenable: controller,
+                                      builder: (context, _) => PauseButton(
+                                        controller: controller,
+                                        size: 38,
                                       ),
                                     ),
                                   ),
@@ -610,8 +620,17 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                               ListenableBuilder(
                                 key: CoachTargets.combo,
                                 listenable: controller,
-                                builder: (context, _) =>
-                                    ComboMeter(controller: controller),
+                                builder: (context, _) => ComboMeter(
+                                  controller: controller,
+                                  // What the next 5.00 pays, beside the streak
+                                  // that multiplies it (variant A).
+                                  trailing: controller.state.tutorialDone
+                                      ? _PerfectPrice(
+                                          controller: controller,
+                                          f: Fmt.of(context, controller),
+                                        )
+                                      : null,
+                                ),
                               ),
                               ListenableBuilder(
                                 key: CoachTargets.modeRow,
@@ -720,18 +739,14 @@ class _Header extends StatelessWidget {
     required this.controller,
     required this.onSecretTap,
     required this.onAchievements,
-    required this.onStats,
     required this.onPrestige,
-    required this.onSettings,
-    required this.onHelp,
+    required this.onMenu,
   });
   final GameController controller;
   final VoidCallback onSecretTap;
   final VoidCallback onAchievements;
-  final VoidCallback onStats;
   final VoidCallback onPrestige;
-  final VoidCallback onSettings;
-  final VoidCallback onHelp;
+  final VoidCallback onMenu;
 
   Widget _icon(
     String emoji,
@@ -771,97 +786,91 @@ class _Header extends StatelessWidget {
         builder: (context, _) {
           final f = Fmt.of(context, controller);
           final ps = controller.engine.passive();
+          final done = controller.state.tutorialDone;
           return Column(
             children: [
               Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const SizedBox(width: 10),
-                  _icon(
-                    'trophy',
-                    l.achievementsTitle,
-                    const Key('open-achievements'),
-                    onAchievements,
-                  ),
-                  const SizedBox(width: 6),
-                  _icon(
-                    'bar_chart',
-                    l.statsTitle,
-                    const Key('open-stats'),
-                    onStats,
-                  ),
-                  const SizedBox(width: 6),
-                  // Stopwatch faces (docs/12 §3.3): out of the settings,
-                  // where players did not find them.
-                  DialButton(
-                    controller: controller,
-                    onTap: () => showDialsSheet(context, controller),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          _icon(
+                            'trophy',
+                            l.achievementsTitle,
+                            const Key('open-achievements'),
+                            onAchievements,
+                          ),
+                          const SizedBox(width: 6),
+                          // Stopwatch faces (docs/12 §3.3).
+                          DialButton(
+                            controller: controller,
+                            onTap: () => showDialsSheet(context, controller),
+                          ),
+                        ],
+                      ),
+                      // Mainsprings right under the two buttons, as wide
+                      // as both (owner, 3.12.2026); not in the tutorial.
+                      if (done && controller.econ.springsUnlocked)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 5),
+                          child: SpringBadge(
+                            controller: controller,
+                            width: 38 + 6 + 38,
+                          ),
+                        ),
+                    ],
                   ),
                   Expanded(
-                    child: Align(
-                      // Next to the records and stats, not floating
-                      // off-centre between the two icon groups (playtest).
-                      alignment: Alignment.centerLeft,
-                      // Not during the tutorial: one new thing at a time
-                      // (playtest: "what is 0/5 · 0/50?").
-                      child: controller.state.tutorialDone
-                          ? FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 6,
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    // Challenges (docs/02 §18).
-                                    KeyedSubtree(
-                                      key: CoachTargets.challenges,
-                                      child: ChallengeBadge(
-                                        controller: controller,
-                                        onTap: () =>
-                                            showChallenges(context, controller),
-                                      ),
-                                    ),
-                                    if (controller.state.challenges.isNotEmpty)
-                                      const SizedBox(width: 6),
-                                    // Mainsprings (docs/12 §3.1).
-                                    SpringBadge(controller: controller),
-                                    if (controller.season != null &&
-                                        controller.econ.springsUnlocked)
-                                      const SizedBox(width: 6),
-                                    SeasonBadge(
-                                      controller: controller,
-                                      onTap: () =>
-                                          showSeasonDialog(context, controller),
-                                    ),
-                                  ],
+                    child: Column(
+                      children: [
+                        // Shrinks rather than overflows (large text, huge
+                        // numbers in scientific notation; U-35).
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Row(
+                            key: CoachTargets.balance,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              AnimatedCounter(
+                                key: const Key('balance'),
+                                value: controller.state.tiki,
+                                decimalSeparator: l.decimalSeparator,
+                                notation: controller.settings.notation,
+                                whole: true,
+                                bump: !controller.settings.reduceMotion,
+                              ),
+                              const SizedBox(width: 5),
+                              ResText(
+                                l.tikiLabel,
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w700,
                                 ),
                               ),
-                            )
-                          : null,
+                            ],
+                          ),
+                        ),
+                        AnimatedOpacity(
+                          key: CoachTargets.perSecond,
+                          opacity: ps > 0 ? 1 : 0,
+                          duration: const Duration(milliseconds: 300),
+                          child: Text(
+                            '+${f.perSecond(ps)}',
+                            style: TextStyle(
+                              fontFamily: Fonts.display,
+                              fontSize: 14,
+                              height: 1.1,
+                              color: Palette.outline.withValues(alpha: 0.65),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  _icon(
-                    'red_question_mark',
-                    l.helpTitle,
-                    const Key('open-help'),
-                    onHelp,
-                  ),
-                  const SizedBox(width: 6),
-                  // A downloaded update waits in the settings (it outlives
-                  // the message about it).
-                  ValueListenableBuilder<bool>(
-                    valueListenable: appUpdateReady,
-                    builder: (context, ready, child) =>
-                        AlertDot(show: ready, child: child!),
-                    child: _icon(
-                      'gear',
-                      l.settingsTitle,
-                      const Key('open-settings'),
-                      onSettings,
-                    ),
-                  ),
-                  const SizedBox(width: 6),
                   KeyedSubtree(
                     key: CoachTargets.prestige,
                     child: _icon(
@@ -872,62 +881,130 @@ class _Header extends StatelessWidget {
                       glow: controller.engine.canPrestige(),
                     ),
                   ),
+                  const SizedBox(width: 6),
+                  // Stats, help and settings (a downloaded update shows a
+                  // dot here and on the settings row inside).
+                  ValueListenableBuilder<bool>(
+                    valueListenable: appUpdateReady,
+                    builder: (context, ready, child) =>
+                        AlertDot(show: ready, child: child!),
+                    child: Semantics(
+                      button: true,
+                      label: l.menuTitle,
+                      excludeSemantics: true,
+                      child: GestureDetector(
+                        key: const Key('open-menu'),
+                        onTap: onMenu,
+                        child: Container(
+                          width: 38,
+                          height: 38,
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.6),
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: Palette.outline,
+                              width: 2,
+                            ),
+                          ),
+                          child: const Icon(
+                            Icons.menu_rounded,
+                            color: Palette.outline,
+                            size: 24,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
                   const SizedBox(width: 10),
                 ],
               ),
-              // Shrinks rather than overflows (large text, huge numbers in
-              // scientific notation; U-35).
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Row(
-                  key: CoachTargets.balance,
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.baseline,
-                  textBaseline: TextBaseline.alphabetic,
-                  children: [
-                    AnimatedCounter(
-                      key: const Key('balance'),
-                      value: controller.state.tiki,
-                      decimalSeparator: l.decimalSeparator,
-                      notation: controller.settings.notation,
-                      whole: true,
-                      bump: !controller.settings.reduceMotion,
-                    ),
-                    const SizedBox(width: 6),
-                    ResText(
-                      l.tikiLabel,
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w700,
+              // Challenges and the season as small badges, not during the
+              // tutorial (one new thing at a time); on the left, not in the
+              // middle of everything (owner, 3.12.2026).
+              if (done)
+                Padding(
+                  padding: const EdgeInsets.only(top: 2, left: 10),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          KeyedSubtree(
+                            key: CoachTargets.challenges,
+                            child: ChallengeBadge(
+                              controller: controller,
+                              onTap: () => showChallenges(context, controller),
+                            ),
+                          ),
+                          if (controller.state.challenges.isNotEmpty &&
+                              controller.season != null)
+                            const SizedBox(width: 6),
+                          SeasonBadge(
+                            controller: controller,
+                            onTap: () => showSeasonDialog(context, controller),
+                          ),
+                        ],
                       ),
                     ),
-                  ],
-                ),
-              ),
-              EffectChips(controller: controller),
-              AnimatedOpacity(
-                key: CoachTargets.perSecond,
-                opacity: ps > 0 ? 1 : 0,
-                duration: const Duration(milliseconds: 300),
-                child: Text(
-                  f.perSecond(ps),
-                  style: TextStyle(
-                    fontFamily: Fonts.display,
-                    fontSize: 16,
-                    color: Palette.outline.withValues(alpha: 0.7),
                   ),
                 ),
-              ),
-              // What the next hit pays, per tier (playtest: is tapping
-              // worth it at high income?).
-              if (controller.state.tutorialDone)
-                _PerfectPrice(controller: controller, f: f),
+              EffectChips(controller: controller),
             ],
           );
         },
       ),
     );
   }
+}
+
+/// Stats, help and settings behind the ☰ button (variant A, 2.12.2026).
+Future<void> showMenuSheet(
+  BuildContext context, {
+  required VoidCallback onStats,
+  required VoidCallback onHelp,
+  required VoidCallback onSettings,
+}) {
+  final l = AppLocalizations.of(context);
+  Widget row(
+    String icon,
+    String text,
+    Key key,
+    VoidCallback go, {
+    bool dot = false,
+  }) => ListTile(
+    key: key,
+    leading: AlertDot(
+      show: dot,
+      child: Image.asset(EmojiArt.path(icon), width: 34, height: 34),
+    ),
+    title: Text(
+      text,
+      style: const TextStyle(fontFamily: Fonts.display, fontSize: 18),
+    ),
+    onTap: () {
+      Navigator.of(context).pop();
+      go();
+    },
+  );
+  return showSmallSheet<void>(
+    context,
+    builder: (context) => Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        row('bar_chart', l.statsTitle, const Key('open-stats'), onStats),
+        row('red_question_mark', l.helpTitle, const Key('open-help'), onHelp),
+        row(
+          'gear',
+          l.settingsTitle,
+          const Key('open-settings'),
+          onSettings,
+          dot: appUpdateReady.value,
+        ),
+      ],
+    ),
+  );
 }
 
 class _ShopHeader extends StatelessWidget {
@@ -1094,7 +1171,7 @@ class _PerfectPrice extends StatelessWidget {
       key: const Key('perfect-price'),
       style: TextStyle(
         fontFamily: Fonts.display,
-        fontSize: 13,
+        fontSize: 16,
         color: Palette.perfectText,
       ),
     );
@@ -1122,7 +1199,7 @@ class ArenaShopLayout extends StatelessWidget {
 
   /// The arena's share of the height left with the shop open.
   static const share = 0.5;
-  static const roomyShare = 0.58;
+  static const roomyShare = 0.63;
   final Widget middle;
 
   /// The shop list; null when folded away.

@@ -196,11 +196,10 @@ class _Help extends StatelessWidget {
     Widget art(String name) => Image.asset(EmojiArt.path(name));
     final icons = <Widget>[
       art('trophy'),
-      art('bar_chart'),
       DialPreview(skin: dialSkin(controller.econ.dialId), size: 22),
-      art('red_question_mark'),
-      art('gear'),
       art('cyclone'),
+      const Icon(Icons.menu_rounded, color: Palette.outline, size: 22),
+      art('television'),
       const SpringIcon(size: 20),
     ];
     if (lines.length != icons.length) return null;
@@ -280,7 +279,7 @@ class _Help extends StatelessWidget {
                 childrenPadding: const EdgeInsets.fromLTRB(56, 0, 14, 12),
                 expandedAlignment: Alignment.centerLeft,
                 leading: Image.asset(
-                  EmojiArt.path(sec.emoji),
+                  EmojiArt.path(_helpIcons[sec.emoji] ?? sec.emoji),
                   width: 30,
                   height: 30,
                 ),
@@ -379,3 +378,13 @@ class _Help extends StatelessWidget {
     child: child,
   );
 }
+
+/// Help sections keep their old keys (tests, deep links); the picture is
+/// the painted icon of the idea (docs/21). The gear here is the Mainsprings.
+const _helpIcons = <String, String>{
+  'chronos': 'art/chronos',
+  'stopwatch': 'icons/a_rounds',
+  'money_bag': 'icons/a_earned',
+  'gear': 'icons/sprezyny',
+  'sun_with_face': 'icons/a_clocks',
+};

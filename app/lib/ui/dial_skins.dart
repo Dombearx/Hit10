@@ -37,7 +37,12 @@ class DialSkin {
     this.dark = false,
     this.deco = DialDeco.none,
     this.bezel,
+    this.crown = false,
   });
+
+  /// A stopwatch crown and two pushers drawn in code above the face (the
+  /// plain face, so it sits with the painted ones; owner, 2.12.2026).
+  final bool crown;
 
   /// The painted bezel of an art skin (docs/22, `assets/skins/`); previews
   /// show it once loaded. Null for a face drawn only in code.
@@ -80,19 +85,21 @@ class DialSkin {
 const dialSkins = <String, DialSkin>{
   'classic': DialSkin(
     face: Palette.dial,
+    faceEdge: Color(0xFFF3E8D4),
+    crown: true,
     track: Color(0xFFEDE6DA),
     tick: Palette.outline,
     rim: Palette.outline,
     digits: Palette.outline,
   ),
   'wood': DialSkin(
-    face: Color(0xFFE2B07A),
-    faceEdge: Color(0xFFB97A3D),
-    track: Color(0xFF9C6A35),
+    face: Color(0xFFFFF4DE),
+    faceEdge: Color(0xFFEED8AE),
+    track: Color(0x14000000),
     tick: Color(0xFF4A2E12),
     rim: Color(0xFF4A2E12),
-    digits: Color(0xFF3B2410),
-    deco: DialDeco.wood,
+    digits: Color(0xFF4A2E12),
+    bezel: 'drewniak_ramka',
   ),
   'porcelain': DialSkin(
     face: Color(0xFFFFFFFF),
@@ -258,6 +265,73 @@ DialSkin dialSkin(String id) => dialSkins[id] ?? dialSkins['classic']!;
 /// Paints the face's fill and decoration (under the ring and the ticks).
 /// [fill] replaces the face colour (the golden round, the focus zone).
 /// [time] animates the few decorations that move.
+/// The crown on top and the two pushers of a plain stopwatch ([DialSkin.
+/// crown]), drawn before the face: cream metal with the game's outline.
+/// They reach 0.2 r above the face.
+void paintCrown(Canvas canvas, Offset c, double r, Color rim) {
+  final line = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = r * 0.04
+    ..strokeJoin = StrokeJoin.round
+    ..color = rim;
+  Paint fillFor(Rect b) => Paint()
+    ..shader = const LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: [Color(0xFFFFFDF6), Color(0xFFE2D3B8)],
+    ).createShader(b);
+  void part(RRect rr, double angle) {
+    canvas.save();
+    canvas.translate(c.dx, c.dy);
+    canvas.rotate(angle);
+    canvas.drawRRect(rr, fillFor(rr.outerRect));
+    canvas.drawRRect(rr, line);
+    canvas.restore();
+  }
+
+  for (final a in const [-0.72, 0.72]) {
+    part(
+      RRect.fromRectAndRadius(
+        Rect.fromCenter(
+          center: Offset(0, -r * 1.04),
+          width: r * 0.16,
+          height: r * 0.16,
+        ),
+        Radius.circular(r * 0.04),
+      ),
+      a,
+    );
+  }
+  // stem, then the knurled knob
+  part(
+    RRect.fromRectAndRadius(
+      Rect.fromCenter(
+        center: Offset(0, -r * 1.04),
+        width: r * 0.12,
+        height: r * 0.14,
+      ),
+      Radius.circular(r * 0.02),
+    ),
+    0,
+  );
+  final knob = RRect.fromRectAndRadius(
+    Rect.fromCenter(
+      center: Offset(0, -r * 1.13),
+      width: r * 0.3,
+      height: r * 0.13,
+    ),
+    Radius.circular(r * 0.05),
+  );
+  part(knob, 0);
+  final k = Paint()
+    ..strokeWidth = r * 0.018
+    ..color = rim.withValues(alpha: 0.45);
+  for (var i = -2; i <= 2; i++) {
+    final x = c.dx + i * r * 0.05;
+    canvas.drawLine(Offset(x, c.dy - r * 1.17), Offset(x, c.dy - r * 1.09), k);
+  }
+}
+
 void paintDialFace(
   Canvas canvas,
   Offset c,
@@ -570,8 +644,8 @@ class _PreviewPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final r = size.shortestSide / 2 * 0.92;
-    final c = size.center(Offset.zero);
+    var r = size.shortestSide / 2 * 0.92;
+    var c = size.center(Offset.zero);
     if (locked) {
       canvas.drawCircle(c, r, Paint()..color = const Color(0xFFE4DED3));
       final p = progress?.clamp(0.0, 1.0) ?? 0;
@@ -604,6 +678,12 @@ class _PreviewPainter extends CustomPainter {
       return;
     }
     if (_paintArt(canvas, size)) return;
+    if (skin.crown) {
+      // Room for the crown: a little smaller, a little lower.
+      r *= 0.86;
+      c = c.translate(0, r * 0.1);
+      paintCrown(canvas, c, r, skin.rim);
+    }
     paintDialFace(canvas, c, r, skin);
     final ring = r * 0.085;
     final inner = r - ring * 1.2;

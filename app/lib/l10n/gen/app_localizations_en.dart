@@ -1326,8 +1326,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get help_icons_t => 'Icons at the top';
 
   @override
+  String get menuTitle => 'Menu';
+
+  @override
+  String get bonusTitle => 'Bonuses';
+
+  @override
   String get help_icons =>
-      '• Trophy — achievements (each: +1% income)\n• Chart — statistics\n• Dial — the stopwatch look\n• Question mark — this help\n• Gear — settings\n• Swirl — time paradox\n• Spiral — Mainsprings';
+      '• Trophy — achievements (each: +1% income)\n• Dial — the stopwatch look\n• Swirl — time paradox\n• Menu ☰ — statistics, help and settings\n• TV (on the arena) — bonuses for an ad\n• Spiral — Mainsprings';
 
   @override
   String notificationTitle(String amount) {

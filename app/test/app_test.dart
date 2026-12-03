@@ -81,9 +81,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
     for (final label in [
       'Osiągnięcia',
-      'Statystyki',
-      'Jak grać',
-      'Ustawienia',
+      'Menu',
       'Paradoks czasowy',
       'Stoper. Zatrzymaj go dokładnie na 5.00.',
     ]) {

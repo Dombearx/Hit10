@@ -43,7 +43,11 @@ void main() {
       ),
     );
     await tester.pump(const Duration(milliseconds: 200));
+    await tester.tap(find.byKey(const Key('open-menu')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(find.byKey(const Key('open-settings')));
+    await tester.pump();
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     return (c, store, restarts);
   }

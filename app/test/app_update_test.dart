@@ -46,7 +46,7 @@ void main() {
   bool settingsDot(WidgetTester tester) => tester
       .widget<AlertDot>(
         find.ancestor(
-          of: find.byKey(const Key('open-settings')),
+          of: find.byKey(const Key('open-menu')),
           matching: find.byType(AlertDot),
         ),
       )
@@ -56,7 +56,11 @@ void main() {
     await pumpGame(tester);
     expect(find.byKey(const Key('update-ready')), findsNothing);
     expect(settingsDot(tester), isFalse);
+    await tester.tap(find.byKey(const Key('open-menu')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(find.byKey(const Key('open-settings')));
+    await tester.pump();
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     expect(find.byKey(const Key('set-update')), findsNothing);
   });
@@ -97,7 +101,11 @@ void main() {
     expect(find.byKey(const Key('update-ready')), findsNothing);
     expect(settingsDot(tester), isTrue);
 
+    await tester.tap(find.byKey(const Key('open-menu')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(find.byKey(const Key('open-settings')));
+    await tester.pump();
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     expect(find.byKey(const Key('set-update')), findsOneWidget);
     expect(find.text('Zainstaluj nową wersję'), findsOneWidget);

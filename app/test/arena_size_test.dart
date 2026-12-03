@@ -125,14 +125,14 @@ void main() {
     }
   }
 
-  testWidgets('a short window: the arena still gets more than half', (
+  testWidgets('a short window: the arena keeps its minimum, the shop a card', (
     tester,
   ) async {
-    // Too short for the minimum with the shop open: the shop list keeps
-    // one card and the arena takes the rest.
+    // Since the pause button and the ad tiles left the arena (2.12.2026)
+    // a short phone fits both without squeezing either.
     final a = await pumpArena(tester, const Size(360, 592));
     final shop = tester.getSize(find.byKey(const Key('shop-list'))).height;
-    expect(shop, closeTo(ArenaShopLayout.minShopHeight, 1));
-    expect(a.height, greaterThan(shop));
+    expect(shop, greaterThanOrEqualTo(ArenaShopLayout.minShopHeight - 1));
+    expect(a.height, greaterThanOrEqualTo(Stage.minArenaHeight - 1));
   });
 }
