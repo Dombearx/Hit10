@@ -2121,6 +2121,58 @@ class CalendarSkin extends ArtSkin {
   }
 }
 
+/// The Dworcowy calendar on two clocks: one station sign with the date in
+/// the middle, over two plain black rings; either dial's result flips it.
+class CalendarPair extends CalendarSkin {
+  CalendarPair get _keeper =>
+      side == 1 ? this : (mate as CalendarPair?) ?? this;
+
+  /// Where the sign ends at the bottom, in R from the face.
+  static const _signBottom = -1.09;
+
+  void _shared(String kind, double now) => super.result(kind, now);
+
+  @override
+  void result(String kind, double now) {
+    final k = _keeper;
+    identical(k, this) ? super.result(kind, now) : k._shared(kind, now);
+  }
+
+  @override
+  XForm? xf(double now) => null;
+
+  @override
+  void bezel(SkinFrame f) {
+    final c = f.c, R = f.R, big = R * 20;
+    // The ring alone: its lower half, and the same half flipped up (the
+    // painted top is under the sign).
+    for (final up in [false, true]) {
+      c.save();
+      if (up) {
+        c.translate(0, f.cy);
+        c.scale(1, -1);
+        c.translate(0, -f.cy);
+      }
+      c.clipRect(Rect.fromLTRB(f.cx - big, f.cy, f.cx + big, f.cy + big));
+      f.drawBezel(bezelName);
+      c.restore();
+    }
+    if (side != 1) return;
+    final g = f.moved(toMid);
+    c.save();
+    c.clipRect(
+      Rect.fromLTRB(g.cx - big, g.cy - big, g.cx + big, g.cy + _signBottom * R),
+    );
+    g.drawBezel(bezelName);
+    c.restore();
+  }
+
+  @override
+  void front(SkinFrame f) {
+    if (side == 1) super.front(f.moved(toMid));
+  }
+}
+
 class _Flip {
   _Flip(this.at, this.from, this.to, {this.stuck = false, this.short = false});
   final double at;

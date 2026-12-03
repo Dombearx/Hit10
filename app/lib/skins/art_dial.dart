@@ -44,6 +44,11 @@ ArtSkin? createPairSkin(String id) => switch (id) {
   'cosmic' => BombPair(),
   'master' => WatchPair(),
   'hourglass' => HourglassPair(),
+  'grandmaster' => ChessPair(),
+  'calendar' => CalendarPair(),
+  'finale' => FivePair(),
+  'rift' => ElderPair(),
+  'bouquet' => BouquetPair(),
   _ => null,
 };
 
@@ -57,6 +62,11 @@ const artPairLayouts = <String, ({double sep, List<double> box})>{
   'master': (sep: 1.62, box: [-3.0, 3.0, -2.2, 1.4]),
   // Only the dials in their winged rings: the hourglass is behind the screen.
   'hourglass': (sep: 1.62, box: [-3.0, 3.0, -1.98, 1.98]),
+  'grandmaster': (sep: 1.45, box: [-3.35, 3.35, -1.55, 1.9]),
+  'calendar': (sep: 1.5, box: [-2.97, 2.97, -2.5, 1.47]),
+  'finale': (sep: 1.55, box: [-4.1, 4.1, -2.45, 1.8]),
+  'rift': (sep: 1.5, box: [-3.0, 3.0, -2.0, 1.45]),
+  'bouquet': (sep: 1.55, box: [-3.45, 3.45, -1.82, 1.78]),
 };
 
 /// Whether [id] has a painted skin (the arena then gets a bit more room).

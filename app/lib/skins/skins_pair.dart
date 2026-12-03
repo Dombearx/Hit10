@@ -4,6 +4,7 @@ import 'package:flutter/painting.dart';
 
 import 'art_skin.dart';
 import 'skins_classic.dart';
+import 'skins_rare.dart';
 
 // Pair versions for two clocks (owner, 2.12.2026): one picture across both
 // dials instead of two copies squeezed into the halves. Each dial has its own
@@ -865,5 +866,278 @@ class WatchPair extends ArtSkin {
       g.stroke(hex('#F7DD8E'), R * .02),
     );
     c.restore();
+  }
+}
+
+// ------------------------------------------------------------------ Szachy
+/// Two chess-clock rings standing in one long tray: the knight at the left
+/// end watches the left dial, the king at the right end the right one, the
+/// captured pieces (the bigger multiplier of the two) lie in the middle.
+class ChessPair extends ChessSkin {
+  /// The tray in the bezel picture, in R from its face: its top edge, where
+  /// its front lip starts, and the clean bit of rim stretched across.
+  static const _trayTop = 1.27, _lip = 1.555, _trayBot = 1.87;
+
+  ChessPair? get _mate => mate as ChessPair?;
+
+  /// The tray in three slices: both ends as painted, a clean piece of the
+  /// middle stretched between them. [from] cuts off what lies above (the
+  /// front lip again over the pieces).
+  void _tray(SkinFrame f, {double from = _trayTop}) {
+    final i = f.img(bezelName), m = f.meta(bezelName);
+    if (i == null || m == null) return;
+    final w = i.width.toDouble(), h = i.height.toDouble();
+    final cx = (m['cx']! as num) * w, cy = (m['cy']! as num) * h;
+    final r = (m['r']! as num) * w, R = f.R;
+    final g = f.moved(toMid);
+    Rect src(double x0, double x1) => Rect.fromLTRB(
+      cx + x0 * r,
+      cy + from * r,
+      cx + x1 * r,
+      cy + _trayBot * r,
+    );
+    Rect dst(double x0, double x1) => Rect.fromLTRB(
+      g.cx + x0 * R,
+      g.cy + from * R,
+      g.cx + x1 * R,
+      g.cy + _trayBot * R,
+    );
+    g.image(i, src(-1.9, -1.0), dst(-sep - 1.9, -sep - 1.0));
+    g.image(i, src(.65, 1.0), dst(-sep - 1.0, sep + 1.0));
+    g.image(i, src(1.0, 1.9), dst(sep + 1.0, sep + 1.9));
+  }
+
+  @override
+  void bezel(SkinFrame f) {
+    if (side == 0) _tray(f);
+    // The ring and its stand, without the stand's own tray.
+    final c = Offset(f.cx, f.cy), R = f.R;
+    f.c.save();
+    f.c.clipPath(
+      Path.combine(
+        PathOperation.union,
+        Path()..addOval(Rect.fromCircle(center: c, radius: R * 1.42)),
+        Path()..addRect(
+          Rect.fromLTRB(
+            c.dx - R * 3,
+            c.dy - R * 3,
+            c.dx + R * 3,
+            c.dy + R * 1.29,
+          ),
+        ),
+      ),
+    );
+    super.bezel(f);
+    f.c.restore();
+  }
+
+  @override
+  void front(SkinFrame f) {
+    final now = f.now, R = f.R, C = f.cx, cy0 = f.cy, hid = f.v.hid;
+    const fl = 1.67;
+    if (side == 0) {
+      // the knight at the left end, for the left dial
+      final kx = C - R * 1.25, ky = cy0 + R * (fl - .1);
+      final hp = now - hop, sh = now - shame;
+      var kn = 'skoczek_patrzy';
+      var dx = 0.0, dy = 0.0;
+      if (bigHop && hp < 1.6) {
+        kn = 'skoczek_skacze';
+        if (!reduce) {
+          final p = hp / 1.6,
+              q = p < .4
+                  ? p / .4
+                  : p < .6
+                  ? 1.0
+                  : (1 - p) / .4,
+              e = q * q * (3 - 2 * q);
+          dx = (C - kx) * e;
+          dy = -math.sin(e * math.pi) * R * .3;
+        }
+      } else if (!bigHop && hp < .9) {
+        kn = 'skoczek_skacze';
+        if (!reduce) {
+          final p = hp / .9;
+          dy =
+              -math.sin(math.min(1, p / .6) * math.pi) *
+              R *
+              .45 *
+              (p < .6 ? 1 : 0);
+          if (p >= .6) dx = math.sin((p - .6) / .4 * math.pi) * R * .12;
+        }
+      } else if (sh < 1.6) {
+        kn = 'skoczek_wstyd';
+      }
+      var kr = 0.0;
+      if (kn == 'skoczek_patrzy' && !reduce && !hid) {
+        kr = math.sin(now * 2) * .05;
+      }
+      f.drawImg(kn, kx + dx, ky + dy, R * .82, rot: kr, anchorY: .88);
+      return;
+    }
+    // the king at the right end, for the right dial
+    final gx = C + R * 1.25, gy = cy0 + R * (fl - .07);
+    var kg = 'krol_spokoj';
+    var rot = 0.0;
+    final wb = now - wob, nd = now - nod;
+    if (!reduce && !hid) rot = math.sin(now * 2 + 1.7) * .045;
+    final exK = now - exactAt < 2.4;
+    if (view.golden || exK) {
+      kg = 'krol_zloty';
+      if (exK && !reduce) rot = math.sin((now - exactAt) * 9) * .06;
+    } else if (wb < 1.6) {
+      kg = 'krol_chwieje';
+      rot = reduce ? 0 : math.sin(wb * 14) * .18 * (1 - wb / 1.6);
+    } else if (nd < 1.2) {
+      kg = 'krol_zadowolony';
+      rot = reduce ? 0 : math.sin(nd * 9) * .06;
+    }
+    final glow = view.golden || exK
+        ? R * (.18 + (reduce ? 0 : .06 * math.sin(now * 4)))
+        : 0.0;
+    f.drawImg(
+      kg,
+      gx,
+      gy,
+      R * .88,
+      rot: rot,
+      anchorY: .92,
+      glowColor: hex('#FFC83D'),
+      glow: glow,
+    );
+    if (view.frenzy) {
+      f.drawImg(
+        'krol_mat',
+        C + R * 1.58,
+        cy0 + R * (fl - .07),
+        R * .32,
+        anchorY: .9,
+      );
+    }
+    // the captured pieces in the middle of the tray (either dial's combo)
+    final m = _mate;
+    final mult = math.max(view.mult, m?.view.mult ?? 1);
+    final at = math.max(capsAt, m?.capsAt ?? -9);
+    final caps = [
+      'fig_pionek',
+      'fig_goniec',
+      'fig_wieza',
+      'fig_hetman',
+    ].take(math.max(0, mult.floor() - 1).clamp(0, 4)).toList();
+    final mid = C + toMid * R;
+    for (var i = 0; i < caps.length; i++) {
+      var ddy = 0.0, a = 1.0;
+      final e = now - at - .2 - i * .18;
+      if (e < .4 && !reduce) {
+        if (e < 0) {
+          a = 0;
+        } else {
+          final p = e / .4;
+          ddy = -math.sin(p * math.pi) * R * .25;
+          a = math.min(1, p * 3);
+        }
+      }
+      f.drawImg(
+        caps[i],
+        mid - (caps.length - 1) * R * .22 + i * R * .44,
+        cy0 + R * 1.67 + ddy,
+        R * .46,
+        alpha: a,
+        anchorY: .92,
+      );
+    }
+    // the tray's front lip again over everything standing in it
+    _tray(f, from: _lip);
+  }
+}
+
+// ------------------------------------------------------------------ Bukiet
+/// Two wreaths with their flowers on the outer sides (the left one
+/// mirrored) and a garland of roses and daisies hanging between them.
+class BouquetPair extends BouquetSkin {
+  BouquetPair? get _mate => mate as BouquetPair?;
+
+  void _mirror(SkinFrame f) {
+    f.c.translate(f.cx, 0);
+    f.c.scale(-1, 1);
+    f.c.translate(-f.cx, 0);
+  }
+
+  @override
+  void bezel(SkinFrame f) {
+    if (side == 0) {
+      f.c.save();
+      _mirror(f);
+      f.drawBezel(bezelName);
+      f.c.restore();
+      final t = f.v.t;
+      if (!f.v.hid && t > 0) f.drawRing?.call(.42);
+    } else {
+      super.bezel(f);
+    }
+  }
+
+  @override
+  void front(SkinFrame f) {
+    if (side == 0) {
+      f.c.save();
+      _mirror(f);
+      super.front(f);
+      f.c.restore();
+    } else {
+      super.front(f);
+      _garland(f.moved(toMid), f.now);
+    }
+  }
+
+  /// Flowers on a sagging ivy string between the wreaths; they bob when
+  /// either dial hits well.
+  void _garland(SkinFrame g, double now) {
+    final m = _mate;
+    final lastTop = math.max(topAt, m?.topAt ?? -9);
+    final x0 = -sep + 1.12, x1 = sep - 1.12, y0 = .78, sag = .55;
+    Offset at(double k) {
+      final x = x0 + (x1 - x0) * k;
+      return Offset(x, y0 + sag * 4 * k * (1 - k));
+    }
+
+    final path = Path();
+    for (var i = 0; i <= 24; i++) {
+      final p = g.at(at(i / 24).dx, at(i / 24).dy);
+      i == 0 ? path.moveTo(p.dx, p.dy) : path.lineTo(p.dx, p.dy);
+    }
+    g.c.drawPath(
+      path,
+      g.stroke(hex('#2F5A23'), g.R * .07, cap: StrokeCap.round),
+    );
+    g.c.drawPath(
+      path,
+      g.stroke(hex('#5E9A3C'), g.R * .035, cap: StrokeCap.round),
+    );
+    const n = 5;
+    for (var i = 0; i < n; i++) {
+      final k = (i + .5) / n, p = at(k);
+      final hit = now - lastTop - i * .08;
+      final bob = !reduce && hit > 0 && hit < .6
+          ? -.12 * math.sin(hit / .6 * math.pi)
+          : 0.0;
+      final sway = g.idle ? math.sin(now * 1.4 + i * 1.3) * .05 : 0.0;
+      g.part(
+        i.isEven ? 'buk_roza' : 'buk_stokrotka',
+        p.dx,
+        p.dy + bob,
+        i.isEven ? .3 : .26,
+        rot: sway,
+      );
+    }
+  }
+
+  /// When this dial last hit PERFEKT or 5.00 (the garland bobs).
+  double topAt = -9;
+
+  @override
+  void result(String kind, double now) {
+    super.result(kind, now);
+    if (kind == 'exact' || kind == 'perfect' || kind == 'great') topAt = now;
   }
 }
