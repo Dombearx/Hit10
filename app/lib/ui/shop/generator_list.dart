@@ -242,11 +242,11 @@ class _GeneratorTile extends StatelessWidget {
             onTap: () => showGeneratorInfo(context, c, id),
             child: EmojiCard(
               art: generatorArt[id]!,
-              size: 54,
+              size: 44,
               badge: owned > 0 ? f.n(owned.toDouble()) : null,
             ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 10),
           Expanded(
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
@@ -268,7 +268,16 @@ class _GeneratorTile extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 2),
-                  Text(sub, style: small),
+                  // One line on narrow screens too (shrinks, never wraps),
+                  // so two clocks fit whole in the shop.
+                  if (owned > 0)
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(sub, maxLines: 1, style: small),
+                    )
+                  else
+                    Text(sub, style: small),
                   // The joke on its own lines, never cut.
                   if (owned == 0)
                     ResText(
@@ -391,7 +400,7 @@ class _LockedTile extends StatelessWidget {
       child: _TileFrame(
         child: Row(
           children: [
-            EmojiCard(art: generatorArt[id]!, size: 54, locked: true),
+            EmojiCard(art: generatorArt[id]!, size: 44, locked: true),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -428,8 +437,9 @@ class _TileFrame extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.fromLTRB(10, 10, 10, 10),
+      // Compact so two clocks fit whole in the shop (owner, 4.12.2026).
+      margin: const EdgeInsets.only(bottom: 6),
+      padding: const EdgeInsets.fromLTRB(8, 6, 8, 6),
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.88),
         borderRadius: BorderRadius.circular(18),

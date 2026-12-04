@@ -1219,6 +1219,19 @@ class Dial extends Component {
   double _subSize = 0;
   double _subAlpha = -1;
 
+  /// The progress ring after a tap takes the grade label's colour, so the
+  /// result reads even with the label under a finger (owner, 4.12.2026).
+  static Color? resultRing(RoundEngine round) {
+    final g = round.lastGrade;
+    if (round.phase != RoundPhase.result || g == null) return null;
+    return switch (g.tier) {
+      Tier.perfect => Palette.perfect,
+      Tier.great => Palette.great,
+      Tier.good => Palette.good,
+      Tier.miss => g.close ? Palette.good : Palette.missText,
+    };
+  }
+
   void flash(Tier tier) {
     _flash = tier == Tier.miss || stage.reduceMotion ? 0 : 0.35;
     _flashColor = switch (tier) {
@@ -1454,7 +1467,7 @@ class Dial extends Component {
     if (frac > 0 && !hidden) {
       _arc
         ..strokeWidth = ring
-        ..color = Palette.good;
+        ..color = resultRing(round) ?? Palette.good;
       canvas.drawArc(
         Rect.fromCircle(center: c, radius: innerR),
         -math.pi / 2,
@@ -1647,6 +1660,7 @@ extension on Dial {
       _time,
       target > 0 ? t / target : 0,
       ring: Palette.good,
+      result: Dial.resultRing(round),
     );
     if (art.backdrop) {
       // Drawn once, shown twice: here cut to the slot, and whole and faint

@@ -170,13 +170,12 @@ class ArtDial {
   /// inside the ticks' outer end (owner, 4.12.2026: it was thin on skins).
   static const ringWidth = 0.085, ringAt = 1 - ringWidth * 1.2;
 
-  /// The progress ring's colour: gold in the golden round, cycling in
-  /// Frenzy, else [normal] (the game's blue).
-  static Color ringColor(SkinView v, double now, Color normal) => v.golden
-      ? const Color(0xFFFFC300)
-      : v.frenzy
-      ? HSVColor.fromAHSV(1, (now * 200) % 360, .9, 1).toColor()
-      : normal;
+  /// The progress ring's colour: gold in the golden round, else [normal]
+  /// (the game's blue, or the grade's colour after a tap). It no longer
+  /// cycles in Frenzy (owner, 4.12.2026: light greens were hard to read on
+  /// some faces; the halo already shows the Frenzy).
+  static Color ringColor(SkinView v, double now, Color normal) =>
+      v.golden ? const Color(0xFFFFC300) : normal;
 
   /// Draws everything but the digits. [progress] is t / target (0..1).
   void paint(
@@ -187,6 +186,7 @@ class ArtDial {
     double now,
     double progress, {
     Color ring = _teal,
+    Color? result,
   }) {
     final v = s.view,
         f = SkinFrame(canvas, c.dx, c.dy, R, now, v, SkinAssets.instance);
@@ -209,7 +209,9 @@ class ArtDial {
           ..style = PaintingStyle.stroke
           ..strokeWidth = R * ringWidth
           ..strokeCap = StrokeCap.round
-          ..color = ringColor(v, now, ring).withValues(alpha: alpha),
+          ..color = (result ?? ringColor(v, now, ring)).withValues(
+            alpha: alpha,
+          ),
       );
     }
 
