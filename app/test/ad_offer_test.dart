@@ -84,6 +84,36 @@ void main() {
     expect(find.textContaining('Turbo włączone'), findsOneWidget);
   });
 
+  testWidgets('the Turbo button stays put while its time ticks', (
+    tester,
+  ) async {
+    Future<Rect> iconAt(double left) async {
+      // A new screen each time: the game screen keeps its controller.
+      await tester.pumpWidget(const SizedBox());
+      await pumpGame(
+        tester,
+        played()..turboLeft = left,
+        FakeRewardedAds(delay: Duration.zero),
+      );
+      if (left > 0) {
+        expect(find.byKey(const Key('turbo-ring')), findsOneWidget);
+      }
+      return tester.getRect(
+        find
+            .descendant(
+              of: find.byKey(const Key('ad-turbo')),
+              matching: find.byType(Image),
+            )
+            .first,
+      );
+    }
+
+    final idle = await iconAt(0);
+    for (final left in [3599.0, 1111.0, 5.0]) {
+      expect(await iconAt(left), idle, reason: 'turboLeft $left');
+    }
+  });
+
   testWidgets('an empty winding reserve: the workshop offers an ad that '
       'fills it (R-SPR-3b)', (tester) async {
     final s = played()

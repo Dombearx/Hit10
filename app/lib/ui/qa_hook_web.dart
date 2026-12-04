@@ -64,8 +64,12 @@ void registerQaHook(GameController c) {
       final g = ArenaGame.current;
       if (g == null || !g.isLoaded) return '{}';
       final s = g.stage;
+      // Where the arena is on the page (taps, screenshot overlays).
+      final box = g.buildContext?.findRenderObject();
+      final at = box is RenderBox ? box.localToGlobal(ui.Offset.zero) : null;
       return jsonEncode({
         'size': [g.size.x, g.size.y],
+        'top': [at?.dx, at?.dy],
         // How much of the arena the skins cover (the bubbles' cover map).
         'cover': s.coveredPart(ui.Rect.fromLTWH(0, 0, g.size.x, g.size.y)),
         'dials': [
@@ -267,6 +271,7 @@ void registerQaHook(GameController c) {
         c.state.lifetime.secondsPlayed = v.toDouble();
       }
       if (m['combo'] case final num v) c.state.comboStreak = v.toInt();
+      if (m['turboLeft'] case final num v) c.state.turboLeft = v.toDouble();
       if (m['tipsSeen'] case final List<dynamic> t) {
         c.state.tipsSeen.addAll(t.cast<String>());
       }

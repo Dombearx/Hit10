@@ -144,32 +144,52 @@ class AdOfferButton extends ConsumerWidget {
             children: [
               button,
               // The caption's place is kept when there is none, so the
-              // pause button under the Golden second never jumps.
-              if (caption == null)
-                const SizedBox(height: _captionH + 2)
-              else
-                Container(
-                  height: _captionH,
-                  alignment: Alignment.center,
-                  margin: const EdgeInsets.only(top: 2),
-                  padding: const EdgeInsets.symmetric(horizontal: 5),
-                  decoration: BoxDecoration(
-                    color: active
-                        ? Palette.perfectDeep
-                        : Colors.white.withValues(alpha: 0.85),
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: Palette.outline, width: 1.5),
-                  ),
-                  child: Text(
-                    caption,
-                    style: TextStyle(
-                      fontFamily: Fonts.display,
-                      fontSize: 11,
-                      height: 1,
-                      color: active ? Colors.white : Palette.outline,
-                    ),
-                  ),
-                ),
+              // buttons beside never jump; it is as wide as the button and
+              // the caption overflows it evenly, so the button stays put
+              // while the time ticks (owner, 4.12.2026).
+              SizedBox(
+                width: size,
+                height: _captionH + 2,
+                child: caption == null
+                    ? null
+                    : OverflowBox(
+                        maxWidth: 96,
+                        alignment: Alignment.topCenter,
+                        // Only as wide as its text, not the room it has.
+                        child: Container(
+                          height: _captionH,
+                          margin: const EdgeInsets.only(top: 2),
+                          padding: const EdgeInsets.symmetric(horizontal: 5),
+                          decoration: BoxDecoration(
+                            color: active
+                                ? Palette.perfectDeep
+                                : Colors.white.withValues(alpha: 0.85),
+                            borderRadius: BorderRadius.circular(8),
+                            border: Border.all(
+                              color: Palette.outline,
+                              width: 1.5,
+                            ),
+                          ),
+                          child: Align(
+                            widthFactor: 1,
+                            child: Text(
+                              caption,
+                              style: TextStyle(
+                                fontFamily: Fonts.display,
+                                fontSize: 11,
+                                height: 1,
+                                // Digits of one width: the caption keeps its
+                                // size from second to second.
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures(),
+                                ],
+                                color: active ? Colors.white : Palette.outline,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+              ),
             ],
           ),
         ),

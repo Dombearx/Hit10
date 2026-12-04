@@ -336,15 +336,10 @@ class ArenaGame extends FlameGame {
     _popupLeft = !_popupLeft;
     final side = _popupLeft ? 0 : 1;
     final scale = (stage.radiusOf(0) / 150).clamp(0.7, 1.3);
-    final two = controller.clocks.length > 1;
-    // Two clocks leave no room beside the faces: under them, floating only
-    // a little (owner, 3.12.2026: "maybe lower"). Then anywhere, and last
-    // a smaller bubble that stays put (two plain dials fill the arena).
-    for (final (k, riseK, below) in [
-      if (two) (1.0, 0.3, true),
-      (1.0, 1.0, false),
-      (0.8, 0.0, false),
-    ]) {
+    // Where the skins leave room, nearest the dial: over the dials, which
+    // stand on the arena's foot (owner, 4.12.2026: under a pair they rose
+    // straight behind it). Last a smaller bubble that stays put.
+    for (final (k, riseK) in [(1.0, 1.0), (0.8, 0.0)]) {
       final popup = GeneratorPopup(
         emoji: _emoji[generatorArt[hit.generator]?.main],
         time: formatStopwatch(hit.gameTime),
@@ -355,12 +350,12 @@ class ArenaGame extends FlameGame {
         scale: scale * k,
       );
       final size = popup.bubbleSize, rise = popup.risePx * riseK;
-      var spot = _popupSpot(side, size, rise, below: below);
+      var spot = _popupSpot(side, size, rise);
       if (spot == null) continue;
       // Hidden behind its skin on its own side (Przedwieczny's tentacles):
       // a clear place on the other side is better.
       if (spot.$2 > 0.03) {
-        final alt = _popupSpot(side, size, rise, below: below, whole: true);
+        final alt = _popupSpot(side, size, rise, whole: true);
         if (alt != null && alt.$2 < spot.$2 - 0.03) spot = alt;
       }
       final at = spot.$1;
@@ -389,8 +384,7 @@ class ArenaGame extends FlameGame {
 
   /// Where a bubble of [size] that floats [rise] px up may start on
   /// [side] (the left or right half of the arena, or the [whole] arena),
-  /// and the part of it a skin hides there. With [below], only under the
-  /// dial's face.
+  /// and the part of it a skin hides there.
   ///
   /// Bubbles never cover a dial's face and ring (playtest: they distracted
   /// from the tap area) or the buttons in the arena's top corners. They
@@ -400,7 +394,6 @@ class ArenaGame extends FlameGame {
     int side,
     Vector2 size,
     double rise, {
-    bool below = false,
     bool whole = false,
   }) {
     final n = controller.clocks.length;
@@ -442,7 +435,6 @@ class ArenaGame extends FlameGame {
           y + size.y / 2,
         );
         if (!_contains(arena, path) ||
-            (below && y < home.y) ||
             corners.any(path.overlaps) ||
             hitsFace(path)) {
           continue;
@@ -527,49 +519,49 @@ class Stage extends Component {
   static const adTilesInset = 6.0;
   double get _top => game.controller.state.tutorialDone ? adTilesInset : 0;
 
-  /// One dial in the middle of what is left, or two side by side
-  /// (docs/02 §9.2). With a painted skin (docs/22) the face stays in the
-  /// middle of its slot across, and the whole skin sits in the middle of
-  /// the height: equal room above and below it. Two clocks too, a pair
-  /// skin as well (owner, 3.12.2026: on the arena's foot they left a
-  /// wide empty band over them); the corner buttons are one low row, and
-  /// the earning bubbles fly in the room under the faces.
+  /// One dial in the middle across, or two side by side (docs/02 §9.2),
+  /// standing on the arena's foot, right over the shop (owner, 4.12.2026:
+  /// a gap under the dials only made the thumb reach higher). With a
+  /// painted skin (docs/22) the whole skin stands there, a pair skin too;
+  /// what the arena has left over is above them, where the earning
+  /// bubbles fly.
   Vector2 centerOf(int i) {
-    final y = _top + (size.y - _top) * 0.5;
     final two = _count == 2;
     final pl = _pairLayout;
     if (pl != null) {
       // A pair version: one picture across the arena, the faces left and
-      // right of its middle, the whole picture in the middle of the height.
-      final r = radiusOf(i), b = pl.box;
-      final want = _top + (size.y - _top) / 2 - (b[2] + b[3]) / 2 * r;
+      // right of its middle.
+      final r = radiusOf(i);
       final lo = _top + r * 1.1, hi = size.y - r * 1.1;
       return Vector2(
         size.x / 2 + (i == 0 ? -pl.sep : pl.sep) * r,
-        lo > hi ? (lo + hi) / 2 : want.clamp(lo, hi),
+        lo > hi ? (lo + hi) / 2 : _footY(i).clamp(lo, hi),
       );
     }
-    final plain = _count == 1
-        ? Vector2(size.x / 2, y)
-        : Vector2(size.x * (i == 0 ? 0.26 : 0.74), y);
-    final b = _artBox;
-    // A crown on the plain face (Klasyczna): a little lower, so it clears
-    // the arena's top.
-    if (b == null) {
-      return !two && dialSkin(game.controller.econ.dialId).crown
-          ? plain + Vector2(0, radiusOf(i) * 0.08)
-          : plain;
+    final y = _footY(i);
+    if (_artBox == null) {
+      return Vector2(size.x * (!two ? 0.5 : (i == 0 ? 0.26 : 0.74)), y);
     }
     final rect = _slot(i), r = radiusOf(i);
     final top = rect.top + _top, bottom = rect.bottom;
-    final want = (top + bottom) / 2 - (b[2] + b[3]) / 2 * r;
     // The face and the ring around it (1.1 r) stay in the arena even
     // when the skin is too tall to fit.
     final lo = top + r * 1.1, hi = bottom - r * 1.1;
     return Vector2(
       rect.center.dx,
-      lo > hi ? (lo + hi) / 2 : want.clamp(lo, hi),
+      lo > hi ? (lo + hi) / 2 : _footY(i).clamp(lo, hi),
     );
+  }
+
+  /// Under the dials: a few px over the arena's foot.
+  static const footGap = 4.0;
+
+  /// The face's centre when what is drawn under it (the skin, or the ring
+  /// round a plain face) ends [footGap] over the arena's foot.
+  double _footY(int i) {
+    final r = radiusOf(i);
+    final b = _pairLayout?.box ?? _artBox;
+    return size.y - math.max(b == null ? 0 : b[3] * r, r * 1.1) - footGap;
   }
 
   /// The face's radius. A painted skin shrinks it until the whole skin
@@ -1222,21 +1214,6 @@ class Dial extends Component {
   // Hard cartoon shadow; a blur filter is costly to redraw every frame.
   final _shadow = Paint()..color = const Color(0x2E000000);
 
-  static final _blueHsv = HSVColor.fromColor(Palette.good);
-  static final _goldHsv = HSVColor.fromColor(Palette.perfect);
-
-  /// Blue → pink → orange → gold as the last second runs out: the hue goes
-  /// "up" through magenta instead of through green.
-  static Color _heat(double k) {
-    final h = _blueHsv.hue + ((_goldHsv.hue + 360) - _blueHsv.hue) * k;
-    return HSVColor.fromAHSV(
-      1,
-      h % 360,
-      _blueHsv.saturation + (_goldHsv.saturation - _blueHsv.saturation) * k,
-      _blueHsv.value + (_goldHsv.value - _blueHsv.value) * k,
-    ).toColor();
-  }
-
   TextPainter? _sub;
   String? _subText;
   double _subSize = 0;
@@ -1465,7 +1442,8 @@ class Dial extends Component {
       time: calm ? 0 : _time,
     );
 
-    // Progress arc: blue, turning gold in the last second.
+    // Progress arc: one colour to the end (owner, 4.12.2026: turning gold
+    // in the last second drew the eye off the digits).
     final innerR = r - ring * 1.2;
     _track
       ..strokeWidth = ring
@@ -1474,10 +1452,9 @@ class Dial extends Component {
     final frac = (t / target).clamp(0.0, 1.03);
     // Blind mode: the ring goes with the digits (playtest 22).
     if (frac > 0 && !hidden) {
-      final gold = ((t - (target - 1)) / 1).clamp(0.0, 1.0);
       _arc
         ..strokeWidth = ring
-        ..color = _heat(gold);
+        ..color = Palette.good;
       canvas.drawArc(
         Rect.fromCircle(center: c, radius: innerR),
         -math.pi / 2,
@@ -1662,7 +1639,6 @@ extension on Dial {
           ).createShader(Rect.fromCircle(center: c, radius: halo)),
       );
     }
-    final gold = ((t - (target - 1)) / 1).clamp(0.0, 1.0);
     void paintSkin(Canvas to) => _art.paint(
       to,
       art,
@@ -1670,7 +1646,7 @@ extension on Dial {
       r,
       _time,
       target > 0 ? t / target : 0,
-      ring: Dial._heat(gold),
+      ring: Palette.good,
     );
     if (art.backdrop) {
       // Drawn once, shown twice: here cut to the slot, and whole and faint
