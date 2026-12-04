@@ -6,7 +6,8 @@
 //   make web-qa && (cd app/build/web-qa && python3 -m http.server 8713) &
 //   node tools/playtest/full_ui.js OUTDIR classic,bouquet   # env VW, VH, TWO
 //   (QA_URL, CHROME=/usr/bin/google-chrome; TOASTS=ms to wait out the
-//   unlock toasts, 40 s by default)
+//   unlock toasts, 40 s by default; TURBO=s of Turbo running; RUN=ms taps each dial and shoots that
+//   long into the round, to see the progress ring)
 const { chromium } = require('playwright');
 const out = process.argv[2], dials = (process.argv[3] || 'classic').split(',');
 const url = process.env.QA_URL || 'http://localhost:8713/';
@@ -36,9 +37,9 @@ const VW = +(process.env.VW || 390), VH = +(process.env.VH || 844);
     });
     if (!at) break; await p.touchscreen.tap(at[0], at[1]); await p.waitForTimeout(1200);
   }
-  await q(() => { const h = window.hit10Qa;
-    h.setup(JSON.stringify({ secondsPlayed: 200000, skills: { shield: 5 }, modeBlind: true, autoBuyerOn: true, combo: 40, warmUpHits: 5, warmUpMultiplier: 2 }));
-    h.effect('frenzy', 600); });
+  await q((turbo) => { const h = window.hit10Qa;
+    h.setup(JSON.stringify({ secondsPlayed: 200000, skills: { shield: 5 }, modeBlind: true, autoBuyerOn: true, combo: 40, turboLeft: turbo, warmUpHits: 5, warmUpMultiplier: 2 }));
+    h.effect('frenzy', 600); }, +(process.env.TURBO || 0));
   if (process.env.TWO === '1') await q(() => window.hit10Qa.setup(JSON.stringify({ twoClocks: true })));
   await p.waitForTimeout(7000);
   await q((x) => window.hit10Qa.setup(JSON.stringify({ dial: x })), dials[0]);
@@ -50,6 +51,11 @@ const VW = +(process.env.VW || 390), VH = +(process.env.VH || 844);
     for (let k = 0; k < 40; k++) {
       const toast = await p.evaluate(() => [...document.querySelectorAll('flt-semantics')].some((e) => /Nowe osiągnięcie|Nowa tarcza|Premia/.test(e.getAttribute('aria-label') || e.textContent || '')));
       if (!toast) break; await p.waitForTimeout(500);
+    }
+    if (process.env.RUN) {
+      const L = JSON.parse(await q(() => window.hit10Qa.layout()));
+      for (const dd of L.dials) await p.touchscreen.tap(L.top[0] + dd.c[0], L.top[1] + dd.c[1]);
+      await p.waitForTimeout(+process.env.RUN);
     }
     await p.screenshot({ path: `${out}/${d}.png` });
     console.log(d);

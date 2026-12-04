@@ -166,8 +166,12 @@ class ArtDial {
 
   static const _teal = Color(0xFF2EC4B6);
 
+  /// The progress ring as thick as on the plain dial, in the same place,
+  /// inside the ticks' outer end (owner, 4.12.2026: it was thin on skins).
+  static const ringWidth = 0.085, ringAt = 1 - ringWidth * 1.2;
+
   /// The progress ring's colour: gold in the golden round, cycling in
-  /// Frenzy, else [normal] (the game's blue-to-gold heat).
+  /// Frenzy, else [normal] (the game's blue).
   static Color ringColor(SkinView v, double now, Color normal) => v.golden
       ? const Color(0xFFFFC300)
       : v.frenzy
@@ -197,13 +201,13 @@ class ArtDial {
     void drawRing(double alpha) {
       if (v.hid || progress <= 0) return;
       canvas.drawArc(
-        Rect.fromCircle(center: c, radius: R * .93),
+        Rect.fromCircle(center: c, radius: R * ringAt),
         -math.pi / 2,
         math.min(1, progress) * math.pi * 2,
         false,
         Paint()
           ..style = PaintingStyle.stroke
-          ..strokeWidth = R * .045
+          ..strokeWidth = R * ringWidth
           ..strokeCap = StrokeCap.round
           ..color = ringColor(v, now, ring).withValues(alpha: alpha),
       );
@@ -240,10 +244,10 @@ class ArtDial {
     if (!v.hid) {
       canvas.drawCircle(
         c,
-        R * .93,
+        R * ringAt,
         Paint()
           ..style = PaintingStyle.stroke
-          ..strokeWidth = R * .045
+          ..strokeWidth = R * ringWidth
           ..color = const Color(0x14000000),
       );
       drawRing(1);
