@@ -712,45 +712,28 @@ abstract class ArtSkin {
           p.vy = p.vy * math.pow(.25, dt) + .5 * dt;
           p.x += p.vx * dt;
           p.y += p.vy * dt;
-          final col = p.color!.withValues(alpha: 1 - k * k);
-          final from = Offset(C + p.x * R, cy0 + p.y * R),
-              to = Offset(
-                C + (p.x - p.vx * .12) * R,
-                cy0 + (p.y - p.vy * .12) * R,
-              );
-          f.c.drawLine(
-            from,
-            to,
-            f.stroke(col, R * .05, cap: StrokeCap.round)
-              ..maskFilter = MaskFilter.blur(BlurStyle.normal, R * .02),
-          );
-          f.c.drawLine(from, to, f.stroke(col, R * .022, cap: StrokeCap.round));
+          final a = 1 - k * k;
+          final x = C + p.x * R, y = cy0 + p.y * R;
+          final tx = C + (p.x - p.vx * .12) * R,
+              ty = cy0 + (p.y - p.vy * .12) * R;
+          _line(_fwGlow, p.color!, a * .3, x, y, tx, ty);
+          _line(_fwCore, p.color!, a, x, y, tx, ty);
         case 'spark':
           p.x += p.vx * dt;
           p.y += p.vy * dt;
           p.vy += 1.6 * dt;
-          final from = Offset(C + p.x * R, cy0 + p.y * R),
-              to = Offset(
-                C + (p.x - p.vx * .06) * R,
-                cy0 + (p.y - p.vy * .06) * R,
-              );
-          f.c.drawLine(
-            from,
-            to,
-            f.stroke(
-              hex('#FFB020', (1 - k) * .6),
-              math.max(3, p.s * R),
-              cap: StrokeCap.round,
-            )..maskFilter = MaskFilter.blur(BlurStyle.normal, R * .02),
-          );
-          f.c.drawLine(
-            from,
-            to,
-            f.stroke(
-              hex(k < .4 ? '#FFF2B0' : '#FFB020', 1 - k),
-              math.max(1.5, p.s * R * .5),
-              cap: StrokeCap.round,
-            ),
+          final x = C + p.x * R, y = cy0 + p.y * R;
+          final tx = C + (p.x - p.vx * .06) * R,
+              ty = cy0 + (p.y - p.vy * .06) * R;
+          _line(_sparkGlow, _sparkOrange, (1 - k) * .35, x, y, tx, ty);
+          _line(
+            _sparkCore,
+            k < .4 ? _sparkPale : _sparkOrange,
+            1 - k,
+            x,
+            y,
+            tx,
+            ty,
           );
         default:
           p.x += p.vx * dt;
@@ -779,5 +762,54 @@ abstract class ArtSkin {
           }
       }
     }
+    // Firework and spark trails, one draw per colour and width (docs/22:
+    // a blurred line each, 130 at a 5.00, stuttered on weaker phones; the
+    // glow is a wide faint stroke now, no blur).
+    _flush(f, _fwGlow, R * .065);
+    _flush(f, _fwCore, R * .022);
+    _flush(f, _sparkGlow, math.max(4, R * .045));
+    _flush(f, _sparkCore, math.max(1.5, R * .02));
+  }
+
+  static final _sparkOrange = hex('#FFB020'), _sparkPale = hex('#FFF2B0');
+  final _fwGlow = <int, List<double>>{}, _fwCore = <int, List<double>>{};
+  final _sparkGlow = <int, List<double>>{}, _sparkCore = <int, List<double>>{};
+
+  /// Queues a trail from (x, y) to (tx, ty) in [col] at [alpha], rounded to
+  /// eighths so a burst shares a handful of draws.
+  static void _line(
+    Map<int, List<double>> into,
+    Color col,
+    double alpha,
+    double x,
+    double y,
+    double tx,
+    double ty,
+  ) {
+    final a = (clamp01(alpha) * 8).round();
+    if (a == 0) return;
+    final key = (col.toARGB32() & 0xFFFFFF) | (a << 24);
+    (into[key] ??= []).addAll([x, y, tx, ty]);
+  }
+
+  static final _trail = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeCap = StrokeCap.round;
+
+  void _flush(SkinFrame f, Map<int, List<double>> lines, double width) {
+    if (lines.isEmpty) return;
+    for (final e in lines.entries) {
+      final a = (e.key >> 24) / 8;
+      _trail
+        ..strokeWidth = width
+        ..color = Color(0xFF000000 | (e.key & 0xFFFFFF))
+            .withValues(alpha: clamp01(a * f.ga));
+      f.c.drawRawPoints(
+        ui.PointMode.lines,
+        Float32List.fromList(e.value),
+        _trail,
+      );
+    }
+    lines.clear();
   }
 }
