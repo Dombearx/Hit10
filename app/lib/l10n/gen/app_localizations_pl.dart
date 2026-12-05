@@ -3864,7 +3864,7 @@ class AppLocalizationsPl extends AppLocalizations {
       'Prawdziwy piasek. Przy 5.00 klepsydra robi trzy obroty.';
 
   @override
-  String get dial_calendar => 'Zrywany kalendarz';
+  String get dial_calendar => 'Kalendarz dworcowy';
 
   @override
   String get dial_calendar_desc =>

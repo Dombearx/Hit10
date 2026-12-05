@@ -319,9 +319,8 @@ class BrassSkin extends ArtSkin {
 
 // ------------------------------------------------------------------ Pozytywka
 class MusicBoxSkin extends ArtSkin {
-  MusicBoxSkin()
+  MusicBoxSkin({super.bezelName = 'pozytywka_ramka'})
     : super(
-        bezelName: 'pozytywka_ramka',
         face: [hex('#FFF4F2'), hex('#F3D9D3')],
         dig: hex('#5A2440'),
         box: const [-1.45, 1.75, -1.6, 1.45],
@@ -391,12 +390,21 @@ class MusicBoxSkin extends ArtSkin {
   // plain rotation about the hub (drawn in code, light fixed at top left).
   void _drawKey(SkinFrame f) {
     final g = f.meta('pozytywka_gniazdo');
-    final gx = (g?['x'] as num?)?.toDouble() ?? 1.18,
-        gy = (g?['y'] as num?)?.toDouble() ?? 0;
+    drawKey(
+      f,
+      (g?['x'] as num?)?.toDouble() ?? 1.18,
+      (g?['y'] as num?)?.toDouble() ?? 0,
+      windAt,
+      windN,
+    );
+  }
+
+  /// The key in its socket at ([gx], [gy]) R, wound [n] turns at [windAt].
+  void drawKey(SkinFrame f, double gx, double gy, double windAt, int n) {
     final now = f.now, R = f.R, c = f.c;
     var turns = 0.0, settleAt = -9.0;
     if (!reduce) {
-      final ws = now - windAt, n = windN;
+      final ws = now - windAt;
       if (ws < n * .2 + .25) {
         const tw = .2;
         turns = math.min(n.toDouble(), ws / tw);

@@ -30,6 +30,20 @@ class SkinAssets {
 
   ui.Image? operator [](String name) => _images[name];
 
+  final List<String> _queue = [];
+  final Set<String> _wanted = {};
+
+  /// Loads [names] before the rest of the queue (the skin on screen).
+  void prefer(Iterable<String> names) {
+    for (final n in names) {
+      if (!_images.containsKey(n)) _wanted.add(n);
+    }
+  }
+
+  /// All picture names (meta.json), loaded or not.
+  Iterable<String> get names =>
+      ((meta['_sizes'] as Map<String, Object?>?) ?? const {}).keys;
+
   Map<String, Object?>? metaOf(String name) =>
       meta[name] as Map<String, Object?>?;
 
@@ -49,12 +63,19 @@ class SkinAssets {
       ) as Map<String, Object?>;
       final sizes = (meta['_sizes'] as Map<String, Object?>?) ?? const {};
       // Bezels first: a skin with its bezel is already recognisable.
-      final names = sizes.keys.toList()
-        ..sort(
-          (a, b) =>
-              (b.contains('ramka') ? 1 : 0) - (a.contains('ramka') ? 1 : 0),
+      _queue
+        ..addAll(sizes.keys.where((n) => n.contains('ramka')))
+        ..addAll(sizes.keys.where((n) => !n.contains('ramka')));
+      while (_queue.isNotEmpty) {
+        // The chosen skin's parts jump the queue ([prefer]): with 130
+        // pictures in a row, the last skins' parts (Chronos, the Elder's
+        // head, the combo's slices) came seconds after the start.
+        final n = _queue.firstWhere(
+          _wanted.contains,
+          orElse: () => _queue.first,
         );
-      for (final n in names) {
+        _queue.remove(n);
+        _wanted.remove(n);
         try {
           final data = await bundle.load('assets/skins/$n.webp');
           _images[n] = await _decode(data.buffer.asUint8List());

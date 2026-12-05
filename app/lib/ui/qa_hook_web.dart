@@ -122,6 +122,7 @@ void registerQaHook(GameController c) {
         'pendingOffline': c.pendingOffline?.amount,
         'skills': s.skills,
         'combo': s.comboStreak,
+        'mult': c.engine.comboMultiplier(),
         'shield': s.shieldCharges,
         'frenzyLeft': c.engine.frenzyLeft,
         'hotHandLeft': c.engine.hotHandLeft,

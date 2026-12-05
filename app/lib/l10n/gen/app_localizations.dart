@@ -6497,7 +6497,7 @@ abstract class AppLocalizations {
   /// No description provided for @dial_calendar.
   ///
   /// In en, this message translates to:
-  /// **'Tear-off Calendar'**
+  /// **'Station Calendar'**
   String get dial_calendar;
 
   /// No description provided for @dial_calendar_desc.

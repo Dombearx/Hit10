@@ -4,6 +4,7 @@ import 'package:flutter/painting.dart';
 
 import 'art_skin.dart';
 import 'skins_classic.dart';
+import 'skins_epic.dart';
 import 'skins_rare.dart';
 
 // Pair versions for two clocks (owner, 2.12.2026): one picture across both
@@ -25,10 +26,12 @@ class PiggyPair extends ArtSkin {
         dig: hex('#7A2E45'),
       );
 
-  static const _eye = Offset(-2.95, -.42), _snout = Offset(-3.56, .05);
+  // Measured on swi_para_ramka (the short pig of partia 11), from the middle.
+  static const _eye = Offset(-1.98, -1.47), _snout = Offset(-2.55, -1.17);
+  static const _eyeH = .3;
 
   /// Coin slots, one above each face (from the middle).
-  static const _slots = [Offset(-1.02, -1.38), Offset(1.95, -1.4)];
+  static const _slots = [Offset(-.49, -1.87), Offset(1.11, -1.73)];
   String? ev;
   double evAt = -9;
   final Set<String> sndDone = {};
@@ -69,12 +72,7 @@ class PiggyPair extends ArtSkin {
   }
 
   @override
-  void bezel(SkinFrame f) {
-    f.c.save();
-    clipHalf(f);
-    f.moved(toMid).drawBezel(bezelName);
-    f.c.restore();
-  }
+  void bezel(SkinFrame f) => drawHalf(f, bezelName);
 
   @override
   void front(SkinFrame f) {
@@ -179,7 +177,7 @@ class PiggyPair extends ArtSkin {
       if (p.ev == 'party' && t > .3 && t < 2.6) eye = 'swi_oko_wesole';
       if (p.ev == 'sneeze' && t > .2 && t < .55) eye = 'swi_oko_zamkniete';
     }
-    if (eye != null) g.part(eye, _eye.dx, _eye.dy + .02, .44);
+    if (eye != null) g.part(eye, _eye.dx, _eye.dy + .02, _eyeH);
   }
 }
 
@@ -265,12 +263,7 @@ class AltarPair extends ArtSkin {
   }
 
   @override
-  void bezel(SkinFrame f) {
-    f.c.save();
-    clipHalf(f);
-    f.moved(toMid).drawBezel(bezelName);
-    f.c.restore();
-  }
+  void bezel(SkinFrame f) => drawHalf(f, bezelName);
 
   Paint _chalk(SkinFrame f, double a, double w, {bool glow = false}) {
     final p = f.stroke(rgba(255, 255, 255, a), f.R * w, cap: StrokeCap.round);
@@ -421,28 +414,20 @@ class AltarPair extends ArtSkin {
 }
 
 // ------------------------------------------------------------------ Bomba
-/// Two bombs under one Y fuse: the spark of each dial runs from the fork in
-/// the middle down its own branch, at its own round's pace. The fuse curls
-/// more with a bigger combo; the plain one changes between rounds. 5.00 on
-/// both bombs one after the other: a big firework over the fork.
+/// Two separate bombs, each with its own fuse burning at its own round's
+/// pace (owner, 5.12.2026: the dials run on their own, so the fuses are
+/// not joined); the right one is the patched bomb. 5.00 on both one after
+/// the other: a big firework over the two.
 class BombPair extends BombSkin {
-  /// Shared by the pair: the plain fuse (1, 4 or 5) of these rounds.
-  int plain = 1;
-
-  /// Where the fork is and how high the stem goes, from the middle.
-  static const _fork = Offset(.075, -2.45), _stemTop = -2.8, _rope = .068;
+  static const _right = 'bomba_latana_ramka';
   double _exactAt = -9;
 
   BombPair? get _mate => mate as BombPair?;
 
   @override
-  void roundStart(double now) {
-    super.roundStart(now);
-    final m = _mate;
-    if (m == null || !m.view.running) {
-      plain = const [1, 4, 5][rng.nextInt(3)];
-      m?.plain = plain;
-    }
+  void bezel(SkinFrame f) {
+    final n = side == 1 && f.img(_right) != null ? _right : bezelName;
+    f.drawBezel(n);
   }
 
   @override
@@ -452,228 +437,23 @@ class BombPair extends BombSkin {
     _exactAt = now;
     final m = _mate;
     if (m != null && now - m._exactAt < 4) {
-      // Both: one big firework over the fork, from the right dial's side.
-      final x = toMid + _fork.dx, y = _fork.dy - .4;
+      final x = toMid, y = -2.6;
       for (var i = 0; i < 3; i++) {
         later(1.1 + i * .22, () {
-          firework(x + (i - 1) * .5, y - i * .15);
-          firework(x - (i - 1) * .3, y + .3);
+          firework(x + (i - 1) * .6, y - i * .15);
+          firework(x - (i - 1) * .35, y + .3);
         });
       }
     }
   }
-
-  /// How much of this dial's branch has burnt (0..1).
-  double _burn(double now) => view.running
-      ? fuseBurn(view.t)
-      : res && now - resAt < 1.5
-      ? burnAt
-      : 0.0;
-
-  int _variant() {
-    final m = math.max(view.mult, _mate?.view.mult ?? 1);
-    return m >= 3.5
-        ? 3
-        : m >= 2
-        ? 2
-        : plain;
-  }
-
-  /// The fuse's three pieces in R from the middle: stem, left and right
-  /// branch (each from the fork outwards), mapped from the painted Y.
-  List<List<Offset>>? _paths(SkinFrame f, int v) {
-    final d = f.assets.fuses?['bomba_y$v'] as Map<String, Object?>?;
-    if (d == null) return null;
-    List<Offset> pts(String k) => [
-      for (final p in (d[k]! as List).cast<List<Object?>>())
-        Offset((p[0]! as num).toDouble(), (p[1]! as num).toDouble()),
-    ];
-    final stem = pts('stem'), left = pts('left'), right = pts('right');
-    final fork = stem.first;
-    // Each branch is stretched so it ends on its bomb's cap; the stem keeps
-    // the left branch's scale.
-    List<Offset> fit(List<Offset> b, Offset to) {
-      final e = b.last - fork, want = to - _fork;
-      final sx = want.dx / e.dx, sy = want.dy / e.dy;
-      return [
-        for (final p in b)
-          Offset(
-            _fork.dx + (p.dx - fork.dx) * sx,
-            _fork.dy + (p.dy - fork.dy) * sy,
-          ),
-      ];
-    }
-
-    final cap = sep, capY = -1.6;
-    final l = fit(left, Offset(-cap + .075, capY)),
-        r = fit(right, Offset(cap + .075, capY));
-    final top = stem.last.dy - fork.dy;
-    final s = [
-      for (final p in stem)
-        Offset(
-          _fork.dx + (p.dx - fork.dx) * 3,
-          _fork.dy + (p.dy - fork.dy) / top * (_stemTop - _fork.dy),
-        ),
-    ];
-    return [s, l, r];
-  }
-
-  @override
-  void front(SkinFrame f) {
-    final now = f.now, g = f.moved(toMid), R = f.R;
-    final v = _variant();
-    final paths = _paths(f, v);
-    var tipX = f.cx, tipY = f.cy - R * 1.66;
-    if (paths != null) {
-      final burn = _burn(now);
-      List<Offset> px(List<Offset> p) => [for (final q in p) g.at(q.dx, q.dy)];
-      final mine = px(paths[1 + side]).reversed.toList();
-      // The left dial draws the stem (under), the right one the fork's knot
-      // or clamp (over both branches).
-      // The stem burns first, as soon as either round has started.
-      if (side == 0) {
-        final both = math.max(burn, _mate?._burn(now) ?? 0);
-        drawRope(
-          g,
-          px(paths[0]).reversed.toList(),
-          _rope * R,
-          1 - clamp01(both / .12),
-        );
-      }
-      final tip = drawRope(g, mine, _rope * R, 1 - burn);
-      tipX = tip.dx;
-      tipY = tip.dy;
-      final stemLeft = math.max(burn, _mate?._burn(now) ?? 0) < .12;
-      if (side == 1 && (v == 4 || v == 5) && stemLeft) {
-        final d = f.assets.fuses?['bomba_y$v'] as Map<String, Object?>?;
-        final deco = (d?['deco'] as List?)?.cast<num>();
-        final r0 = (d?['r'] as num?)?.toDouble() ?? .055;
-        if (deco != null) {
-          // The painted rope's radius sets the knot's size.
-          final k = _rope / r0;
-          g.part(
-            'bomba_y${v}_ozdoba',
-            _fork.dx + deco[0] * k,
-            _fork.dy + deco[1] * k,
-            deco[2] * k,
-          );
-        }
-      }
-    }
-    tip = Offset((tipX - f.cx) / R, (tipY - f.cy) / R);
-    for (final p in parts) {
-      if (p.atTip) {
-        p.x += tip.dx;
-        p.y += tip.dy;
-        p.atTip = false;
-      }
-    }
-    if (view.running) {
-      final fz = reduce
-          ? 1.0
-          : 1 + math.sin(now * 30 + side) * .12 + rng.nextDouble() * .1;
-      final big = view.frenzy ? 1.6 : 1.0;
-      final cf = view.golden
-          ? Fx.of(
-              Fx.chain(
-                Fx.chain(Fx.hue(-15), Fx.saturate(1.6)),
-                Fx.brightness(1.2),
-              ),
-            )
-          : null;
-      f.drawImg(
-        'bomba_iskra',
-        tipX,
-        tipY,
-        R * .32 * fz * big,
-        glowColor: hex(view.golden ? '#FFD34D' : '#FF9A2E'),
-        glow: R * (.25 + .08 * math.sin(now * 20)),
-        cf: cf,
-      );
-    }
-  }
-}
-
-/// A rope fuse along [P] (pixels) from its base, [keep] of it (0..1), in
-/// the painted fuses' style (outline, rope, shade, shine, twist); returns
-/// where it ends (the spark's place).
-Offset drawRope(SkinFrame f, List<Offset> P, double r, double keep) {
-  if (P.length < 2) return P.isEmpty ? Offset.zero : P.first;
-  final L = [0.0];
-  for (var i = 1; i < P.length; i++) {
-    L.add(L[i - 1] + (P[i] - P[i - 1]).distance);
-  }
-  final end = L.last * clamp01(keep);
-  if (end <= 0) return P[0];
-  var n = 1;
-  while (n < P.length - 1 && L[n] < end) {
-    n++;
-  }
-  final fr = L[n] > L[n - 1]
-      ? math.min(1.0, (end - L[n - 1]) / (L[n] - L[n - 1]))
-      : 1.0;
-  final Q = P.sublist(0, n)..add(P[n - 1] + (P[n] - P[n - 1]) * fr);
-  final c = f.c, o = r * .32, per = r * 1.7;
-  void seg(int j, double wd, Color col, [double dx = 0, double dy = 0]) =>
-      c.drawLine(
-        Q[j - 1].translate(dx, dy),
-        Q[j].translate(dx, dy),
-        f.stroke(col, wd, cap: StrokeCap.round),
-      );
-  final twistPaint = f.stroke(hex('#4A2C14'), r * .24, cap: StrokeCap.round);
-  void twist(int j) {
-    final a = Q[j - 1],
-        b = Q[j],
-        len = math.max(1e-6, (b - a).distance),
-        tx = (b.dx - a.dx) / len,
-        ty = (b.dy - a.dy) / len;
-    final s0 = L[j - 1], s1 = s0 + len;
-    for (var s = (s0 / per).ceil() * per; s < s1; s += per) {
-      final k = (s - s0) / len,
-          cx = a.dx + (b.dx - a.dx) * k,
-          cy = a.dy + (b.dy - a.dy) * k;
-      c.drawLine(
-        Offset(
-          cx - ty * r * .97 + tx * r * .55,
-          cy + tx * r * .97 + ty * r * .55,
-        ),
-        Offset(
-          cx + ty * r * .97 - tx * r * .55,
-          cy - tx * r * .97 - ty * r * .55,
-        ),
-        twistPaint,
-      );
-    }
-  }
-
-  // Piece by piece, so where the rope crosses itself the later part lies
-  // on top with its outline.
-  var kb = 1, k0 = 1;
-  for (var j = 1; j < Q.length; j++) {
-    seg(j, r * 2 + o * 2, hex('#3B2410'));
-    while (L[kb] < L[j] - (r + o) * 1.15) {
-      kb++;
-    }
-    while (L[k0] < L[j] - r * 2.4) {
-      k0++;
-    }
-    for (var k = kb; k <= j; k++) {
-      seg(k, r * 2, hex('#C29B6C'));
-      seg(k, r * .8, hex('#9E7650'), r * .45, r * .45);
-      seg(k, r * .55, hex('#F0D9AA'), -r * .38, -r * .38);
-    }
-    for (var k = k0; k <= j; k++) {
-      twist(k);
-    }
-  }
-  return Q.last;
 }
 
 // ------------------------------------------------------------------ Zegarek Dziadka
-/// Two of Grandpa's pocket watches joined by one hinge, and one lid with a
-/// glass window standing edge-on between them. 5.00 slams the lid over that
-/// dial (the time shows through the glass); 5.00 on the other one while it
-/// is shut flings it across like a pendulum. A miss rattles it.
+/// Grandpa's watches on two clocks: both in one leather case (owner's pick,
+/// 5.12.2026), one flap standing in the middle. 5.00 drops the flap on that
+/// dial (the time shows through its window) and lifts it again; 5.00 on the
+/// other one while it is shut flings it across. A top hit makes the gold
+/// sparkle; a miss rattles the flap.
 class WatchPair extends ArtSkin {
   WatchPair()
     : super(
@@ -682,10 +462,15 @@ class WatchPair extends ArtSkin {
         dig: hex('#4A3508'),
       );
 
-  static const _lidH = 2.95, _win = .97, _shutFor = 1.6;
+  static const _etui = 'zdz_etui_ramka', _etuiPic = 1.6201;
+  static const _shutFor = 1.6;
 
-  /// The lid, shared (kept by the right dial): -1 shut over the left face,
-  /// 1 over the right one, 0 edge-on in the middle.
+  /// The leather flap: its height (R; strap to bottom, laid across), the
+  /// window's centre and radius as fractions of it (zdz_klapka_przod).
+  static const _flapH = 3.3, _flapWin = .511, _flapWinR = .258;
+
+  /// The flap, shared (kept by the right dial): 0 standing edge-on in the
+  /// middle, -1 shut over the left face, 1 over the right one.
   double lid = 0, _vel = 0, _last = -1;
   double shutAt = -9;
   String? ev;
@@ -760,17 +545,10 @@ class WatchPair extends ArtSkin {
 
   @override
   void bezel(SkinFrame f) {
-    // The left watch mirrored: both hinges meet in the middle.
-    if (side == 0) {
-      f.c.save();
-      f.c.translate(f.cx, 0);
-      f.c.scale(-1, 1);
-      f.c.translate(-f.cx, 0);
-      f.drawBezel(bezelName);
-      f.c.restore();
-    } else {
-      f.drawBezel(bezelName);
-    }
+    f.c.save();
+    clipHalf(f);
+    f.moved(side == 0 ? _etuiPic : -_etuiPic).drawBezel(_etui);
+    f.c.restore();
   }
 
   @override
@@ -808,62 +586,42 @@ class WatchPair extends ArtSkin {
     }
     if (side != 1) return;
     _step(now);
-    _drawLid(f.moved(toMid), now);
+    _drawFlap(f.moved(toMid), now, toMid.abs());
   }
 
-  void _drawLid(SkinFrame g, double now) {
-    final c = g.c, R = g.R;
-    final k = lid, ak = k.abs();
-    const lw = _lidH * 1.036;
+  /// The leather flap hinged at [g]'s centre, its window [reach] R from the
+  /// hinge once shut.
+  void _drawFlap(SkinFrame g, double now, double reach) {
+    final c = g.c, R = g.R, k = lid, ak = k.abs();
     if (ak < .07) {
       final sw = g.idle ? math.sin(now * 1.3) * .015 : 0.0;
-      g.part('zdz_wieczko_bok', sw, 0, _lidH * .95);
+      g.part('zdz_klapka_bok', 0, sw, _flapH * .9);
       return;
     }
-    final sg = k.sign, wx = g.cx + sg * .48 * lw * ak * R, wy = g.cy;
-    c.save();
-    c.clipPath(
-      Path()
-        ..fillType = PathFillType.evenOdd
-        ..addRect(Rect.fromCircle(center: Offset(g.cx, g.cy), radius: R * 20))
-        ..addOval(
-          Rect.fromCenter(
-            center: Offset(wx, wy),
-            width: _win * R * ak * 2,
-            height: _win * R * 2,
-          ),
-        ),
+    final sg = k.sign;
+    // The strap at the hinge, the window over the face.
+    final ay = (_flapWin * _flapH - reach) / _flapH;
+    g.part(
+      'zdz_klapka_przod',
+      0,
+      0,
+      _flapH,
+      rot: sg > 0 ? -math.pi / 2 : math.pi / 2,
+      ay: ay,
+      sy: ak,
+      shadow: (rgba(30, 15, 5, .35), R * .06, R * .03 * sg, R * .05),
     );
-    g.part('zdz_wieczko', 0, 0, _lidH, ax: .98, sx: -sg * ak);
-    c.restore();
+    final wx = g.cx + sg * reach * ak * R, wr = _flapWinR * _flapH * R;
     c.save();
-    c.translate(wx, wy);
+    c.translate(wx, g.cy);
     c.scale(ak, 1);
-    c.drawCircle(Offset.zero, _win * R, g.fill(rgba(225, 238, 250, .16)));
-    final rr = Rect.fromCircle(center: Offset.zero, radius: _win * R * .8);
+    c.drawCircle(Offset.zero, wr, g.fill(rgba(225, 238, 250, .14)));
     c.drawArc(
-      rr,
+      Rect.fromCircle(center: Offset.zero, radius: wr * .8),
       math.pi * 1.1,
       math.pi * .3,
       false,
       g.stroke(rgba(255, 255, 255, .4), R * .05, cap: StrokeCap.round),
-    );
-    c.drawCircle(
-      Offset.zero,
-      _win * R + R * .02,
-      g.stroke(hex('#4A2E10'), R * .11),
-    );
-    c.drawCircle(
-      Offset.zero,
-      _win * R + R * .02,
-      g.stroke(hex('#D9A93E'), R * .07),
-    );
-    c.drawArc(
-      Rect.fromCircle(center: Offset.zero, radius: _win * R),
-      math.pi * 1.05,
-      math.pi * .55,
-      false,
-      g.stroke(hex('#F7DD8E'), R * .02),
     );
     c.restore();
   }
@@ -1073,7 +831,12 @@ class BouquetPair extends BouquetSkin {
       final t = f.v.t;
       if (!f.v.hid && t > 0) f.drawRing?.call(.42);
     } else {
-      super.bezel(f);
+      // The right wreath has other flowers (owner, 5.12.2026): cornflowers,
+      // buttercups and lilac, so the pair is not two copies.
+      final other = f.img('bukiet_ramka_inne') != null;
+      f.drawBezel(other ? 'bukiet_ramka_inne' : bezelName);
+      final t = f.v.t;
+      if (!f.v.hid && t > 0) f.drawRing?.call(.42);
     }
   }
 
@@ -1139,5 +902,165 @@ class BouquetPair extends BouquetSkin {
   void result(String kind, double now) {
     super.result(kind, now);
     if (kind == 'exact' || kind == 'perfect' || kind == 'great') topAt = now;
+  }
+}
+
+// ------------------------------------------------------------------ Herbata
+/// A tray with two cups and a teapot between them, one cloud over both. The
+/// cloud drifts over the tray and hurries over the cup that was just hit:
+/// the sun peeks out of it, 5.00 splits it, a miss rains into that cup.
+class TeaPair extends TeaSkin {
+  TeaPair() : super(bezelName: 'her_para_ramka');
+
+  /// The cloud's place across, in R from the middle (kept by side 1).
+  double cloudMid = 0;
+  double _cloudLast = -1;
+
+  TeaPair? get _mate => mate as TeaPair?;
+  TeaPair get _owner => side == 1 ? this : (_mate ?? this);
+
+  @override
+  void bezel(SkinFrame f) => drawHalf(f, bezelName);
+
+  @override
+  void overFace(SkinFrame f) {
+    cloudX = _owner.cloudMid + toMid;
+    super.overFace(f);
+  }
+
+  @override
+  void front(SkinFrame f) {
+    steam(f);
+    if (side == 0) return;
+    // The latest of both dials' results moves the cloud.
+    TeaPair? who;
+    for (final p in [this, _mate]) {
+      if (p == null || p.ev == null || f.now - p.evAt > 3.2) continue;
+      if (who == null || p.evAt > who.evAt) who = p;
+    }
+    final over = who == null ? null : (who.side == 0 ? -sep : sep);
+    final target = over ?? math.sin(ct * .3) * (sep + .3);
+    final dt = _cloudLast < 0 ? 0.0 : math.min(.05, f.now - _cloudLast);
+    _cloudLast = f.now;
+    final k = 1 - math.exp(-dt * (over == null ? 1.5 : 9));
+    cloudMid += (target - cloudMid) * (reduce ? 1 : k);
+    final g = f.moved(toMid);
+    cloud(
+      g,
+      cloudMid,
+      who?.ev,
+      who == null ? 99 : f.now - who.evAt,
+      sunX: over ?? cloudMid,
+      cy: -1.85,
+    );
+  }
+}
+
+// ------------------------------------------------------------------ Mechanizm
+/// An open movement plate with both faces in it. Its painted wheels turn:
+/// the outer ones with their own dial, the two in the middle with both.
+/// Rubies light round the face that was hit; a jam stops that side.
+class MechPair extends MovementSkin {
+  MechPair() : super(bezelName: 'mech_para_ramka');
+
+  MechPair? get _mate => mate as MechPair?;
+
+  /// Wheels painted over the plate's own (R from the middle, mirrored for
+  /// side 0): name, x, y, size, speed.
+  static const _own = [
+    ('mech_kolo_duze', 1.37, -1.43, .52, 1.0),
+    ('mech_kolo_male', 1.9, -1.33, .3, -2.2),
+  ];
+  static const _mid = [
+    ('mech_kolo_stal', 0.0, -1.83, .62, 1.0),
+    ('mech_kolo_male', 0.0, .86, .5, -1.6),
+  ];
+
+  @override
+  void back(SkinFrame f) => turn(f);
+
+  @override
+  void bezel(SkinFrame f) {
+    drawHalf(f, bezelName);
+    final g = f.moved(toMid), sg = side == 0 ? -1.0 : 1.0;
+    for (final (n, x, y, sz, sp) in _own) {
+      g.drawImg(
+        n,
+        g.cx + sg * x * g.R,
+        g.cy + y * g.R,
+        g.R * sz,
+        rot: sg * mechA * sp + jit,
+      );
+    }
+    if (side == 1) {
+      final a = mechA + (_mate?.mechA ?? 0), j = jit + (_mate?.jit ?? 0);
+      for (final (n, x, y, sz, sp) in _mid) {
+        g.drawImg(n, g.cx + x * g.R, g.cy + y * g.R, g.R * sz, rot: a * sp + j);
+      }
+    }
+    rubies(f);
+  }
+}
+
+// ------------------------------------------------------------------ Scyzoryk
+/// One red knife handle with both faces in it (no emblem: we have no right
+/// to the Swiss one, owner 5.12.2026). Each dial's tools hinge at its end
+/// of the handle and swing up out of it like the single skin's.
+class KnifePair extends KnifeSkin {
+  KnifePair() : super(bezelName: 'scyz_para_ramka');
+
+  /// The tools, all at the top of this dial's end, shut along the handle:
+  /// sprite, hinge (x from the middle outwards, y), how far it swings.
+  static const _hinges = [
+    ('ostrze', 2.35, -1.08, 1.05),
+    ('nozyczki', 2.15, -1.18, .8),
+    ('korkociag', 2.0, -1.12, 1.2),
+    ('pila', 2.45, -1.0, .6),
+    ('otwieracz', 2.25, -1.02, .95),
+    ('pilnik', 2.5, -1.15, .45),
+  ];
+
+  @override
+  void back(SkinFrame f) {
+    final g = f.moved(toMid), out = side == 0 ? -1.0 : 1.0;
+    for (var i = _hinges.length - 1; i >= 0; i--) {
+      final (n, x, y, swing) = _hinges[i];
+      final open = toolOpen(f, i) * swing;
+      final i0 = g.img('scyz_$n');
+      if (i0 == null) continue;
+      const L = 1.38;
+      // Shut it points at the middle; open it swings up over the hinge.
+      g.part(
+        'scyz_$n',
+        out * x,
+        y,
+        L * i0.height / i0.width,
+        ax: .07,
+        rot: side == 0 ? -open : math.pi + open,
+        sy: side == 0 ? 1 : -1,
+      );
+    }
+    shine(f.now);
+  }
+
+  @override
+  void bezel(SkinFrame f) => drawHalf(f, bezelName);
+}
+
+// ------------------------------------------------------------------ Pozytywka
+/// One music box with both faces, its key in the socket on top in the
+/// middle: either dial's top hit winds it, and it turns now and then.
+class MusicBoxPair extends MusicBoxSkin {
+  MusicBoxPair() : super(bezelName: 'poz_para_ramka');
+
+  static const _socket = Offset(0, -1.33);
+
+  @override
+  void bezel(SkinFrame f) {
+    drawHalf(f, bezelName);
+    if (side == 0) return;
+    final m = mate as MusicBoxPair?;
+    final last = m != null && m.windAt > windAt ? m : this;
+    drawKey(f.moved(toMid), _socket.dx, _socket.dy, last.windAt, last.windN);
   }
 }

@@ -3851,7 +3851,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Real sand. At 5.00 the hourglass spins three times.';
 
   @override
-  String get dial_calendar => 'Tear-off Calendar';
+  String get dial_calendar => 'Station Calendar';
 
   @override
   String get dial_calendar_desc =>
