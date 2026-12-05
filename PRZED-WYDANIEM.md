@@ -141,7 +141,8 @@ Zmiana trafi do sprawdzenia razem z najbliższą wersją.
 3. Wybierz aplikację Android `io.github.dombearx.hit10` → **Włącz
    Crashlytics** (Enable Crashlytics).
 4. Nic więcej nie konfiguruj: **nie** dodawaj wtyczki Gradle ani
-   `google-services.json` — gra ich celowo nie używa (`docs/05` T-30, T-32).
+   `google-services.json` — gra ich celowo nie używa (`docs/05` T-30, T-32);
+   te same wartości wpisuje Gradle z sekretów `FIREBASE_*`.
 5. Sprawdzenie: ekran Crashlytics pokazuje „czeka na pierwszy raport”
    (Waiting for first report). Pierwszy raport pojawi się po pierwszym
    błędzie u gracza, który zgodził się na statystyki.

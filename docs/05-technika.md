@@ -291,7 +291,12 @@ Limit wynosi 500 różnych nazw zdarzeń i 25 właściwości gracza.
   / `RecordingAnalytics`.
 - **T-32:** Projekt Firebase trafia do gry tylko przez `--dart-define`
   (`FIREBASE_APP_ID`, `FIREBASE_API_KEY`, `FIREBASE_PROJECT_ID`,
-  `FIREBASE_SENDER_ID`). Bez `google-services.json` i bez wtyczki Gradle.
+  `FIREBASE_SENDER_ID`). Bez `google-services.json` i bez wtyczki Gradle,
+  ale Gradle wpisuje te same wartości jako zasoby `google_app_id`,
+  `google_api_key`, `project_id`, `gcm_defaultSenderId`. Firebase
+  Analytics na Androidzie startuje przed Dartem i czyta `google_app_id`;
+  bez niego wyłącza się na całe uruchomienie (do 12.2026 przez to nie
+  przyszło ani jedno zdarzenie, choć Crashlytics działał).
   Dostaje go tylko wydanie do Play (CI, sekrety). APK testowe nic nie
   wysyłają, tak jak nie klikamy własnych reklam (T-28).
 - **T-33:** Prywatność:

@@ -9,7 +9,10 @@ import '../analytics/analytics.dart';
 
 // The Firebase project (docs/05 T-30). Release builds pass it with
 // `--dart-define=FIREBASE_…`; without it nothing is sent, so the APKs we
-// test on our own phones never mix into the players' statistics.
+// test on our own phones never mix into the players' statistics. Gradle
+// writes the same values as Android resources (google_app_id …), which
+// Analytics needs before Dart runs; Android then starts Firebase itself and
+// initializeApp below reuses that app (same apiKey).
 const _appId = String.fromEnvironment('FIREBASE_APP_ID');
 const _apiKey = String.fromEnvironment('FIREBASE_API_KEY');
 const _projectId = String.fromEnvironment('FIREBASE_PROJECT_ID');

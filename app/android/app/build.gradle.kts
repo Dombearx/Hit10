@@ -30,6 +30,24 @@ val playGamesAppId = System.getenv("PLAY_GAMES_APP_ID")
     ?: (project.findProperty("PLAY_GAMES_APP_ID") as String?)
     ?: ""
 
+// The Firebase project (docs/05 T-32) also as the string resources that
+// google-services.json would make. Firebase Analytics starts on Android
+// before Dart runs and reads `google_app_id` then: without it, it logs
+// "Missing google_app_id. Firebase Analytics disabled" and sends nothing
+// for the whole run, whatever the player agreed to (Crashlytics, which
+// reads the options later, did work). With the resources Android starts
+// Firebase itself; the Dart side passes the same values and reuses that
+// app. Only builds that pass the project get them, so test APKs still
+// send nothing.
+fun firebase(name: String): String =
+    System.getenv(name) ?: (project.findProperty(name) as String?) ?: ""
+val firebaseResources = if (firebase("FIREBASE_APP_ID").isEmpty()) emptyMap() else mapOf(
+    "google_app_id" to firebase("FIREBASE_APP_ID"),
+    "google_api_key" to firebase("FIREBASE_API_KEY"),
+    "project_id" to firebase("FIREBASE_PROJECT_ID"),
+    "gcm_defaultSenderId" to firebase("FIREBASE_SENDER_ID"),
+)
+
 android {
     namespace = "io.github.dombearx.hit10"
     compileSdk = flutter.compileSdkVersion
@@ -57,6 +75,7 @@ android {
         // A string resource, not a placeholder: a number in a manifest
         // meta-data value would be read as an integer.
         resValue("string", "play_games_app_id", playGamesAppId)
+        firebaseResources.forEach { (name, value) -> resValue("string", name, value) }
     }
 
     buildFeatures {
