@@ -40,6 +40,7 @@ class _Mark {
     this.onOk,
     this.onSkip,
     this.onClose,
+    this.tapHints = false,
   });
 
   /// Widget key suffix ('tutorial-aim', 'tip-skills').
@@ -53,6 +54,10 @@ class _Mark {
   final VoidCallback? onOk;
   final VoidCallback? onSkip;
   final VoidCallback? onClose;
+
+  /// Taps shown around the arena, away from the dial: the whole arena
+  /// counts, not only the dial (owner, 5.12.2026).
+  final bool tapHints;
 }
 
 /// First-run guidance (R-TUT-1) and one-time tips (R-TUT-2) as coach
@@ -127,6 +132,7 @@ class _CoachOverlayState extends State<CoachOverlay>
           ok: ok,
           onOk: onOk,
           onSkip: c.finishTutorial,
+          tapHints: true,
         );
       case TutorialStep.earned:
         return _Mark(
@@ -326,6 +332,13 @@ class _CoachOverlayState extends State<CoachOverlay>
               ),
             ),
           ),
+        if (mark.tapHints && arena != null)
+          Positioned.fromRect(
+            rect: arena,
+            child: IgnorePointer(
+              child: _TapHints(key: ValueKey('taps-${mark.id}')),
+            ),
+          ),
         if (below)
           Positioned(
             left: left,
@@ -343,6 +356,119 @@ class _CoachOverlayState extends State<CoachOverlay>
       ],
     );
   }
+}
+
+/// Ghost taps in the arena's free corners, one after another: a press and
+/// a ring going out from it. They stay clear of the dial (it fills the
+/// middle and touches the sides at 360 px) and stop after a few rounds,
+/// like the target ring (an endless animation keeps tests from settling).
+class _TapHints extends StatefulWidget {
+  const _TapHints({super.key});
+
+  /// Where the taps land, as fractions of the arena: the bottom corners,
+  /// then the top ones, under the Turbo and pause buttons.
+  static const spots = [
+    Offset(0.11, 0.82),
+    Offset(0.89, 0.82),
+    Offset(0.10, 0.23),
+    Offset(0.90, 0.23),
+  ];
+  static const rounds = 3;
+
+  @override
+  State<_TapHints> createState() => _TapHintsState();
+}
+
+class _TapHintsState extends State<_TapHints>
+    with SingleTickerProviderStateMixin {
+  static const _one = Duration(milliseconds: 900);
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: _one * (_TapHints.spots.length * _TapHints.rounds),
+  )..forward();
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _c,
+      builder: (context, _) {
+        if (_c.isCompleted) return const SizedBox.shrink();
+        final n = _TapHints.spots.length;
+        final t = _c.value * n * _TapHints.rounds;
+        return CustomPaint(
+          size: Size.infinite,
+          painter: _TapPainter(_TapHints.spots[t.floor() % n], t % 1),
+        );
+      },
+    );
+  }
+}
+
+class _TapPainter extends CustomPainter {
+  _TapPainter(this.spot, this.k);
+  final Offset spot;
+
+  /// 0..1 through one tap.
+  final double k;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = Offset(spot.dx * size.width, spot.dy * size.height);
+    // In, press (0.25..0.45), out.
+    final fade = k < 0.15
+        ? k / 0.15
+        : k > 0.8
+        ? (1 - k) / 0.2
+        : 1.0;
+    final press = k < 0.25
+        ? 0.0
+        : k < 0.45
+        ? Curves.easeOut.transform((k - 0.25) / 0.2)
+        : 1.0;
+    final dot = 13 - 3 * press;
+    canvas.drawCircle(
+      c,
+      dot + 3,
+      Paint()..color = Colors.white.withValues(alpha: 0.9 * fade),
+    );
+    canvas.drawCircle(
+      c,
+      dot,
+      Paint()..color = Palette.outline.withValues(alpha: 0.55 * fade),
+    );
+    if (press > 0) {
+      final ring = Curves.easeOut.transform(((k - 0.25) / 0.6).clamp(0, 1));
+      final a = (1 - ring) * fade;
+      canvas.drawCircle(
+        c,
+        dot + 4 + 22 * ring,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 5
+          ..color = Colors.white.withValues(alpha: 0.8 * a),
+      );
+      canvas.drawCircle(
+        c,
+        dot + 4 + 22 * ring,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.5
+          ..color = Palette.outline.withValues(alpha: a),
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_TapPainter old) => old.spot != spot || old.k != k;
+
+  @override
+  bool hitTest(Offset position) => false;
 }
 
 /// The ring around a coach target: a dark line on a white halo, so it
