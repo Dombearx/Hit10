@@ -143,8 +143,20 @@ drabina wyżej), a gracz odczytuje ją jako „ile to było warte”.
 | Mistrzostwo | Pozytywka (rz., ok. 7. dnia) → Scyzoryk (ep.) → Zegarek Dziadka (ep.) → Zegar szachowy (**leg.**) |
 | Fabuła | Ołtarz (rz.) → Mechanizm (ep.) → Świnka (ep.) → Stłuczony stoper (ep.) → Przedwieczny (**leg.**) → Herbata (ep.) → Bomba (ep.) → Punkt piąta (**leg.**) |
 | Wyczyn | Klepsydra Chronosa (ep., w kształcie klepsydry) |
-| Wierność | Bukiet z 1974 (rz., 30 dni, nowy próg) → Zrywany kalendarz (ep., 100 dni) |
+| Wierność | Bukiet z 1974 (rz., 30 dni, nowy próg) → Kalendarz dworcowy (ep., 100 dni; dawniej Zrywany kalendarz) |
 | Osiągnięcia (po premierze) | rzadkie: Jajko, Detektyw, Kopciuszek (bez dyni), Królik; epickie: Kot w pudełku, Wańka-wstańka, Wehikuł czasu, Samo południe (12 równych 5.00 pod rząd), Hrabia (nowe ukryte: równe 5.00 między 1:00 a 5:00) |
+
+**Skiny na dwa zegary (ustalone 5.12.2026).** Każda tarcza co najmniej tak
+duża jak Porcelana na dwóch zegarach (promień 67,8 px przy 390 px). Gdzie się
+da, jedna wspólna grafika na oba zegary (partia 11/12): Herbata (taca z
+dzbankiem, jedna chmurka), Mechanizm (otwarta płyta), Scyzoryk (trzonek bez
+krzyża i tarczy herbowej: nie mamy praw do tego znaku), Pozytywka (skrzynka z
+kluczykiem pośrodku), Punkt piąta (most z klepsydrą, duży Chronos w tle),
+Kalendarz dworcowy (tablica na wysięgniku), Przedwieczny (rafa, góra
+pierścieni zawsze czysta, godzina 12 czytelna), Świnka (krótka), Zegarek
+Dziadka (skórzane etui, klapka pośrodku opada na zegar z 5.00). Bomba to dwie
+osobne bomby z osobnymi lontami (zegary chodzą niezależnie), prawa łatana.
+Właścicielowi pokazujemy tylko prawdziwe zrzuty z gry, nie makiety.
 
 **Ikony (ustalone 1.12.2026).**
 - Poziomy jednego osiągnięcia mają tę samą ikonę i różnią się tylko

@@ -513,6 +513,11 @@ class Stage extends Component {
   Vector2 get size => game.size;
   int get _count => game.controller.clocks.length;
 
+  /// A pair version's pictures are drawn [PairLayout.art] times; the
+  /// faces [pairSep] R from the middle.
+  double get pairArt => _pairLayout?.art ?? 1;
+  double get pairSep => _pairLayout!.sep;
+
   /// A thin margin at the arena's top. The pause button and the Turbo /
   /// Golden tiles moved up into the header (owner, 2.12.2026), so nothing
   /// floats over the dial any more.
@@ -622,7 +627,7 @@ class Stage extends Component {
   }
 
   /// The space one dial gets: the whole arena, or its half with two clocks.
-  /// A painted skin is clipped to it, so it never covers the other clock.
+  /// Copies of a painted skin are centred in it.
   Rect slotOf(int i) => _slot(i);
 
   Rect _slot(int i) {
@@ -634,7 +639,7 @@ class Stage extends Component {
   List<double>? get _artBox => artLayoutBoxOf(game.controller.econ.dialId);
 
   /// Two clocks and a pair version of the chosen skin: its layout.
-  ({double sep, List<double> box})? get _pairLayout =>
+  PairLayout? get _pairLayout =>
       _count == 2 ? artPairLayouts[game.controller.econ.dialId] : null;
 
   SkinPair? _pair;
@@ -1611,15 +1616,10 @@ extension on Dial {
     final round = ctrl.clocks[index].round;
     final calm = stage.reduceMotion;
     canvas.save();
-    // A skin is never cut at the arena's top or bottom: a jump at 5.00 may
-    // run over the header for a moment (owner, 3.12.2026). With two clocks
-    // parts past the dial's half are cut so they never cover the other
-    // clock; a pair version draws one picture across both halves and cuts
-    // it itself.
-    if (stage.slotOf(index).width < stage.size.x && art.pair == null) {
-      final s = stage.slotOf(index), big = stage.size.y * 4;
-      canvas.clipRect(Rect.fromLTRB(s.left, -big, s.right, s.bottom + big));
-    }
+    // A skin is never cut (owner, 5.12.2026: with two clocks the
+    // Scyzoryk's scissors vanished at an invisible line in the air between
+    // the dials). The right dial is drawn last, so what reaches over from
+    // the left one goes under it.
     if (_zone > 0) {
       final aura = r * 1.9;
       canvas.drawCircle(
@@ -1652,16 +1652,23 @@ extension on Dial {
           ).createShader(Rect.fromCircle(center: c, radius: halo)),
       );
     }
-    void paintSkin(Canvas to) => _art.paint(
-      to,
-      art,
-      c,
-      r,
-      _time,
-      target > 0 ? t / target : 0,
-      ring: Palette.good,
-      result: Dial.resultRing(round),
-    );
+    void paintSkin(Canvas to) {
+      // ArtDial.paint scales sep by the pictures' size: from the layout
+      // every frame.
+      if (art.pair != null) art.sep = stage.pairSep;
+      _art.paint(
+        to,
+        art,
+        c,
+        r,
+        _time,
+        target > 0 ? t / target : 0,
+        ring: Palette.good,
+        result: Dial.resultRing(round),
+        art: stage.pairArt,
+      );
+    }
+
     if (art.backdrop) {
       // Drawn once, shown twice: here cut to the slot, and whole and faint
       // behind the screen (game_screen's backdrop layer).

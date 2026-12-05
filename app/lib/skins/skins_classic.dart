@@ -10,9 +10,8 @@ import 'art_skin.dart';
 
 // ------------------------------------------------------------------ Mechanizm
 class MovementSkin extends ArtSkin {
-  MovementSkin()
+  MovementSkin({super.bezelName = 'mechanizm_ramka'})
     : super(
-        bezelName: 'mechanizm_ramka',
         face: [hex('#F3F4F6'), hex('#C9CED6')],
         dig: hex('#2B2D42'),
         box: const [-1.75, 1.75, -1.75, 1.75],
@@ -65,17 +64,22 @@ class MovementSkin extends ArtSkin {
     if (kind == 'good' || bad) _puff(bad ? 5 : 2);
   }
 
-  @override
-  void back(SkinFrame f) {
-    final now = f.now, R = f.R;
+  /// The wheels' turn this frame; the jitter of a jam goes to [jit].
+  double jit = 0;
+  void turn(SkinFrame f) {
+    final now = f.now;
     final jammed = now < jam, k = math.max(0.0, 1 - (now - kick) / .35);
     final frozen = reduce || f.v.hid || jammed;
     final sp = math.max(0.0, 1 - (now - spin) / 1.8);
     mechA += frozen ? 0 : .01 + k * .25 + (reduce ? 0 : sp * sp * .3);
-    final jit = jammed && !reduce
-        ? (rng.nextDouble() - .5) * .09 * jamHard
-        : 0.0;
+    jit = jammed && !reduce ? (rng.nextDouble() - .5) * .09 * jamHard : 0.0;
     if (jammed && !reduce && rng.nextDouble() < .3 * jamHard) _puff(1);
+  }
+
+  @override
+  void back(SkinFrame f) {
+    final R = f.R;
+    turn(f);
     f.c.drawCircle(Offset(f.cx, f.cy), R * 1.32, f.fill(hex('#3A2E22')));
     const g = [
       ('mech_kolo_duze', 0.0, .5, 1.0),
@@ -117,6 +121,11 @@ class MovementSkin extends ArtSkin {
   @override
   void bezel(SkinFrame f) {
     f.drawBezel(bezelName);
+    rubies(f);
+  }
+
+  /// The rubies that light up round the face after a top hit.
+  void rubies(SkinFrame f) {
     final now = f.now, R = f.R;
     void rubyAt(double x, double y, double r, double k) {
       f.c.drawCircle(

@@ -12,9 +12,8 @@ import 'skin_assets.dart';
 
 // ------------------------------------------------------------------ Scyzoryk
 class KnifeSkin extends ArtSkin {
-  KnifeSkin()
+  KnifeSkin({super.bezelName = 'scyz_ramka'})
     : super(
-        bezelName: 'scyz_ramka',
         face: [hex('#F7F4EE'), hex('#DED7CB')],
         dig: hex('#3A1410'),
         box: const [-2.75, 2.75, -2.75, 2.8],
@@ -97,65 +96,74 @@ class KnifeSkin extends ArtSkin {
 
   @override
   void back(SkinFrame f) {
-    final now = f.now;
     for (var i = 0; i < _tools.length; i++) {
       final (n, ang, cw) = _tools[i];
-      var open = 0.0;
-      if (i == 0 && f.idle) {
-        final q = cyc(now, 4.2, .6);
-        if (q >= 0) open = .32 * math.sin(q * math.pi);
-        if (q > .95 && !idleClick) {
-          idleClick = true;
-          click();
-        }
-        if (q < .5) idleClick = false;
-      }
-      if (ev != null) {
-        final t = now - evAt;
-        if ((ev == 'fan' || ev == 'exact' || ev == 'half') &&
-            evTools.contains(i)) {
-          final k = evTools.indexOf(i),
-              big = ev == 'exact',
-              half = ev == 'half';
-          final tOpen = t - k * (big ? .05 : .07),
-              hold = big
-                  ? 1.1
-                  : half
-                  ? .3
-                  : .7,
-              tClose = t - hold - k * (big ? .12 : .1);
-          final amp = big
-              ? 1.5
-              : half
-              ? .6
-              : 1.15;
-          if (tOpen > 0) open = amp * easeOutBack(tOpen / .22);
-          if (tClose > 0) {
-            open = amp * (1 - easeIn(tClose / .14));
-            if (tClose >= .14 && clicked.add(i)) click();
-          }
-        }
-        if (ev == 'twitch' && i == 0 && t < .32) {
-          open = .2 * math.sin(t / .32 * math.pi);
-          if (t > .28 && clicked.add(0)) click();
-        }
-        if (ev == 'cork' && i == 2) {
-          if (t < .15) {
-            open = 1.35 * easeOut(t / .15);
-          } else if (t < 1) {
-            open = 1.35 + .3 * wobble(t - .15, 16, 4);
-          } else if (t < 1.18) {
-            open = 1.35 * (1 - easeIn((t - 1) / .18));
-          }
-          if (t > 1.18 && clicked.add(i)) click();
-        }
-      }
-      _bent(f, 'scyz_$n', ang, cw, math.max(0, open) * .85, 1.38);
+      _bent(f, 'scyz_$n', ang, cw, toolOpen(f, i) * .85, 1.38);
     }
+    shine(f.now);
+  }
+
+  /// The stars of 5.00, once the tools are all back.
+  void shine(double now) {
     if (ev == 'exact' && now - evAt > 1.95 && !shone) {
       shone = true;
       burst('star', 12, '#D9D9E0');
     }
+  }
+
+  /// How far tool [i] is open now (0 shut, about 1.5 the most), with the
+  /// clicks as it snaps shut.
+  double toolOpen(SkinFrame f, int i) {
+    final now = f.now;
+    var open = 0.0;
+    if (i == 0 && f.idle) {
+      final q = cyc(now, 4.2, .6);
+      if (q >= 0) open = .32 * math.sin(q * math.pi);
+      if (q > .95 && !idleClick) {
+        idleClick = true;
+        click();
+      }
+      if (q < .5) idleClick = false;
+    }
+    if (ev != null) {
+      final t = now - evAt;
+      if ((ev == 'fan' || ev == 'exact' || ev == 'half') &&
+          evTools.contains(i)) {
+        final k = evTools.indexOf(i), big = ev == 'exact', half = ev == 'half';
+        final tOpen = t - k * (big ? .05 : .07),
+            hold = big
+                ? 1.1
+                : half
+                ? .3
+                : .7,
+            tClose = t - hold - k * (big ? .12 : .1);
+        final amp = big
+            ? 1.5
+            : half
+            ? .6
+            : 1.15;
+        if (tOpen > 0) open = amp * easeOutBack(tOpen / .22);
+        if (tClose > 0) {
+          open = amp * (1 - easeIn(tClose / .14));
+          if (tClose >= .14 && clicked.add(i)) click();
+        }
+      }
+      if (ev == 'twitch' && i == 0 && t < .32) {
+        open = .2 * math.sin(t / .32 * math.pi);
+        if (t > .28 && clicked.add(0)) click();
+      }
+      if (ev == 'cork' && i == 2) {
+        if (t < .15) {
+          open = 1.35 * easeOut(t / .15);
+        } else if (t < 1) {
+          open = 1.35 + .3 * wobble(t - .15, 16, 4);
+        } else if (t < 1.18) {
+          open = 1.35 * (1 - easeIn((t - 1) / .18));
+        }
+        if (t > 1.18 && clicked.add(i)) click();
+      }
+    }
+    return math.max(0, open);
   }
 }
 
@@ -982,9 +990,8 @@ class CrackedSkin extends ArtSkin {
 
 // ------------------------------------------------------------------ Herbata w pochmurny dzień
 class TeaSkin extends ArtSkin {
-  TeaSkin()
+  TeaSkin({super.bezelName = 'her_ramka'})
     : super(
-        bezelName: 'her_ramka',
         face: [hex('#A26A32'), hex('#5C3714')],
         dig: hex('#FFF6E8'),
         box: const [-1.75, 1.75, -1.85, 1.65],
@@ -1053,6 +1060,13 @@ class TeaSkin extends ArtSkin {
 
   @override
   void front(SkinFrame f) {
+    steam(f);
+    cloudX = math.sin(ct * .35) * .75;
+    cloud(f, cloudX, ev, ev != null ? f.now - evAt : 99.0);
+  }
+
+  /// The steam over the cup; also moves the idle clock [ct].
+  void steam(SkinFrame f) {
     final now = f.now, t = ev != null ? now - evAt : 99.0;
     final dt = _last < 0 ? 0.016 : math.min(.05, math.max(0.0, now - _last));
     _last = now;
@@ -1072,9 +1086,18 @@ class TeaSkin extends ArtSkin {
         alpha: math.sin(q * math.pi) * .75,
       );
     }
-    cloudX = math.sin(ct * .35) * .75;
-    final cx = cloudX;
-    const cy = -1.35;
+  }
+
+  /// The cloud at [cx] (R from [f]'s centre) and what [ev] does to it [t] s
+  /// after; the big sun of 5.00 comes up at [sunX].
+  void cloud(
+    SkinFrame f,
+    double cx,
+    String? ev,
+    double t, {
+    double sunX = 0,
+    double cy = -1.35,
+  }) {
     if ((ev == 'peek' || ev == 'peekS') && t < 1.4) {
       final up =
           (t < .35
@@ -1096,8 +1119,8 @@ class TeaSkin extends ArtSkin {
           out = t > 2.6 ? easeIn((t - 2.6) / .6) : 0.0;
       f.part(
         'her_slonce',
-        0,
-        -1.35 - up * .2 + out * .3,
+        sunX,
+        cy - up * .2 + out * .3,
         .7 * up,
         alpha: 1 - out,
       );
@@ -1791,14 +1814,10 @@ class _Bulbs {
   }
 }
 
-// ------------------------------------------------------------------ Zrywany kalendarz (Dworcowy)
+// ------------------------------------------------------------------ Kalendarz dworcowy
 class CalendarSkin extends ArtSkin {
-  CalendarSkin()
-    : super(
-        bezelName: 'kalc_ramka',
-        face: [hex('#FFFDF8'), hex('#F1E9DA')],
-        dig: hex('#2B2D42'),
-      );
+  CalendarSkin({super.bezelName = 'kalc_ramka'})
+    : super(face: [hex('#FFFDF8'), hex('#F1E9DA')], dig: hex('#2B2D42'));
   static const _months = [
     'STY',
     'LUT',
@@ -2121,14 +2140,13 @@ class CalendarSkin extends ArtSkin {
   }
 }
 
-/// The Dworcowy calendar on two clocks: one station sign with the date in
-/// the middle, over two plain black rings; either dial's result flips it.
+/// Kalendarz dworcowy on two clocks: one station board on a bracket
+/// (kalc_para_ramka, owner 5.12.2026), the date flaps on top in the middle
+/// and both faces in the board; either dial's result flips the date.
 class CalendarPair extends CalendarSkin {
+  CalendarPair() : super(bezelName: 'kalc_para_ramka');
   CalendarPair get _keeper =>
       side == 1 ? this : (mate as CalendarPair?) ?? this;
-
-  /// Where the sign ends at the bottom, in R from the face.
-  static const _signBottom = -1.09;
 
   void _shared(String kind, double now) => super.result(kind, now);
 
@@ -2142,34 +2160,12 @@ class CalendarPair extends CalendarSkin {
   XForm? xf(double now) => null;
 
   @override
-  void bezel(SkinFrame f) {
-    final c = f.c, R = f.R, big = R * 20;
-    // The ring alone: its lower half, and the same half flipped up (the
-    // painted top is under the sign).
-    for (final up in [false, true]) {
-      c.save();
-      if (up) {
-        c.translate(0, f.cy);
-        c.scale(1, -1);
-        c.translate(0, -f.cy);
-      }
-      c.clipRect(Rect.fromLTRB(f.cx - big, f.cy, f.cx + big, f.cy + big));
-      f.drawBezel(bezelName);
-      c.restore();
-    }
-    if (side != 1) return;
-    final g = f.moved(toMid);
-    c.save();
-    c.clipRect(
-      Rect.fromLTRB(g.cx - big, g.cy - big, g.cx + big, g.cy + _signBottom * R),
-    );
-    g.drawBezel(bezelName);
-    c.restore();
-  }
+  void bezel(SkinFrame f) => drawHalf(f, bezelName);
 
+  /// The flaps are measured from the board's middle (partia11_eksport.py).
   @override
   void front(SkinFrame f) {
-    if (side == 1) super.front(f.moved(toMid));
+    if (side == 1) super.front(f.moved(toPic));
   }
 }
 

@@ -454,6 +454,11 @@ abstract class ArtSkin {
   SkinPair? pair;
   double sep = 0;
 
+  /// The pair picture's own face spacing (QA layout variants may move
+  /// the faces closer; one-picture pairs then shift each half).
+  double baseSep = 0;
+  double get toPic => side == 0 ? baseSep : -baseSep;
+
   /// The other dial's skin of a pair.
   ArtSkin? get mate => pair?.skins[1 - side];
 
@@ -474,6 +479,16 @@ abstract class ArtSkin {
   double now = 0;
 
   /// Bigger particle and effect layer (bomb fireworks) is drawn after front.
+  /// A pair's one picture [name] across both dials: each half drawn by its
+  /// own dial, cut at the middle, so the side drawn last never hides the
+  /// other's reactions with an empty corner (owner, 5.12.2026).
+  void drawHalf(SkinFrame f, String name, {ColorFilter? cf}) {
+    f.c.save();
+    clipHalf(f);
+    f.moved(toPic).drawBezel(name, cf: cf);
+    f.c.restore();
+  }
+
   void back(SkinFrame f) {}
   void overFace(SkinFrame f) {}
   void bezel(SkinFrame f) => f.drawBezel(bezelName);

@@ -67,11 +67,25 @@ void main() {
     for (final (id, n) in [
       ('atomic', 'swi_para_ramka'),
       ('station', 'olt_para_ramka'),
+      ('neon', 'her_para_ramka'),
+      ('golden', 'mech_para_ramka'),
+      ('swiss', 'scyz_para_ramka'),
+      ('spring', 'poz_para_ramka'),
+      ('finale', 'pun_para_ramka'),
+      ('calendar', 'kalc_para_ramka'),
+      ('rift', 'prz_para_ramka'),
+      ('master', 'zdz_etui_ramka'),
     ]) {
+      final l = artPairLayouts[id]!;
+      // One picture whole: the faces where its holes are, drawn [art]
+      // times (the altar's slab is cut in the middle instead).
+      if (id != 'station') {
+        expect(l.sep, closeTo(l.picSep * l.art, .01), reason: id);
+      }
       final m = SkinAssets.instance.metaOf(n)!;
       expect(
         (m['sep']! as num).toDouble(),
-        closeTo(artPairLayouts[id]!.sep, .01),
+        closeTo(artPairLayouts[id]!.picSep, .01),
         reason: id,
       );
     }

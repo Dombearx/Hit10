@@ -51,14 +51,16 @@ mixin _OwnParts on ArtSkin {
 
 // ------------------------------------------------------------------ Przedwieczny
 class ElderSkin extends ArtSkin with _OwnParts {
-  ElderSkin()
+  ElderSkin({super.bezelName = 'prz_ramka'})
     : super(
-        bezelName: 'prz_ramka',
         face: [hex('#1F6E7C'), hex('#0B2733')],
         dig: hex('#E6FFFB'),
         box: const [-2.0, 1.85, -1.9, 1.8],
       );
-  static const _headX = -1.32, _headY = -.92, _headH = 1.45;
+  static const _headX = -1.32, _headY = -.92;
+
+  /// The head's height in R.
+  double get headH => 1.45;
   static const _slots = [15.0, 62, -32, 108];
   static const _top = 1.5, _tentH = .95, _split = .47;
   static const _eyes = [(.37, .43), (.63, .43)];
@@ -210,7 +212,7 @@ class ElderSkin extends ArtSkin with _OwnParts {
         'prz_glowa_$n',
         hx,
         hy,
-        _headH * i.height / 389 * hpop,
+        headH * i.height / 389 * hpop,
         rot: hrot,
         alpha: al,
         ay: .45,
@@ -332,8 +334,8 @@ class ElderSkin extends ArtSkin with _OwnParts {
     if ((view.golden || (ev == 'exact' && t < 3.2)) && !f.v.hid) {
       final R = f.R, pulse = reduce ? 1.0 : .8 + .2 * math.sin(now * 5);
       for (final (ex, ey) in _eyes) {
-        final x = f.cx + (x0 + (ex - .5) * _headH * .72) * R,
-            y = f.cy + (y0 + br + (ey - .45) * _headH) * R;
+        final x = f.cx + (x0 + (ex - .5) * headH * .72) * R,
+            y = f.cy + (y0 + br + (ey - .45) * headH) * R;
         f.c.drawCircle(
           Offset(x, y),
           R * .16,
@@ -386,7 +388,7 @@ class ElderSkin extends ArtSkin with _OwnParts {
             'prz_glowa_$n',
             hx,
             hy,
-            _headH * i.height / 389 * hpop,
+            headH * i.height / 389 * hpop,
             rot: hrot,
             alpha: al * .4,
             ay: .45,
@@ -463,9 +465,8 @@ class ElderSkin extends ArtSkin with _OwnParts {
 
 // ------------------------------------------------------------------ Punkt piąta
 class FiveOClockSkin extends ArtSkin with _OwnParts {
-  FiveOClockSkin()
+  FiveOClockSkin({super.bezelName = 'pun_ramka'})
     : super(
-        bezelName: 'pun_ramka',
         face: [hex('#FFF8E2'), hex('#F2D99A')],
         dig: hex('#5A3C00'),
         box: const [-2.55, 2.6, -2.35, 2.0],
@@ -623,7 +624,14 @@ class FiveOClockSkin extends ArtSkin with _OwnParts {
 
   /// Chronos and his mood after [ev], at ([x0], [y0]) R from [f]'s centre;
   /// his bottom fades out (behind the wreath).
-  void chronos(SkinFrame f, String? ev, double evAt, double x0, double y0) {
+  void chronos(
+    SkinFrame f,
+    String? ev,
+    double evAt,
+    double x0,
+    double y0, {
+    double h = _chrH,
+  }) {
     final now = f.now, t = ev != null ? now - evAt : 99.0, R = f.R, c = f.c;
     var want = 'spokojny';
     if (view.frenzy) want = 'zachwyt';
@@ -659,7 +667,7 @@ class FiveOClockSkin extends ArtSkin with _OwnParts {
     final i0 = f.img('pun_chronos_$cur');
     if (i0 == null) return;
     // the figure on its own layer, its bottom fading out behind the wreath
-    final H = _chrH * R * sc * pop, W = H * i0.width / i0.height;
+    final H = h * R * sc * pop, W = H * i0.width / i0.height;
     c.save();
     c.translate(f.cx + x0 * R, f.cy + (y0 + dy) * R);
     c.rotate(rot);
@@ -1007,10 +1015,15 @@ class FiveOClockSkin extends ArtSkin with _OwnParts {
 /// mirrored, so the painted tentacles grip both from outside); each ring
 /// grows its own tentacles with the combo. The head minds either dial.
 class ElderPair extends ElderSkin {
+  ElderPair() : super(bezelName: 'prz_para_ramka');
   ElderPair? get _mate => mate as ElderPair?;
 
-  /// The head, from the middle between the faces.
-  static const _hx = 0.0, _hy = -1.05;
+  /// The head, from the middle between the faces: big, up between the two
+  /// rings, never over a face (owner, 5.12.2026: 12 o'clock stays clear).
+  static const _hx = 0.0, _hy = -1.45;
+
+  @override
+  double get headH => 2.3;
 
   @override
   XForm? xf(double now) => null;
@@ -1030,7 +1043,7 @@ class ElderPair extends ElderSkin {
   }
 
   @override
-  void bezel(SkinFrame f) => _mirrored(f, () => f.drawBezel(bezelName));
+  void bezel(SkinFrame f) => drawHalf(f, bezelName);
 
   @override
   void back(SkinFrame f) {
@@ -1057,15 +1070,17 @@ class ElderPair extends ElderSkin {
   }
 }
 
-/// Punkt piąta on two clocks: two wreaths with a wing each on the outside,
-/// one Chronos between them and one plate of cheesecake below; he and the
-/// slices answer either dial.
+/// Punkt piąta on two clocks: two winged gold watches in one laurel
+/// (pun_para_ramka, owner 5.12.2026), a big Chronos behind them between the
+/// wings and one plate of cheesecake below; he and the slices answer
+/// either dial.
 class FivePair extends FiveOClockSkin {
+  FivePair() : super(bezelName: 'pun_para_ramka');
   FivePair? get _mate => mate as FivePair?;
   FivePair get _keeper => side == 1 ? this : (_mate ?? this);
 
   /// Chronos and the plate, from the middle between the faces.
-  static const _cx = 0.0, _cy = -1.05, _px = 0.0, _py = 1.25;
+  static const _cx = 0.0, _cy = -1.3, _ch = 2.2, _px = 0.0, _py = 1.5;
 
   void _shared(String kind, double now) => super.result(kind, now);
 
@@ -1073,8 +1088,8 @@ class FivePair extends FiveOClockSkin {
   void result(String kind, double now) {
     final k = _keeper;
     if (identical(k, this)) return super.result(kind, now);
-    // This wreath's own wing and hourglass; Chronos and the slices are the
-    // right dial's (kept in one place).
+    // This watch's own flash; Chronos's mood and the slices are the right
+    // dial's (kept in one place).
     ev = kind == 'early' ? 'miss' : kind;
     evAt = now;
     if (kind == 'exact') spinAt = now;
@@ -1085,43 +1100,39 @@ class FivePair extends FiveOClockSkin {
   @override
   XForm? xf(double now) => null;
 
+  /// Chronos stands behind everything, his feet behind the laurel: drawn
+  /// first, by the left dial, answering the latest of both.
   @override
   void back(SkinFrame f) {
-    final now = f.now, t = ev != null ? now - evAt : 99.0;
-    var flap = 0.0, fold = 0.0;
-    if (f.idle) {
-      final q = cyc(now, 4.2, .5, .7 + side * 1.3);
-      if (q >= 0) flap = .05 * math.sin(q * math.pi * 6) * (1 - q);
-    }
-    if (view.frenzy && f.idle) flap = .22 * math.sin(now * 16);
-    if (ev == 'perfect' && t < 1.2) {
-      flap = .3 * math.sin(t / .3 * math.pi * 2) * (1 - t / 1.2);
-    }
-    if (ev == 'great' && t < .6) {
-      flap = .25 * math.sin(t / .3 * math.pi) * (t < .3 ? 1 : 0);
-    }
-    if (ev == 'exact' && t < 2.4) {
-      flap =
-          (t < 1.6
-              ? -.25 * easeOut(t / .3)
-              : -.25 * (1 - easeInOut((t - 1.6) / .8))) +
-          .18 * math.sin(t * 18) * (t > .2 && t < 1.45 ? 1 : 0);
-    }
-    if (ev == 'miss' && t < 1.4) {
-      fold = t < .12
-          ? t / .12
-          : t > 1.25
-          ? 1 - (t - 1.25) / .15
-          : 1;
-    }
-    wings(f, flap, fold, [side == 0 ? -1.0 : 1.0]);
+    if (side != 0) return;
+    final m = _mate;
+    final latest = m != null && m.evAt > evAt ? m : this;
+    chronos(f.moved(toMid), latest.ev, latest.evAt, _cx, _cy, h: _ch);
+  }
+
+  @override
+  void bezel(SkinFrame f) {
+    final t = ev != null ? f.now - evAt : 99.0;
+    final flash = ev == 'exact' && t > .6 && t < 2.2
+        ? math.sin((t - .6) / 1.6 * math.pi)
+        : 0.0;
+    drawHalf(
+      f,
+      bezelName,
+      cf: flash > 0
+          ? Fx.of(
+              Fx.chain(
+                Fx.brightness(1 + .35 * flash),
+                Fx.saturate(1 + .4 * flash),
+              ),
+            )
+          : null,
+    );
   }
 
   @override
   void front(SkinFrame f) {
     if (side != 1) return;
-    final g = f.moved(toMid);
-    chronos(g, ev, evAt, _cx, _cy);
     super.front(
       f.moved(
         toMid + _px - FiveOClockSkin._plateX,

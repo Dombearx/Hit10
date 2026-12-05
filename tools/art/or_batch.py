@@ -45,7 +45,7 @@ def run(j):
     json.dump({**j, 'cost': cost, 'usage': res.get('usage')}, open(out / (j['id'] + '.json'), 'w'))
     return j['id'], 'ok', cost
 tot = 0
-with cf.ThreadPoolExecutor(8) as ex:
+with cf.ThreadPoolExecutor(int(__import__("os").environ.get("PAR", 8))) as ex:
     for i, s, c in ex.map(run, jobs):
         tot += c or 0; print(i, s, c, flush=True)
 print('TOTAL', round(tot, 4))
