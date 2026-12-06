@@ -42,7 +42,7 @@ class _GainFloatState extends State<GainFloat>
   /// Where this one pops up over the tile's text, somewhere else each time
   /// (owner, 6.12.2026).
   Alignment _at = Alignment.center;
-  static const _green = Color(0xFF1E9E48);
+  static const _green = Color(0xFF157A36);
   static final _rng = math.Random();
 
   @override
@@ -93,35 +93,46 @@ class _GainFloatState extends State<GainFloat>
                 final pop = t < 0.12
                     ? 0.6 + 0.4 * Curves.easeOutBack.transform(t / 0.12)
                     : 1.0;
-                // Only the words, on a white halo so they read over the
-                // tile's own text (owner: no box, no frame).
-                const halo = [
-                  Shadow(color: Colors.white, blurRadius: 3),
-                  Shadow(color: Colors.white, blurRadius: 6),
-                  Shadow(color: Colors.white, blurRadius: 10),
-                ];
+                // Only the words, with a solid white outline so they read
+                // over the tile's own text (owner: no box, no frame).
+                final text = '+${f.perSecond(_gain)}';
+                final size = _bonus ? 20.0 : 17.0;
+                final word = Stack(
+                  children: [
+                    Text(
+                      text,
+                      maxLines: 1,
+                      softWrap: false,
+                      style: TextStyle(
+                        fontFamily: Fonts.display,
+                        fontSize: size,
+                        foreground: Paint()
+                          ..style = PaintingStyle.stroke
+                          ..strokeWidth = 5
+                          ..strokeJoin = StrokeJoin.round
+                          ..color = Colors.white,
+                      ),
+                    ),
+                    Text(
+                      text,
+                      key: Key('gain-${widget.id}'),
+                      maxLines: 1,
+                      softWrap: false,
+                      style: TextStyle(
+                        fontFamily: Fonts.display,
+                        fontSize: size,
+                        color: _bonus ? Palette.perfectText : _green,
+                      ),
+                    ),
+                  ],
+                );
                 return Align(
                   alignment: _at,
                   child: Transform.translate(
                     offset: Offset(0, -18 * Curves.easeOut.transform(t)),
                     child: Opacity(
                       opacity: fade.clamp(0.0, 1.0),
-                      child: Transform.scale(
-                        scale: pop,
-                        child: Text(
-                          '+${f.perSecond(_gain)}',
-                          key: Key('gain-${widget.id}'),
-                          maxLines: 1,
-                          softWrap: false,
-                          overflow: TextOverflow.visible,
-                          style: TextStyle(
-                            fontFamily: Fonts.display,
-                            fontSize: _bonus ? 20 : 17,
-                            color: _bonus ? Palette.perfectDeep : _green,
-                            shadows: halo,
-                          ),
-                        ),
-                      ),
+                      child: Transform.scale(scale: pop, child: word),
                     ),
                   ),
                 );
