@@ -7,7 +7,8 @@ import '../format.dart';
 import '../game_controller.dart';
 import '../theme.dart';
 
-/// "+16,0K/s" over a clock's buy button right after the player bought it:
+/// "+16,0K/s" on a clock's tile, between its picture and its buy button,
+/// right after the player bought it:
 /// what the purchase added to the income, then gone (owner, 6.12.2026:
 /// the bonus toast covered the header's "/s"). A purchase that reached a
 /// bonus shows in gold. It lets taps through to the button.
@@ -38,9 +39,10 @@ class _GainFloatState extends State<GainFloat>
   double _gain = 0;
   bool _bonus = false;
 
-  /// Where this one pops up, a little off the button's middle each time
-  /// (owner, 6.12.2026): mostly towards the tile's text, a bit up or down.
-  Offset _at = Offset.zero;
+  /// Where this one pops up over the tile's text, somewhere else each time
+  /// (owner, 6.12.2026).
+  Alignment _at = Alignment.center;
+  static const _green = Color(0xFF1E9E48);
   static final _rng = math.Random();
 
   @override
@@ -51,7 +53,10 @@ class _GainFloatState extends State<GainFloat>
       setState(() {
         _gain = g.gain;
         _bonus = g.bonus;
-        _at = Offset(-36 + _rng.nextDouble() * 44, -6 + _rng.nextDouble() * 14);
+        _at = Alignment(
+          -0.2 + _rng.nextDouble() * 1.1,
+          -0.3 + _rng.nextDouble() * 0.8,
+        );
       });
       _a.forward(from: 0);
     });
@@ -79,8 +84,7 @@ class _GainFloatState extends State<GainFloat>
               builder: (context, _) {
                 final t = _a.value;
                 if (t == 0 || t == 1) return const SizedBox.shrink();
-                // Pops in over the button, floats up to its top edge,
-                // fades out.
+                // Pops in, floats up a little, fades out.
                 final fade = t < 0.1
                     ? t / 0.1
                     : t > 0.65
@@ -89,43 +93,32 @@ class _GainFloatState extends State<GainFloat>
                 final pop = t < 0.12
                     ? 0.6 + 0.4 * Curves.easeOutBack.transform(t / 0.12)
                     : 1.0;
-                // Its own size, not the button's (a tight box stretched it).
-                return OverflowBox(
-                  minWidth: 0,
-                  minHeight: 0,
-                  maxWidth: double.infinity,
-                  maxHeight: double.infinity,
+                // Only the words, on a white halo so they read over the
+                // tile's own text (owner: no box, no frame).
+                const halo = [
+                  Shadow(color: Colors.white, blurRadius: 3),
+                  Shadow(color: Colors.white, blurRadius: 6),
+                  Shadow(color: Colors.white, blurRadius: 10),
+                ];
+                return Align(
+                  alignment: _at,
                   child: Transform.translate(
-                    offset: _at.translate(0, -22 * Curves.easeOut.transform(t)),
+                    offset: Offset(0, -18 * Curves.easeOut.transform(t)),
                     child: Opacity(
                       opacity: fade.clamp(0.0, 1.0),
                       child: Transform.scale(
                         scale: pop,
-                        child: Container(
+                        child: Text(
+                          '+${f.perSecond(_gain)}',
                           key: Key('gain-${widget.id}'),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Palette.outline,
-                            borderRadius: BorderRadius.circular(10),
-                            border: Border.all(
-                              color: _bonus ? Palette.perfect : Colors.white,
-                              width: 1.5,
-                            ),
-                          ),
-                          child: Text(
-                            '+${f.perSecond(_gain)}',
-                            maxLines: 1,
-                            softWrap: false,
-                            style: TextStyle(
-                              fontFamily: Fonts.display,
-                              fontSize: _bonus ? 15 : 13,
-                              color: _bonus
-                                  ? Palette.perfect
-                                  : const Color(0xFF8CF08C),
-                            ),
+                          maxLines: 1,
+                          softWrap: false,
+                          overflow: TextOverflow.visible,
+                          style: TextStyle(
+                            fontFamily: Fonts.display,
+                            fontSize: _bonus ? 20 : 17,
+                            color: _bonus ? Palette.perfectDeep : _green,
+                            shadows: halo,
                           ),
                         ),
                       ),

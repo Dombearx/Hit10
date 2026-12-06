@@ -249,45 +249,51 @@ class _GeneratorTile extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           Expanded(
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () => showGeneratorInfo(context, c, id),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Long names (EN, small screens) shrink rather than cut.
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      generatorName(l, id),
-                      maxLines: 1,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  // One line on narrow screens too (shrinks, never wraps),
-                  // so two clocks fit whole in the shop.
-                  if (owned > 0)
+            // What a purchase added pops up here, between the picture and
+            // the button (owner, 6.12.2026).
+            child: GainFloat(
+              controller: c,
+              id: id,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => showGeneratorInfo(context, c, id),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Long names (EN, small screens) shrink rather than cut.
                     FittedBox(
                       fit: BoxFit.scaleDown,
                       alignment: Alignment.centerLeft,
-                      child: Text(sub, maxLines: 1, style: small),
-                    )
-                  else
-                    Text(sub, style: small),
-                  // The joke on its own lines, never cut.
-                  if (owned == 0)
-                    ResText(
-                      generatorDescription(l, id),
-                      key: Key('gen-desc-$id'),
-                      style: small.copyWith(fontStyle: FontStyle.italic),
+                      child: Text(
+                        generatorName(l, id),
+                        maxLines: 1,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                     ),
-                  if (owned > 0) _MilestoneBar(controller: c, id: id),
-                ],
+                    const SizedBox(height: 2),
+                    // One line on narrow screens too (shrinks, never wraps),
+                    // so two clocks fit whole in the shop.
+                    if (owned > 0)
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Text(sub, maxLines: 1, style: small),
+                      )
+                    else
+                      Text(sub, style: small),
+                    // The joke on its own lines, never cut.
+                    if (owned == 0)
+                      ResText(
+                        generatorDescription(l, id),
+                        key: Key('gen-desc-$id'),
+                        style: small.copyWith(fontStyle: FontStyle.italic),
+                      ),
+                    if (owned > 0) _MilestoneBar(controller: c, id: id),
+                  ],
+                ),
               ),
             ),
           ),
@@ -298,17 +304,13 @@ class _GeneratorTile extends StatelessWidget {
             key: id == c.balance.generators.first.id
                 ? CoachTargets.grandpaBuy
                 : null,
-            child: GainFloat(
-              controller: c,
-              id: id,
-              child: BuyButton(
-                key: Key('buy-$id'),
-                label: amount == BuyAmount.one ? null : '×$count',
-                price: f.price(price),
-                res: Res.tiki,
-                enabled: affordable,
-                onPressed: () => c.buyGenerators(id, count),
-              ),
+            child: BuyButton(
+              key: Key('buy-$id'),
+              label: amount == BuyAmount.one ? null : '×$count',
+              price: f.price(price),
+              res: Res.tiki,
+              enabled: affordable,
+              onPressed: () => c.buyGenerators(id, count),
             ),
           ),
         ],
