@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
@@ -37,6 +38,11 @@ class _GainFloatState extends State<GainFloat>
   double _gain = 0;
   bool _bonus = false;
 
+  /// Where this one pops up, a little off the button's middle each time
+  /// (owner, 6.12.2026): mostly towards the tile's text, a bit up or down.
+  Offset _at = Offset.zero;
+  static final _rng = math.Random();
+
   @override
   void initState() {
     super.initState();
@@ -45,6 +51,7 @@ class _GainFloatState extends State<GainFloat>
       setState(() {
         _gain = g.gain;
         _bonus = g.bonus;
+        _at = Offset(-36 + _rng.nextDouble() * 44, -6 + _rng.nextDouble() * 14);
       });
       _a.forward(from: 0);
     });
@@ -82,10 +89,14 @@ class _GainFloatState extends State<GainFloat>
                 final pop = t < 0.12
                     ? 0.6 + 0.4 * Curves.easeOutBack.transform(t / 0.12)
                     : 1.0;
+                // Its own size, not the button's (a tight box stretched it).
                 return OverflowBox(
+                  minWidth: 0,
+                  minHeight: 0,
                   maxWidth: double.infinity,
+                  maxHeight: double.infinity,
                   child: Transform.translate(
-                    offset: Offset(0, -22 * Curves.easeOut.transform(t)),
+                    offset: _at.translate(0, -22 * Curves.easeOut.transform(t)),
                     child: Opacity(
                       opacity: fade.clamp(0.0, 1.0),
                       child: Transform.scale(
