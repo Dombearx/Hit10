@@ -261,10 +261,13 @@ class GameController extends ChangeNotifier {
   final _milestones = StreamController<MilestoneEvent>.broadcast();
   Stream<MilestoneEvent> get milestoneReached => _milestones.stream;
 
-  /// What a bonus added to the income per second (owner, 5.12.2026: the
-  /// bonus toast left no way to tell): shown under "/s" in the header.
-  final _incomeGains = StreamController<double>.broadcast();
-  Stream<double> get incomeGains => _incomeGains.stream;
+  /// What a purchase of clock [id] added to the income per second, and
+  /// whether it switched a bonus on (owner, 6.12.2026: shown on that
+  /// clock's buy button, where the bonus toast does not reach).
+  final _incomeGains =
+      StreamController<({String id, double gain, bool bonus})>.broadcast();
+  Stream<({String id, double gain, bool bonus})> get incomeGains =>
+      _incomeGains.stream;
 
   /// Milestones per generator, the active synergies and the income per
   /// second, before a purchase.
@@ -277,8 +280,8 @@ class GameController extends ChangeNotifier {
     engine.passive(),
   );
 
-  /// Celebrates every bonus a purchase switched on.
-  void _announceBonuses((Map<String, int>, Set<String>, double) before) {
+  /// Celebrates every bonus a purchase switched on; true when there was one.
+  bool _announceBonuses((Map<String, int>, Set<String>, double) before) {
     var any = false;
     var gained = 0;
     for (final g in balance.generators) {
@@ -297,12 +300,10 @@ class GameController extends ChangeNotifier {
     }
     if (any) {
       tipActed('milestone');
-      // The whole purchase's gain: the clocks bought and their bonus.
-      final gain = engine.passive() - before.$3;
-      if (gain > 0) _incomeGains.add(gain);
       sfx.play('fanfare', gain: 0.7);
       unawaited(haptics.medium());
     }
+    return any;
   }
 
   /// Tiki paid for finishing the running season (docs/02 §14).
@@ -1350,7 +1351,10 @@ class GameController extends ChangeNotifier {
     final r = _afterBuy(engine.buyGenerators(id, count));
     if (r == BuyResult.ok) {
       _challengeAdd(ChallengeKind.buyClocks, count.toDouble());
-      _announceBonuses(bonuses);
+      final bonus = _announceBonuses(bonuses);
+      // The clocks bought and any bonus they reached, together.
+      final gain = engine.passive() - bonuses.$3;
+      if (gain > 0) _incomeGains.add((id: id, gain: gain, bonus: bonus));
     }
     if (r == BuyResult.ok) _checkLoop();
     if (r == BuyResult.ok && first) {

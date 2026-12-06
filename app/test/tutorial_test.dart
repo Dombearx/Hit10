@@ -330,28 +330,27 @@ void main() {
     expect(events.map((e) => '${e.generator}#${e.index}'), ['grandpa#0']);
   });
 
-  test(
-    'a bonus reports what it added per second; a plain buy does not',
-    () async {
-      final s = GameState()
-        ..tutorialDone = true
-        ..owned['grandpa'] = 8
-        ..tiki = 1e6;
-      final c = controller(s);
-      final gains = <double>[];
-      c.incomeGains.listen(gains.add);
-      final before = c.engine.passive();
-      c.buyGenerators('grandpa', 1); // 9: no bonus
-      await Future<void>.delayed(Duration.zero);
-      expect(gains, isEmpty);
-      final mid = c.engine.passive();
-      c.buyGenerators('grandpa', 1); // 10: the first bonus
-      await Future<void>.delayed(Duration.zero);
-      expect(gains, hasLength(1));
-      expect(gains.single, closeTo(c.engine.passive() - mid, 1e-9));
-      expect(c.engine.passive(), greaterThan(before));
-    },
-  );
+  test('a purchase reports what it added per second, and its bonus', () async {
+    final s = GameState()
+      ..tutorialDone = true
+      ..owned['grandpa'] = 8
+      ..tiki = 1e6;
+    final c = controller(s);
+    final gains = <({String id, double gain, bool bonus})>[];
+    c.incomeGains.listen(gains.add);
+    final before = c.engine.passive();
+    c.buyGenerators('grandpa', 1); // 9: no bonus
+    await Future<void>.delayed(Duration.zero);
+    final mid = c.engine.passive();
+    expect(gains.single.id, 'grandpa');
+    expect(gains.single.bonus, isFalse);
+    expect(gains.single.gain, closeTo(mid - before, 1e-9));
+    c.buyGenerators('grandpa', 1); // 10: the first bonus
+    await Future<void>.delayed(Duration.zero);
+    expect(gains, hasLength(2));
+    expect(gains.last.bonus, isTrue);
+    expect(gains.last.gain, closeTo(c.engine.passive() - mid, 1e-9));
+  });
 
   test('an ignored tip goes away, comes back once, then never', () {
     final s = GameState()
