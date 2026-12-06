@@ -290,25 +290,11 @@ class SkinFrame {
       c.rotate(-rot);
       c.translate(dx, dy);
       c.rotate(rot);
-      image(
-        i,
-        src,
-        dst,
-        alpha: alpha * col.a,
-        cf: ColorFilter.mode(col.withValues(alpha: 1), BlendMode.srcIn),
-        blur: b,
-      );
+      _blurredPart(n, i, dst, col.withValues(alpha: 1), b, alpha * col.a);
       c.restore();
     }
     if (glow != null && glowBlur > 0) {
-      image(
-        i,
-        src,
-        dst,
-        alpha: math.min(1, alpha),
-        cf: ColorFilter.mode(glow, BlendMode.srcIn),
-        blur: glowBlur,
-      );
+      _blurredPart(n, i, dst, glow, glowBlur, math.min(1, alpha));
     }
     image(
       i,
@@ -320,6 +306,81 @@ class SkinFrame {
       blend: blend,
     );
     c.restore();
+  }
+
+  /// Pre-blurred, tinted copies of skin pictures (glows and shadows),
+  /// small: a blur is smooth anyway. Blurring on every frame's draw was an
+  /// offscreen pass each time, and weaker phones stuttered (6.12.2026).
+  static final _blurred = <(String, int, int), (ui.Image, double)>{};
+  static const _blurBase = 96.0;
+
+  /// [i] tinted [col] and blurred by [blur] px, drawn over [dst] (the
+  /// picture's own box) at [alpha].
+  void _blurredPart(
+    String n,
+    ui.Image i,
+    Rect dst,
+    Color col,
+    double blur,
+    double alpha,
+  ) {
+    if (dst.width <= 0 || alpha <= 0) return;
+    if (blur <= 0) {
+      image(
+        i,
+        Rect.fromLTWH(0, 0, i.width.toDouble(), i.height.toDouble()),
+        dst,
+        alpha: alpha,
+        cf: ColorFilter.mode(col, BlendMode.srcIn),
+      );
+      return;
+    }
+    // The blur as a part of the picture's width, in steps of 2.5%.
+    final q = math.max(1, (blur / dst.width * 40).round());
+    final key = (n, col.toARGB32(), q);
+    var hit = _blurred[key];
+    if (hit == null) {
+      if (_blurred.length > 96) {
+        for (final v in _blurred.values) {
+          v.$1.dispose();
+        }
+        _blurred.clear();
+      }
+      final k = _blurBase / i.width;
+      final sigma = q / 40 * _blurBase / 2;
+      final pad = (sigma * 3).ceilToDouble();
+      final w = (_blurBase + pad * 2).ceil(),
+          h = (i.height * k + pad * 2).ceil();
+      final rec = ui.PictureRecorder();
+      // Shrunk through the destination box, not the canvas: the blur is
+      // then in the small picture's own pixels.
+      Canvas(rec).drawImageRect(
+        i,
+        Rect.fromLTWH(0, 0, i.width.toDouble(), i.height.toDouble()),
+        Rect.fromLTWH(pad, pad, _blurBase, i.height * k),
+        Paint()
+          ..filterQuality = FilterQuality.medium
+          ..colorFilter = ColorFilter.mode(col, BlendMode.srcIn)
+          ..imageFilter = ui.ImageFilter.blur(sigmaX: sigma, sigmaY: sigma),
+      );
+      final pic = rec.endRecording();
+      hit = (pic.toImageSync(w, h), pad);
+      pic.dispose();
+      _blurred[key] = hit;
+    }
+    final (img, pad) = hit;
+    final grow = pad * dst.width / _blurBase;
+    image(
+      img,
+      Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble()),
+      Rect.fromLTRB(
+        dst.left - grow,
+        dst.top - grow,
+        dst.left - grow + img.width * dst.width / _blurBase,
+        dst.top - grow + img.height * dst.width / _blurBase,
+      ),
+      alpha: alpha,
+    );
   }
 
   /// The board's drawImg: absolute position, anchored at [anchorY] of the

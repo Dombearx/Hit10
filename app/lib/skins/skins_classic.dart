@@ -1,4 +1,6 @@
 import 'dart:math' as math;
+import 'dart:typed_data';
+import 'dart:ui' as ui;
 
 import 'package:flutter/painting.dart';
 
@@ -321,7 +323,9 @@ class BombSkin extends ArtSkin {
       f.c.save();
       f.c.clipPath(
         Path()
-          ..addRect(Rect.fromLTRB(C - R * 20, cy0 - R * 20, C + R * 20, hy))
+          // Around the fuse only (it ends about 2.2 R over the centre): a
+          // clip the size of many screens cost every frame.
+          ..addRect(Rect.fromLTRB(C - R * 1.5, cy0 - R * 3, C + R * 1.5, hy))
           ..addOval(
             Rect.fromCenter(
               center: Offset(hx, hy),
@@ -371,6 +375,13 @@ class BombSkin extends ArtSkin {
 
   // The fuse drawn in code along its centre line, in the painted fuse's
   // style (outline #3B2410, rope, shine, twist); the far part lies on top.
+  //
+  // It is a few thousand short lines (each step draws its outline and goes
+  // back over the last bits of rope and twist), far past what a phone
+  // draws smoothly every frame (6.12.2026: the whole game stuttered with
+  // this skin on). So the steps are kept as pictures every [_Fuse.step]
+  // steps, made once, and only the last few are drawn live: the result is
+  // the same picture.
   Offset _rope(
     SkinFrame f,
     Map<String, Object?> d,
@@ -381,18 +392,10 @@ class BombSkin extends ArtSkin {
     double keep,
     double from,
   ) {
-    final raw = (d['pts']! as List).cast<List<Object?>>();
-    final P = [
-      for (final p in raw)
-        Offset(x0 + (p[0] as num) * w, y0 + (p[1] as num) * h),
-    ];
-    final r = (d['r']! as num) * w * .8, o = r * .32;
-    final L = [0.0];
-    for (var i = 1; i < P.length; i++) {
-      L.add(L[i - 1] + (P[i] - P[i - 1]).distance);
-    }
+    final fu = _Fuse.of(d, w, h, from);
+    final P = fu.P, L = fu.L;
     final end = L.last * keep;
-    if (end <= 0) return P[0];
+    if (end <= 0) return P[0].translate(x0, y0);
     var n = 1;
     while (n < P.length - 1 && L[n] < end) {
       n++;
@@ -402,23 +405,194 @@ class BombSkin extends ArtSkin {
         : 1.0;
     final Q = P.sublist(0, n)..add(P[n - 1] + (P[n] - P[n - 1]) * fr);
     final c = f.c;
-    void seg(int j, double wd, Color col, [double dx = 0, double dy = 0]) =>
-        c.drawLine(
-          Q[j - 1].translate(dx, dy),
-          Q[j].translate(dx, dy),
-          f.stroke(col, wd, cap: StrokeCap.round),
-        );
-    final per = r * 1.7;
-    void body(int j) {
-      if (j < 1) return;
-      seg(j, r * 2, hex('#C29B6C'));
-      seg(j, r * .8, hex('#9E7650'), r * .45, r * .45);
-      seg(j, r * .55, hex('#F0D9AA'), -r * .38, -r * .38);
+    c.save();
+    c.translate(x0, y0);
+    // Steps up to n - 1 use only whole points: the same as the full fuse;
+    // so does step n when the fuse is whole (not lit).
+    final m = fu.shotUpTo(fr >= 1 && n == P.length - 1 ? n : n - 1);
+    if (m > 0) fu.drawShot(c, m, f.ga);
+    _Fuse.steps(c, Q, L, fu.r, fu.o, m + 1, n, from * L.last, f.ga);
+    c.restore();
+    return Q.last.translate(x0, y0);
+  }
+}
+
+/// A fuse's shape at one size ([BombSkin._rope]), and pictures of its
+/// first steps.
+class _Fuse {
+  _Fuse(Map<String, Object?> d, double w, double h, this.from) {
+    final raw = (d['pts']! as List).cast<List<Object?>>();
+    P = [for (final p in raw) Offset((p[0] as num) * w, (p[1] as num) * h)];
+    r = (d['r']! as num) * w * .8;
+    o = r * .32;
+    L = [0.0];
+    for (var i = 1; i < P.length; i++) {
+      L.add(L[i - 1] + (P[i] - P[i - 1]).distance);
+    }
+    dpr = ui.PlatformDispatcher.instance.implicitView?.devicePixelRatio ?? 2;
+  }
+
+  final double from;
+  late final List<Offset> P;
+  late final List<double> L;
+  late final double r, o, dpr;
+
+  /// Steps 1..k drawn, by k (a multiple of [step], the last step or one
+  /// under [step]), each
+  /// only as big as the fuse that far.
+  final _shots = <int, (ui.Image, Rect)>{};
+
+  /// Pictures this often: fewer steps drawn live, more memory (every 4 took
+  /// 30 MB for the long fuse on one big clock; every 12 left two bombs
+  /// slow).
+  static const step = 8;
+
+  static final _all = <(int, double, double, double), _Fuse>{};
+
+  /// Shared by every bomb (a pair has two of the same fuse).
+  static _Fuse of(Map<String, Object?> d, double w, double h, double from) {
+    final id = identityHashCode(d);
+    final wq = (w * 10).roundToDouble(), hq = (h * 10).roundToDouble();
+    final key = (id, wq, hq, from);
+    var fu = _all[key];
+    if (fu == null) {
+      // Another fuse (the multiplier moved) or size (layout, one or two
+      // clocks): the pictures of the others go.
+      _all.removeWhere((k, v) {
+        final other = k.$1 != id || k.$2 != wq || k.$3 != hq;
+        if (other) v._dispose();
+        return other;
+      });
+      fu = _all[key] = _Fuse(d, w, h, from);
+    }
+    return fu;
+  }
+
+  void _dispose() {
+    for (final i in _shots.values) {
+      i.$1.dispose();
+    }
+    _shots.clear();
+  }
+
+  /// The box of steps 1..[k] with room for the rope's width, on the
+  /// screen's pixel grid (a picture copied into the next one is then not
+  /// resampled).
+  Rect _boxUpTo(int k) {
+    var b = Rect.fromCircle(center: P.first, radius: r * 2.5);
+    for (var i = 1; i <= k; i++) {
+      b = b.expandToInclude(Rect.fromCircle(center: P[i], radius: r * 2.5));
+    }
+    return Rect.fromLTRB(
+      (b.left * dpr).floorToDouble() / dpr,
+      (b.top * dpr).floorToDouble() / dpr,
+      (b.right * dpr).ceilToDouble() / dpr,
+      (b.bottom * dpr).ceilToDouble() / dpr,
+    );
+  }
+
+  /// The latest picture at or before step [j]; one more is made on the
+  /// way (one per frame, so the first round never pays for all of them).
+  int shotUpTo(int j) {
+    // The whole fuse is a picture of its own.
+    final last = P.length - 1;
+    if (j == last && _shots.containsKey(last)) return last;
+    // A short piece (the bit in the bomb's socket, drawn on its own) is
+    // a picture of its own too.
+    if (j > 0 && j < step) {
+      if (!_shots.containsKey(j)) _shoot(0, j);
+      return j;
+    }
+    final want = j ~/ step * step;
+    var have = want;
+    while (have > 0 && !_shots.containsKey(have)) {
+      have -= step;
+    }
+    if (have < want || (j == last && have == want)) {
+      final next = have < want ? have + step : last;
+      _shoot(have, next);
+      have = next;
+    }
+    return have;
+  }
+
+  /// The picture of steps 1..[k], from that of steps 1..[have].
+  void _shoot(int have, int k) {
+    final box = _boxUpTo(k);
+    final rec = ui.PictureRecorder();
+    final c = Canvas(rec)
+      ..scale(dpr)
+      ..translate(-box.left, -box.top);
+    if (have > 0) drawShot(c, have, 1);
+    steps(c, P, L, r, o, have + 1, k, from * L.last, 1);
+    final pic = rec.endRecording();
+    _shots[k] = (
+      pic.toImageSync((box.width * dpr).round(), (box.height * dpr).round()),
+      box,
+    );
+    pic.dispose();
+  }
+
+  static final _img = Paint()..filterQuality = FilterQuality.medium;
+
+  void drawShot(Canvas c, int k, double alpha) {
+    final (i, box) = _shots[k]!;
+    _img.color = Color.fromRGBO(0, 0, 0, alpha.clamp(0.0, 1.0));
+    c.drawImageRect(
+      i,
+      Rect.fromLTWH(0, 0, i.width.toDouble(), i.height.toDouble()),
+      box,
+      _img,
+    );
+  }
+
+  static final _outline = hex('#3B2410'),
+      _rope = hex('#C29B6C'),
+      _shade = hex('#9E7650'),
+      _shine = hex('#F0D9AA'),
+      _twist = hex('#4A2C14');
+  static final _p = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeCap = StrokeCap.round
+    ..strokeJoin = StrokeJoin.round;
+
+  /// Steps [j0]..[j1] of the fuse along [Q] (lengths [L] of the whole
+  /// fuse), skipping those before [fromL]. Each step: its outline, then
+  /// the rope, shade and shine of the last bits again over it, then their
+  /// twist marks; each of those one draw (lines of one colour together).
+  static void steps(
+    Canvas c,
+    List<Offset> Q,
+    List<double> L,
+    double r,
+    double o,
+    int j0,
+    int j1,
+    double fromL,
+    double ga,
+  ) {
+    if (j0 > j1) return;
+    final p = _p;
+    final rope = <double>[], shade = <double>[], shine = <double>[];
+    final twists = <double>[];
+    void flush(List<double> pts, double wd, Color col) {
+      if (pts.isEmpty) return;
+      p
+        ..strokeWidth = wd
+        ..color = col.withValues(alpha: col.a * ga);
+      c.drawRawPoints(ui.PointMode.lines, Float32List.fromList(pts), p);
+      pts.clear();
     }
 
-    final twistPaint = f.stroke(hex('#4A2C14'), r * .24, cap: StrokeCap.round);
+    void add(List<double> to, int j, double dx, double dy) => to.addAll([
+      Q[j - 1].dx + dx,
+      Q[j - 1].dy + dy,
+      Q[j].dx + dx,
+      Q[j].dy + dy,
+    ]);
+
+    final per = r * 1.7;
     void twist(int j) {
-      if (j < 1) return;
       final a = Q[j - 1],
           b = Q[j],
           len = math.max(1e-6, (b - a).distance),
@@ -429,39 +603,41 @@ class BombSkin extends ArtSkin {
         final k = (s - s0) / len,
             cx = a.dx + (b.dx - a.dx) * k,
             cy = a.dy + (b.dy - a.dy) * k;
-        c.drawLine(
-          Offset(
-            cx - ty * r * .97 + tx * r * .55,
-            cy + tx * r * .97 + ty * r * .55,
-          ),
-          Offset(
-            cx + ty * r * .97 - tx * r * .55,
-            cy - tx * r * .97 - ty * r * .55,
-          ),
-          twistPaint,
-        );
+        twists.addAll([
+          cx - ty * r * .97 + tx * r * .55,
+          cy + tx * r * .97 + ty * r * .55,
+          cx + ty * r * .97 - tx * r * .55,
+          cy - tx * r * .97 - ty * r * .55,
+        ]);
       }
     }
 
     var kb = 1, k0 = 1;
-    final fromL = from * L.last;
-    for (var j = 1; j < Q.length; j++) {
-      if (L[j] < fromL) continue;
-      seg(j, r * 2 + o * 2, hex('#3B2410'));
+    for (var j = 1; j <= j1; j++) {
       while (L[kb] < L[j] - (r + o) * 1.15) {
         kb++;
       }
       while (L[k0] < L[j] - r * 2.4) {
         k0++;
       }
+      if (j < j0 || L[j] < fromL) continue;
+      p
+        ..strokeWidth = r * 2 + o * 2
+        ..color = _outline.withValues(alpha: ga);
+      c.drawLine(Q[j - 1], Q[j], p);
       for (var k = kb; k <= j; k++) {
-        body(k);
+        add(rope, k, 0, 0);
+        add(shade, k, r * .45, r * .45);
+        add(shine, k, -r * .38, -r * .38);
       }
       for (var k = k0; k <= j; k++) {
         twist(k);
       }
+      flush(rope, r * 2, _rope);
+      flush(shade, r * .8, _shade);
+      flush(shine, r * .55, _shine);
+      flush(twists, r * .24, _twist);
     }
-    return Q.last;
   }
 }
 
