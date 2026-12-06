@@ -407,7 +407,9 @@ class ArenaGame extends FlameGame {
   }
 
   /// A bubble a skin hides at most this part of is good enough.
-  static const mostlyClear = 0.25;
+  /// Skins hide pixels, not boxes, so a bubble is wanted whole in view
+  /// (owner, 6.12.2026: a quarter hidden still looked tucked under).
+  static const mostlyClear = 0.02;
 
   /// Where a bubble of [size] that floats [rise] px up may start on
   /// [side] (the left or right half of the arena, or the [whole] arena),
@@ -766,6 +768,11 @@ class Stage extends Component {
   /// table, [_coverW] + 1 wide), or null before the first measurement.
   Int32List? _cover;
   int _coverW = 0, _coverH = 0;
+
+  /// The cover map itself, one byte per [_coverStep] px (QA pictures).
+  Uint8List? debugCoverMask;
+  int get debugCoverW => _coverW;
+  int get debugCoverH => _coverH;
   Object? _coverKey;
   double _measureIn = -1;
   int _measuresLeft = 0;
@@ -849,7 +856,7 @@ class Stage extends Component {
       if (bytes == null || key != _coverKey) return;
       // Grown by a few pixels: skins sway (Przedwieczny's tentacles), and
       // a bubble just touching one looks tucked under it.
-      const grow = 2;
+      const grow = 1;
       final opaque = Uint8List(w * h);
       for (var y = 0; y < h; y++) {
         for (var x = 0; x < w; x++) {
@@ -878,6 +885,7 @@ class Stage extends Component {
         }
       }
       _cover = t;
+      debugCoverMask = opaque;
       _coverW = w;
       _coverH = h;
       if (--_measuresLeft > 0) _measureIn = 2;

@@ -13,6 +13,7 @@ import '../format.dart';
 import '../game_controller.dart';
 import '../theme.dart';
 import '../widgets/ad_offer_sheet.dart';
+import 'gain_float.dart';
 import '../widgets/buy_button.dart';
 import '../widgets/emoji_card.dart';
 import '../widgets/springs.dart';
@@ -297,13 +298,17 @@ class _GeneratorTile extends StatelessWidget {
             key: id == c.balance.generators.first.id
                 ? CoachTargets.grandpaBuy
                 : null,
-            child: BuyButton(
-              key: Key('buy-$id'),
-              label: amount == BuyAmount.one ? null : '×$count',
-              price: f.price(price),
-              res: Res.tiki,
-              enabled: affordable,
-              onPressed: () => c.buyGenerators(id, count),
+            child: GainFloat(
+              controller: c,
+              id: id,
+              child: BuyButton(
+                key: Key('buy-$id'),
+                label: amount == BuyAmount.one ? null : '×$count',
+                price: f.price(price),
+                res: Res.tiki,
+                enabled: affordable,
+                onPressed: () => c.buyGenerators(id, count),
+              ),
             ),
           ),
         ],

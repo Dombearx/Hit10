@@ -54,7 +54,6 @@ import 'widgets/alert_dot.dart';
 import 'widgets/choice_dialog.dart';
 import 'widgets/game_snack.dart';
 import 'widgets/coach.dart';
-import 'widgets/income_line.dart';
 import 'widgets/next_goal.dart';
 
 class GameScreen extends ConsumerStatefulWidget {
@@ -908,9 +907,8 @@ class _Header extends StatelessWidget {
                           key: CoachTargets.perSecond,
                           opacity: ps > 0 ? 1 : 0,
                           duration: const Duration(milliseconds: 300),
-                          child: IncomeLine(
-                            controller: controller,
-                            text: '+${f.perSecond(ps)}',
+                          child: Text(
+                            '+${f.perSecond(ps)}',
                             style: TextStyle(
                               fontFamily: Fonts.display,
                               fontSize: 14,

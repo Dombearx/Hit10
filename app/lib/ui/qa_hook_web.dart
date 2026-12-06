@@ -57,6 +57,22 @@ void registerQaHook(GameController c) {
       if (d != null && i < d.length) d[i].qaSkinResult(kind.toDart);
     }).toJS,
   );
+  // The skins' cover map: which arena pixels a bubble would hide behind
+  // ('1'), 4 px per character, row after row.
+  api.setProperty(
+    'cover'.toJS,
+    (() {
+      final s = ArenaGame.current?.stage;
+      final m = s?.debugCoverMask;
+      if (s == null || m == null) return '{}';
+      return jsonEncode({
+        'w': s.debugCoverW,
+        'h': s.debugCoverH,
+        'step': 4,
+        'mask': m.join(),
+      });
+    }).toJS,
+  );
   // Where the arena and its dials are (layout checks).
   api.setProperty(
     'layout'.toJS,

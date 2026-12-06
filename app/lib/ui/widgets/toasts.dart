@@ -26,10 +26,6 @@ class AchievementToasts extends StatefulWidget {
   const AchievementToasts({super.key, required this.controller});
   final GameController controller;
 
-  /// A toast is up or waiting: it covers the header's "/s" line, so the
-  /// income gain shown there waits for it ([IncomeLine]).
-  static final busy = ValueNotifier<bool>(false);
-
   @override
   State<AchievementToasts> createState() => _AchievementToastsState();
 }
@@ -63,11 +59,7 @@ class _AchievementToastsState extends State<AchievementToasts> {
     WidgetsBinding.instance.addPostFrameCallback((_) => _next());
   }
 
-  void _busy() =>
-      AchievementToasts.busy.value = _current != null || _queue.isNotEmpty;
-
   void _next() {
-    _busy();
     if (!mounted || _current != null || _queue.isEmpty) return;
     // Not during the tutorial (or its replay): the toast slid over the
     // Tiki counter and "/s" the coach marks point at. They wait and come
@@ -82,7 +74,6 @@ class _AchievementToastsState extends State<AchievementToasts> {
       _current = burst ? _queue.last : _queue.first;
       burst ? _queue.clear() : _queue.removeAt(0);
     });
-    _busy();
     final ms = _queue.isEmpty ? 2600 : 1600;
     // Confetti from the toast once it has slid in (docs/04 §3).
     Timer(const Duration(milliseconds: 250), () {
@@ -101,7 +92,6 @@ class _AchievementToastsState extends State<AchievementToasts> {
     _timer = Timer(Duration(milliseconds: ms), () {
       if (!mounted) return;
       setState(() => _current = null);
-      // Busy until it has slid away.
       Timer(const Duration(milliseconds: 350), _next);
     });
   }
@@ -112,7 +102,6 @@ class _AchievementToastsState extends State<AchievementToasts> {
     _sub.cancel();
     _bonusSub.cancel();
     _timer?.cancel();
-    AchievementToasts.busy.value = false;
     super.dispose();
   }
 
