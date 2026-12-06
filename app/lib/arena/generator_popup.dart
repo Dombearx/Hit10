@@ -36,8 +36,10 @@ class GeneratorPopup extends PositionComponent {
   /// skin leaves too little room for the whole bubble (owner, 5.12.2026).
   final bool compact;
 
-  /// Part of [rise] it really floats: less in a low, narrow strip.
-  double _riseK = 1;
+  /// Part of [life] (and so of [rise]) it lives: less in a low, narrow
+  /// strip. It always floats at the same speed (owner, 6.12.2026: a slower
+  /// bubble seemed to stand still); a short flight just ends sooner.
+  double _lifeK = 1;
 
   /// The bubble's width and height on screen.
   Vector2 get bubbleSize {
@@ -46,7 +48,7 @@ class GeneratorPopup extends PositionComponent {
   }
 
   (double, double) get _box {
-    final icon = (compact ? 25 : 24) * _scaleK;
+    final icon = (compact ? 23 : 24) * _scaleK;
     final pad = (compact ? 3 : 6) * _scaleK;
     if (compact) return (icon + pad * 2, icon + pad * 2);
     final textW = _time.width > _reward.width ? _time.width : _reward.width;
@@ -56,11 +58,11 @@ class GeneratorPopup extends PositionComponent {
     );
   }
 
-  /// Where it starts, and how much of [rise] it floats. Always behind
+  /// Where it starts, and how much of its [life] it flies. Always behind
   /// the dials: a painted skin comes first (owner, 3.12.2026).
-  void moveTo(Vector2 at, {double riseK = 1}) {
+  void moveTo(Vector2 at, {double lifeK = 1}) {
     position.setFrom(at);
-    _riseK = riseK;
+    _lifeK = lifeK;
   }
 
   final ui.Image? emoji;
@@ -105,10 +107,12 @@ class GeneratorPopup extends PositionComponent {
   @override
   void update(double dt) {
     _t += dt;
-    position.y -= _speed * _riseK * dt * _scaleK;
+    position.y -= _speed * dt * _scaleK;
     final leaving = _leaving;
     if (leaving != null) _leaving = leaving + dt;
-    if (_t >= life || (_leaving ?? 0) >= _fadeOut) removeFromParent();
+    if (_t >= life * _lifeK || (_leaving ?? 0) >= _fadeOut) {
+      removeFromParent();
+    }
   }
 
   static const _fadeOut = 0.2;
@@ -122,7 +126,7 @@ class GeneratorPopup extends PositionComponent {
   }
 
   Baked _bake() {
-    final icon = (compact ? 25 : 24) * _scaleK;
+    final icon = (compact ? 23 : 24) * _scaleK;
     final pad = (compact ? 3 : 6) * _scaleK;
     final (w, h) = _box;
     return Baked(w + 4, h + 4, (canvas) {
@@ -163,7 +167,7 @@ class GeneratorPopup extends PositionComponent {
 
   @override
   void render(Canvas canvas) {
-    final k = _t / life;
+    final k = _t / (life * _lifeK);
     var alpha = k < 0.1 ? k / 0.1 : (k > 0.7 ? (1 - k) / 0.3 : 1.0);
     final leaving = _leaving;
     if (leaving != null) alpha *= (1 - leaving / _fadeOut).clamp(0.0, 1.0);

@@ -338,18 +338,22 @@ class ArenaGame extends FlameGame {
     final scale = (stage.radiusOf(0) / 150).clamp(0.7, 1.3);
     // Where the skins leave room, nearest the dial: over the dials, which
     // stand on the arena's foot (owner, 4.12.2026: under a pair they rose
-    // straight behind it). Then a smaller bubble that stays put, then the
-    // clock's picture alone (owner, 5.12.2026: a skin that fills the arena,
-    // the station board, left the bubbles almost wholly hidden). The first
-    // that a skin hides little of wins, or else the least hidden.
+    // straight behind it). Then a shorter flight, a smaller bubble, then
+    // the clock's picture alone (owner, 5.12.2026: a skin that fills the
+    // arena, the station board, left the bubbles almost wholly hidden). The
+    // first that a skin hides little of wins, or else the least hidden.
+    // Every one floats up at the usual bubble's speed (owner, 6.12.2026:
+    // the small ones stood still); a tight spot gets a shorter flight.
     GeneratorPopup? best;
     Vector2? bestAt;
-    var bestHidden = double.infinity, bestRiseK = 1.0;
-    for (final (k, riseK, compact) in [
+    var bestHidden = double.infinity, bestLifeK = 1.0;
+    for (final (k, lifeK, compact) in [
       (1.0, 1.0, false),
-      (0.8, 0.0, false),
+      (1.0, 0.75, false),
+      (0.8, 0.75, false),
       (1.0, 1.0, true),
-      (1.0, 0.0, true),
+      (1.0, 0.8, true),
+      (1.0, 0.65, true),
     ]) {
       final popup = GeneratorPopup(
         emoji: _emoji[generatorArt[hit.generator]?.main],
@@ -361,7 +365,7 @@ class ArenaGame extends FlameGame {
         scale: scale * k,
         compact: compact,
       );
-      final size = popup.bubbleSize, rise = popup.risePx * riseK;
+      final size = popup.bubbleSize, rise = popup.risePx * lifeK;
       var spot = _popupSpot(side, size, rise);
       if (spot == null) continue;
       // Hidden behind its skin on its own side (Przedwieczny's tentacles):
@@ -375,15 +379,14 @@ class ArenaGame extends FlameGame {
         best = popup;
         bestAt = spot.$1;
         bestHidden = spot.$2;
-        bestRiseK = riseK;
+        bestLifeK = lifeK;
       }
       if (bestHidden <= mostlyClear) break;
     }
     final popup = best, at = bestAt;
     if (popup == null || at == null) return;
     {
-      final size = popup.bubbleSize, rise = popup.risePx * bestRiseK;
-      final riseK = bestRiseK;
+      final size = popup.bubbleSize, rise = popup.risePx * bestLifeK;
       final path = Rect.fromLTRB(
         at.x - size.x / 2,
         at.y - size.y / 2 - rise,
@@ -401,10 +404,14 @@ class ArenaGame extends FlameGame {
         );
         if (i == side || o.overlaps(path)) old.dismiss();
       }
-      _popups[side] = popup..moveTo(at, riseK: riseK);
+      _popups[side] = popup..moveTo(at, lifeK: bestLifeK);
       stage.add(popup);
     }
   }
+
+  /// The part of a bubble's flight before it starts to fade out
+  /// ([GeneratorPopup.life]: the last 30%), which must stay in view.
+  static const _clearPart = 0.6;
 
   /// A bubble a skin hides at most this part of is good enough.
   /// Skins hide pixels, not boxes, so a bubble is wanted whole in view
@@ -433,9 +440,12 @@ class ArenaGame extends FlameGame {
     final skins = [for (var i = 0; i < n; i++) stage.skinRectOf(i)];
     // The Turbo button top left; the pause and the Golden second in one
     // row top right.
+    // Their real size (38 px buttons at 8 px from the top, an 18 px
+    // caption under them, a badge on the corner) and a few px of air: a
+    // taller guess hid the room under the station board's bracket.
     final corners = [
-      const Rect.fromLTWH(0, 0, 66, 84),
-      Rect.fromLTWH(this.size.x - 108, 0, 108, 84),
+      const Rect.fromLTWH(0, 0, 64, 72),
+      Rect.fromLTWH(this.size.x - 108, 0, 108, 72),
     ];
     final arena = Rect.fromLTWH(4, 4, this.size.x - 8, this.size.y - 8);
     final half = whole
@@ -456,10 +466,12 @@ class ArenaGame extends FlameGame {
     const step = 6.0;
     for (var y = half.top + size.y / 2; y < half.bottom; y += step) {
       for (var x = half.left + size.x / 2; x < half.right; x += step) {
-        // Everything it passes over while it floats up.
+        // What it passes over while it floats up and is still clear: it
+        // fades out over the last part of its flight, which may slip
+        // behind a skin or a button.
         final path = Rect.fromLTRB(
           x - size.x / 2,
-          y - size.y / 2 - rise,
+          y - size.y / 2 - rise * _clearPart,
           x + size.x / 2,
           y + size.y / 2,
         );
