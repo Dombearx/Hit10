@@ -338,8 +338,19 @@ class ArenaGame extends FlameGame {
     final scale = (stage.radiusOf(0) / 150).clamp(0.7, 1.3);
     // Where the skins leave room, nearest the dial: over the dials, which
     // stand on the arena's foot (owner, 4.12.2026: under a pair they rose
-    // straight behind it). Last a smaller bubble that stays put.
-    for (final (k, riseK) in [(1.0, 1.0), (0.8, 0.0)]) {
+    // straight behind it). Then a smaller bubble that stays put, then the
+    // clock's picture alone (owner, 5.12.2026: a skin that fills the arena,
+    // the station board, left the bubbles almost wholly hidden). The first
+    // that a skin hides little of wins, or else the least hidden.
+    GeneratorPopup? best;
+    Vector2? bestAt;
+    var bestHidden = double.infinity, bestRiseK = 1.0;
+    for (final (k, riseK, compact) in [
+      (1.0, 1.0, false),
+      (0.8, 0.0, false),
+      (1.0, 1.0, true),
+      (1.0, 0.0, true),
+    ]) {
       final popup = GeneratorPopup(
         emoji: _emoji[generatorArt[hit.generator]?.main],
         time: formatStopwatch(hit.gameTime),
@@ -348,6 +359,7 @@ class ArenaGame extends FlameGame {
             : '+${formatNumber(hit.reward, decimalSeparator: labels.decimalSeparator)}',
         tier: hit.tier,
         scale: scale * k,
+        compact: compact,
       );
       final size = popup.bubbleSize, rise = popup.risePx * riseK;
       var spot = _popupSpot(side, size, rise);
@@ -358,7 +370,20 @@ class ArenaGame extends FlameGame {
         final alt = _popupSpot(side, size, rise, whole: true);
         if (alt != null && alt.$2 < spot.$2 - 0.03) spot = alt;
       }
-      final at = spot.$1;
+      // A smaller one only when it really shows more.
+      if (spot.$2 < bestHidden - 0.1) {
+        best = popup;
+        bestAt = spot.$1;
+        bestHidden = spot.$2;
+        bestRiseK = riseK;
+      }
+      if (bestHidden <= mostlyClear) break;
+    }
+    final popup = best, at = bestAt;
+    if (popup == null || at == null) return;
+    {
+      final size = popup.bubbleSize, rise = popup.risePx * bestRiseK;
+      final riseK = bestRiseK;
       final path = Rect.fromLTRB(
         at.x - size.x / 2,
         at.y - size.y / 2 - rise,
@@ -378,9 +403,11 @@ class ArenaGame extends FlameGame {
       }
       _popups[side] = popup..moveTo(at, riseK: riseK);
       stage.add(popup);
-      return;
     }
   }
+
+  /// A bubble a skin hides at most this part of is good enough.
+  static const mostlyClear = 0.25;
 
   /// Where a bubble of [size] that floats [rise] px up may start on
   /// [side] (the left or right half of the arena, or the [whole] arena),

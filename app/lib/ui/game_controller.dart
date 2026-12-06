@@ -261,17 +261,24 @@ class GameController extends ChangeNotifier {
   final _milestones = StreamController<MilestoneEvent>.broadcast();
   Stream<MilestoneEvent> get milestoneReached => _milestones.stream;
 
-  /// Milestones per generator and the active synergies, before a purchase.
-  (Map<String, int>, Set<String>) _bonuses() => (
+  /// What a bonus added to the income per second (owner, 5.12.2026: the
+  /// bonus toast left no way to tell): shown under "/s" in the header.
+  final _incomeGains = StreamController<double>.broadcast();
+  Stream<double> get incomeGains => _incomeGains.stream;
+
+  /// Milestones per generator, the active synergies and the income per
+  /// second, before a purchase.
+  (Map<String, int>, Set<String>, double) _bonuses() => (
     {for (final g in balance.generators) g.id: econ.milestonesReached(g.id)},
     {
       for (final syn in balance.synergies)
         if (econ.synergyActive(syn)) syn.id,
     },
+    engine.passive(),
   );
 
   /// Celebrates every bonus a purchase switched on.
-  void _announceBonuses((Map<String, int>, Set<String>) before) {
+  void _announceBonuses((Map<String, int>, Set<String>, double) before) {
     var any = false;
     var gained = 0;
     for (final g in balance.generators) {
@@ -290,6 +297,9 @@ class GameController extends ChangeNotifier {
     }
     if (any) {
       tipActed('milestone');
+      // The whole purchase's gain: the clocks bought and their bonus.
+      final gain = engine.passive() - before.$3;
+      if (gain > 0) _incomeGains.add(gain);
       sfx.play('fanfare', gain: 0.7);
       unawaited(haptics.medium());
     }
@@ -2219,6 +2229,7 @@ class GameController extends ChangeNotifier {
     _roundStarts.close();
     _unlocked.close();
     _milestones.close();
+    _incomeGains.close();
     _challengeDone.close();
     super.dispose();
   }
