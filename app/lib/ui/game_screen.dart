@@ -658,6 +658,9 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                                 builder: (context, _) =>
                                     EffectChips(controller: controller),
                               ),
+                              // Air between the loop's chip and the goal
+                              // bar (owner, 5.12.2026: they touched).
+                              const SizedBox(height: 6),
                               ListenableBuilder(
                                 listenable: _slow,
                                 builder: (context, _) => NextGoalBar(
