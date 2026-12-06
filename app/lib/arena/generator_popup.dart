@@ -15,8 +15,9 @@ class GeneratorPopup extends PositionComponent {
     required this.emoji,
     required String time,
     required String reward,
-    required Tier tier,
+    required this.tier,
     required double scale,
+    this.compact = false,
   }) : _scaleK = scale,
        _time = _painter(time, _tierColor(tier), 15 * scale),
        _reward = _painter(reward, Palette.outline, 13 * scale),
@@ -31,6 +32,10 @@ class GeneratorPopup extends PositionComponent {
   /// [rise] at this bubble's scale.
   double get risePx => rise * _scaleK;
 
+  /// Only the clock's picture in a ring of the grade's colour, where a
+  /// skin leaves too little room for the whole bubble (owner, 5.12.2026).
+  final bool compact;
+
   /// Part of [rise] it really floats: less in a low, narrow strip.
   double _riseK = 1;
 
@@ -41,8 +46,9 @@ class GeneratorPopup extends PositionComponent {
   }
 
   (double, double) get _box {
-    final icon = 24 * _scaleK;
+    final icon = (compact ? 30 : 24) * _scaleK;
     final pad = 6 * _scaleK;
+    if (compact) return (icon + pad * 2, icon + pad * 2);
     final textW = _time.width > _reward.width ? _time.width : _reward.width;
     return (
       pad * 3 + icon + textW,
@@ -58,6 +64,7 @@ class GeneratorPopup extends PositionComponent {
   }
 
   final ui.Image? emoji;
+  final Tier tier;
   final double _scaleK;
   final TextPainter _time;
   final TextPainter _reward;
@@ -68,6 +75,10 @@ class GeneratorPopup extends PositionComponent {
     ..style = PaintingStyle.stroke
     ..strokeWidth = 2;
   final _img = Paint()..filterQuality = FilterQuality.medium;
+  late final _ring = Paint()
+    ..color = _tierColor(tier)
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 3 * _scaleK;
 
   static Color _tierColor(Tier t) => switch (t) {
     Tier.perfect => Palette.perfectDeep,
@@ -111,7 +122,7 @@ class GeneratorPopup extends PositionComponent {
   }
 
   Baked _bake() {
-    final icon = 24 * _scaleK;
+    final icon = (compact ? 30 : 24) * _scaleK;
     final pad = 6 * _scaleK;
     final (w, h) = _box;
     return Baked(w + 4, h + 4, (canvas) {
@@ -123,6 +134,19 @@ class GeneratorPopup extends PositionComponent {
       canvas.drawRRect(r, _bg);
       canvas.drawRRect(r, _border);
       final img = emoji;
+      if (compact) {
+        // The grade's colour just inside the outline.
+        canvas.drawRRect(r.deflate(2.5 * _scaleK), _ring);
+        if (img != null) {
+          canvas.drawImageRect(
+            img,
+            Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble()),
+            Rect.fromLTWH(pad, pad, icon, icon),
+            _img,
+          );
+        }
+        return;
+      }
       if (img != null) {
         canvas.drawImageRect(
           img,
