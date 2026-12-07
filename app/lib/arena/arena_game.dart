@@ -81,7 +81,9 @@ class ArenaLabels {
 /// happen in [GameController]; this only reads it and reacts to feedback.
 /// One dial's whole skin for the screen's backdrop and its face (arena
 /// coordinates), which the arena draws itself.
-typedef SkinBackdropPic = ({ui.Picture pic, Rect face});
+/// [bounds]: where the picture draws, uncut (the backdrop's layer stays
+/// that small rather than the whole screen).
+typedef SkinBackdropPic = ({ui.Picture pic, Rect face, Rect bounds});
 
 class ArenaGame extends FlameGame {
   ArenaGame(this.controller, this.labels);
@@ -644,6 +646,14 @@ class Stage extends Component {
   /// What dial [i]'s painted skin covers on screen, whole (Klepsydra's
   /// bulbs too), cut to its slot; null for a face drawn in code.
   Rect? skinRectOf(int i) {
+    final box = skinBoxOf(i);
+    if (box == null || _pairLayout != null) return box;
+    return box.intersect(_slot(i));
+  }
+
+  /// Dial [i]'s painted skin's whole box, past the arena too; null for a
+  /// face drawn in code.
+  Rect? skinBoxOf(int i) {
     final id = game.controller.econ.dialId;
     final pl = _pairLayout;
     final c = centerOf(i), r = radiusOf(i);
@@ -664,7 +674,7 @@ class Stage extends Component {
       c.y + b[2] * r,
       c.x + b[1] * r,
       c.y + b[3] * r,
-    ).intersect(_slot(i));
+    );
   }
 
   /// The space one dial gets: the whole arena, or its half with two clocks.
@@ -1729,7 +1739,11 @@ extension on Dial {
       canvas.clipPath(Path()..addOval(face));
       canvas.drawPicture(pic);
       canvas.restore();
-      stage.game.setBackdrop(index, (pic: pic, face: face));
+      stage.game.setBackdrop(index, (
+        pic: pic,
+        face: face,
+        bounds: _backdropBounds(c, r),
+      ));
     } else {
       paintSkin(canvas);
     }
@@ -1737,7 +1751,11 @@ extension on Dial {
       // Drawn only behind the screen, faint (the pair Klepsydra).
       final rec = ui.PictureRecorder();
       ArtDial.paintUnderlay(Canvas(rec), art, c, r, _time);
-      stage.game.setBackdrop(index, (pic: rec.endRecording(), face: Rect.zero));
+      stage.game.setBackdrop(index, (
+        pic: rec.endRecording(),
+        face: Rect.zero,
+        bounds: _backdropBounds(c, r),
+      ));
     }
     if (ctrl.coachTiming && !v.blind) _drawCoach(canvas, c, r, t, running);
     canvas.restore();
@@ -1843,6 +1861,12 @@ extension on Dial {
   /// First rounds (R-TUT-1): a gold marker where the arc ends, and a ring
   /// that closes onto the dial exactly at the target — the timing is shown,
   /// not explained.
+  /// Where a backdrop picture draws: the skin's box with room for its
+  /// effects (falling grains, sparks).
+  Rect _backdropBounds(Offset c, double r) =>
+      stage.skinBoxOf(index)?.inflate(r * .6) ??
+      Rect.fromCircle(center: c, radius: r * 4);
+
   void _drawCoach(Canvas canvas, Offset c, double r, double t, bool running) {
     final target = stage.game.controller.balance.round.target;
     // The marker: a gold notch at twelve o'clock, where the arc completes.

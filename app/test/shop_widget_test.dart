@@ -179,10 +179,45 @@ void main() {
     expect(find.byKey(const Key('welcome')), findsNothing);
   });
 
-  testWidgets('shop folds away and back (U-2)', (tester) async {
+  testWidgets('shop opens over the arena and back; folds away (U-2)', (
+    tester,
+  ) async {
     await pumpGame(tester, state: GameState()..tiki = 20);
+    double tabsY() => tester.getTopLeft(find.byKey(const Key('tab-0'))).dy;
+    final usual = tabsY();
     expect(find.byKey(const Key('buy-grandpa')), findsOneWidget);
+    // The handle opens it over the arena: the tabs go up, the arena keeps
+    // its size under the shop.
+    final arenaSize = tester.getSize(find.byKey(const Key('arena')));
     await tester.tap(find.byKey(const Key('shop-toggle')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 50));
+    expect(tabsY(), lessThan(usual - 150));
+    expect(tester.getSize(find.byKey(const Key('arena'))), arenaSize);
+    expect(find.byKey(const Key('buy-grandpa')), findsOneWidget);
+    // Back closes it first.
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle(const Duration(milliseconds: 50));
+    expect(tabsY(), usual);
+    // A flick up opens it, a flick down closes it, another folds it away.
+    await tester.fling(
+      find.byKey(const Key('tab-1')),
+      const Offset(0, -120),
+      800,
+    );
+    await tester.pumpAndSettle(const Duration(milliseconds: 50));
+    expect(tabsY(), lessThan(usual - 150));
+    await tester.fling(
+      find.byKey(const Key('tab-1')),
+      const Offset(0, 120),
+      800,
+    );
+    await tester.pumpAndSettle(const Duration(milliseconds: 50));
+    expect(tabsY(), usual);
+    await tester.fling(
+      find.byKey(const Key('tab-1')),
+      const Offset(0, 120),
+      800,
+    );
     await tester.pump(const Duration(milliseconds: 200));
     expect(find.byKey(const Key('buy-grandpa')), findsNothing);
     await tester.tap(find.byKey(const Key('shop-toggle')));

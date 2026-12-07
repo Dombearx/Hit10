@@ -18,9 +18,13 @@ class SkinBackdrop extends StatelessWidget {
     valueListenable: game.backdrop,
     builder: (context, pics, _) => pics == null
         ? const SizedBox.expand()
-        : CustomPaint(
-            size: Size.infinite,
-            painter: _BackdropPainter(pics, arenaKey, context),
+        // Repainted every frame: on its own layer, so the header and
+        // the shop over it aren't repainted with it.
+        : RepaintBoundary(
+            child: CustomPaint(
+              size: Size.infinite,
+              painter: _BackdropPainter(pics, arenaKey, context),
+            ),
           ),
   );
 }
@@ -45,11 +49,19 @@ class _BackdropPainter extends CustomPainter {
     for (final p in pics) {
       cut.addOval(p.face.shift(at));
     }
+    // The layer only as big as the skins (it was the whole screen, every
+    // frame).
+    var bounds = Rect.zero;
+    for (final p in pics) {
+      bounds = bounds.isEmpty ? p.bounds : bounds.expandToInclude(p.bounds);
+    }
+    bounds = bounds.shift(at).intersect(Offset.zero & size);
+    if (bounds.isEmpty) return;
     canvas.save();
     // The faces are the arena's, in full colour.
     canvas.clipPath(cut);
     canvas.saveLayer(
-      Offset.zero & size,
+      bounds,
       Paint()
         ..color = const Color(0xFFFFFFFF)
             .withValues(alpha: SkinBackdrop.opacity),

@@ -130,12 +130,7 @@ class MovementSkin extends ArtSkin {
   void rubies(SkinFrame f) {
     final now = f.now, R = f.R;
     void rubyAt(double x, double y, double r, double k) {
-      f.c.drawCircle(
-        Offset(x, y),
-        r * 2.4,
-        f.fill(hex('#FF4060', .45 * k))
-          ..maskFilter = MaskFilter.blur(BlurStyle.normal, R * .1),
-      );
+      f.softDisc(Offset(x, y), r * 2.4, R * .1, hex('#FF4060', .45 * k));
       f.c.drawCircle(Offset(x, y), r, f.fill(hex('#FF4060', k)));
     }
 
@@ -713,11 +708,7 @@ class ChessSkin extends ArtSkin {
         f.c.rotate(a);
         final rect = Rect.fromCenter(center: Offset.zero, width: z, height: z);
         if (i.isOdd) {
-          f.c.drawRect(
-            rect.inflate(z * .3),
-            f.fill(hex('#FFC83D', .5 * al))
-              ..maskFilter = MaskFilter.blur(BlurStyle.normal, R * .04),
-          );
+          f.softDisc(Offset.zero, z * .85, R * .04, hex('#FFC83D', .5 * al));
         }
         f.c.drawRect(rect, f.fill(hex(i.isOdd ? '#FFD34D' : '#3B2410', al)));
         f.c.restore();

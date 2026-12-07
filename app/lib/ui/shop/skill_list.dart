@@ -110,8 +110,10 @@ class _SkillTile extends StatelessWidget {
     final (now, next) = skillEffectValues(l, c.econ, id, level);
     final label = skillLabel(l, id);
     return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.all(10),
+      // Compact like the clocks' tiles: two skills fit whole in the shop
+      // (owner, 6.12.2026); the full description is a tap away.
+      margin: const EdgeInsets.only(bottom: 6),
+      padding: const EdgeInsets.fromLTRB(8, 6, 8, 6),
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.88),
         borderRadius: BorderRadius.circular(18),
@@ -139,7 +141,7 @@ class _SkillTile extends StatelessWidget {
                     children: [
                       EmojiCard(
                         art: skillArt[id]!,
-                        size: 54,
+                        size: 44,
                         badge: level > 0 ? '$level' : null,
                       ),
                       // 🔒 N: levels that survive the paradox (R-PRES-5a).
@@ -161,12 +163,18 @@ class _SkillTile extends StatelessWidget {
                       children: [
                         Row(
                           children: [
+                            // Long names shrink rather than wrap.
                             Flexible(
-                              child: Text(
-                                skillName(l, id),
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w700,
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: Alignment.centerLeft,
+                                child: Text(
+                                  skillName(l, id),
+                                  maxLines: 1,
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w700,
+                                  ),
                                 ),
                               ),
                             ),
@@ -178,25 +186,11 @@ class _SkillTile extends StatelessWidget {
                             ),
                           ],
                         ),
-                        ResText(
-                          maxed
+                        _EffectLines(
+                          effect: maxed
                               ? l.skillEffectMax(label, now)
                               : l.skillEffect(label, now, next),
-                          style: const TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                            color: Palette.perfectText,
-                          ),
-                        ),
-                        ResText(
-                          skillDescription(l, id),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 12,
-                            height: 1.2,
-                            color: Palette.outline.withValues(alpha: 0.7),
-                          ),
+                          blurb: skillDescription(l, id),
                         ),
                       ],
                     ),
@@ -222,6 +216,80 @@ class _SkillTile extends StatelessWidget {
   }
 }
 
+/// The effect "now → next" and one line of the description; a long effect
+/// takes both lines instead (shrunk to one it was unreadable), so a tile
+/// keeps its height and two fit whole in the shop. The full description
+/// is a tap away.
+class _EffectLines extends StatelessWidget {
+  const _EffectLines({required this.effect, required this.blurb});
+  final String effect;
+  final String blurb;
+
+  static const _effect = TextStyle(
+    fontSize: 13,
+    fontWeight: FontWeight.w600,
+    color: Palette.perfectText,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final scaler = MediaQuery.textScalerOf(context);
+    return LayoutBuilder(
+      builder: (context, box) {
+        // Measured as ResText lays it out: the same spans, the icons as
+        // placeholders of their size.
+        final spans = resSpans(effect, iconSize: _effect.fontSize!);
+        final icons = spans.whereType<WidgetSpan>().length;
+        final iconW = scaler.scale(_effect.fontSize! * 1.25);
+        final tp = TextPainter(
+          text: TextSpan(
+            style: DefaultTextStyle.of(context).style.merge(_effect),
+            children: [
+              for (final sp in spans)
+                sp is WidgetSpan ? const WidgetSpan(child: SizedBox()) : sp,
+            ],
+          ),
+          textDirection: Directionality.of(context),
+          textScaler: scaler,
+          maxLines: 1,
+        );
+        tp.setPlaceholderDimensions([
+          for (var i = 0; i < icons; i++)
+            PlaceholderDimensions(
+              size: Size(iconW, iconW),
+              alignment: PlaceholderAlignment.middle,
+            ),
+        ]);
+        tp.layout(maxWidth: box.maxWidth);
+        final long = tp.didExceedMaxLines;
+        tp.dispose();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ResText(
+              effect,
+              maxLines: long ? 2 : 1,
+              overflow: TextOverflow.ellipsis,
+              style: _effect.copyWith(height: long ? 1.15 : null),
+            ),
+            if (!long)
+              ResText(
+                blurb,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 12,
+                  height: 1.2,
+                  color: Palette.outline.withValues(alpha: 0.7),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+}
+
 class _LockedSkill extends StatelessWidget {
   const _LockedSkill({required this.controller, required this.id});
   final GameController controller;
@@ -237,8 +305,8 @@ class _LockedSkill extends StatelessWidget {
     return Opacity(
       opacity: 0.75,
       child: Container(
-        margin: const EdgeInsets.only(bottom: 10),
-        padding: const EdgeInsets.all(10),
+        margin: const EdgeInsets.only(bottom: 6),
+        padding: const EdgeInsets.fromLTRB(8, 6, 8, 6),
         decoration: BoxDecoration(
           color: Colors.white.withValues(alpha: 0.6),
           borderRadius: BorderRadius.circular(18),
@@ -246,7 +314,7 @@ class _LockedSkill extends StatelessWidget {
         ),
         child: Row(
           children: [
-            EmojiCard(art: skillArt[id]!, size: 54, locked: true),
+            EmojiCard(art: skillArt[id]!, size: 44, locked: true),
             const SizedBox(width: 12),
             Expanded(
               child: Column(

@@ -179,10 +179,14 @@ class PorcelainSkin extends ArtSkin {
           final q = f.at(pts[i].dx, pts[i].dy);
           i == 0 ? path.moveTo(q.dx, q.dy) : path.lineTo(q.dx, q.dy);
         }
+        // The glow as wide faint strokes (no blur pass per frame).
         c.drawPath(
           path,
-          f.stroke(hex('#FFD34D', .6 * fadeK), R * .05, cap: StrokeCap.round)
-            ..maskFilter = MaskFilter.blur(BlurStyle.normal, R * .03),
+          f.stroke(hex('#FFD34D', .2 * fadeK), R * .11, cap: StrokeCap.round),
+        );
+        c.drawPath(
+          path,
+          f.stroke(hex('#FFD34D', .35 * fadeK), R * .07, cap: StrokeCap.round),
         );
         c.drawPath(
           path,
@@ -304,13 +308,7 @@ class BrassSkin extends ArtSkin {
         final a = -math.pi / 2 + i / 12 * math.pi * 2;
         final x = f.cx + math.cos(a) * R * 1.22,
             y = f.cy + math.sin(a) * R * 1.22;
-        f.star(
-          x,
-          y,
-          R * .1,
-          f.fill(hex('#FFD34D', .5 * k))
-            ..maskFilter = MaskFilter.blur(BlurStyle.normal, R * .04),
-        );
+        f.softDisc(Offset(x, y), R * .08, R * .04, hex('#FFD34D', .5 * k));
         f.star(x, y, R * .07, f.fill(hex('#FFE8A0', k)));
       }
     }
@@ -581,8 +579,14 @@ class AltarSkin extends ArtSkin {
         -math.pi / 2,
         k * math.pi * 2,
         false,
-        f.stroke(rgba(255, 255, 255, .6 * fa), R * .06)
-          ..maskFilter = MaskFilter.blur(BlurStyle.normal, R * .05),
+        f.stroke(rgba(255, 255, 255, .2 * fa), R * .2),
+      );
+      c.drawArc(
+        rect,
+        -math.pi / 2,
+        k * math.pi * 2,
+        false,
+        f.stroke(rgba(255, 255, 255, .33 * fa), R * .1),
       );
       c.drawArc(
         rect,
