@@ -255,14 +255,7 @@ class ElderSkin extends ArtSkin with _OwnParts {
     if (front) {
       c.save();
       c.translate(R * .015, R * .03);
-      f.image(
-        img,
-        src,
-        dst,
-        alpha: .45 * al,
-        cf: const ColorFilter.mode(Color(0xFF0A141E), BlendMode.srcIn),
-        blur: R * .05,
-      );
+      f.blurred('prz_macka1', dst, const Color(0xFF0A141E), R * .05, .45 * al);
       c.restore();
     }
     f.image(img, src, dst, alpha: al);
@@ -392,7 +385,7 @@ class ElderSkin extends ArtSkin with _OwnParts {
             rot: hrot,
             alpha: al * .4,
             ay: .45,
-            cf: const ColorFilter.mode(Color(0xFF050F19), BlendMode.srcIn),
+            tint: const Color(0xFF050F19),
             blur: R * .05,
           );
         }
@@ -666,16 +659,17 @@ class FiveOClockSkin extends ArtSkin with _OwnParts {
     if (ev == 'miss' && t < .4) dy -= .03 * math.sin(t / .4 * math.pi);
     final i0 = f.img('pun_chronos_$cur');
     if (i0 == null) return;
-    // the figure on its own layer, its bottom fading out behind the wreath
+    // The figure, its bottom fading out behind the wreath: pictures with
+    // the fade made once (a layer and a mask on every frame before).
     final H = h * R * sc * pop, W = H * i0.width / i0.height;
     c.save();
     c.translate(f.cx + x0 * R, f.cy + (y0 + dy) * R);
     c.rotate(rot);
     final box = Rect.fromLTWH(-W / 2, -H * .8, W, H);
-    c.saveLayer(box.inflate(2), Paint());
     void draw(String n, double al) {
-      final im = f.img('pun_chronos_$n');
-      if (im == null || al <= 0) return;
+      final src = f.img('pun_chronos_$n');
+      if (src == null || al <= 0) return;
+      final im = _faded(src, i0.height / i0.width);
       f.image(
         im,
         Rect.fromLTWH(0, 0, im.width.toDouble(), im.height.toDouble()),
@@ -686,18 +680,36 @@ class FiveOClockSkin extends ArtSkin with _OwnParts {
 
     if (prev != null) draw(prev, 1 - q);
     draw(cur, prev != null ? q : 1);
+    c.restore();
+  }
+
+  static final _fadedOf = Expando<ui.Image>();
+
+  /// [im] with its bottom faded out, from .62 to .9 of the figure's height
+  /// ([aspect]: the figure's height / width).
+  static ui.Image _faded(ui.Image im, double aspect) {
+    final had = _fadedOf[im];
+    if (had != null) return had;
+    final w = im.width.toDouble(), h = im.height.toDouble(), fh = w * aspect;
+    final rec = ui.PictureRecorder();
+    final c = Canvas(rec);
+    final all = Rect.fromLTWH(0, 0, w, h);
+    c.saveLayer(all, Paint());
+    c.drawImage(im, Offset.zero, Paint());
     c.drawRect(
-      box.inflate(2),
+      all,
       Paint()
         ..blendMode = BlendMode.dstOut
-        ..shader = ui.Gradient.linear(
-          Offset(0, box.top + H * .62),
-          Offset(0, box.top + H * .9),
-          [const Color(0x00000000), const Color(0xFF000000)],
-        ),
+        ..shader = ui.Gradient.linear(Offset(0, fh * .62), Offset(0, fh * .9), [
+          const Color(0x00000000),
+          const Color(0xFF000000),
+        ]),
     );
     c.restore();
-    c.restore();
+    final pic = rec.endRecording();
+    final out = pic.toImageSync(im.width, im.height);
+    pic.dispose();
+    return _fadedOf[im] = out;
   }
 
   @override
@@ -879,9 +891,52 @@ class FiveOClockSkin extends ArtSkin with _OwnParts {
     }
   }
 
+  static ui.Image? _plateImg;
+  static double _plateR = -1, _plateDpr = 0;
+
+  /// The plate round its centre, in R: with its shadow and the blur.
+  static const _plateBox = [-.72, -.26, .82, .38];
+
+  /// The plate, a picture made once per size: drawn in code it was a
+  /// blurred shadow and a gradient on every frame.
+  void _plate(SkinFrame f, double x, double y) {
+    final R = f.R;
+    final dpr =
+        ui.PlatformDispatcher.instance.implicitView?.devicePixelRatio ?? 2;
+    final b = Rect.fromLTRB(
+      _plateBox[0] * R,
+      _plateBox[1] * R,
+      _plateBox[2] * R,
+      _plateBox[3] * R,
+    );
+    var img = _plateImg;
+    if (img == null || (_plateR - R).abs() > .25 || _plateDpr != dpr) {
+      img?.dispose();
+      final rec = ui.PictureRecorder();
+      final c = Canvas(rec)
+        ..scale(dpr)
+        ..translate(-b.left, -b.top);
+      _drawPlate(SkinFrame(c, 0, 0, R, f.now, f.v, f.assets), 0, 0);
+      final pic = rec.endRecording();
+      img = _plateImg = pic.toImageSync(
+        (b.width * dpr).ceil(),
+        (b.height * dpr).ceil(),
+      );
+      pic.dispose();
+      _plateR = R;
+      _plateDpr = dpr;
+    }
+    final X = f.cx + x * R, Y = f.cy + y * R;
+    f.image(
+      img,
+      Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble()),
+      Rect.fromLTWH(X + b.left, Y + b.top, img.width / dpr, img.height / dpr),
+    );
+  }
+
   // A flat serving plate drawn in code: wide flat part, thin gold rim, the
   // slices' perspective (.66), shadow down-right (light from the top left).
-  void _plate(SkinFrame f, double x, double y) {
+  void _drawPlate(SkinFrame f, double x, double y) {
     final c = f.c,
         R = f.R,
         X = f.cx + x * R,
@@ -986,7 +1041,7 @@ class FiveOClockSkin extends ArtSkin with _OwnParts {
         ay: .55,
         sx: 1.02,
         sy: sy * .62,
-        cf: Fx.black,
+        tint: const Color(0xFF000000),
         blur: math.max(1, f.R * .012),
       );
       f.part(

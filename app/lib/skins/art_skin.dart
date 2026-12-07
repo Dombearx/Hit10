@@ -230,33 +230,32 @@ class SkinFrame {
 
   static final _paint = Paint()..filterQuality = FilterQuality.medium;
 
-  /// Draws [image] into [dst] with alpha, an optional colour filter and blur.
+  /// Draws [image] into [dst] with alpha and an optional colour filter.
   void image(
     ui.Image image,
     Rect src,
     Rect dst, {
     double alpha = 1,
     ColorFilter? cf,
-    double blur = 0,
     BlendMode? blend,
   }) {
+    // No blur here: a blur per draw is an offscreen pass each frame
+    // (tinted, blurred copies come from [blurred] / [part]'s tint).
     final p = _paint
       ..color = Color.fromRGBO(0, 0, 0, clamp01(alpha * ga))
       ..colorFilter = cf
-      ..imageFilter = blur > 0
-          ? ui.ImageFilter.blur(sigmaX: blur / 2, sigmaY: blur / 2)
-          : null
       ..blendMode = blend ?? BlendMode.srcOver;
     c.drawImageRect(image, src, dst, p);
     p
       ..colorFilter = null
-      ..imageFilter = null
       ..blendMode = BlendMode.srcOver;
   }
 
   /// A part with its anchor ([ax], [ay] fractions of the picture) at (x, y)
   /// R from the centre, [h] R tall. [glow]: a blurred halo of that colour
-  /// ([glowBlur] px); [shadow]: (colour, blur px, dx px, dy px).
+  /// ([glowBlur] px); [shadow]: (colour, blur px, dx px, dy px). [tint]:
+  /// only the part's silhouette in that colour, blurred by [blur] px from
+  /// the cache (a shadow drawn on its own); never blur per draw.
   void part(
     String n,
     double x,
@@ -269,12 +268,14 @@ class SkinFrame {
     double sx = 1,
     double sy = 1,
     ColorFilter? cf,
+    Color? tint,
     double blur = 0,
     Color? glow,
     double glowBlur = 0,
     (Color, double, double, double)? shadow,
     BlendMode? blend,
   }) {
+    assert(blur == 0 || tint != null, 'blur only a tinted silhouette');
     final i = img(n);
     if (i == null || alpha <= 0) return;
     final hh = h * R, ww = hh * i.width / i.height;
@@ -296,16 +297,19 @@ class SkinFrame {
     if (glow != null && glowBlur > 0) {
       _blurredPart(n, i, dst, glow, glowBlur, math.min(1, alpha));
     }
-    image(
-      i,
-      src,
-      dst,
-      alpha: math.min(1, alpha),
-      cf: cf,
-      blur: blur,
-      blend: blend,
-    );
+    if (tint != null) {
+      _blurredPart(n, i, dst, tint, blur, math.min(1, alpha));
+    } else {
+      image(i, src, dst, alpha: math.min(1, alpha), cf: cf, blend: blend);
+    }
     c.restore();
+  }
+
+  /// Picture [n] as a blurred silhouette of [col] over [dst] (its own
+  /// box), from the cache.
+  void blurred(String n, Rect dst, Color col, double blur, double alpha) {
+    final i = img(n);
+    if (i != null) _blurredPart(n, i, dst, col, blur, alpha);
   }
 
   /// Pre-blurred, tinted copies of skin pictures (glows and shadows),
@@ -436,6 +440,23 @@ class SkinFrame {
     ..strokeCap = cap
     ..strokeJoin = StrokeJoin.round
     ..color = col.withValues(alpha: col.a * ga);
+
+  /// A disc of [col] whose edge looks blurred by [blur] (sigma, px): a
+  /// radial gradient, without a blur pass (never blur per frame).
+  void softDisc(Offset o, double r, double blur, Color col) {
+    final out = r + blur * 2, k = col.withValues(alpha: col.a * ga);
+    c.drawCircle(
+      o,
+      out,
+      Paint()
+        ..shader = ui.Gradient.radial(
+          o,
+          out,
+          [k, k, k.withValues(alpha: 0)],
+          [0, math.max(0.0, r - blur) / out, 1],
+        ),
+    );
+  }
 
   /// Clip to everything except the circle of radius [r] R (evenodd).
   void clipOutsideCircle(double r) {

@@ -265,10 +265,14 @@ class AltarPair extends ArtSkin {
   @override
   void bezel(SkinFrame f) => drawHalf(f, bezelName);
 
-  Paint _chalk(SkinFrame f, double a, double w, {bool glow = false}) {
-    final p = f.stroke(rgba(255, 255, 255, a), f.R * w, cap: StrokeCap.round);
-    if (glow) p.maskFilter = MaskFilter.blur(BlurStyle.normal, f.R * .05);
-    return p;
+  Paint _chalk(SkinFrame f, double a, double w) =>
+      f.stroke(rgba(255, 255, 255, a), f.R * w, cap: StrokeCap.round);
+
+  /// The chalk's glow: wide faint strokes, no blur (a blurred stroke was
+  /// an offscreen pass every frame for the 10 s a circle glows).
+  void _glow(SkinFrame f, double a, double w, void Function(Paint) draw) {
+    draw(_chalk(f, a * .2, w * 3.3));
+    draw(_chalk(f, a * .33, w * 1.7));
   }
 
   @override
@@ -284,12 +288,11 @@ class AltarPair extends ArtSkin {
       final fa = su < 2 ? 1.0 : wait / .35;
       final rect = Rect.fromCircle(center: Offset(C, cy0), radius: R * 1.2);
       final pulse = reduce ? 1.0 : .8 + .2 * math.sin(now * 4);
-      c.drawArc(
-        rect,
-        -math.pi / 2,
-        k * math.pi * 2,
-        false,
-        _chalk(f, (su < 2 ? .6 : wait * pulse) * fa, .06, glow: true),
+      _glow(
+        f,
+        (su < 2 ? .6 : wait * pulse) * fa,
+        .06,
+        (p) => c.drawArc(rect, -math.pi / 2, k * math.pi * 2, false, p),
       );
       c.drawArc(
         rect,
@@ -394,7 +397,7 @@ class AltarPair extends ArtSkin {
       final p = g.at(-a * math.sin(s), b * math.sin(s) * math.cos(s));
       i == 0 ? path.moveTo(p.dx, p.dy) : path.lineTo(p.dx, p.dy);
     }
-    g.c.drawPath(path, _chalk(g, .7 * fa, .08, glow: true));
+    _glow(g, .7 * fa, .08, (p) => g.c.drawPath(path, p));
     g.c.drawPath(path, _chalk(g, .95 * fa, .025));
     if (k >= 1 && t < 2.2 && !reduce) {
       for (var i = 0; i < 12; i++) {

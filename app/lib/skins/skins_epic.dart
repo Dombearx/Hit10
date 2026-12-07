@@ -828,11 +828,11 @@ class CrackedSkin extends ArtSkin {
     final c = f.c, R = f.R, now = f.now;
     if (sc > 1.001) {
       final lift = (sc - 1) / .1;
-      c.drawCircle(
+      f.softDisc(
         f.at(dx + .07 * lift, dy + .1 * lift),
         R,
-        f.fill(rgba(40, 30, 20, .22 * lift * alpha))
-          ..maskFilter = MaskFilter.blur(BlurStyle.normal, R * .025),
+        R * .025,
+        rgba(40, 30, 20, .22 * lift * alpha),
       );
     }
     c.save();

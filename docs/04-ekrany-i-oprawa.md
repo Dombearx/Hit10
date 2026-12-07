@@ -66,8 +66,14 @@ wyglądać, brzmieć i reagować.
   kafelków), szerokość ogranicza je do 0,23 ekranu. Playtest: przy dwóch
   zegarach, Na ślepo, pętli z zasadami, Szale i celu promień spadał do
   ok. 20–30 px. Test: `arena_size_test.dart`.
-- **U-2:** Sklep da się zwinąć (przeciągnięcie w dół), wtedy arena zajmuje
-  ~80% ekranu.
+- **U-2:** Sklep da się rozwinąć (przeciągnięcie zakładek w górę albo
+  stuknięcie uchwytu): zakładki jadą pod nagłówek, sklep zasłania cel i
+  arenę (arena pod spodem nie zmienia rozmiaru). Z powrotem: przeciągnięcie
+  w dół, uchwyt, „wstecz” albo pociągnięcie listy w dół od jej początku
+  (właściciel, 6.12.2026). Przeciągnięcie w dół ze zwykłego widoku zwija
+  sklep, wtedy arena zajmuje ~80% ekranu. Karty umiejętności są tak niskie
+  jak karty zegarów: dwie mieszczą się w całości także na 360x740 (długi
+  efekt bierze dwie linie zamiast opisu; pełny opis po stuknięciu).
 - **U-3:** Saldo „nabija się” płynnie (animowany licznik) i podskakuje przy
   każdym wpływie.
 - **U-3a:** Pod saldem: dochód zegarów „/s”, a pod nim ile zapłaci

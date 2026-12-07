@@ -63,7 +63,8 @@ class GameScreen extends ConsumerStatefulWidget {
   ConsumerState<GameScreen> createState() => _GameScreenState();
 }
 
-class _GameScreenState extends ConsumerState<GameScreen> {
+class _GameScreenState extends ConsumerState<GameScreen>
+    with SingleTickerProviderStateMixin {
   late final GameController controller = ref.read(gameControllerProvider);
   late final ArenaGame arena = ArenaGame(controller, _labels());
   late final AppLifecycleListener _lifecycle = AppLifecycleListener(
@@ -107,6 +108,59 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       Listener(onPointerDown: (e) => _uiPointers.add(e.pointer), child: child);
 
   bool _shopCollapsed = false;
+
+  /// The shop swiped up over the goal and the arena (owner, 6.12.2026):
+  /// a longer list to shop from; swiped down, the dials are back.
+  bool _shopExpanded = false;
+  late final AnimationController _expand = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 220),
+  );
+
+  void _setExpanded(bool on) {
+    _shopExpanded = on;
+    on ? _expand.forward() : _expand.reverse();
+  }
+
+  /// The shop in its usual place: neither folded nor over the arena.
+  void _shopNormal() {
+    _shopCollapsed = false;
+    if (_shopExpanded) _setExpanded(false);
+  }
+
+  /// Up: folded → usual → over the arena; down the other way (U-2).
+  void _shopSwipe({required bool up}) => setState(() {
+    if (up) {
+      _shopCollapsed ? _shopCollapsed = false : _setExpanded(true);
+    } else {
+      _shopExpanded ? _setExpanded(false) : _shopCollapsed = true;
+    }
+  });
+
+  double _pull = 0;
+
+  /// Opened over the arena, the list pulled down past its top closes it,
+  /// as a sheet does.
+  bool _pullShopDown(ScrollNotification n) {
+    if (!_shopExpanded || n.depth != 0) return false;
+    if (n is ScrollStartNotification) _pull = 0;
+    // Clamping lists (Android) report the pull as overscroll, bouncing
+    // ones (iOS) as a scroll past zero.
+    if (n is OverscrollNotification && n.overscroll < 0) _pull -= n.overscroll;
+    if (n is ScrollUpdateNotification && n.metrics.pixels < 0) {
+      _pull = -n.metrics.pixels;
+    }
+    if (_pull > 48 && n.metrics.pixels <= 0) {
+      _pull = 0;
+      setState(() => _setExpanded(false));
+    }
+    return false;
+  }
+
+  /// The handle: opens the shop over the arena and back.
+  void _shopHandle() => setState(() {
+    _shopCollapsed ? _shopCollapsed = false : _setExpanded(!_shopExpanded);
+  });
   bool _offlineOpen = false;
   int _tab = 0;
   BuyAmount _amount = BuyAmount.one;
@@ -375,12 +429,16 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     final step = controller.tutorialStep;
     if (step == _lastStep) return;
     _lastStep = step;
-    if ((step == TutorialStep.earned || step == TutorialStep.buyGrandpa) &&
-        (_tab != 0 || _shopCollapsed)) {
+    final shopStep =
+        step == TutorialStep.earned || step == TutorialStep.buyGrandpa;
+    if (shopStep && (_tab != 0 || _shopCollapsed)) {
       setState(() {
         _tab = 0;
         _shopCollapsed = false;
       });
+    } else if (!shopStep && step != TutorialStep.done && _shopExpanded) {
+      // The other steps point at the arena: it must be in sight.
+      setState(() => _setExpanded(false));
     }
   }
 
@@ -451,6 +509,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
 
   @override
   void dispose() {
+    _expand.dispose();
     appUpdateReady.removeListener(_offerUpdateRestart);
     unawaited(_seasonSub?.cancel());
     unawaited(_challengeSub?.cancel());
@@ -476,6 +535,17 @@ class _GameScreenState extends ConsumerState<GameScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // Back closes the shop opened over the arena first.
+    return PopScope(
+      canPop: !_shopExpanded,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && _shopExpanded) setState(() => _setExpanded(false));
+      },
+      child: _screen(context),
+    );
+  }
+
+  Widget _screen(BuildContext context) {
     return Scaffold(
       body: FrenzyBackground(
         controller: controller,
@@ -676,7 +746,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                                     } else {
                                       setState(() {
                                         _tab = 0;
-                                        _shopCollapsed = false;
+                                        _shopNormal();
                                       });
                                     }
                                   },
@@ -714,6 +784,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                                   tab: _tab,
                                   amount: _amount,
                                   collapsed: _shopCollapsed,
+                                  expanded: _shopExpanded,
                                   // Red dots: something to buy behind the other tab
                                   // (or anywhere, with the shop folded away).
                                   // Not before the tutorial gets to the shop.
@@ -733,25 +804,64 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                                     });
                                   },
                                   onAmount: (a) => setState(() => _amount = a),
-                                  onToggle: () => setState(
-                                    () => _shopCollapsed = !_shopCollapsed,
-                                  ),
+                                  onHandle: _shopHandle,
+                                  onSwipe: (up) => _shopSwipe(up: up),
                                 ),
                               ),
                             ],
                           ),
+                          expand: _expand,
+                          // Under the shop swiped up over the arena: a
+                          // sheet of paper hides (and blocks) what's below.
+                          panel: AnimatedBuilder(
+                            animation: _expand,
+                            builder: (context, child) => IgnorePointer(
+                              ignoring: _expand.value == 0,
+                              child: Opacity(
+                                opacity: Curves.easeOut.transform(
+                                  _expand.value,
+                                ),
+                                child: child,
+                              ),
+                            ),
+                            child: GestureDetector(
+                              behavior: HitTestBehavior.opaque,
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  color: Palette.paper,
+                                  borderRadius: const BorderRadius.vertical(
+                                    top: Radius.circular(22),
+                                  ),
+                                  border: Border.all(
+                                    color: Palette.outline,
+                                    width: 2.5,
+                                  ),
+                                  boxShadow: const [
+                                    BoxShadow(
+                                      color: Color(0x33000000),
+                                      blurRadius: 12,
+                                      offset: Offset(0, -2),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
                           shop: _shopCollapsed
                               ? null
-                              : RepaintBoundary(
-                                  child: ListenableBuilder(
-                                    listenable: _slow,
-                                    builder: (context, _) => _tab == 0
-                                        ? GeneratorList(
-                                            controller: controller,
-                                            amount: _amount,
-                                            onOpenPerks: _openPerks,
-                                          )
-                                        : SkillList(controller: controller),
+                              : NotificationListener<ScrollNotification>(
+                                  onNotification: _pullShopDown,
+                                  child: RepaintBoundary(
+                                    child: ListenableBuilder(
+                                      listenable: _slow,
+                                      builder: (context, _) => _tab == 0
+                                          ? GeneratorList(
+                                              controller: controller,
+                                              amount: _amount,
+                                              onOpenPerks: _openPerks,
+                                            )
+                                          : SkillList(controller: controller),
+                                    ),
                                   ),
                                 ),
                         ),
@@ -1070,21 +1180,27 @@ class _ShopHeader extends StatelessWidget {
     required this.tab,
     required this.amount,
     required this.collapsed,
+    required this.expanded,
     required this.clocksAlert,
     required this.skillsAlert,
     required this.onTab,
     required this.onAmount,
-    required this.onToggle,
+    required this.onHandle,
+    required this.onSwipe,
   });
 
   final int tab;
   final BuyAmount amount;
   final bool collapsed;
+  final bool expanded;
   final bool clocksAlert;
   final bool skillsAlert;
   final ValueChanged<int> onTab;
   final ValueChanged<BuyAmount> onAmount;
-  final VoidCallback onToggle;
+  final VoidCallback onHandle;
+
+  /// A flick on the tabs: true up (open more), false down.
+  final ValueChanged<bool> onSwipe;
 
   @override
   Widget build(BuildContext context) {
@@ -1140,15 +1256,17 @@ class _ShopHeader extends StatelessWidget {
       behavior: HitTestBehavior.translucent,
       onVerticalDragEnd: (d) {
         final v = d.primaryVelocity ?? 0;
-        if ((v > 200 && !collapsed) || (v < -200 && collapsed)) onToggle();
+        if (v < -200) onSwipe(true);
+        if (v > 200 && !collapsed) onSwipe(false);
       },
       child: Column(
         children: [
-          // Drag or tap the handle to fold the shop away (U-2).
+          // Swipe up to open the shop over the arena, down to fold it
+          // away (U-2); a tap on the handle opens it and back.
           GestureDetector(
             key: const Key('shop-toggle'),
             behavior: HitTestBehavior.opaque,
-            onTap: onToggle,
+            onTap: onHandle,
             child: SizedBox(
               width: 120,
               height: 18,
@@ -1252,6 +1370,8 @@ class ArenaShopLayout extends StatelessWidget {
     required this.arena,
     required this.middle,
     this.shop,
+    this.panel,
+    this.expand,
   });
 
   /// Over the arena: what the player reads while playing.
@@ -1263,6 +1383,14 @@ class ArenaShopLayout extends StatelessWidget {
 
   /// The shop list; null when folded away.
   final Widget? shop;
+
+  /// Behind the shop swiped up over the arena (see [expand]).
+  final Widget? panel;
+
+  /// 0: the shop under the arena; 1: its tabs at the top, the shop over
+  /// the goal and the arena. The arena keeps its size under it (the
+  /// dials don't resize while the shop moves).
+  final Animation<double>? expand;
 
   /// The arena's share of the height left with the shop open. The same
   /// for every face (owner, 3.12.2026: it used to grow for a painted
@@ -1286,10 +1414,15 @@ class ArenaShopLayout extends StatelessWidget {
     Widget part(Widget child) =>
         Semantics(container: true, explicitChildNodes: true, child: child);
     return CustomMultiChildLayout(
-      delegate: _ArenaShopDelegate(hasShop: shop != null),
+      delegate: _ArenaShopDelegate(
+        hasShop: shop != null,
+        hasPanel: panel != null,
+        expand: expand,
+      ),
       children: [
         LayoutId(id: _Part.info, child: info),
         LayoutId(id: _Part.arena, child: part(arena)),
+        if (panel != null) LayoutId(id: _Part.panel, child: panel!),
         LayoutId(id: _Part.middle, child: middle),
         if (shop != null)
           LayoutId(
@@ -1304,11 +1437,17 @@ class ArenaShopLayout extends StatelessWidget {
   }
 }
 
-enum _Part { info, arena, middle, shop }
+enum _Part { info, arena, panel, middle, shop }
 
 class _ArenaShopDelegate extends MultiChildLayoutDelegate {
-  _ArenaShopDelegate({required this.hasShop});
+  _ArenaShopDelegate({
+    required this.hasShop,
+    required this.hasPanel,
+    this.expand,
+  }) : super(relayout: expand);
   final bool hasShop;
+  final bool hasPanel;
+  final Animation<double>? expand;
 
   @override
   void performLayout(Size size) {
@@ -1336,9 +1475,20 @@ class _ArenaShopDelegate extends MultiChildLayoutDelegate {
     positionChild(_Part.info, Offset.zero);
     layoutChild(_Part.arena, BoxConstraints.tight(Size(w, arena)));
     positionChild(_Part.arena, Offset(0, top));
-    positionChild(_Part.middle, Offset(0, top + arena + gap));
+    // Swiped up, the tabs slide to the top (with a folded shop there is
+    // nothing to open over the arena).
+    final t = hasShop ? Curves.easeOutCubic.transform(expand?.value ?? 0) : 0.0;
+    final midTop = ((top + arena + gap) * (1 - t)).roundToDouble();
+    positionChild(_Part.middle, Offset(0, midTop));
+    if (hasPanel) {
+      layoutChild(
+        _Part.panel,
+        BoxConstraints.tight(Size(w, math.max(0, size.height - midTop))),
+      );
+      positionChild(_Part.panel, Offset(0, midTop));
+    }
     if (hasShop) {
-      final shopTop = top + arena + gap + mid.height;
+      final shopTop = midTop + mid.height;
       layoutChild(
         _Part.shop,
         BoxConstraints.tight(Size(w, math.max(0, size.height - shopTop))),
@@ -1348,5 +1498,8 @@ class _ArenaShopDelegate extends MultiChildLayoutDelegate {
   }
 
   @override
-  bool shouldRelayout(_ArenaShopDelegate old) => old.hasShop != hasShop;
+  bool shouldRelayout(_ArenaShopDelegate old) =>
+      old.hasShop != hasShop ||
+      old.hasPanel != hasPanel ||
+      old.expand != expand;
 }
