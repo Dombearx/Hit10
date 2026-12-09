@@ -17,8 +17,9 @@ class WoodSkin extends ArtSkin {
         box: const [-1.4, 1.4, -1.85, 1.4],
       );
 
-  /// Where the bird stands on the ring (feet), in R.
-  static const _footX = -.56, _footY = -1.22;
+  /// Where the bird stands on the ring (feet), in R. The anchors below are
+  /// the feet in each picture (not the tail tip, which hangs lower).
+  static const _footX = -.45, _footY = -1.24;
   final List<_Bit> _bits = [];
   final List<double> _pecks = [];
   double _startle = -9, _flash = -9, _dull = -9, _lastSec = -1, _last = -1;
@@ -144,11 +145,11 @@ class WoodSkin extends ArtSkin {
     if (peck) {
       f.part(
         'drw_dzieciol_stuk',
-        _footX + .02,
+        _footX,
         _footY - hop,
         .62,
-        ax: .62,
-        ay: .98,
+        ax: .47,
+        ay: .88,
         sx: -1,
       );
     } else {
@@ -157,8 +158,8 @@ class WoodSkin extends ArtSkin {
         _footX,
         _footY - hop,
         .76,
-        ax: .58,
-        ay: .97,
+        ax: .39,
+        ay: .80,
         sx: -1,
         rot: tilt,
       );

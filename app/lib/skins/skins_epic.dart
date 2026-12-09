@@ -19,13 +19,17 @@ class KnifeSkin extends ArtSkin {
         box: const [-2.75, 2.75, -2.75, 2.8],
       );
   static const _r = 1.39;
+
+  /// Sprite, angle, which way it bends, and the radius it lies on shut.
+  /// The scissors lie further in: their finger loops (the tallest picture)
+  /// stuck out past the bezel's edge at 1.65 R; the face hides the inside.
   static const _tools = [
-    ('ostrze', 212.0, true),
-    ('nozyczki', 328.0, false),
-    ('korkociag', 30.0, false),
-    ('pila', 150.0, true),
-    ('otwieracz', 92.0, true),
-    ('pilnik', 88.0, false),
+    ('ostrze', 212.0, true, _r),
+    ('nozyczki', 328.0, false, 1.22),
+    ('korkociag', 30.0, false, _r),
+    ('pila', 150.0, true, _r),
+    ('otwieracz', 92.0, true, _r),
+    ('pilnik', 88.0, false, _r),
   ];
   String? ev;
   double evAt = -9;
@@ -62,17 +66,17 @@ class KnifeSkin extends ArtSkin {
     double angDeg,
     bool cw,
     double open,
-    double L,
-  ) {
+    double L, {
+    double rc = _r,
+  }) {
     final i = f.img(name);
     if (i == null) return;
     const u0 = .07;
     final iw = i.width.toDouble(), ih = i.height.toDouble(), h = L * ih / iw;
     final al = angDeg * math.pi / 180, sg = cw ? 1.0 : -1.0;
-    const rc = _r;
     final c = f.c, R = f.R;
     c.save();
-    c.translate(f.cx + math.cos(al) * _r * R, f.cy + math.sin(al) * _r * R);
+    c.translate(f.cx + math.cos(al) * rc * R, f.cy + math.sin(al) * rc * R);
     c.rotate(al + sg * math.pi / 2 - sg * open);
     const n = 18;
     for (var k = 0; k < n; k++) {
@@ -83,11 +87,20 @@ class KnifeSkin extends ArtSkin {
       c.save();
       c.translate(rc * math.sin(ph) * R, sg * rc * (1 - math.cos(ph)) * R);
       c.rotate(sg * ph);
-      final w = (ub - ua) * L * R;
+      // Each strip reaches half a strip into both neighbours (picture and
+      // all): turned along the arc, strips that only touch open wedges on
+      // the outer edge, where the background showed through.
+      final du = ub - ua, w = du * L * R;
+      final a0 = math.max(0.0, ua - du / 2), a1 = math.min(1.0, ub + du / 2);
       f.image(
         i,
-        Rect.fromLTWH(ua * iw, 0, (ub - ua) * iw + .5, ih),
-        Rect.fromLTWH(-w / 2, -h * R / 2, w * 1.06, h * R),
+        Rect.fromLTRB(a0 * iw, 0, a1 * iw, ih),
+        Rect.fromLTRB(
+          -w / 2 - (ua - a0) * L * R,
+          -h * R / 2,
+          w / 2 + (a1 - ub) * L * R,
+          h * R / 2,
+        ),
       );
       c.restore();
     }
@@ -97,8 +110,8 @@ class KnifeSkin extends ArtSkin {
   @override
   void back(SkinFrame f) {
     for (var i = 0; i < _tools.length; i++) {
-      final (n, ang, cw) = _tools[i];
-      _bent(f, 'scyz_$n', ang, cw, toolOpen(f, i) * .85, 1.38);
+      final (n, ang, cw, r) = _tools[i];
+      _bent(f, 'scyz_$n', ang, cw, toolOpen(f, i) * .85, 1.38, rc: r);
     }
     shine(f.now);
   }
