@@ -19,7 +19,7 @@ class WoodSkin extends ArtSkin {
 
   /// Where the bird stands on the ring (feet), in R. The anchors below are
   /// the feet in each picture (not the tail tip, which hangs lower).
-  static const _footX = -.45, _footY = -1.285;
+  static const _footX = -.45, _footY = -1.24;
   final List<_Bit> _bits = [];
   final List<double> _pecks = [];
   double _startle = -9, _flash = -9, _dull = -9, _lastSec = -1, _last = -1;
