@@ -7,17 +7,28 @@ import '../game_controller.dart';
 import '../theme.dart';
 import 'mode_row.dart';
 
-/// Active golden-second effects with a countdown (R-ZLOTA-4).
-class EffectChips extends StatelessWidget {
-  const EffectChips({super.key, required this.controller});
+/// The status line over the dials (owner, 9.12.2026): one pill with the
+/// loop at its dark start (from the second loop), then the next goal, or,
+/// while golden-second effects run, those effects with their countdowns
+/// (R-ZLOTA-4). It replaced a row of its own for the loop and the effects
+/// that stood empty in the first loop, and its height never changes while
+/// playing, so Frenzy starting or "Na start!" running out can't move the
+/// dials under it.
+class StatusLine extends StatelessWidget {
+  const StatusLine({super.key, required this.controller, required this.goal});
   final GameController controller;
 
-  /// A mode chip's height: a finger's target.
-  static const slotHeight = 36.0;
+  /// The next goal's inside ([NextGoalBar]), rebuilt on its own, slower
+  /// clock; empty when there is no goal.
+  final Widget goal;
+
+  /// A mode chip's height: a finger's target (the loop's part is tapped).
+  static const height = 36.0;
 
   @override
   Widget build(BuildContext context) {
-    final e = controller.engine;
+    final c = controller;
+    final e = c.engine;
     final l = AppLocalizations.of(context);
     String clock(double s) {
       final t = s.ceil();
@@ -27,9 +38,8 @@ class EffectChips extends StatelessWidget {
     // At 0:00 a chip stays, faded, while a round that started inside the
     // effect is still running: that round gets it (R-ZLOTA-7).
     final frenzy = l.chipFrenzy(
-      formatNumber(controller.balance.golden.effect('frenzy').multiplier),
+      formatNumber(c.balance.golden.effect('frenzy').multiplier),
     );
-    final loop = controller.state.loop > 1;
     final chips = <Widget>[
       if (e.frenzyLeft > 0 || e.frenzyLastRound)
         _Chip(
@@ -50,63 +60,76 @@ class EffectChips extends StatelessWidget {
           faded: e.hotHandLeft <= 0,
         ),
       // "Na start!" (Sprint judge, docs/18): the hits left that pay more.
-      if (controller.state.warmUpHits > 0)
+      if (c.state.warmUpHits > 0)
         _Chip(
           key: const Key('chip-warmup'),
           text: l.chipWarmUp(
-            Fmt.of(context, controller).mult(controller.state.warmUpMultiplier),
-            controller.state.warmUpHits,
+            Fmt.of(context, c).mult(c.state.warmUpMultiplier),
+            c.state.warmUpHits,
           ),
           color: Palette.great,
         ),
     ];
-    // A line of its own height whether or not an effect is on: it sits
-    // over the dials (ArenaShopLayout), and Frenzy starting or "Na start!"
-    // running out mid-play must not move them. Empty, it is the air under
-    // the header. The loop's chip first, at full size (a finger's target):
-    // it lasts, the effects come and go and shrink to the line's height
-    // and the width left.
-    return ConstrainedBox(
-      key: const Key('effect-slot'),
-      constraints: const BoxConstraints(minHeight: slotHeight),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        child: LayoutBuilder(
-          builder: (context, box) => Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              if (loop)
-                ConstrainedBox(
-                  constraints: BoxConstraints(
-                    maxWidth: chips.isEmpty
-                        ? box.maxWidth
-                        : box.maxWidth * 0.45,
-                  ),
-                  child: LoopChip(controller: controller),
-                ),
-              if (loop && chips.isNotEmpty) const SizedBox(width: 6),
-              if (chips.isNotEmpty)
-                Flexible(
-                  child: SizedBox(
-                    height: slotHeight,
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          for (final (i, c) in chips.indexed) ...[
-                            if (i > 0) const SizedBox(width: 6),
-                            c,
-                          ],
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-            ],
+    final loop = c.state.loop > 1;
+    final hasGoal = c.nextGoal != null;
+    // In the tutorial there is no goal yet and nothing else to show: no
+    // line, no empty band over the dials.
+    if (!loop && !hasGoal && chips.isEmpty) {
+      return c.state.tutorialDone
+          ? const SizedBox(key: Key('status-line'), height: height)
+          : const SizedBox.shrink(key: Key('status-line'));
+    }
+    final Widget rest;
+    if (chips.isNotEmpty) {
+      rest = Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: Center(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final (i, chip) in chips.indexed) ...[
+                  if (i > 0) const SizedBox(width: 5),
+                  chip,
+                ],
+              ],
+            ),
           ),
         ),
+      );
+    } else {
+      rest = goal;
+    }
+    // A loop with nothing after it (every clock bought, no effect): the
+    // loop's part alone, not a long empty pill.
+    final alone = loop && !hasGoal && chips.isEmpty;
+    final pill = Container(
+      key: const Key('status-line'),
+      height: height,
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.6),
+        borderRadius: BorderRadius.circular(height / 2),
       ),
+      // The outline over the fill: under it, the goal's square fill
+      // covered the rounded border at the start.
+      foregroundDecoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(height / 2),
+        border: Border.all(color: Palette.outline, width: 2),
+      ),
+      child: Row(
+        mainAxisSize: alone ? MainAxisSize.min : MainAxisSize.max,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (loop) LoopChip(controller: c, compact: chips.length > 1),
+          if (!alone) Expanded(child: rest),
+        ],
+      ),
+    );
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      child: alone ? Center(child: pill) : pill,
     );
   }
 }
@@ -129,10 +152,12 @@ class _Chip extends StatelessWidget {
 
   Widget _box() {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+      constraints: const BoxConstraints(minHeight: 28),
+      alignment: Alignment.center,
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
       decoration: BoxDecoration(
         color: color,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(13),
         border: Border.all(color: Palette.outline, width: 2),
       ),
       child: Text(

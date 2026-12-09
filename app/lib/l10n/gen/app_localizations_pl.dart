@@ -461,6 +461,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get comboLabel => 'COMBO';
 
   @override
+  String get streakTitle => 'SERIA';
+
+  @override
   String streakLabel(int count, int target) {
     return 'seria $count/$target';
   }
@@ -3212,6 +3215,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String chSpring(String hours) {
     return 'Nakręć Sprężynę o $hours h trafieniami w 5.00';
   }
+
+  @override
+  String get challengeClaimedTitle => 'Nagroda odebrana!';
 
   @override
   String get challengeClaimed => 'Odebrane';

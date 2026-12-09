@@ -866,6 +866,12 @@ abstract class AppLocalizations {
   /// **'COMBO'**
   String get comboLabel;
 
+  /// No description provided for @streakTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'STREAK'**
+  String get streakTitle;
+
   /// No description provided for @streakLabel.
   ///
   /// In en, this message translates to:
@@ -5425,6 +5431,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wind the Mainspring {hours} h with hits on 5.00'**
   String chSpring(String hours);
+
+  /// No description provided for @challengeClaimedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reward claimed!'**
+  String get challengeClaimedTitle;
 
   /// No description provided for @challengeClaimed.
   ///

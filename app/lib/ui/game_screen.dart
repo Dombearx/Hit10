@@ -458,7 +458,7 @@ class _GameScreenState extends ConsumerState<GameScreen>
   StreamSubscription<double>? _seasonSub;
   StreamSubscription<Challenge>? _challengeSub;
 
-  /// A challenge got done: say so, with the way to its reward.
+  /// A challenge got done: say so, with its reward one tap away.
   void _onChallengeDone(Challenge ch) {
     if (!mounted) return;
     final l = AppLocalizations.of(context);
@@ -467,10 +467,14 @@ class _GameScreenState extends ConsumerState<GameScreen>
       ScaffoldMessenger.of(context),
       key: const Key('challenge-done'),
       title: l.challengeDone,
-      text: challengeText(l, f, ch),
+      // What "Claim" pays, so the tap is worth something before it's made.
+      text:
+          '${challengeText(l, f, ch)} · ${challengeRewardText(l, f, controller, ch)}',
       art: challengeArt(ch),
       actionLabel: l.challengeOpen,
-      onAction: () => showChallenges(context, controller),
+      onAction: () {
+        if (mounted) claimFromToast(context, controller, ch);
+      },
     );
   }
 
@@ -720,38 +724,38 @@ class _GameScreenState extends ConsumerState<GameScreen>
                               // Air under the header (the springs' badge
                               // reaches as low as the "/s" line).
                               const SizedBox(height: 6),
-                              // Frenzy, Hot hand, "Na start!": a slot of
-                              // fixed height, the air under the header's
-                              // "/s" line while none is on.
+                              // The loop, the goal or the effects: one
+                              // line of fixed height (StatusLine).
                               ListenableBuilder(
                                 listenable: controller,
-                                builder: (context, _) =>
-                                    EffectChips(controller: controller),
-                              ),
-                              // Air between the loop's chip and the goal
-                              // bar (owner, 5.12.2026: they touched).
-                              const SizedBox(height: 6),
-                              ListenableBuilder(
-                                listenable: _slow,
-                                builder: (context, _) => NextGoalBar(
+                                builder: (context, goal) => StatusLine(
                                   controller: controller,
-                                  onTap: (goal) {
-                                    if (goal.kind == GoalKind.unlockClock) {
-                                      _openPerks();
-                                    } else if (goal.kind == GoalKind.newLoop) {
-                                      if (controller.pendingTip == 'loop') {
-                                        controller.tipActed('loop');
+                                  goal: goal!,
+                                ),
+                                child: ListenableBuilder(
+                                  listenable: _slow,
+                                  builder: (context, _) => NextGoalBar(
+                                    controller: controller,
+                                    onTap: (goal) {
+                                      if (goal.kind == GoalKind.unlockClock) {
+                                        _openPerks();
+                                      } else if (goal.kind ==
+                                          GoalKind.newLoop) {
+                                        if (controller.pendingTip == 'loop') {
+                                          controller.tipActed('loop');
+                                        }
+                                        showChronicle(context, controller);
+                                      } else {
+                                        setState(() {
+                                          _tab = 0;
+                                          _shopNormal();
+                                        });
                                       }
-                                      showChronicle(context, controller);
-                                    } else {
-                                      setState(() {
-                                        _tab = 0;
-                                        _shopNormal();
-                                      });
-                                    }
-                                  },
+                                    },
+                                  ),
                                 ),
                               ),
+                              const SizedBox(height: 6),
                               ListenableBuilder(
                                 key: CoachTargets.modeRow,
                                 listenable: _slow,
@@ -1339,17 +1343,24 @@ class _PerfectPrice extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final pay = controller.engine.nextHitPayout(Tier.perfect);
-    return Text(
-      l.jackpotPrice(
-        controller.balance.round.target.toStringAsFixed(2),
-        f.n(pay),
-      ),
-      key: const Key('perfect-price'),
-      style: TextStyle(
-        fontFamily: Fonts.display,
-        fontSize: 16,
-        color: Palette.perfectText,
-      ),
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          l.jackpotPrice(
+            controller.balance.round.target.toStringAsFixed(2),
+            f.n(pay),
+          ),
+          key: const Key('perfect-price'),
+          style: const TextStyle(
+            fontFamily: Fonts.display,
+            fontSize: 16,
+            color: Palette.perfectText,
+          ),
+        ),
+        const SizedBox(width: 4),
+        const ResIcon(Res.tiki, size: 18),
+      ],
     );
   }
 }

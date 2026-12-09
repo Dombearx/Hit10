@@ -90,4 +90,28 @@ void main() {
     await tester.tap(find.byKey(const Key('sheet-close')));
     await tester.pump(const Duration(seconds: 5));
   });
+
+  testWidgets('"Claim" on the toast pays at once, no list opens', (
+    tester,
+  ) async {
+    // Testers, 9.12.2026: it used to open the list, one more tap.
+    final c = await pump(tester);
+    c.state.challenges.removeWhere((x) => x.slot == 2);
+    c.state.challenges.add(Challenge(ChallengeKind.buyClocks, 1));
+    c.state.tiki = 1e6;
+    c.buyGenerators('grandpa', 1);
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byKey(const Key('challenge-done')), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 600)); // fully in
+    final tiki = c.state.tiki;
+    await tester.tap(find.text('Odbierz'));
+    await tester.pump(); // the toast's exit starts
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(c.state.tiki, greaterThan(tiki));
+    expect(c.challengesToClaim, 0);
+    expect(find.byKey(const Key('challenge-0')), findsNothing); // no sheet
+    expect(find.byKey(const Key('challenge-claimed')), findsOneWidget);
+    expect(find.text('Nagroda odebrana!'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+  });
 }
