@@ -31,5 +31,6 @@ w tych plikach.
 | [20-grafika-plan.md](docs/20-grafika-plan.md) | grafika: plan partii i dziennik kosztów generowania |
 | [21-grafika-przekazanie.md](docs/21-grafika-przekazanie.md) | grafika: stan prac, narzędzia przeglądu, przeniesienie do gry |
 | [22-skiny-dobre-praktyki.md](docs/22-skiny-dobre-praktyki.md) | dobre praktyki tworzenia skinów i scen (z iteracji 1–2.12.2026) |
+| [23-event-swiateczny.md](docs/23-event-swiateczny.md) | event świąteczny „Wigilia u Babci”: daty, 12 potraw jako zadania, nagrody, most do Sylwestra (propozycja; szkice w `docs/wizualizacje/`) |
 
 [`design/`](design/README.md) to symulator balansu użyty do ustalenia liczb w 03.

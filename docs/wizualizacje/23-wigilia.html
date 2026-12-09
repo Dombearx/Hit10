@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wigilia u Babci</title>
+<meta name="claude:search" content="Propozycja świątecznego eventu do mobilnej gry o trafianiu w 5.00 sekundy: daty, dwanaście potraw jako zadania, progi nagród i most do eventu sylwestrowego. Strona pokazuje szkice ekranów telefonu, stół wigilijny z talerzami, piernikową tarczę zegara i prezent z bilecikiem. To dokument projektowy gry, podobny do planu wydarzenia sezonowego w grach idle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Paytone+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ciepły, domowy, trochę żartu; dokument projektowy, który da się szybko zaakceptować
+   IDEA: obrus wigilijny: 12 talerzy, z których każdy jest zadaniem; strona to nakryty stół
+   PICTURE: dwa ekrany telefonu (arena w evencie i arkusz „Stół”) + piernikowa tarcza jako nagroda
+   COLOUR and TYPE: krem obrusu, choinkowa zieleń, ceglasta czerwień, musztardowe światło; Paytone One + Nunito jak w grze
+   LAYOUT: tytuł i liczby, pas z obrazkami, potem kalendarz, potrawy, nagrody, Sylwester, decyzje */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf3e2,#1b1410);--ink:light-dark(#3a2414,#f6ead7);--mute:light-dark(#7a5d48,#c9b39c);
+--card:light-dark(#fffaf0,#2a1f18);--line:light-dark(#e6d6bb,#4a3a2e);
+--pine:#2f6f62;--pine2:light-dark(#2f6f62,#6fb9a6);--brick:#c8553d;--brick2:light-dark(#b2452f,#ef8a72);--mus:#e3a83b;--brown:#4a2a17;
+--navy:#1f2a5c;--gold:#f2c14e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Paytone One",Nunito,sans-serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(38px,6vw,56px)}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:20px}
+p{margin:0 0 .8em;max-width:68ch}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--mute);max-width:60ch}
+.facts{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:22px}
+.facts div{font-weight:600;color:var(--mute)}.facts b{display:block;font:32px/1 "Paytone One",sans-serif;color:var(--brick2)}
+.scene{background:var(--pine);color:#fff;position:relative;overflow:hidden}
+.scene .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:end;position:relative}
+.scene figure{margin:0;text-align:center}.scene svg{width:100%;height:auto;max-width:300px;display:block;margin:0 auto}
+.scene figcaption{font-weight:600;margin-top:10px;opacity:.92;font-size:15px}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.days{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px;margin:18px 0 8px}
+.d{border-radius:10px;padding:8px 2px;text-align:center;font-weight:800;font-size:15px;line-height:1.15}
+.d small{display:block;font-weight:600;font-size:12px;opacity:.8}
+.d.x{background:#f3dcc9;color:#5a2416}.d.x.new{background:var(--brick);color:#fff}.d.x.star{background:var(--mus);color:#3a2414}
+.d.n{background:var(--navy);color:#fff}.d.n.mid{background:var(--gold);color:var(--navy)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:800}
+td.dish{font-weight:800;white-space:nowrap}td.dish svg{vertical-align:middle;margin-right:8px}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:2px 9px;border-radius:99px;background:var(--line);white-space:nowrap}
+.tag.c{background:#d7ece6;color:#1f5247}.tag.w{background:#f6dcd3;color:#7a2d1d}.tag.r{background:#f5e6c4;color:#6a4a10}.tag.s{background:#e3dcf3;color:#47387a}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.rewards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:22px 0}
+.rw{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column}
+.rw svg{width:100%;height:auto;max-height:190px;margin-bottom:10px}
+.rw .lvl{font:22px/1 "Paytone One",sans-serif;color:var(--brick2)}.rw h3{margin:6px 0 4px}.rw p{font-size:15px;margin:0}
+.rw.big{grid-column:span 2;background:linear-gradient(160deg,var(--card),light-dark(#f7e3c4,#3a2a1e))}
+.rw.big .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+.rw.big svg{max-height:300px}
+ul.react{list-style:none;padding:0;margin:8px 0 0;font-size:15px}ul.react li{padding:3px 0;display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:8px}
+.ny{background:var(--navy);color:#eef0ff}.ny h2{color:var(--gold)}.ny .card{background:#2a376f;border-radius:18px;padding:18px}
+.ny .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.ny p{color:#dfe3ff}.ny h3{color:#fff}
+.dec{border-left:4px solid var(--mus);background:var(--card);padding:16px 18px;border-radius:0 14px 14px 0;margin:14px 0}
+ol.todo{padding-left:1.3em;margin:0}ol.todo li{margin:.35em 0}
+footer{font-size:14px;color:var(--mute)}
+:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+@media(max-width:900px){.scene .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.scene figure.dial{grid-column:span 2}.rewards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ny .grid3{grid-template-columns:minmax(0,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.scene .wrap{grid-template-columns:minmax(0,1fr)}.scene figure.dial{grid-column:auto}.rewards{grid-template-columns:minmax(0,1fr)}.rw.big{grid-column:auto}.rw.big .in{grid-template-columns:minmax(0,1fr)}
+.days{grid-template-columns:repeat(8,minmax(0,1fr))}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:600}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){#snow{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+  <h1>Wigilia u Babci</h1>
+  <p class="lead">Event świąteczny Hit5, propozycja z 9.12.2026. Babcia nakrywa do Wigilii, na stole stoi 12 pustych talerzy, a każda potrawa to jedno zadanie celowania w 5.00. Gdy staną wszystkie, Dziadek pierwszy raz w życiu zdąży na kolację.</p>
+  <div class="facts">
+    <div><b>18–27.12</b>10 dni, daty już są w grze</div>
+    <div><b>12 potraw</b>po 2 nowe dziennie do 23.12</div>
+    <div><b>~50 min</b>gry na cały stół</div>
+    <div><b>4 · 8 · 12</b>progi nagród</div>
+  </div>
+</div></header>
+
+<section class="band scene" aria-label="Szkice ekranów">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <figure><svg id="phArena" viewBox="0 0 260 520" role="img" aria-label="Arena w czasie eventu: zimowy motyw, prezent leci zamiast złotego zegarka, plakietka 7 z 12"></svg><figcaption>Arena: motyw „Zimowy wieczór”, prezent zamiast złotego zegarka, plakietka 7/12</figcaption></figure>
+    <figure><svg id="phTable" viewBox="0 0 260 520" role="img" aria-label="Arkusz Stół: dwanaście talerzy, siedem pełnych, jeden w trakcie, cztery zakryte z datą"></svg><figcaption>Arkusz „Stół” po stuknięciu w plakietkę (stan na 21.12)</figcaption></figure>
+    <figure class="dial"><svg id="dialBig" viewBox="0 0 320 360" role="img" aria-label="Tarcza Piernikowa: ramka z piernika z lukrem i laskami cukrowymi"></svg><figcaption>Nagroda za pełny stół: tarcza „Piernikowa”</figcaption></figure>
+  </div>
+</section>
+
+<section class="band"><div class="wrap">
+  <h2>Kiedy: 10 dni Wigilii, potem od razu Sylwester</h2>
+  <p>Daty zostają takie, jakie są w <code>balance.json</code>. Potrawy wychodzą po dwie, żeby był powód zajrzeć codziennie, ale nic nie przepada: kto zacznie 26.12, ma otwarte wszystkie 12 i zdąży.</p>
+  <div class="days" id="days"></div>
+  <div class="legend">
+    <span><i style="background:var(--brick)"></i>+2 potrawy na stole</span>
+    <span><i style="background:var(--mus)"></i>Pierwsza gwiazdka, 24.12 od 16:00</span>
+    <span><i style="background:#f3dcc9"></i>nadrabianie, nic nowego</span>
+    <span><i style="background:var(--navy)"></i>Sylwester (osobna propozycja)</span>
+    <span><i style="background:var(--gold)"></i>prezent spod choinki otwiera się o północy</span>
+  </div>
+  <p class="note">Nasz termin: kod gotowy w sob 12.12, test zamknięty 13–14.12, przegląd Google Play 1–3 dni, wydanie najpóźniej czw 17.12. Gdy nie zdążymy, działa obecny prosty cel (5 prezentów i 50 trafień), a „stół” wchodzi z Sylwestrem.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Zadania: 12 potraw</h2>
+  <p>Każda potrawa to zadanie z silnika wyzwań: te same rodzaje i ta sama trudność z celności gracza (R-WYZ-2), cel na ok. 4 minuty gry. Nic, co każe klikać obok. Potrawa niedostępna dla gracza (np. bez trybu Na ślepo) dostaje zamiennik z tej samej grupy. Raz dziennie jedną nieukończoną można wymienić (↻).</p>
+  <table class="stack" id="dishes"><thead><tr><th>Potrawa</th><th>Od</th><th>Zadanie</th><th>Grupa</th><th>Tekst w grze</th></tr></thead><tbody></tbody></table>
+  <p class="note">Pierwsza gwiazdka: 24.12 od 16:00 pierwszy przedmiot sezonowy to gwiazdka zamiast prezentu. Złapana daje dwa razy dłuższy Szał i kwestię Babci „Pierwsza gwiazdka. Siadamy”. Nie jest potrzebna do żadnej nagrody.</p>
+</div></section>
+
+<section class="band" style="background:light-dark(#f4e6cc,#231a14)"><div class="wrap">
+  <h2>Nagrody: motyw dla każdego, tarcza za pełny stół</h2>
+  <p>Każda potrawa daje 10 minut dochodu pasywnego (co najmniej 200 Tików), jak wyzwanie dzienne. Do tego trzy progi.</p>
+  <div class="rewards">
+    <div class="rw"><svg id="rwTheme" viewBox="0 0 200 190" role="img" aria-label="Motyw Zimowy wieczór"></svg><span class="lvl">4 / 12</span><h3>Motyw „Zimowy wieczór”</h3><p>Na zawsze w Ustawieniach. Śnieg w tle, lampki u góry, prezent zamiast złotego zegarka. To dzisiejsza nagroda sezonu, tylko wcześniej: dostanie ją każdy, kto zagra 2 dni.</p></div>
+    <div class="rw"><svg id="rwBadge" viewBox="0 0 200 190" role="img" aria-label="Osiągnięcie Opłatek i Sprężyna"></svg><span class="lvl">8 / 12</span><h3>Sprężyna + „Opłatek”</h3><p>1 Sprężyna (przed pierwszym paradoksem: 60 min dochodu) i osiągnięcie „Opłatek” (+1%), czyli dzisiejsze osiągnięcie sezonowe.</p></div>
+    <div class="rw big"><div class="in"><svg id="rwDial" viewBox="0 0 320 360" role="img" aria-label="Tarcza Piernikowa w trakcie PERFEKTU"></svg>
+      <div><span class="lvl">12 / 12</span><h3>Tarcza „Piernikowa”</h3><p>Rzadka: kod + ramka PNG. Pasek postępu to biały lukier na całym obwodzie, cyfry zawsze na wierzchu.</p>
+      <ul class="react"><li><b>DOBRZE</b>okruszek odpada z ramki</li><li><b>ŚWIETNIE</b>lukrowa gwiazdka błyska</li><li><b>PERFEKT</b>piernikowa gwiazdka odskakuje (na szkicu)</li><li><b>5.00</b>ramka błyska lukrem, spadają pierniczki</li><li><b>pudło</b>z ramki znika kęs, wraca po PERFEKCIE</li></ul></div></div></div>
+  </div>
+  <div class="grid2">
+    <div class="rw" style="flex-direction:row;gap:16px;align-items:center"><svg id="rwGift" viewBox="0 0 200 190" style="max-width:170px;margin:0" role="img" aria-label="Prezent z bilecikiem Nie otwierać przed północą"></svg>
+      <div><span class="lvl">12 / 12</span><h3>Prezent od nieznajomego</h3><p>Leży pod choinką w nagłówku. Bilecik: „Nie otwierać przed północą”, z klepsydrą zamiast podpisu. Otwiera się dopiero w Sylwestra. Do tego scena „Wigilia” w Kronice: talerz dla wędrowca zostaje pusty, ale rano jest prezent.</p></div></div>
+    <div class="dec"><h3>Decyzja do podjęcia</h3><p>24.11 ustaliliśmy: sezony dają motywy, nie tarcze (17 §6). Proponuję wyjątek tylko za pełny stół, bo motyw i tak dostaje każdy już przy 4/12, a kto przegapi, zdobędzie tarczę za rok. Jeśli wolimy trzymać się zasady: zamiast tarczy <b>ozdoba na dowolną tarczę</b> (czapka z pomponem na koronie, girlanda na ramce).</p><p style="margin:0">Grafika po zgodzie: ramka i pierniczki ~$0.04, ikony 12 potraw ~$0.01, scena „Wigilia” ~$0.05. Razem z poprawkami poniżej $0.50.</p></div>
+  </div>
+</div></section>
+
+<section class="band ny"><div class="wrap">
+  <h2>Most do Sylwestra (28.12 – 2.01)</h2>
+  <p>Event świąteczny od razu przygotowuje kod i historię pod sylwestrowy, żeby drugi był tańszy w zrobieniu i nie powtarzał pierwszego.</p>
+  <div class="grid3">
+    <div class="card"><h3>Prezent na północ</h3><p>Prezent od nieznajomego otwiera się o północy 31.12/1.01 (albo przy pierwszym uruchomieniu po niej). W środku: pierwszy etap odliczania zaliczony z góry i kwestia Chronosa. Kto nie skończył Wigilii, w Sylwestrze nic nie traci.</p></div>
+    <div class="card"><h3>Ten sam tor zadań</h3><p><code>seasons.list[].track</code>: lista zadań, dzień otwarcia, progi. Sylwester użyje tego kodu jako „Odliczanie do północy”: 10 zadań = sekundy 10…1, ostatnia otwiera się 31.12. Pasuje do gry o stoperze.</p></div>
+    <div class="card"><h3>Osobny wygląd</h3><p>Wigilia to dom: krem, ceglasty, choinkowa zieleń, śnieg, świeczki, piernik. Fajerwerki, konfetti, złoto na granacie i szampan zostawiamy dla Sylwestra. 28.12 motyw i plakietka zmieniają się same.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+  <div><h2>Dlaczego to pasuje</h2>
+    <p><b>Pusty talerz dla wędrowca</b> to polski zwyczaj, a Babcia od 1974 roku nakrywa czwartą filiżankę dla Chronosa. Event dokłada scenę, nie zdradzając finału: talerz zostaje pusty, ale prezent jest.</p>
+    <p><b>Pierwsza gwiazdka</b> to sygnał do kolacji, a cała gra jest o trafieniu w jeden moment.</p>
+    <p><b>Ogromny wysiłek, drobny cel:</b> satelity i pulsary, żeby zdążyć na barszcz. „Babcia mówi, że sernik nie jest wigilijny. Babcia piecze go co roku.”</p>
+    <p><b>Bez presji:</b> nagrody są kosmetyczne albo jednorazowe, wszystko wraca za rok (R-SEZ-3).</p></div>
+  <div><h2>Co trzeba zrobić</h2><ol class="todo">
+    <li><code>balance.json</code>: tor 12 zadań i progi 4/8/12, sprawdzanie pliku.</li>
+    <li><code>Economy</code>: tor na silniku wyzwań (cele, postęp, odbiór, ↻, autowypłata), gwiazdka, prezent z blokadą daty.</li>
+    <li>Arkusz „Stół”, plakietka „7/12” zamiast „2/5 · 31/50”, toast z „Odbierz”.</li>
+    <li>Tarcza „Piernikowa” albo ozdoba (decyzja wyżej).</li>
+    <li>Teksty PL/EN: 12 potraw z żartem, kwestie, bilecik, scena „Wigilia”.</li>
+    <li>Analytics: <code>season_task_done</code>, <code>season_tier</code>, <code>season_gift_open</code>.</li>
+    <li>Panel diagnostyczny: podgląd stołu na każdy dzień 18–27.12.</li>
+    <li>Testy: granice dat i stref, gracz bez Na ślepo, start 26.12, prezent przed i po północy.</li>
+  </ol></div>
+</div></section>
+
+<footer class="band" style="padding-top:0"><div class="wrap">Szkice rysowane kodem, bez płatnego generowania (docs/22 §1). Docelowa grafika w stylu B dopiero po akceptacji opisu. Pełny opis: <code>docs/23-event-swiateczny.md</code>.</div></footer>
+
+<script>
+{
+const B='#4a2a17';
+const dishes=[
+ ['barszcz','Barszcz','18.12','N× ŚWIETNIE lub lepiej','c','Celność','Czerwony jak policzki Dziadka po biegu.'],
+ ['uszka','Uszka','18.12','N trafień z rzędu','c','Celność','Lepi się jedno po drugim. Bez przerwy.'],
+ ['pierogi','Pierogi','19.12','kup N zegarów','r','Rozwój','Dziadek liczy pierogi zegarem atomowym.'],
+ ['karp','Karp','19.12','złap N prezentów','s','Świąteczne','Karp uciekł z wanny. Łap prezenty, zanim zrobi to on.'],
+ ['kapusta','Kapusta z grochem','20.12','N× PERFEKT','w','Wyczyn','Babcia: „Groch się nie spóźnia”.'],
+ ['grzybowa','Grzybowa','20.12','zarób trafieniami N Tików','w','Wyczyn','Grzyby zbierane w sierpniu. Punktualnie.'],
+ ['sledz','Śledzie','21.12','N× równe 5.00','c','Celność','Bez ości. Bez setnych.'],
+ ['kompot','Kompot z suszu','21.12','N PERFEKTÓW w 10 kolejnych rundach','w','Wyczyn','Susz suszył się pół roku. Ty masz 10 rund.'],
+ ['kutia','Kutia','22.12','kup N poziomów umiejętności albo bonusów','r','Rozwój','Mak, miód, cierpliwość.'],
+ ['pierniki','Pierniki','22.12','N× ŚWIETNIE+ w czasie Szału','s','Świąteczne','Lukier zastyga w 5 sekund. Babcia sprawdzała.'],
+ ['makowiec','Makowiec','23.12','N× ŚWIETNIE+ na ślepo (bez trybu: przy ×1.50+)','w','Wyczyn','Zawijany na oko. Babcia nie patrzy.'],
+ ['sernik','Sernik Babci','23.12','N× równe 5.00 (więcej niż Śledzie)','s','Świąteczne','Babcia mówi, że sernik nie jest wigilijny. Babcia piecze go co roku.']];
+
+/* ---- jedzenie na talerzu ---- */
+function food(k,x,y,r){const o=`stroke="${B}" stroke-width="${r*.07}"`;
+ const soup=c=>`<circle cx="${x}" cy="${y}" r="${r*.62}" fill="${c}" ${o}/><ellipse cx="${x-r*.2}" cy="${y-r*.22}" rx="${r*.18}" ry="${r*.08}" fill="#fff" opacity=".5"/>`;
+ switch(k){
+ case'barszcz':return soup('#a3192e');
+ case'grzybowa':return soup('#8a5a2b')+`<path d="M${x-r*.2} ${y+r*.1}q${r*.12} -${r*.25} ${r*.24} 0z" fill="#e8d1a8" ${o}/>`;
+ case'kapusta':return soup('#9c8f45')+[[-.2,.1],[.15,-.1],[.1,.25],[-.25,-.2]].map(([a,b])=>`<circle cx="${x+a*r}" cy="${y+b*r}" r="${r*.07}" fill="#e2c35a"/>`).join('');
+ case'uszka':case'pierogi':{const p=k=='uszka'?[[-.25,-.15],[.2,-.2],[0,.2],[.3,.18],[-.3,.22]]:[[-.2,-.1],[.22,-.05],[0,.28]];const s=k=='uszka'?.2:.3;
+  return p.map(([a,b])=>`<path d="M${x+a*r-s*r} ${y+b*r}a${s*r} ${s*r*.8} 0 0 1 ${2*s*r} 0z" fill="#f1d9a6" ${o}/>`).join('')}
+ case'karp':return`<ellipse cx="${x-r*.08}" cy="${y}" rx="${r*.5}" ry="${r*.28}" fill="#c9a24a" ${o}/><path d="M${x+r*.38} ${y}l${r*.3} -${r*.22}v${r*.44}z" fill="#c9a24a" ${o}/><circle cx="${x-r*.35}" cy="${y-r*.06}" r="${r*.05}" fill="${B}"/>`;
+ case'sledz':return[-.18,.18].map(d=>`<path d="M${x-r*.55} ${y+d*r}q${r*.5} -${r*.22} ${r*.9} 0l${r*.18} -${r*.12}v${r*.24}l-${r*.18} -${r*.12}q-${r*.4} ${r*.22} -${r*.9} 0z" fill="#b8c4c8" ${o}/>`).join('');
+ case'kompot':return`<path d="M${x-r*.3} ${y-r*.5}h${r*.6}l-${r*.07} ${r*1}h-${r*.46}z" fill="#7a3e1d" ${o}/><circle cx="${x}" cy="${y}" r="${r*.1}" fill="#c06a3a"/>`;
+ case'kutia':return soup('#8d8478')+[[-.25,0],[.1,-.25],[.25,.15],[-.05,.25],[0,0]].map(([a,b])=>`<circle cx="${x+a*r}" cy="${y+b*r}" r="${r*.06}" fill="#fff6dc"/>`).join('');
+ case'pierniki':return star(x,y,r*.55,'#a86a32',r);
+ case'makowiec':return`<circle cx="${x}" cy="${y}" r="${r*.55}" fill="#e9c98a" ${o}/><path d="M${x} ${y}m-${r*.05} 0a${r*.1} ${r*.1} 0 1 1 ${r*.2} 0a${r*.2} ${r*.2} 0 1 1 -${r*.4} 0a${r*.32} ${r*.32} 0 1 1 ${r*.64} 0a${r*.44} ${r*.44} 0 1 1 -${r*.88} 0" fill="none" stroke="#3a2a2a" stroke-width="${r*.09}"/>`;
+ case'sernik':return`<path d="M${x-r*.55} ${y+r*.3}L${x+r*.5} ${y-r*.4}L${x+r*.55} ${y+r*.3}z" fill="#f4d27a" ${o}/><path d="M${x-r*.55} ${y+r*.3}H${x+r*.55}" stroke="#b8733a" stroke-width="${r*.16}"/>`;}
+ return''}
+function star(x,y,R,c,r){let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?R*.45:R;d+=(i?'L':'M')+(x+q*Math.cos(a)).toFixed(1)+' '+(y+q*Math.sin(a)).toFixed(1)}
+ return`<path d="${d}z" fill="${c}" stroke="${B}" stroke-width="${(r||R)*.07}" stroke-linejoin="round"/><path d="${d}z" fill="none" stroke="#fff" stroke-width="${(r||R)*.035}" transform="translate(${x} ${y}) scale(.72) translate(${-x} ${-y})"/>`}
+function plate(x,y,r,k,st){const ring=`<circle cx="${x}" cy="${y+r*.08}" r="${r}" fill="#000" opacity=".12"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${B}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${r*.78}" fill="none" stroke="#e6d6bb" stroke-width="1.5"/>`;
+ if(st=='lock')return ring+`<path d="M${x-r*.6} ${y+r*.25}a${r*.6} ${r*.62} 0 0 1 ${r*1.2} 0z" fill="#d9c6a2" stroke="${B}" stroke-width="2"/><circle cx="${x}" cy="${y-r*.42}" r="${r*.09}" fill="${B}"/>`;
+ return ring+`<g opacity="${st=='open'?.35:1}">${food(k,x,y,r)}</g>`}
+function snowflakes(n,w,h,seed){let s=seed,out='';const rnd=()=>(s=(s*9301+49297)%233280)/233280;for(let i=0;i<n;i++)out+=`<circle cx="${(rnd()*w).toFixed(0)}" cy="${(rnd()*h).toFixed(0)}" r="${(1+rnd()*2.2).toFixed(1)}" fill="#fff" opacity="${(.5+rnd()*.5).toFixed(2)}"/>`;return out}
+function lights(w,y){let o=`<path d="M0 ${y} Q${w/4} ${y+14} ${w/2} ${y} T${w} ${y}" fill="none" stroke="#2b3b2f" stroke-width="2"/>`;const c=['#f2c14e','#c8553d','#fff3c4','#6fb9a6'];
+ for(let i=0;i<9;i++){const x=12+i*(w-24)/8,yy=y+7*Math.sin(i*Math.PI/4*2)+4;o+=`<ellipse cx="${x}" cy="${yy+5}" rx="4" ry="6" fill="${c[i%4]}" stroke="${B}" stroke-width="1.2"/>`}return o}
+function gift(x,y,s){return`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-20" y="-14" width="40" height="32" rx="4" fill="#c8553d" stroke="${B}" stroke-width="3"/><rect x="-24" y="-22" width="48" height="11" rx="3" fill="#d96a50" stroke="${B}" stroke-width="3"/><rect x="-4" y="-22" width="8" height="40" fill="#2f6f62" stroke="${B}" stroke-width="2"/><path d="M0 -22c-14 -14 -22 -2 -6 0M0 -22c14 -14 22 -2 6 0" fill="#2f6f62" stroke="${B}" stroke-width="2.5"/></g>`}
+function phone(inner,bg){return`<defs><clipPath id="cp${bg}"><rect x="8" y="8" width="244" height="504" rx="28"/></clipPath><linearGradient id="g${bg}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#21564b"/><stop offset=".62" stop-color="#7fb8a6"/><stop offset="1" stop-color="#e9f3ef"/></linearGradient></defs>
+ <rect x="2" y="2" width="256" height="516" rx="34" fill="#1d1611"/><g clip-path="url(#cp${bg})"><rect x="8" y="8" width="244" height="504" fill="url(#g${bg})"/>${inner}</g>`}
+
+/* ---- telefon 1: arena ---- */
+{const s=document.getElementById('phArena');
+ let a=snowflakes(60,260,520,7)+lights(260,40)+`<path d="M8 440q60 -26 120 -6t124 -8V512H8z" fill="#fff" opacity=".95"/>`;
+ a+=`<rect x="18" y="66" width="86" height="26" rx="13" fill="#fff7e8" stroke="${B}" stroke-width="2"/><text x="61" y="84" text-anchor="middle" font-family="Paytone One" font-size="14" fill="${B}">1.24M</text>`;
+ a+=`<rect x="160" y="66" width="82" height="26" rx="13" fill="#fff7e8" stroke="${B}" stroke-width="2"/><circle cx="176" cy="79" r="8" fill="#fff" stroke="${B}" stroke-width="1.5"/><circle cx="176" cy="79" r="4" fill="#a3192e"/><text x="212" y="84" text-anchor="middle" font-family="Paytone One" font-size="14" fill="${B}">7/12</text>`;
+ a+=`<text x="130" y="128" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="12" fill="#fff">COMBO ×1.50</text>`;
+ a+=gift(196,170,.9)+`<g fill="#fff3c4">${[[172,150],[222,152],[200,140]].map(([x,y])=>`<path d="M${x} ${y-6}l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2z"/>`).join('')}</g>`;
+ a+=`<circle cx="130" cy="300" r="88" fill="#fff6e6" stroke="${B}" stroke-width="5"/><circle cx="130" cy="300" r="76" fill="none" stroke="#e6d6bb" stroke-width="8"/><path d="M130 224A76 76 0 1 1 64 338" fill="none" stroke="#2f6f62" stroke-width="8" stroke-linecap="round"/><text x="130" y="318" text-anchor="middle" font-family="Paytone One" font-size="46" fill="${B}">4.87</text>`;
+ a+=`<rect x="18" y="452" width="224" height="52" rx="14" fill="#fff7e8" stroke="${B}" stroke-width="2"/>`+[0,1,2,3].map(i=>`<rect x="${28+i*54}" y="460" width="44" height="36" rx="9" fill="${['#f5e6c4','#d7ece6','#f6dcd3','#e3dcf3'][i]}" stroke="${B}" stroke-width="1.5"/>`).join('');
+ s.innerHTML=phone(a,'A')}
+
+/* ---- telefon 2: stół ---- */
+{const s=document.getElementById('phTable');const done=7;
+ let t=snowflakes(30,260,140,3)+`<rect x="14" y="56" width="232" height="456" rx="22" fill="#fffaf0" stroke="${B}" stroke-width="2"/>`;
+ t+=`<text x="130" y="88" text-anchor="middle" font-family="Paytone One" font-size="20" fill="${B}">Wigilia u Babci</text><text x="130" y="106" text-anchor="middle" font-family="Nunito" font-weight="600" font-size="10.5" fill="#7a5d48">do niedzieli 27.12 · jutro 2 nowe potrawy</text>`;
+ t+=`<rect x="30" y="118" width="200" height="12" rx="6" fill="#efe2c9" stroke="${B}" stroke-width="1.5"/><rect x="30" y="118" width="${200*done/12}" height="12" rx="6" fill="#c8553d" stroke="${B}" stroke-width="1.5"/>`;
+ [[4,'motyw'],[8,'Sprężyna'],[12,'tarcza']].forEach(([n,l])=>{const x=30+200*n/12;const got=done>=n;t+=`<circle cx="${x}" cy="124" r="9" fill="${got?'#e3a83b':'#fff'}" stroke="${B}" stroke-width="1.5"/><text x="${x}" y="128" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="9" fill="${B}">${n}</text><text x="${Math.min(x,222)}" y="146" text-anchor="middle" font-family="Nunito" font-weight="600" font-size="9" fill="#7a5d48">${l}</text>`});
+ t+=`<rect x="24" y="156" width="212" height="260" rx="14" fill="#f3e9d4" stroke="#e0cfae"/>`;
+ dishes.forEach((d,i)=>{const c=i%3,r=Math.floor(i/3),x=60+c*70,y=186+r*62;const st=i<done?'done':i==7?'open':'lock';
+  t+=plate(x,y,21,d[0],st)+`<text x="${x}" y="${y+33}" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="8.5" fill="${B}">${st=='lock'?d[2]:st=='open'?'2/4':d[1].split(' ')[0]}</text>`});
+ t+=`<line x1="30" y1="430" x2="230" y2="430" stroke="#e6d6bb"/>`+plate(62,464,20,'',`empty`)+`<path d="M92 456h20l-3 14h-14z" fill="#fff" stroke="${B}" stroke-width="2" stroke-linejoin="round"/><path d="M111 459a5 5 0 0 1 0 8" fill="none" stroke="${B}" stroke-width="2"/><ellipse cx="102" cy="472" rx="14" ry="3" fill="#fff" stroke="${B}" stroke-width="1.5"/>`;
+ t+=`<text x="124" y="462" font-family="Nunito" font-weight="800" font-size="10" fill="${B}">Dla wędrowca</text><text x="124" y="476" font-family="Nunito" font-weight="600" font-size="9" fill="#7a5d48">Babcia zawsze nakrywa.</text>`+gift(222,500,.4);
+ s.innerHTML=phone(t,'T')}
+
+/* ---- tarcza Piernikowa ---- */
+function dial(svg,perfect){const cx=160,cy=200,R=118;let g=`<defs><radialGradient id="pg${perfect?1:0}" cx=".4" cy=".35"><stop offset="0" stop-color="#d08a48"/><stop offset="1" stop-color="#a5622c"/></radialGradient></defs>`;
+ const cane=(x,y,rot)=>`<g transform="translate(${x} ${y}) rotate(${rot})"><path d="M0 40V0a12 12 0 0 1 24 0" fill="none" stroke="${B}" stroke-width="13" stroke-linecap="round"/><path d="M0 40V0a12 12 0 0 1 24 0" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M0 40V0a12 12 0 0 1 24 0" fill="none" stroke="#c8553d" stroke-width="8" stroke-dasharray="6 6" stroke-linecap="butt"/></g>`;
+ g+=cane(146,22,0)+cane(80,62,-35)+cane(222,48,35);
+ g+=`<circle cx="${cx}" cy="${cy+6}" r="${R+4}" fill="#000" opacity=".18"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#pg${perfect?1:0})" stroke="${B}" stroke-width="6"/>`;
+ let z='';for(let i=0;i<=72;i++){const a=i/72*2*Math.PI,rr=R-14+(i%2?6:-6);z+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1)}
+ g+=`<path d="${z}" fill="none" stroke="#fffaf0" stroke-width="5" stroke-linejoin="round"/>`;
+ [[-.8,-.55],[.85,-.45],[-.9,.4],[.9,.45]].forEach(([a,b])=>g+=`<circle cx="${cx+a*(R-14)}" cy="${cy+b*(R-14)}" r="5" fill="${'#c8553d'}" stroke="${B}" stroke-width="2"/>`);
+ g+=`<circle cx="${cx}" cy="${cy}" r="${R-30}" fill="#fff6e6" stroke="${B}" stroke-width="5"/><circle cx="${cx}" cy="${cy}" r="${R-40}" fill="none" stroke="#efe2c9" stroke-width="9"/>`;
+ const arc=`M${cx} ${cy-R+40}A${R-40} ${R-40} 0 1 1 ${cx-(R-40)*Math.sin(.9)} ${cy-(R-40)*Math.cos(.9)}`;g+=`<path d="${arc}" fill="none" stroke="#a5622c" stroke-width="13" stroke-linecap="round"/><path d="${arc}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M${cx} ${cy-R+40}A${R-40} ${R-40} 0 1 1 ${cx-(R-40)*Math.sin(.9)} ${cy-(R-40)*Math.cos(.9)}" fill="none" stroke="${B}" stroke-width="1.5" stroke-dasharray="1 7" opacity=".5"/>`;
+ g+=`<text x="${cx}" y="${cy+22}" text-anchor="middle" font-family="Paytone One" font-size="58" fill="${B}">${perfect?'5.02':'4.87'}</text>`;
+ g+=`<path d="M${cx-42} ${cy+R-4}q42 18 84 0v14q-42 18 -84 0z" fill="#a5622c" stroke="${B}" stroke-width="3"/><text x="${cx}" y="${cy+R+12}" text-anchor="middle" font-family="Paytone One" font-size="15" fill="#fffaf0">5.00</text>`;
+ if(perfect){g+=star(cx+R-6,cy-R+10,26,'#b8733a')+star(cx-R+18,cy-R+32,14,'#b8733a')+`<g stroke="#fff3c4" stroke-width="3" stroke-linecap="round">${[[cx+R+16,cy-R-6,cx+R+30,cy-R-18],[cx+R-30,cy-R-22,cx+R-38,cy-R-38],[cx+R+20,cy-R+30,cx+R+36,cy-R+34]].map(p=>`<line x1="${p[0]}" y1="${p[1]}" x2="${p[2]}" y2="${p[3]}"/>`).join('')}</g><text x="${cx}" y="${cy-30}" text-anchor="middle" font-family="Paytone One" font-size="16" fill="#2f6f62">PERFEKT</text>`}
+ else g+=star(cx-R+6,cy+R-24,13,'#b8733a')+star(cx+R-10,cy+R-30,11,'#b8733a');
+ svg.innerHTML=g}
+dial(document.getElementById('dialBig'),false);dial(document.getElementById('rwDial'),true);
+
+/* ---- nagrody małe ---- */
+document.getElementById('rwTheme').innerHTML=`<defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#21564b"/><stop offset="1" stop-color="#9fcbbd"/></linearGradient></defs><rect x="40" y="6" width="120" height="178" rx="18" fill="#1d1611"/><rect x="45" y="11" width="110" height="168" rx="14" fill="url(#tg)"/>${snowflakes(26,110,160,5).replace(/cx="(\d+)" cy="(\d+)"/g,(m,a,b)=>`cx="${+a+45}" cy="${+b+11}"`)}<g transform="translate(45 0) scale(.423)">${lights(260,40)}</g><path d="M45 150q30 -12 55 -3t55 -5v37H45z" fill="#fff"/><circle cx="100" cy="100" r="30" fill="#fff6e6" stroke="${B}" stroke-width="3"/><text x="100" y="107" text-anchor="middle" font-family="Paytone One" font-size="18" fill="${B}">5.00</text>${gift(132,52,.5)}`;
+document.getElementById('rwBadge').innerHTML=`<circle cx="76" cy="95" r="58" fill="#f2c14e" stroke="${B}" stroke-width="4"/><circle cx="76" cy="95" r="44" fill="#fffaf0" stroke="${B}" stroke-width="3"/><g stroke="#e0cfae" stroke-width="2">${[-30,-15,0,15,30].map(d=>`<line x1="${76+d}" y1="${60}" x2="${76+d}" y2="130"/><line x1="40" y1="${95+d}" x2="112" y2="${95+d}"/>`).join('')}</g><circle cx="76" cy="95" r="44" fill="none" stroke="${B}" stroke-width="3"/>${star(76,95,16,'#e3a83b')}<g transform="translate(152 95)"><ellipse cx="0" cy="-36" rx="20" ry="6" fill="none" stroke="${B}" stroke-width="7"/><ellipse cx="0" cy="-36" rx="20" ry="6" fill="none" stroke="#9fb6bd" stroke-width="3.5"/><ellipse cx="0" cy="-24" rx="20" ry="6" fill="none" stroke="${B}" stroke-width="7"/><ellipse cx="0" cy="-24" rx="20" ry="6" fill="none" stroke="#9fb6bd" stroke-width="3.5"/><ellipse cx="0" cy="-12" rx="20" ry="6" fill="none" stroke="${B}" stroke-width="7"/><ellipse cx="0" cy="-12" rx="20" ry="6" fill="none" stroke="#9fb6bd" stroke-width="3.5"/><ellipse cx="0" cy="0" rx="20" ry="6" fill="none" stroke="${B}" stroke-width="7"/><ellipse cx="0" cy="0" rx="20" ry="6" fill="none" stroke="#9fb6bd" stroke-width="3.5"/><ellipse cx="0" cy="12" rx="20" ry="6" fill="none" stroke="${B}" stroke-width="7"/><ellipse cx="0" cy="12" rx="20" ry="6" fill="none" stroke="#9fb6bd" stroke-width="3.5"/><ellipse cx="0" cy="24" rx="20" ry="6" fill="none" stroke="${B}" stroke-width="7"/><ellipse cx="0" cy="24" rx="20" ry="6" fill="none" stroke="#9fb6bd" stroke-width="3.5"/><circle cx="0" cy="40" r="8" fill="#e3a83b" stroke="${B}" stroke-width="2.5"/></g>`;
+document.getElementById('rwGift').innerHTML=gift(70,120,2.1)+`<path d="M90 76l34 -22" stroke="${B}" stroke-width="2"/><g transform="translate(128 44) rotate(10)"><rect x="-6" y="-16" width="64" height="46" rx="5" fill="#fffaf0" stroke="${B}" stroke-width="2.5"/><circle cx="2" cy="-6" r="3" fill="none" stroke="${B}" stroke-width="1.5"/><path d="M18 -12h16l-6 8 6 8h-16l6 -8z" fill="#f2c14e" stroke="${B}" stroke-width="2"/><text x="26" y="18" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="8" fill="${B}">nie przed</text><text x="26" y="27" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="8" fill="${B}">północą</text></g>`;
+
+/* ---- kalendarz i tabela ---- */
+const days=[];const wd=['nd','pn','wt','śr','cz','pt','sb'];
+for(let i=0;i<16;i++){const dt=new Date(2026,11,18+i);const d=dt.getDate(),m=dt.getMonth();let c=m==11&&d<=27?'d x':'d n';
+ if(m==11&&d<=23)c+=' new';if(m==11&&d==24)c+=' star';if(m==0&&d==1)c+=' mid';
+ const lbl=m==11&&d<=23?'+2':d==24&&m==11?'gwiazdka':m==0&&d==1?'prezent':'';
+ days.push(`<div class="${c}" title="${d}.${m+1}">${d}<small>${wd[dt.getDay()]}</small><small>${lbl}</small></div>`)}
+document.getElementById('days').innerHTML=days.join('');
+const tg={c:'c',w:'w',r:'r',s:'s'};
+document.querySelector('#dishes tbody').innerHTML=dishes.map(d=>`<tr><td class="dish"><svg width="34" height="34" viewBox="0 0 34 34">${plate(17,17,15,d[0],'done')}</svg>${d[1]}</td><td>${d[2]}</td><td>${d[3]}</td><td><span class="tag ${tg[d[4]]}">${d[5]}</span></td><td>${d[6]}</td></tr>`).join('');
+
+/* ---- padający śnieg w pasie ---- */
+const cv=document.getElementById('snow');const ctx=cv.getContext('2d');let fl=[];
+function size(){cv.width=cv.clientWidth;cv.height=cv.clientHeight;fl=Array.from({length:Math.round(cv.width/12)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:1+Math.random()*2.5,v:.3+Math.random()*.8}))}
+const ro=new ResizeObserver(size);ro.observe(cv);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){(function tick(){ctx.clearRect(0,0,cv.width,cv.height);ctx.fillStyle='rgba(255,255,255,.75)';
+ for(const f of fl){f.y+=f.v;f.x+=Math.sin(f.y/30)*.3;if(f.y>cv.height)f.y=-4;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,7);ctx.fill()}requestAnimationFrame(tick)})()}
+}
+</script>
+</body>
+</html>
