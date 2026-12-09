@@ -315,6 +315,7 @@
   "chipLastRound": "last round",
   "justInTime": "JUST IN TIME!",
   "comboLabel": "COMBO",
+  "streakTitle": "STREAK",
   "streakLabel": "streak {count}/{target}",
   "@streakLabel": {
     "placeholders": {
@@ -2320,6 +2321,7 @@
       }
     }
   },
+  "challengeClaimedTitle": "Reward claimed!",
   "challengeClaimed": "Claimed",
   "challengeReroll": "Swap for another (once a day)",
   "challengeBonus": "Bonus for all three: {done}/{total}",

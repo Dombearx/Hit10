@@ -10,6 +10,9 @@ abstract final class Palette {
   static const perfect = Color(0xFFFFC300);
   static const perfectDeep = Color(0xFFFF6F00);
 
+  /// A pale gold behind what a 5.00 pays (the combo row's price pill).
+  static const perfectSoft = Color(0xFFFFE7A8);
+
   /// [perfectDeep] for small text: 4.6:1 on the cards (the bright one is
   /// 2.7:1, fine for large numbers and fills only).
   static const perfectText = Color(0xFFB84C00);

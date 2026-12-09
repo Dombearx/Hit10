@@ -24,6 +24,52 @@ Future<void> showChallenges(BuildContext context, GameController c) {
   );
 }
 
+/// Claims [ch] straight from the "challenge done" toast and says what it
+/// paid, the all-three bonus with it (testers, 9.12.2026: "Claim" used to
+/// open the list, one more tap for the same reward). Already claimed
+/// meanwhile (in the list): nothing to pay, the list opens instead.
+void claimFromToast(BuildContext context, GameController c, Challenge ch) {
+  final l = AppLocalizations.of(context);
+  final f = Fmt.of(context, c);
+  final messenger = ScaffoldMessenger.of(context);
+  final pay = c.claimChallenge(ch);
+  if (pay.tiki + pay.bonus <= 0 && pay.springs <= 0) {
+    showChallenges(context, c);
+    return;
+  }
+  final lines = [
+    [
+      if (pay.tiki > 0) '+${f.n(pay.tiki)} ${l.tikiLabel}',
+      if (pay.springs > 0) l.challengeCarrySprings(pay.springs),
+    ].join(' · '),
+    if (pay.bonus > 0) l.challengeBonusPaid(f.n(pay.bonus)),
+    if (pay.springSeconds > 0) l.traitGpsPaid(f.duration(pay.springSeconds)),
+  ].where((s) => s.isNotEmpty);
+  // No button: a second tap on the spot where "Claim" was must not open
+  // anything.
+  showGameSnack(
+    messenger,
+    key: const Key('challenge-claimed'),
+    title: l.challengeClaimedTitle,
+    text: lines.join('\n'),
+    art: const EmojiArt('icons/osiagniecia', Color(0xFFFFE29A)),
+    duration: const Duration(seconds: 3),
+  );
+}
+
+/// The reward of [ch] in words: "+1,2B Tików" or "+1 Sprężyna".
+String challengeRewardText(
+  AppLocalizations l,
+  Fmt f,
+  GameController c,
+  Challenge ch,
+) {
+  final springs = c.engine.challengeSprings(ch);
+  return springs > 0
+      ? l.challengeCarrySprings(springs)
+      : '+${f.n(c.engine.challengeTiki(ch))} ${l.tikiLabel}';
+}
+
 /// The icon of each kind.
 const _art = {
   ChallengeKind.great: EmojiArt('icons/ch_great', Color(0xFFA7E0FF)),

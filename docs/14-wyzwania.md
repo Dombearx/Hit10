@@ -24,7 +24,10 @@ zadania dzienne w Idle Miner i Archero, wyzwania w Antimatter Dimensions.
   reklamę — nowa, niewymuszona oferta.
 - **Widoczność:** plakietka w nagłówku z postępem (jak sezon), lista
   w osobnym arkuszu, toast po ukończeniu, nic nie wyskakuje w trakcie
-  rundy.
+  rundy. Toast podaje nagrodę, a jego „Odbierz” od razu ją wypłaca
+  (9.12.2026, testerzy: otwierał listę, jedno stuknięcie więcej) i
+  pokazuje „Nagroda odebrana!” razem z premią za komplet, jeśli to było
+  trzecie zadanie dnia.
 
 ## 2. Pula pomysłów
 

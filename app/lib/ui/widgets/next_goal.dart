@@ -7,8 +7,9 @@ import '../game_controller.dart';
 import '../theme.dart';
 import 'res_text.dart';
 
-/// One line under the header, over the dials: what to aim for next, with its progress as the
-/// pill's fill (R-TUT-7), for the whole game.
+/// What to aim for next, with its progress as the fill (R-TUT-7), for the
+/// whole game: the inside of the status line's pill ([StatusLine] draws
+/// the pill and its outline).
 class NextGoalBar extends StatelessWidget {
   const NextGoalBar({super.key, required this.controller, required this.onTap});
   final GameController controller;
@@ -40,54 +41,38 @@ class NextGoalBar extends StatelessWidget {
       GoalKind.newLoop =>
         c.econ.storyDone ? l.goalNewLoop : l.goalNewLoopChapter,
     };
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 0, 12, 4),
-      child: GestureDetector(
-        key: Key('next-goal-${goal.kind.name}'),
-        onTap: () => onTap(goal),
-        child: Container(
-          height: 32,
-          clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.6),
-            borderRadius: BorderRadius.circular(16),
-          ),
-          // The outline over the fill: under it, the fill's square end
-          // covered the rounded border at the start.
-          foregroundDecoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: Palette.outline, width: 2),
-          ),
-          child: Stack(
-            children: [
-              if (goal.kind != GoalKind.newLoop)
-                Positioned.fill(
-                  child: FractionallySizedBox(
-                    alignment: Alignment.centerLeft,
-                    widthFactor: goal.progress,
-                    child: const ColoredBox(color: Palette.perfect),
-                  ),
-                ),
-              Center(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: ResText(
-                      text,
-                      maxLines: 1,
-                      style: const TextStyle(
-                        fontSize: 13.5,
-                        fontWeight: FontWeight.w800,
-                        color: Palette.outline,
-                      ),
-                    ),
+    return GestureDetector(
+      key: Key('next-goal-${goal.kind.name}'),
+      behavior: HitTestBehavior.opaque,
+      onTap: () => onTap(goal),
+      child: Stack(
+        children: [
+          if (goal.kind != GoalKind.newLoop)
+            Positioned.fill(
+              child: FractionallySizedBox(
+                alignment: Alignment.centerLeft,
+                widthFactor: goal.progress,
+                child: const ColoredBox(color: Palette.perfect),
+              ),
+            ),
+          Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: ResText(
+                  text,
+                  maxLines: 1,
+                  style: const TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w800,
+                    color: Palette.outline,
                   ),
                 ),
               ),
-            ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }

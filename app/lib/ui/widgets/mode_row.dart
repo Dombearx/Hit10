@@ -8,8 +8,9 @@ import '../theme.dart';
 import 'auto_buyer.dart';
 
 /// Risk modes, second clock and auto buyer, shown once unlocked
-/// (docs/02 §7, §9). The loop's chip is [LoopChip], in the status line. Changes apply from the next round, Blind switched on
-/// before 4.00 at once (R-TRYB-1).
+/// (docs/02 §7, §9). The loop's chip is [LoopChip], in the status line.
+/// Changes apply from the next round, Blind switched on before 4.00 at
+/// once (R-TRYB-1).
 class ModeRow extends StatelessWidget {
   const ModeRow({super.key, required this.controller});
   final GameController controller;
@@ -72,14 +73,16 @@ class ModeRow extends StatelessWidget {
 }
 
 /// The loop and its rules (R-PETLA-4), from the second loop on: a tap says
-/// what they change. In the status line over the dials, with the effects
-/// (owner, 3.12.2026: with every switch unlocked the mode row took two
-/// lines). The rules by their pictures, as in the Chronicle: their names
-/// took a row of their own and squeezed the dials (screen readers still
-/// hear them).
+/// what they change. The dark start of the status line, before the goal
+/// or the effects (owner, 9.12.2026: it had a row of its own, empty in
+/// the first loop). The rules by their pictures, as in the Chronicle;
+/// screen readers still hear their names.
 class LoopChip extends StatelessWidget {
-  const LoopChip({super.key, required this.controller});
+  const LoopChip({super.key, required this.controller, this.compact = false});
   final GameController controller;
+
+  /// Only the loop's number, not "Loop 12": room for several effects.
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -87,23 +90,49 @@ class LoopChip extends StatelessWidget {
     final s = c.state;
     final l = AppLocalizations.of(context);
     if (s.loop <= 1) return const SizedBox.shrink();
-    return _Toggle(
-      key: const Key('loop-chip'),
-      label: l.loopNumber(s.loop),
-      semantics: s.loopRules.isEmpty
-          ? null
+    return Semantics(
+      button: true,
+      label: s.loopRules.isEmpty
+          ? l.loopNumber(s.loop)
           : '${l.loopNumber(s.loop)} · ${s.loopRules.map((r) => ruleName(l, r)).join(' + ')}',
-      leading: [
-        for (final r in s.loopRules)
-          Image.asset(
-            EmojiArt.path(ruleArt(r).main),
-            key: Key('loop-chip-rule-$r'),
-            width: 18,
-            height: 18,
+      excludeSemantics: true,
+      child: GestureDetector(
+        key: const Key('loop-chip'),
+        behavior: HitTestBehavior.opaque,
+        onTap: () => showChronicle(context, c),
+        child: ColoredBox(
+          color: Palette.outline,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  for (final r in s.loopRules) ...[
+                    Image.asset(
+                      EmojiArt.path(ruleArt(r).main),
+                      key: Key('loop-chip-rule-$r'),
+                      width: 18,
+                      height: 18,
+                    ),
+                    const SizedBox(width: 3),
+                  ],
+                  Text(
+                    compact ? '${s.loop}' : l.loopNumber(s.loop),
+                    maxLines: 1,
+                    style: const TextStyle(
+                      fontFamily: Fonts.display,
+                      fontSize: 13,
+                      color: Palette.paper,
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
-      ],
-      on: false,
-      onTap: () => showChronicle(context, c),
+        ),
+      ),
     );
   }
 }
@@ -210,31 +239,22 @@ class _Toggle extends StatelessWidget {
     required this.on,
     required this.onTap,
     this.note,
-    this.leading = const [],
-    this.semantics,
   });
   final String label;
   final bool on;
   final VoidCallback onTap;
   final String? note;
-  final List<Widget> leading;
-
-  /// What a screen reader says instead of [label], when the chip shows
-  /// part of it as pictures.
-  final String? semantics;
 
   @override
   Widget build(BuildContext context) {
-    Widget chip = ModeChip(
-      label: label,
-      note: note,
-      leading: leading,
-      color: on ? Palette.great : Colors.white.withValues(alpha: 0.65),
-      textColor: on ? Colors.white : Palette.outline,
+    return GestureDetector(
+      onTap: onTap,
+      child: ModeChip(
+        label: label,
+        note: note,
+        color: on ? Palette.great : Colors.white.withValues(alpha: 0.65),
+        textColor: on ? Colors.white : Palette.outline,
+      ),
     );
-    if (semantics != null) {
-      chip = Semantics(label: semantics, excludeSemantics: true, child: chip);
-    }
-    return GestureDetector(onTap: onTap, child: chip);
   }
 }

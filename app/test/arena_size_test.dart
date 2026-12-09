@@ -146,7 +146,8 @@ void main() {
     // low, where a thumb reaches; goal, modes and combo go over them.
     final a = await pumpArena(tester, const Size(393, 780));
     final info = tester.getRect(find.byKey(const Key('info-strip')));
-    final goal = tester.getRect(find.byKey(const Key('next-goal-newClock')));
+    // Frenzy is on, so the status line shows it in the goal's place.
+    final goal = tester.getRect(find.byKey(const Key('status-line')));
     final modes = tester.getRect(find.byKey(const Key('mode-row')));
     final combo = tester.getRect(find.byKey(const Key('combo')));
     final shop = tester.getRect(find.byKey(const Key('shop-list')));

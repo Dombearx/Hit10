@@ -9,10 +9,9 @@ wyglądać, brzmieć i reagować.
 ┌───────────────────────────────┐
 │ ⚙   🏆   [ 12.4M Tików ]   ⏳ │  ← pasek: ustawienia, osiągnięcia, saldo, prestiż
 │        +38.2K / s             │     dochód na sekundę
-│ [Pętla 12] [Szał 0:54]        │  ← wiersz stanu: pętla i efekty (stała wysokość)
-│ [ Cel: nowy zegar — Babcia ]  │  ← cel
+│ [▌Pętla 12▐ Cel: nowy zegar ] │  ← wiersz stanu: pętla + cel albo efekty (36 px)
 │ [Na ślepo] [Drugi] [Auto]     │  ← przełączniki (po odblokowaniu), jeden rząd
-│  COMBO ×2.3 🔥 seria · 🛡 3/5  │  ← combo, tuż nad tarczą
+│ (🔥COMBO ×2.3│🛡3) (5.00=+4B) │  ← combo i cena 5.00: dwie pastylki, tuż nad tarczą
 │        ╭───────────╮          │
 │       │   09.87    │          │  ← ARENA (Flame): tarcza z pierścieniem
 │       │    ●●●○    │          │     postępu, cyfry, cząsteczki
@@ -35,11 +34,19 @@ wyglądać, brzmieć i reagować.
   wyciągania. Nad nią to, co się czyta, a klika rzadko: cel przy
   nagłówku, tryby, combo najbliżej tarczy (widać je kątem oka przy
   stukaniu). Pas nad areną nie zmienia wysokości w trakcie gry, bo każda
-  zmiana przesuwałaby tarczę w chwili celowania: wiersz stanu (pętla,
-  Szał, Gorąca ręka, „Na start!”) ma stałe 36 px, pusty jest odstępem pod
-  nagłówkiem, a efekty zmniejszają się do jednej linii; chip
-  z dopiskiem „od następnej rundy” mieści się w 36 px. Tarcze osłony
-  w combo jako jedna ikona z liczbą („🛡 3/5”), nie ikona na ładunek.
+  zmiana przesuwałaby tarczę w chwili celowania: wiersz stanu ma stałe
+  36 px i jest jedną pastylką (9.12.2026, testerzy: osobny wiersz na pętlę
+  i efekty stał pusty w 1. pętli). Od 2. pętli zaczyna się ciemną częścią
+  „Pętla N” z ikonami zasad (dotknięcie: kronika), dalej cel z paskiem
+  postępu; gdy trwa Szał, Gorąca ręka albo „Na start!”, ich chipy z
+  zegarem zajmują miejsce celu (przy dwóch i więcej pętla skraca się do
+  numeru), a cel wraca, gdy efekty miną. W samouczku, bez celu, wiersza
+  nie ma. Chip z dopiskiem „od następnej rundy” mieści się w 36 px.
+  Combo to dwie pastylki tej samej wysokości obok siebie: w pierwszej
+  płomień, „COMBO ×2,25”, „SERIA 12/130” (tylko przy wyzwaniu na serię,
+  gdy licznik > 0) i tarcza osłony jako jedna ikona z liczbą ładunków
+  („🛡 3”, przygaszona przy 0), na maksimum świeci; w drugiej, złotej,
+  wypłata za 5.00. Za wąsko: obie zmniejszają się razem.
   UI sprawdza się zrzutami ze wszystkim włączonym naraz (wyzwania,
   sprężyny, pętla z zasadami, efekty, wszystkie przełączniki, seria,
   pełne tarcze, dwa zegary), także na 360 px. Między areną a zakładkami
