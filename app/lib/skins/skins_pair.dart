@@ -637,7 +637,7 @@ class WatchPair extends ArtSkin {
 class ChessPair extends ChessSkin {
   /// The tray in the bezel picture, in R from its face: its top edge, where
   /// its front lip starts, and the clean bit of rim stretched across.
-  static const _trayTop = 1.27, _lip = 1.555, _trayBot = 1.87;
+  static const _trayTop = 1.18, _lip = 1.555, _trayBot = 1.87;
 
   ChessPair? get _mate => mate as ChessPair?;
 
@@ -663,10 +663,33 @@ class ChessPair extends ChessSkin {
       g.cx + x1 * R,
       g.cy + _trayBot * R,
     );
+    // The middle first, reaching under both ends, so no hairline shows
+    // where the slices meet. Stretched from a clean bit past the stand's
+    // leg: with the leg's foot in it, the back edge had a step mid-tray.
+    g.image(i, src(1.2, 1.4), dst(-sep - 1.3, sep + 1.3));
     g.image(i, src(-1.9, -1.0), dst(-sep - 1.9, -sep - 1.0));
-    g.image(i, src(.65, 1.0), dst(-sep - 1.0, sep + 1.0));
     g.image(i, src(1.0, 1.9), dst(sep + 1.0, sep + 1.9));
+    // Each end then fades into the stretched middle over [_fade] R, so the
+    // rim's highlight does not break off at a line next to the pieces.
+    const n = 8;
+    for (var k = 0; k < n; k++) {
+      final a = k * _fade / n, b = (k + 1) * _fade / n, al = 1 - (k + .5) / n;
+      g.image(
+        i,
+        src(-1.0 + a, -1.0 + b),
+        dst(-sep - 1.0 + a, -sep - 1.0 + b),
+        alpha: al,
+      );
+      g.image(
+        i,
+        src(1.0 - b, 1.0 - a),
+        dst(sep + 1.0 - b, sep + 1.0 - a),
+        alpha: al,
+      );
+    }
   }
+
+  static const _fade = .3;
 
   @override
   void bezel(SkinFrame f) {
@@ -677,13 +700,15 @@ class ChessPair extends ChessSkin {
     f.c.clipPath(
       Path.combine(
         PathOperation.union,
-        Path()..addOval(Rect.fromCircle(center: c, radius: R * 1.42)),
+        // Just the ring (1.33 R): any wider takes the stand's own tray rim
+        // under it, a step in the long tray's back edge.
+        Path()..addOval(Rect.fromCircle(center: c, radius: R * 1.34)),
         Path()..addRect(
           Rect.fromLTRB(
             c.dx - R * 3,
             c.dy - R * 3,
             c.dx + R * 3,
-            c.dy + R * 1.29,
+            c.dy + R * _trayTop,
           ),
         ),
       ),
