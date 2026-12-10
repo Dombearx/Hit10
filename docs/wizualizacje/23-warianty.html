@@ -63,7 +63,7 @@ th{color:var(--mute)}
     <div id="info"></div>
     <div id="verdict">Stuknij, żeby zacząć</div>
   </div>
-  <div class="row"><button class="btn" id="pause">Pauza</button><button class="btn" id="reset">Wyczyść wyniki</button><span class="mute" id="saved"></span></div>
+  <div class="row"><button class="btn" id="pause">Pauza</button><button class="btn" id="reset">Wyczyść wyniki</button><button class="btn" id="diff" aria-pressed="false">Minuta: pokazuj różnicę zamiast sumy</button><span class="mute" id="saved"></span></div>
   <div class="dishes" id="dishes"></div>
   <h2 style="font:400 22px 'Paytone One',sans-serif;margin:18px 0 6px">Twoja celność</h2>
   <p class="mute">Błąd typowy to średni kwadratowy błąd stuknięcia w czasie tarczy. „Model” to błąd, jaki zakłada symulacja w <code>event_rounds.dart</code> dla twojej zwykłej celności; jeśli twój jest dużo większy, model jest za łaskawy.</p>
@@ -78,7 +78,10 @@ const V={
  blizzard:{name:'Zamieć',rule:'Cel <b>5.00</b>, ale między 3.2 a 3.6 s śnieg zasłania tarczę. Pierogi: DOBRZE+. Kapusta: ŚWIETNIE+.',easy:'Pierogi',hard:'Kapusta'},
  sleigh:{name:'Kulig',rule:'Stoper pędzi <b>×1.5</b>, cel 5.00 na tarczy (po 3.33 s). Liczy się czas na tarczy. Grzybowa: DOBRZE+. Śledzie: ŚWIETNIE+.',easy:'Grzybowa',hard:'Śledzie'},
  shifted:{name:'Przestawiony zegar',rule:'Babcia przestawiła zegar: cel losowy od <b>3.00 do 8.00</b> co 0.25, widać go przed rundą i na tarczy. Kompot: DOBRZE+. Kutia: ŚWIETNIE+.',easy:'Kompot',hard:'Kutia'},
- minute:{name:'Dwanaście potraw',rule:'12 rund, czasy się sumują i <b>razem mają dać 60.00</b>. Widać tylko sumę, resztę liczysz sam: spóźnienie w jednej rundzie odrób w następnej. Pierniki: wynik ±0.050. Makowiec: ±0.030.',easy:'Pierniki',hard:'Makowiec'}};
+ minute:{name:'Dwanaście potraw',rule:'12 rund, czasy się sumują i <b>razem mają dać 60.00</b>. Widać tylko sumę, resztę liczysz sam: spóźnienie w jednej rundzie odrób w następnej. Pierniki: wynik ±0.050. Makowiec: ±0.030.',easy:'Pierniki',hard:'Makowiec'},
+ budget:{name:'Cierpliwość Babci',rule:'Propozycja zamiast sumy. 12 rund z celem <b>5.00</b>. Każde spóźnienie i pośpiech zjadają cierpliwość Babci (suma błędów). Cierpliwość zależy od twojej zwykłej celności: ok. 10× twój typowy błąd. Łatwiej: skończ 12 rund, zanim się skończy. Trudniej: zostaw co najmniej 40%.',easy:'Pierniki',hard:'Makowiec'}};
+let showDiff=false;const fmtd=x=>(x>=0?'+':'')+x.toFixed(2);
+function patience(){const n=S.v.normal.errs;if(n.length<10)return .6;const r=Math.sqrt(n.reduce((a,x)=>a+x*x,0)/n.length);return Math.min(1.5,Math.max(.3,Math.round(r*10*20)/20))}
 const MODEL={twoTap:1.1,blindCv:.06,newTarget:1.1,speed:1.5};
 let S;try{S=JSON.parse(localStorage.getItem('wigilia-warianty'))}catch(e){}
 if(!S||!S.v)S={v:{}};
@@ -96,12 +99,12 @@ function newRound(){
  if(mode=='blizzard')r.hide=3.2+Math.random()*.4;
  if(mode=='sleigh')r.speed=1.5;
  if(mode=='shifted')r.targets=[3+Math.floor(Math.random()*21)*.25];
- if(mode=='minute'&&!minute)minute={times:[]};
+ if((mode=='minute'||mode=='budget')&&!minute)minute={times:[],used:0,budget:patience()};
  r.end=r.targets[r.targets.length-1]+.3;
  return r}
 function showMarks(r){marks.innerHTML=r.targets.map(t=>{const a=(t/Math.max(5,r.end-.3))*2*Math.PI-Math.PI/2;return `<circle cx="${100+80*Math.cos(a)}" cy="${100+80*Math.sin(a)}" r="6" fill="#c8553d" stroke="#4a2a17" stroke-width="2"/>`}).join('')}
 function start(){paused=false;round=newRound();showMarks(round);snow.classList.remove('on');
- info.textContent=mode=='shifted'?`Cel: ${round.targets[0].toFixed(2)}`:mode=='minute'?`Runda ${minute.times.length+1}/12 · suma ${minute.times.reduce((a,b)=>a+b,0).toFixed(2)}`:mode=='wafer'?'Cel: 2.50 i 5.00':mode=='sleigh'?'Kulig ×1.5 · cel 5.00':mode=='blizzard'?'Zamieć · cel 5.00':'Cel: 5.00';
+ info.textContent=mode=='budget'?`Runda ${minute.times.length+1}/12 · cierpliwość ${Math.max(0,minute.budget-minute.used).toFixed(2)} z ${minute.budget.toFixed(2)} s`:mode=='minute'&&showDiff?`Runda ${minute.times.length+1}/12 · różnica ${fmtd(minute.times.reduce((a,b)=>a+b,0)-5*minute.times.length)}`:mode=='shifted'?`Cel: ${round.targets[0].toFixed(2)}`:mode=='minute'?`Runda ${minute.times.length+1}/12 · suma ${minute.times.reduce((a,b)=>a+b,0).toFixed(2)}`:mode=='wafer'?'Cel: 2.50 i 5.00':mode=='sleigh'?'Kulig ×1.5 · cel 5.00':mode=='blizzard'?'Zamieć · cel 5.00':'Cel: 5.00';
  verdict.innerHTML='';const delay=600;round.t0=performance.now()+delay;draw(0);cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
 function stop(){paused=true;cancelAnimationFrame(raf);round=null}
 function dial(now){return Math.max(0,(now-round.t0)/1000*round.speed)}
@@ -113,6 +116,13 @@ function grade(e){const a=Math.abs(e);return a<W.perfect?0:a<W.great?1:a<W.good?
 const TN=['PERFEKT','ŚWIETNIE','DOBRZE','PUDŁO'];
 function finish(){const r=round;round=null;cancelAnimationFrame(raf);snow.classList.remove('on');
  const st=S.v[mode];
+ if(mode=='budget'){const t=r.taps.length?r.taps[0]:r.end;const e=t-5;minute.times.push(t);minute.used+=Math.abs(e);st.errs.push(e);draw(t);
+  const left=minute.budget-minute.used;
+  if(left<0){st.rounds++;verdict.innerHTML=`Babcia straciła cierpliwość<small>po ${minute.times.length}. rundzie · stuknij, żeby zacząć od nowa</small>`;minute=null;save();stats();dishes();paused=true;return}
+  if(minute.times.length<12){verdict.innerHTML=`${fmtd(e)}<small>zostało ${left.toFixed(2)} s cierpliwości · ${12-minute.times.length} rund</small>`;setTimeout(()=>!paused&&start(),900);return}
+  st.rounds++;st.easy++;if(left>=.4*minute.budget)st.hard++;
+  verdict.innerHTML=`Kolacja na czas!<small>zostało ${left.toFixed(2)} z ${minute.budget.toFixed(2)} s · ${left>=.4*minute.budget?'Makowiec i Pierniki':'Pierniki'} · stuknij, żeby zacząć</small>`;
+  minute=null;save();stats();dishes();paused=true;return}
  if(mode=='minute'){const t=r.taps.length?r.taps[0]:r.end;minute.times.push(t);draw(t);
   const sum=minute.times.reduce((a,b)=>a+b,0);
   if(minute.times.length<12){verdict.innerHTML=`${t.toFixed(2)}<small>suma ${sum.toFixed(2)} · zostało ${12-minute.times.length} rund</small>`;setTimeout(()=>!paused&&start(),900);return}
@@ -138,6 +148,7 @@ function tap(ev){ev.preventDefault();
 arena.addEventListener('pointerdown',tap);
 addEventListener('keydown',e=>{if(e.code=='Space'&&document.activeElement.tagName!='BUTTON'){tap(e)}});
 $('pause').addEventListener('click',()=>{stop();minute=null;verdict.innerHTML='Pauza · stuknij, żeby zacząć';info.textContent=''});
+$('diff').addEventListener('click',e=>{showDiff=!showDiff;e.target.setAttribute('aria-pressed',showDiff);e.target.textContent=showDiff?'Minuta: pokazuj sumę':'Minuta: pokazuj różnicę zamiast sumy'});
 $('reset').addEventListener('click',()=>{for(const k in V)S.v[k]={errs:[],rounds:0,easy:0,hard:0};save();stats();dishes()});
 const rms=a=>a.length?Math.sqrt(a.reduce((s,x)=>s+x*x,0)/a.length):null;
 const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
@@ -146,10 +157,10 @@ function modelSigma(k,base){if(base==null)return null;
 const ms=x=>x==null?'–':Math.round(x*1000)+' ms';
 function stats(){const base=S.v.normal.errs.length>=10?rms(S.v.normal.errs):null;
  $('stats').innerHTML=Object.entries(V).map(([k,v])=>{const s=S.v[k];const pct=n=>s.rounds?Math.round(100*n/s.rounds)+'%':'–';
-  return `<tr><td>${v.name}</td><td>${s.rounds}</td><td>${s.errs.length?(mean(s.errs)>=0?'+':'')+ms(mean(s.errs)):'–'}</td><td>${ms(rms(s.errs))}</td><td>${k=='minute'?'–':ms(modelSigma(k,base))}</td><td>${pct(s.easy)}</td><td>${pct(s.hard)}</td></tr>`}).join('');
+  return `<tr><td>${v.name}</td><td>${s.rounds}</td><td>${s.errs.length?(mean(s.errs)>=0?'+':'')+ms(mean(s.errs)):'–'}</td><td>${ms(rms(s.errs))}</td><td>${k=='minute'||k=='budget'?'–':ms(modelSigma(k,base))}</td><td>${pct(s.easy)}</td><td>${pct(s.hard)}</td></tr>`}).join('');
  $('saved').textContent=base?`Twoja zwykła celność: ${ms(base)}`:'Zagraj 10+ zwykłych rund'}
 function dishes(){const v=V[mode],s=S.v[mode];
- $('dishes').innerHTML=`<div class="dish"><b>${s.easy}</b>${v.easy}<span>${mode=='minute'?'udane minuty ±0.050':'wygrane rundy, łatwiejsza potrawa'}</span></div><div class="dish"><b>${s.hard}</b>${v.hard}<span>${mode=='minute'?'udane minuty ±0.030':'wygrane rundy, trudniejsza potrawa'}</span></div>`}
+ $('dishes').innerHTML=`<div class="dish"><b>${s.easy}</b>${v.easy}<span>${mode=='minute'?'udane minuty ±0.050':mode=='budget'?'kolacje skończone':'wygrane rundy, łatwiejsza potrawa'}</span></div><div class="dish"><b>${s.hard}</b>${v.hard}<span>${mode=='minute'?'udane minuty ±0.030':mode=='budget'?'skończone z 40% cierpliwości':'wygrane rundy, trudniejsza potrawa'}</span></div>`}
 chips();stats();dishes();
 }
 </script>

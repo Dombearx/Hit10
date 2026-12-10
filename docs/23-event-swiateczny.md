@@ -137,6 +137,46 @@ Wnioski:
   ok. 33 min dla 3 prezentów. Stąd 2 prezenty i prezenty co ok. 5 min,
   dopóki Karp nie jest złapany.
 
+### 3.3 Wątpliwość: czy minuta nie jest za trudna (10.12)
+
+Uwaga z przeglądu: nikt nie liczy tak szybko w głowie, celowanie
+w 4.94 zamiast 5.00 jest nienaturalne, a ostatnia runda musi być prawie
+idealna. Symulacja, szansa na Makowiec (±0.030) w jednej minucie:
+
+| Gracz | odrabia 80% różnicy | odrabia 50%, celuje gorzej (×1.2) | nie liczy, zawsze 5.00 |
+|---|---|---|---|
+| 20 ms | 83% | 75% | 33% |
+| 40 ms | 51% | 43% | 17% |
+| 60 ms | 35% | 29% | 11% |
+| 80 ms | 26% | 22% | 9% |
+| 150 ms | 15% | 11% | 4% |
+
+Wnioski: liczenie daje ok. 3× większą szansę, nawet niedokładne. Ostatnia
+runda rzeczywiście decyduje: wynik to w praktyce jedno ŚWIETNIE w celu
+innym niż 5.00. Okno ±0.030 sprawia, że da się to zrobić, ale nieudana
+ostatnia runda marnuje ok. 70 s gry.
+
+Dwie poprawki do sprawdzenia w prototypie:
+1. **Pokazywać różnicę zamiast sumy** („różnica +0.06”): bez liczenia
+   w głowie, celowanie w 4.94 zostaje.
+2. **„Cierpliwość Babci” zamiast sumy:** 12 rund z celem 5.00, każdy błąd
+   (w obie strony) zjada cierpliwość. Bez liczenia, bez decydującej
+   ostatniej rundy, a porażkę widać od razu, więc gracz zaczyna od nowa
+   bez straty minuty. Cierpliwość musi zależeć od gracza (ok. 10× jego
+   typowy błąd), bo stała wartość jest albo darmowa, albo niemożliwa:
+
+   | Gracz | 0.25 s | 0.40 s | 0.60 s | 0.90 s | 1.20 s |
+   |---|---|---|---|---|---|
+   | 20 ms | 92% | 100% | 100% | 100% | 100% |
+   | 40 ms | 5% | 60% | 99% | 100% | 100% |
+   | 60 ms | 0% | 7% | 60% | 99% | 100% |
+   | 80 ms | 0% | 1% | 16% | 79% | 99% |
+   | 100 ms | 0% | 0% | 4% | 41% | 87% |
+   | 150 ms | 0% | 0% | 0% | 3% | 23% |
+
+Decyzja po zagraniu w prototyp. Dart (`event_rounds.dart`) ma na razie
+tylko wersję z sumą.
+
 **Założenia modelu, do sprawdzenia w prototypie** (`TapModel`): dwa cele
 w rundzie i nowy cel to błąd ×1.1; bez widoku tarczy dochodzi 6% ukrytego
 czasu (prawo Webera); w Kulig gracz myli się o tyle samo milisekund co
