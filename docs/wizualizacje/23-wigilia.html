@@ -99,19 +99,19 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <p>Daty zostają takie, jakie są w <code>balance.json</code>. Potrawy wychodzą po dwie, żeby był powód zajrzeć codziennie, ale nic nie przepada: kto zacznie 26.12, ma otwarte wszystkie 12 i zdąży.</p>
   <div class="days" id="days"></div>
   <div class="legend">
-    <span><i style="background:var(--brick)"></i>+2 potrawy na stole</span>
+    <span><i style="background:var(--brick)"></i>nowy wariant rundy, +2 potrawy</span>
     <span><i style="background:var(--mus)"></i>Pierwsza gwiazdka, 24.12 od 16:00</span>
     <span><i style="background:#f3dcc9"></i>nadrabianie, nic nowego</span>
     <span><i style="background:var(--navy)"></i>Sylwester (osobna propozycja)</span>
     <span><i style="background:var(--gold)"></i>prezent spod choinki otwiera się o północy</span>
   </div>
-  <p class="note">Nasz termin: kod gotowy w sob 12.12, test zamknięty 13–14.12, przegląd Google Play 1–3 dni, wydanie najpóźniej czw 17.12. Gdy nie zdążymy, działa obecny prosty cel (5 prezentów i 50 trafień), a „stół” wchodzi z Sylwestrem.</p>
+  <p class="note">Termin po zmianie na warianty rund: wydanie ok. 20–21.12. Do tego czasu działa obecny prosty cel (5 prezentów i 50 trafień), a „stół” wskakuje z aktualizacją; potrawy otwierają się po kolei, więc nic nie przepada.</p>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
-  <h2>Zadania: 12 potraw</h2>
-  <p>Każda potrawa to zadanie z silnika wyzwań: te same rodzaje i ta sama trudność z celności gracza (R-WYZ-2), cel na ok. 4 minuty gry. Nic, co każe klikać obok. Potrawa niedostępna dla gracza (np. bez trybu Na ślepo) dostaje zamiennik z tej samej grupy. Raz dziennie jedną nieukończoną można wymienić (↻).</p>
-  <table class="stack" id="dishes"><thead><tr><th>Potrawa</th><th>Od</th><th>Zadanie</th><th>Grupa</th><th>Tekst w grze</th></tr></thead><tbody></tbody></table>
+  <h2>Zadania: 12 potraw, 5 wariantów rundy</h2>
+  <p>Od 10.12: każdy dzień otwiera nowy wariant rundy z dwiema potrawami, łatwiejszą i trudniejszą. Liczbę wygranych gra dobiera do celności gracza jak w wyzwaniach (ok. 4 min gry). Symulacja dla graczy 20–150 ms: każda potrawa wykonalna, cały stół 45–60 min. Szczegóły i grywalny prototyp wariantów: <code>docs/23-event-swiateczny.md</code> §3.</p>
+  <table class="stack" id="dishes"><thead><tr><th>Potrawa</th><th>Od</th><th>Zadanie</th><th>Wariant</th><th>Tekst w grze</th></tr></thead><tbody></tbody></table>
   <p class="note">Pierwsza gwiazdka: 24.12 od 16:00 pierwszy przedmiot sezonowy to gwiazdka zamiast prezentu. Złapana daje dwa razy dłuższy Szał i kwestię Babci „Pierwsza gwiazdka. Siadamy”. Nie jest potrzebna do żadnej nagrody.</p>
 </div></section>
 
@@ -166,18 +166,18 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 {
 const B='#4a2a17';
 const dishes=[
- ['barszcz','Barszcz','18.12','N× ŚWIETNIE lub lepiej','c','Celność','Czerwony jak policzki Dziadka po biegu.'],
- ['uszka','Uszka','18.12','N trafień z rzędu','c','Celność','Lepi się jedno po drugim. Bez przerwy.'],
- ['pierogi','Pierogi','19.12','kup N zegarów','r','Rozwój','Dziadek liczy pierogi zegarem atomowym.'],
- ['karp','Karp','19.12','złap N prezentów','s','Świąteczne','Karp uciekł z wanny. Łap prezenty, zanim zrobi to on.'],
- ['kapusta','Kapusta z grochem','20.12','N× PERFEKT','w','Wyczyn','Babcia: „Groch się nie spóźnia”.'],
- ['grzybowa','Grzybowa','20.12','zarób trafieniami N Tików','w','Wyczyn','Grzyby zbierane w sierpniu. Punktualnie.'],
- ['sledz','Śledzie','21.12','N× równe 5.00','c','Celność','Bez ości. Bez setnych.'],
- ['kompot','Kompot z suszu','21.12','N PERFEKTÓW w 10 kolejnych rundach','w','Wyczyn','Susz suszył się pół roku. Ty masz 10 rund.'],
- ['kutia','Kutia','22.12','kup N poziomów umiejętności albo bonusów','r','Rozwój','Mak, miód, cierpliwość.'],
- ['pierniki','Pierniki','22.12','N× ŚWIETNIE+ w czasie Szału','s','Świąteczne','Lukier zastyga w 5 sekund. Babcia sprawdzała.'],
- ['makowiec','Makowiec','23.12','N× ŚWIETNIE+ na ślepo (bez trybu: przy ×1.50+)','w','Wyczyn','Zawijany na oko. Babcia nie patrzy.'],
- ['sernik','Sernik Babci','23.12','N× równe 5.00 (więcej niż Śledzie)','s','Świąteczne','Babcia mówi, że sernik nie jest wigilijny. Babcia piecze go co roku.']];
+ ['barszcz','Barszcz','18.12','Opłatek (stuknij 2.50 i 5.00): oba DOBRZE+','c','Opłatek','Czerwony jak policzki Dziadka po biegu.'],
+ ['uszka','Uszka','18.12','Opłatek: oba ŚWIETNIE+','c','Opłatek','Lepi się jedno po drugim. Bez przerwy.'],
+ ['karp','Karp','18.12','złap 2 prezenty (w evencie co ok. 5 min)','s','Zwykła gra','Karp uciekł z wanny. Łap prezenty, zanim zrobi to on.'],
+ ['pierogi','Pierogi','19.12','Zamieć (śnieg zasłania tarczę od 3.2–3.6 s): DOBRZE+','r','Zamieć','Dziadek lepi na pamięć. Babcia nie komentuje.'],
+ ['kapusta','Kapusta z grochem','19.12','Zamieć: ŚWIETNIE+','r','Zamieć','Babcia: „Groch się nie spóźnia”.'],
+ ['grzybowa','Grzybowa','20.12','Kulig (stoper ×1.5): DOBRZE+ na tarczy','w','Kulig','Grzyby zbierane w sierpniu. Punktualnie.'],
+ ['sledz','Śledzie','20.12','Kulig: ŚWIETNIE+','w','Kulig','Bez ości. Bez setnych.'],
+ ['kompot','Kompot z suszu','21.12','Przestawiony zegar (cel 3.00–8.00): DOBRZE+','s','Przestawiony zegar','Babcia przestawiła zegar. Mówi, że to dla dobra Dziadka.'],
+ ['kutia','Kutia','21.12','Przestawiony zegar: ŚWIETNIE+','s','Przestawiony zegar','Mak, miód, cierpliwość.'],
+ ['pierniki','Pierniki','22.12','Dwanaście potraw: 12 rund, suma 60.00 ±0.050','c','Minuta','Lukier zastyga w 5 sekund. Babcia sprawdzała.'],
+ ['makowiec','Makowiec','22.12','Dwanaście potraw: suma 60.00 ±0.030','c','Minuta','Zawijany na oko. Babcia liczy.'],
+ ['sernik','Sernik Babci','23.12','N× równe 5.00 w zwykłych rundach','w','Zwykła gra','Babcia mówi, że sernik nie jest wigilijny. Babcia piecze go co roku.']];
 
 /* ---- jedzenie na talerzu ---- */
 function food(k,x,y,r){const o=`stroke="${B}" stroke-width="${r*.07}"`;

@@ -1,6 +1,6 @@
 # 23 — Event świąteczny „Wigilia u Babci” (propozycja)
 
-Stan: **propozycja** (9.12.2026), do akceptacji. Wizualizacje (szkice
+Stan: **propozycja** (9.12.2026, warianty rund 10.12.2026), do akceptacji. Wizualizacje (szkice
 rysowane kodem, bez płatnego generowania, zgodnie z 22 §1):
 [`docs/wizualizacje/23-wigilia.html`](wizualizacje/23-wigilia.html) (ten sam plik jest opublikowany jako
 artefakt).
@@ -33,7 +33,7 @@ Dlaczego to pasuje do gry:
 | Co | Daty (czas lokalny telefonu) |
 |---|---|
 | **Wigilia u Babci** (`christmas`) | **pt 18.12 – nd 27.12** (bez zmian w `balance.json`) |
-| Nowe potrawy na stole | 2 dziennie, 18–23.12 (w 23.12 komplet 12) |
+| Nowy wariant rundy (2 potrawy) | codziennie 18–22.12; Karp od 18.12, Sernik 23.12 (w 23.12 komplet 12) |
 | Pierwsza gwiazdka | czw 24.12 od 16:00 |
 | Nadrabianie | 25–27.12: nic nowego, wszystkie potrawy dalej otwarte |
 | **Sylwester** (`newYear`, osobna propozycja) | pon 28.12 – sob 2.01 |
@@ -41,50 +41,124 @@ Dlaczego to pasuje do gry:
 Dlaczego te daty: są już w grze i w opisach sklepu, a 10 dni to dość, by
 gracz grający co drugi dzień zrobił wszystko. Potrawy wychodzą po dwie,
 żeby był powód zajrzeć codziennie, ale **nic nie przepada**: kto zacznie
-26.12, ma otwarte wszystkie 12 i zdąży (ok. 50 min gry łącznie).
+26.12, ma otwarte wszystkie 12 i zdąży (ok. 45–60 min gry łącznie, §3.2).
 
-Termin dla nas: kod gotowy do **sob 12.12**, test zamknięty 13–14.12,
-przegląd Google Play 1–3 dni, wydanie najpóźniej **czw 17.12**. Jeśli nie
-zdążymy, w grze działa obecny prosty cel, a mechanizm „stołu” wchodzi
-dopiero z Sylwestrem.
+Termin dla nas (10.12, po zmianie na warianty rund): wydanie ok.
+**20–21.12**. Do tego czasu event działa starym prostym celem (daty są
+już w grze), a stół wskakuje z aktualizacją.
 
-## 3. Zadania: 12 potraw
+## 3. Zadania: 12 potraw = 5 wariantów rundy
 
-Każda potrawa to zadanie z silnika wyzwań (02 §18): te same rodzaje i ta
-sama trudność dopasowana do celności gracza (R-WYZ-2), cel na ok. 4 min
-gry. Postęp liczy się od otwarcia talerza. Po trzy z każdej grupy plus
-trzy „świąteczne”.
+Zmiana z 10.12.2026: zamiast przebranych wyzwań dziennych każdy dzień
+otwiera **nowy wariant rundy**. Dobre eventy (Cookie Clicker, eventy
+w grach idle) zmieniają na chwilę, *jak* się gra, a nie tylko co się
+liczy. Gracz stuka w talerz, „Zagraj”, i kolejne rundy idą w wariancie,
+aż wyjdzie albo zaliczy potrawę.
 
-| Dzień | Potrawa | Zadanie | Grupa |
-|---|---|---|---|
-| 18.12 | Barszcz | N× ŚWIETNIE lub lepiej | celność |
-| 18.12 | Uszka | N trafień z rzędu („lepi się jedno po drugim”) | celność |
-| 19.12 | Pierogi | kup N zegarów | rozwój |
-| 19.12 | Karp | złap N prezentów (karp ucieka z wanny) | świąteczne |
-| 20.12 | Kapusta z grochem | N× PERFEKT | wyczyn |
-| 20.12 | Grzybowa | zarób trafieniami N Tików | wyczyn |
-| 21.12 | Śledzie | N× równe 5.00 („bez ości”) | celność |
-| 21.12 | Kompot z suszu | N PERFEKTÓW w 10 kolejnych rundach | wyczyn |
-| 22.12 | Kutia | kup N poziomów umiejętności albo bonusów zegarów | rozwój |
-| 22.12 | Pierniki | N× ŚWIETNIE+ w czasie Szału (po złapaniu prezentu) | świąteczne |
-| 23.12 | Makowiec | N× ŚWIETNIE+ na ślepo (bez trybu: przy mnożniku ×1.50+) | wyczyn |
-| 23.12 | Sernik Babci | N× równe 5.00, większe N niż Śledzie | świąteczne |
+Testowa implementacja: `app/lib/model/event_rounds.dart` (czysty Dart,
+gra jeszcze z niej nie korzysta), testy `app/test/event_rounds_test.dart`,
+raport `dart run tool/event_report.dart`. Grywalny prototyp:
+[`wizualizacje/23-warianty.html`](wizualizacje/23-warianty.html).
 
-Sernik: „Babcia mówi, że sernik nie jest wigilijny. Babcia piecze go co
-roku”. To ten sam sernik, który wlatuje przy 5.00 na skinie Punkt piąta.
+### 3.1 Co trzeba zrobić, żeby wygrać
 
-**Pierwsza gwiazdka (24.12 od 16:00):** pierwszy przedmiot sezonowy tego
-popołudnia to gwiazdka zamiast prezentu. Złapana daje Szał dwa razy
-dłuższy i krótką kwestię Babci. Nie jest potrzebna do żadnej nagrody.
+Okna jak w zwykłej grze: PERFEKT ±0.015, ŚWIETNIE ±0.030, DOBRZE ±0.050.
 
-Zasady (jak R-WYZ i R-SEZ):
-- liczą się dotknięcia na obu zegarach, także w pętlach; zakupy
-  automatycznego kupca też;
-- potrawa niedostępna dla gracza (np. bez trybu Na ślepo) dostaje
-  zamiennik z tej samej grupy, nigdy zadanie nie do zrobienia;
-- raz dziennie ↻ wymiana jednej nieukończonej potrawy na inne zadanie;
+| Od | Wariant | Jak wygląda runda | Łatwiejsza potrawa | Trudniejsza potrawa |
+|---|---|---|---|---|
+| 18.12 | **Opłatek** | dwa stuknięcia: 2.50 i 5.00 | Barszcz: oba DOBRZE+ | Uszka: oba ŚWIETNIE+ |
+| 19.12 | **Zamieć** | cel 5.00, między 3.2 a 3.6 s śnieg zasłania tarczę i pasek | Pierogi: DOBRZE+ | Kapusta: ŚWIETNIE+ |
+| 20.12 | **Kulig** | stoper ×1.5, cel 5.00 na tarczy (po 3.33 s); liczy się czas na tarczy | Grzybowa: DOBRZE+ | Śledzie: ŚWIETNIE+ |
+| 21.12 | **Przestawiony zegar** | cel losowy 3.00–8.00 co 0.25, widać go przed rundą | Kompot: DOBRZE+ | Kutia: ŚWIETNIE+ |
+| 22.12 | **Dwanaście potraw** | 12 rund, czasy się sumują i mają dać 60.00; widać tylko sumę | Pierniki: suma ±0.050 | Makowiec: suma ±0.030 |
+| 18.12 | Karp | zwykła gra: łap prezenty (w evencie co ok. 5 min zamiast 5–15) | 2 prezenty | — |
+| 23.12 | Sernik Babci | zwykła runda | N× równe 5.00 | — |
+
+Liczbę wygranych N gra dobiera do gracza tak jak w wyzwaniach (R-WYZ-2):
+tyle, ile osiąga w 60% symulowanych 4-minutowych sesji, co najmniej 1,
+najwyżej 30. Minuta to zawsze jedna udana minuta, Karp zawsze 2 prezenty.
+
+„Dwanaście potraw” **to nie jest 12× 5.00 z rzędu.** Liczy się tylko
+suma: kto w 3. rundzie stuknie 5.06, w 4. celuje w 4.94. Ostatnia runda
+wszystko naprawia, więc wynik zależy głównie od jednego, ostatniego
+stuknięcia i od rachunku w głowie.
+
+### 3.2 Symulacja: czy to wykonalne
+
+Szansa na wygraną jednej rundy (minuta: jednej próby 12 rund) dla
+graczy o typowym błędzie 20–150 ms (nowy gracz w grze: 75 ms):
+
+| Potrawa | 20 ms | 40 ms | 60 ms | 80 ms | 100 ms | 150 ms |
+|---|---|---|---|---|---|---|
+| Barszcz | 96% | 54% | 30% | 17% | 13% | 6% |
+| Uszka | 68% | 25% | 13% | 7% | 4% | 2% |
+| Pierogi | 38% | 36% | 34% | 30% | 29% | 20% |
+| Kapusta | 24% | 23% | 22% | 19% | 18% | 13% |
+| Grzybowa | 91% | 57% | 43% | 32% | 27% | 18% |
+| Śledzie | 69% | 39% | 26% | 20% | 16% | 10% |
+| Kompot | 98% | 74% | 55% | 42% | 36% | 23% |
+| Kutia | 83% | 50% | 35% | 26% | 21% | 14% |
+| Pierniki | 99% | 78% | 59% | 43% | 37% | 25% |
+| Makowiec | 85% | 52% | 39% | 28% | 22% | 17% |
+| Sernik | 37% | 20% | 13% | 9% | 8% | 5% |
+
+Ile wygranych gra każe zdobyć (N) i ile minut gry to zajmuje (mediana /
+90% graczy):
+
+| Potrawa | 20 ms | 40 ms | 60 ms | 80 ms | 100 ms | 150 ms |
+|---|---|---|---|---|---|---|
+| Barszcz | 30 · 2.9/3 | 22 · 3.8/5 | 12 · 3.7/5 | 6 · 3.0/5 | 4 · 2.9/5 | 2 · 2.8/6 |
+| Uszka | 28 · 3.9/4 | 10 · 3.7/5 | 4 · 3.0/5 | 2 · 2.7/5 | 1 · 1.6/5 | 1 · 3.3/11 |
+| Karp | 2 · 9.5/24 | 2 · 10/26 | 2 · 10/24 | 2 · 11/26 | 2 · 11/26 | 2 · 11/26 |
+| Pierogi | 16 · 3.9/5 | 14 · 3.6/5 | 14 · 3.8/5 | 12 · 3.6/5 | 11 · 3.6/5 | 8 · 3.4/5 |
+| Kapusta | 9 · 3.4/5 | 8 · 3.2/5 | 8 · 3.7/5 | 7 · 3.3/5 | 6 · 3.3/5 | 5 · 3.1/5 |
+| Grzybowa | 30 · 2.2/2 | 30 · 3.4/4 | 24 · 3.8/5 | 17 · 3.6/4 | 15 · 3.8/5 | 10 · 3.6/5 |
+| Śledzie | 30 · 3.0/3 | 22 · 3.8/5 | 13 · 3.4/4 | 10 · 3.4/5 | 8 · 3.3/5 | 6 · 3.7/6 |
+| Kompot | 30 · 3.2/3 | 28 · 3.9/4 | 21 · 3.8/5 | 15 · 3.7/5 | 13 · 3.8/5 | 8 · 3.3/5 |
+| Kutia | 30 · 3.7/4 | 18 · 3.7/5 | 13 · 3.9/5 | 8 · 3.1/5 | 7 · 3.4/5 | 5 · 3.4/6 |
+| Pierniki | 1 · 1.1/1 | 1 · 1.1/2 | 1 · 1.1/3 | 1 · 2.3/6 | 1 · 2.3/6 | 1 · 3.4/10 |
+| Makowiec | 1 · 1.1/2 | 1 · 1.1/5 | 1 · 2.3/7 | 1 · 3.4/8 | 1 · 3.4/10 | 1 · 5.7/16 |
+| Sernik | 10 · 2.5/3 | 7 · 3.3/5 | 5 · 3.5/6 | 3 · 2.7/5 | 3 · 3.4/6 | 2 · 2.8/7 |
+
+Wnioski:
+- **Wszystko jest wykonalne dla każdego** od 20 do 150 ms: mediana
+  2–4 min na potrawę, cały stół ok. 45–60 min gry (test pilnuje 25–75).
+- Najtrudniejsze dla słabych graczy: **Uszka** (2% na rundę przy 150 ms,
+  ale N = 1, 90% graczy w 11 min) i **Makowiec** (90% w 16 min). Jeśli
+  playtest pokaże frustrację: Uszka „jedno ŚWIETNIE+, drugie DOBRZE+”.
+- **Zamieć wyrównuje szanse:** dobremu graczowi zabiera najwięcej (z 96%
+  na 38%), słabemu najmniej. To jedyny wariant, w którym gracz 150 ms
+  wygrywa co piątą rundę.
+- **Minuta działa tylko dzięki poprawianiu:** gracz 60 ms, który
+  odrabia 80% spóźnienia, ma 39% na Makowiec; ten sam gracz bez
+  poprawiania ma poniżej 15% (test to sprawdza). Dlatego na ekranie
+  musi być widać bieżącą sumę.
+- Karp przy zwykłej częstotliwości złotego zegarka (5–15 min) zajmował
+  ok. 33 min dla 3 prezentów. Stąd 2 prezenty i prezenty co ok. 5 min,
+  dopóki Karp nie jest złapany.
+
+**Założenia modelu, do sprawdzenia w prototypie** (`TapModel`): dwa cele
+w rundzie i nowy cel to błąd ×1.1; bez widoku tarczy dochodzi 6% ukrytego
+czasu (prawo Webera); w Kulig gracz myli się o tyle samo milisekund co
+zwykle, a tarcza mnoży to ×1.5; w minucie gracz poprawia 80% różnicy.
+Prototyp pokazuje twój błąd w każdym wariancie obok tego, co zakłada
+model. Jeśli wyjdzie wyraźnie gorzej, trzeba poluzować warunki.
+
+Pierwsza gwiazdka (24.12 od 16:00) bez zmian: pierwszy przedmiot
+sezonowy to gwiazdka, która daje dwa razy dłuższy Szał.
+
+Zasady wspólne:
+- rundy wariantu nie ruszają combo, dziennych wyzwań ani osiągnięć
+  (to osobna gra przy stole), ale płacą Tiki jak zwykłe trafienia;
+- wariant gra się z arkusza „Stół”, gracz w każdej chwili wraca do
+  zwykłej gry;
 - po 27.12 nieukończone znikają, ukończone, a nieodebrane wypłacają się
   same (R-WYZ-5).
+
+Koszt: więcej pracy niż przebrane wyzwania (cel rundy, prędkość stopera,
+drugie stuknięcie, śnieg, suma minuty). Realne wydanie ok. 20–21.12.
+Event i tak startuje 18.12 starym prostym celem, a stół przychodzi
+z aktualizacją; potrawy otwierają się po kolei, więc nic nie przepada.
 
 ## 4. Nagrody
 
@@ -126,11 +200,10 @@ Event świąteczny ma od razu przygotować sylwestrowy:
   etap sylwestrowego odliczania zaliczony z góry i krótka kwestia
   Chronosa. Kto nie skończył Wigilii, nic nie traci w Sylwestrze, tylko
   zaczyna od zera.
-- **Wspólny mechanizm „toru zadań”:** `seasons.list[].track` w
-  `balance.json` (lista zadań, dzień otwarcia, progi nagród). Sylwester
-  użyje tego samego kodu z innym wyglądem: **„Odliczanie do północy”**,
-  10 zadań = sekundy 10…1, ostatnie zadanie otwiera się 31.12. Pasuje do
-  gry o stoperze.
+- **Wspólny mechanizm wariantów rund** (`event_rounds.dart`): Sylwester
+  dokłada swoje warianty, np. **„Odliczanie do północy”**: stoper liczy
+  w dół od 10 i trzeba trafić 0.00. Tor 10 zadań = sekundy 10…1,
+  ostatnie otwiera się 31.12.
 - **Rozdział wyglądu, żeby eventy się nie zlewały:** Wigilia to ciepło
   i dom (krem, ceglasty, choinkowa zieleń, śnieg, świeczki, piernik).
   Fajerwerki, konfetti, złoto na granacie i szampan **zostawiamy dla
@@ -142,10 +215,12 @@ Event świąteczny ma od razu przygotować sylwestrowy:
 
 ## 6. Co trzeba zrobić
 
-1. `balance.json`: `seasons.list[christmas].track` (12 zadań: rodzaj,
-   grupa, dzień otwarcia), progi nagród; sprawdzanie pliku.
-2. `Economy`: tor zadań na silniku wyzwań (cele z R-WYZ-2, postęp,
-   odbiór, wymiana, autowypłata), próg gwiazdki, prezent z blokadą daty.
+1. `balance.json`: liczby z `Variants` i `eventDishes` (dziś stałe
+   w `event_rounds.dart`), progi nagród; sprawdzanie pliku.
+2. Silnik rundy: cel inny niż 5.00, prędkość stopera, kilka stuknięć
+   w rundzie, zasłona śniegu, suma minuty; `Economy`: postęp potraw,
+   odbiór, autowypłata, próg gwiazdki, prezent z blokadą daty. Model
+   i dobór N już są (`event_rounds.dart`).
 3. UI: arkusz „Stół” (12 talerzy, puste z datą, pełne z potrawą, talerz
    wędrowca, pasek progów 4/8/12), plakietka „7/12” w nagłówku zamiast
    „2/5 · 31/50”, toast z „Odbierz” jak przy wyzwaniach.
@@ -156,8 +231,10 @@ Event świąteczny ma od razu przygotować sylwestrowy:
    (`season`, `tier`), `season_gift_open`.
 7. Panel diagnostyczny: podgląd stołu na każdy dzień 18–27.12 (R-SEZ-6).
 8. Testy: daty graniczne (18.12 00:00, 27.12 23:59, zmiana strefy),
-   gracz bez trybu Na ślepo, wejście pierwszy raz 26.12, prezent przed
-   i po północy.
+   wejście pierwszy raz 26.12, prezent przed i po północy. Wykonalność
+   wariantów: `event_rounds_test.dart` (już jest).
+9. Playtest prototypu (`wizualizacje/23-warianty.html`) na 3–5 osobach:
+   czy ich błąd w wariantach zgadza się z modelem.
 
 Pozostałe wydarzenia (Walentynki, Halloween itd.) zostają przy prostym
 celu z R-SEZ-2, dopóki nie dostaną własnego toru.

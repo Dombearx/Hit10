@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Wigilia: warianty rund</title>
+<meta name="claude:search" content="Grywalny prototyp pięciu świątecznych wariantów rundy w grze o zatrzymaniu stopera równo na 5.00: Opłatek, Zamieć, Kulig, Przestawiony zegar i Dwanaście potraw. Gracz stuka w arenę, widzi ocenę trafienia, licznik zaliczonych potraw i swoją celność w każdym wariancie. Wygląda jak ekran mobilnej gry z dużym stoperem na zielonym, zimowym tle.">
+<link href="https://fonts.googleapis.com/css2?family=Paytone+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: narzędzie do zabawy i pomiaru, krótko, po polsku
+   IDEA: ekran gry: duży stoper pod kciukiem, warianty jak zakładki potraw
+   PICTURE: sama arena z tarczą, śniegiem i wynikiem; to jest obrazek
+   COLOUR and TYPE: choinkowa zieleń, krem tarczy, ceglasty akcent; Paytone One + Nunito jak w grze
+   LAYOUT: wybór wariantu, arena, licznik potraw, tabela celności */
+:root{color-scheme:light dark;--bg:light-dark(#fbf3e2,#1b1410);--ink:light-dark(#3a2414,#f6ead7);--mute:light-dark(#7a5d48,#c9b39c);--card:light-dark(#fffaf0,#2a1f18);--line:light-dark(#e6d6bb,#4a3a2e);--pine:#2f6f62;--brick:#c8553d;--mus:#e3a83b;--brown:#4a2a17}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:16px max(4vw,12px) 40px}
+h1{font:400 clamp(26px,5vw,34px)/1.1 "Paytone One",sans-serif;margin:4px 0 6px}
+p{margin:0 0 10px}.mute{color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chips button{font:800 15px Nunito,sans-serif;min-height:44px;padding:8px 14px;border-radius:99px;border:2px solid var(--brown);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--brick);color:#fff}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
+.rule b{color:var(--brick)}
+#arena{position:relative;margin:14px 0;height:min(64vh,520px);border-radius:26px;background:linear-gradient(#21564b,#7fb8a6 70%,#e9f3ef);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;border:4px solid #1d1611}
+#arena:focus-visible{outline:3px solid var(--mus);outline-offset:3px}
+#dial{position:absolute;left:50%;top:52%;width:min(66vw,300px);aspect-ratio:1;transform:translate(-50%,-50%)}
+#info{position:absolute;top:14px;left:0;right:0;text-align:center;color:#fff;font-weight:800;font-size:17px;text-shadow:0 1px 2px #0006;padding:0 12px}
+#verdict{position:absolute;bottom:22px;left:0;right:0;text-align:center;font:400 26px "Paytone One",sans-serif;color:var(--brown);padding:0 10px}
+#verdict small{display:block;font:800 15px Nunito,sans-serif;color:var(--brown)}
+#snow{position:absolute;inset:0;opacity:0;transition:opacity .35s;pointer-events:none;background:radial-gradient(circle at 50% 52%,#fff 0 38%,#ffffffe6 48%,#fff0 70%)}
+#snow.on{opacity:1}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.btn{font:800 15px Nunito,sans-serif;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--brown);background:var(--card);color:var(--ink);cursor:pointer}
+.dishes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:10px 0}
+.dish{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.dish b{font:400 24px/1 "Paytone One",sans-serif;color:var(--brick);float:right}
+.dish span{font-size:14px;color:var(--mute);display:block}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+th{color:var(--mute)}
+.scroll{overflow-x:auto}
+@media(prefers-reduced-motion:reduce){#snow{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Wigilia: warianty rund</h1>
+  <p class="mute">Prototyp do sprawdzenia, czy warianty są wykonalne. Stuknij arenę (albo spację), kiedy stoper pokaże cel. Okna jak w grze bez umiejętności: PERFEKT ±0.015, ŚWIETNIE ±0.030, DOBRZE ±0.050. Najpierw zagraj ok. 20 zwykłych rund, żeby tabela znała twoją zwykłą celność.</p>
+  <div class="chips" id="chips" role="group" aria-label="Wariant"></div>
+  <div class="rule" id="rule"></div>
+  <div id="arena" tabindex="0" aria-label="Arena: stuknij, gdy stoper pokaże cel">
+    <svg id="dial" viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="94" fill="#fff6e6" stroke="#4a2a17" stroke-width="6"/>
+      <circle cx="100" cy="100" r="80" fill="none" stroke="#e6d6bb" stroke-width="10"/>
+      <circle id="ring" cx="100" cy="100" r="80" fill="none" stroke="#2f6f62" stroke-width="10" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="0 999"/>
+      <g id="marks"></g>
+      <text id="digits" x="100" y="118" text-anchor="middle" font-family="Paytone One" font-size="50" fill="#4a2a17">0.00</text>
+    </svg>
+    <div id="snow"></div>
+    <div id="info"></div>
+    <div id="verdict">Stuknij, żeby zacząć</div>
+  </div>
+  <div class="row"><button class="btn" id="pause">Pauza</button><button class="btn" id="reset">Wyczyść wyniki</button><span class="mute" id="saved"></span></div>
+  <div class="dishes" id="dishes"></div>
+  <h2 style="font:400 22px 'Paytone One',sans-serif;margin:18px 0 6px">Twoja celność</h2>
+  <p class="mute">Błąd typowy to średni kwadratowy błąd stuknięcia w czasie tarczy. „Model” to błąd, jaki zakłada symulacja w <code>event_rounds.dart</code> dla twojej zwykłej celności; jeśli twój jest dużo większy, model jest za łaskawy.</p>
+  <div class="scroll"><table><thead><tr><th>Wariant</th><th>Rundy</th><th>Średnio</th><th>Błąd typowy</th><th>Model</th><th>Wygrane łatwe</th><th>Wygrane trudne</th></tr></thead><tbody id="stats"></tbody></table></div>
+</div>
+<script>
+{
+const W={perfect:.015,great:.03,good:.05};
+const V={
+ normal:{name:'Zwykła',rule:'Zwykła runda: cel 5.00. Służy do zmierzenia twojej zwykłej celności.',easy:'DOBRZE+',hard:'ŚWIETNIE+'},
+ wafer:{name:'Opłatek',rule:'Dwa stuknięcia w rundzie: <b>2.50</b> i <b>5.00</b>. Barszcz: oba co najmniej DOBRZE. Uszka: oba co najmniej ŚWIETNIE.',easy:'Barszcz',hard:'Uszka'},
+ blizzard:{name:'Zamieć',rule:'Cel <b>5.00</b>, ale między 3.2 a 3.6 s śnieg zasłania tarczę. Pierogi: DOBRZE+. Kapusta: ŚWIETNIE+.',easy:'Pierogi',hard:'Kapusta'},
+ sleigh:{name:'Kulig',rule:'Stoper pędzi <b>×1.5</b>, cel 5.00 na tarczy (po 3.33 s). Liczy się czas na tarczy. Grzybowa: DOBRZE+. Śledzie: ŚWIETNIE+.',easy:'Grzybowa',hard:'Śledzie'},
+ shifted:{name:'Przestawiony zegar',rule:'Babcia przestawiła zegar: cel losowy od <b>3.00 do 8.00</b> co 0.25, widać go przed rundą i na tarczy. Kompot: DOBRZE+. Kutia: ŚWIETNIE+.',easy:'Kompot',hard:'Kutia'},
+ minute:{name:'Dwanaście potraw',rule:'12 rund, czasy się sumują i <b>razem mają dać 60.00</b>. Widać tylko sumę, resztę liczysz sam: spóźnienie w jednej rundzie odrób w następnej. Pierniki: wynik ±0.050. Makowiec: ±0.030.',easy:'Pierniki',hard:'Makowiec'}};
+const MODEL={twoTap:1.1,blindCv:.06,newTarget:1.1,speed:1.5};
+let S;try{S=JSON.parse(localStorage.getItem('wigilia-warianty'))}catch(e){}
+if(!S||!S.v)S={v:{}};
+for(const k in V)S.v[k]=S.v[k]||{errs:[],rounds:0,easy:0,hard:0};
+const save=()=>{try{localStorage.setItem('wigilia-warianty',JSON.stringify(S))}catch(e){}};
+let mode='normal',round=null,paused=true,minute=null,raf=0;
+const $=id=>document.getElementById(id);
+const arena=$('arena'),digits=$('digits'),ring=$('ring'),snow=$('snow'),info=$('info'),verdict=$('verdict'),marks=$('marks');
+const C=2*Math.PI*80;
+function chips(){$('chips').innerHTML=Object.entries(V).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k==mode}">${v.name}</button>`).join('');$('rule').innerHTML=V[mode].rule}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.k;minute=null;stop();chips();info.textContent='';verdict.innerHTML='Stuknij, żeby zacząć';draw(0);dishes()});
+function newRound(){
+ const r={targets:[5],speed:1,hide:null,taps:[]};
+ if(mode=='wafer')r.targets=[2.5,5];
+ if(mode=='blizzard')r.hide=3.2+Math.random()*.4;
+ if(mode=='sleigh')r.speed=1.5;
+ if(mode=='shifted')r.targets=[3+Math.floor(Math.random()*21)*.25];
+ if(mode=='minute'&&!minute)minute={times:[]};
+ r.end=r.targets[r.targets.length-1]+.3;
+ return r}
+function showMarks(r){marks.innerHTML=r.targets.map(t=>{const a=(t/Math.max(5,r.end-.3))*2*Math.PI-Math.PI/2;return `<circle cx="${100+80*Math.cos(a)}" cy="${100+80*Math.sin(a)}" r="6" fill="#c8553d" stroke="#4a2a17" stroke-width="2"/>`}).join('')}
+function start(){paused=false;round=newRound();showMarks(round);snow.classList.remove('on');
+ info.textContent=mode=='shifted'?`Cel: ${round.targets[0].toFixed(2)}`:mode=='minute'?`Runda ${minute.times.length+1}/12 · suma ${minute.times.reduce((a,b)=>a+b,0).toFixed(2)}`:mode=='wafer'?'Cel: 2.50 i 5.00':mode=='sleigh'?'Kulig ×1.5 · cel 5.00':mode=='blizzard'?'Zamieć · cel 5.00':'Cel: 5.00';
+ verdict.innerHTML='';const delay=600;round.t0=performance.now()+delay;draw(0);cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
+function stop(){paused=true;cancelAnimationFrame(raf);round=null}
+function dial(now){return Math.max(0,(now-round.t0)/1000*round.speed)}
+function draw(d){digits.textContent=d.toFixed(2);const full=Math.max(5,round?round.end-.3:5);ring.setAttribute('stroke-dasharray',`${Math.min(1,d/full)*C} 999`)}
+function tick(){if(!round)return;const d=dial(performance.now());
+ if(round.hide!=null&&d>=round.hide)snow.classList.add('on');
+ draw(d);if(d>=round.end){finish();return}raf=requestAnimationFrame(tick)}
+function grade(e){const a=Math.abs(e);return a<W.perfect?0:a<W.great?1:a<W.good?2:3}
+const TN=['PERFEKT','ŚWIETNIE','DOBRZE','PUDŁO'];
+function finish(){const r=round;round=null;cancelAnimationFrame(raf);snow.classList.remove('on');
+ const st=S.v[mode];
+ if(mode=='minute'){const t=r.taps.length?r.taps[0]:r.end;minute.times.push(t);draw(t);
+  const sum=minute.times.reduce((a,b)=>a+b,0);
+  if(minute.times.length<12){verdict.innerHTML=`${t.toFixed(2)}<small>suma ${sum.toFixed(2)} · zostało ${12-minute.times.length} rund</small>`;setTimeout(()=>!paused&&start(),900);return}
+  const e=sum-60;st.errs.push(e);st.rounds++;const a=Math.abs(e);if(a<W.good)st.easy++;if(a<W.great)st.hard++;
+  verdict.innerHTML=`Suma ${sum.toFixed(2)}<small>${e>=0?'+':''}${e.toFixed(3)} · ${a<W.great?'Makowiec i Pierniki!':a<W.good?'Pierniki!':'tym razem nie'} · stuknij, żeby zacząć nową minutę</small>`;
+  minute=null;save();stats();dishes();paused=true;return}
+ // nearest free target
+ const free=r.targets.map((t,i)=>i),err=r.targets.map(()=>null);
+ for(const t of r.taps){if(!free.length)break;free.sort((a,b)=>Math.abs(t-r.targets[a])-Math.abs(t-r.targets[b]));const i=free.shift();err[i]=t-r.targets[i]}
+ const g=err.map(e=>e==null?3:grade(e));
+ err.forEach(e=>{if(e!=null)st.errs.push(e)});st.rounds++;
+ const worst=Math.max(...g);if(worst<=2)st.easy++;if(worst<=1)st.hard++;
+ if(st.errs.length>400)st.errs.splice(0,st.errs.length-400);
+ const shown=r.taps.length?r.taps[r.taps.length-1]:r.end;draw(shown);
+ verdict.innerHTML=g.map(x=>TN[x]).join(' · ')+`<small>${err.map(e=>e==null?'brak':(e>=0?'+':'')+e.toFixed(3)).join('  ')}</small>`;
+ save();stats();dishes();setTimeout(()=>!paused&&start(),900)}
+function tap(ev){ev.preventDefault();
+ if(!round){start();return}
+ const now=(ev.timeStamp&&ev.timeStamp>1e3&&ev.timeStamp<performance.now()+50)?ev.timeStamp:performance.now();const d=dial(now);
+ if(d<1)return;
+ round.taps.push(d);
+ if(round.taps.length>=round.targets.length){finish()}}
+arena.addEventListener('pointerdown',tap);
+addEventListener('keydown',e=>{if(e.code=='Space'&&document.activeElement.tagName!='BUTTON'){tap(e)}});
+$('pause').addEventListener('click',()=>{stop();minute=null;verdict.innerHTML='Pauza · stuknij, żeby zacząć';info.textContent=''});
+$('reset').addEventListener('click',()=>{for(const k in V)S.v[k]={errs:[],rounds:0,easy:0,hard:0};save();stats();dishes()});
+const rms=a=>a.length?Math.sqrt(a.reduce((s,x)=>s+x*x,0)/a.length):null;
+const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
+function modelSigma(k,base){if(base==null)return null;
+ switch(k){case'normal':return base;case'wafer':return base*MODEL.twoTap;case'blizzard':return Math.sqrt(base**2+(MODEL.blindCv*1.6)**2);case'sleigh':return base*MODEL.speed;case'shifted':return base*MODEL.newTarget;case'minute':return base*1.1}}
+const ms=x=>x==null?'–':Math.round(x*1000)+' ms';
+function stats(){const base=S.v.normal.errs.length>=10?rms(S.v.normal.errs):null;
+ $('stats').innerHTML=Object.entries(V).map(([k,v])=>{const s=S.v[k];const pct=n=>s.rounds?Math.round(100*n/s.rounds)+'%':'–';
+  return `<tr><td>${v.name}</td><td>${s.rounds}</td><td>${s.errs.length?(mean(s.errs)>=0?'+':'')+ms(mean(s.errs)):'–'}</td><td>${ms(rms(s.errs))}</td><td>${k=='minute'?'–':ms(modelSigma(k,base))}</td><td>${pct(s.easy)}</td><td>${pct(s.hard)}</td></tr>`}).join('');
+ $('saved').textContent=base?`Twoja zwykła celność: ${ms(base)}`:'Zagraj 10+ zwykłych rund'}
+function dishes(){const v=V[mode],s=S.v[mode];
+ $('dishes').innerHTML=`<div class="dish"><b>${s.easy}</b>${v.easy}<span>${mode=='minute'?'udane minuty ±0.050':'wygrane rundy, łatwiejsza potrawa'}</span></div><div class="dish"><b>${s.hard}</b>${v.hard}<span>${mode=='minute'?'udane minuty ±0.030':'wygrane rundy, trudniejsza potrawa'}</span></div>`}
+chips();stats();dishes();
+}
+</script>
+</body>
+</html>
