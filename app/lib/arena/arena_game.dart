@@ -1446,7 +1446,10 @@ class Dial extends Component {
     }
     if (art != null) {
       final v = art.view
-        ..mult = engine.comboMultiplier().clamp(1.0, 5.0)
+        ..mult = SkinView.comboLevel(
+          ctrl.state.comboStreak,
+          engine.econ.comboCapTop(),
+        )
         ..golden = golden
         ..frenzy = engine.frenzy > 1 || ticket.frenzy
         ..blind = slot.blind

@@ -804,16 +804,11 @@ class ChessPair extends ChessSkin {
     final m = _mate;
     final mult = math.max(view.mult, m?.view.mult ?? 1);
     final at = math.max(capsAt, m?.capsAt ?? -9);
-    final caps = [
-      'fig_pionek',
-      'fig_goniec',
-      'fig_wieza',
-      'fig_hetman',
-    ].take(math.max(0, mult.floor() - 1).clamp(0, 4)).toList();
+    final caps = captured(mult, now);
     final mid = C + toMid * R;
     for (var i = 0; i < caps.length; i++) {
       var ddy = 0.0, a = 1.0;
-      final e = now - at - .2 - i * .18;
+      final e = capAge(i, now, at);
       if (e < .4 && !reduce) {
         if (e < 0) {
           a = 0;

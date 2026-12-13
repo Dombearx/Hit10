@@ -79,24 +79,35 @@ class StatusLine extends StatelessWidget {
           ? const SizedBox(key: Key('status-line'), height: height)
           : const SizedBox.shrink(key: Key('status-line'));
     }
+    // Where the goal's progress fills the pill, the effects' time left
+    // drains from full to empty (owner, 13.12.2026), one band each.
+    final drains = [
+      if (e.frenzyLeft > 0)
+        _Drain(
+          key: const Key('drain-frenzy'),
+          share: e.frenzyShare,
+          color: Palette.neonMagenta,
+        ),
+      if (e.hotHandLeft > 0)
+        _Drain(
+          key: const Key('drain-hothand'),
+          share: e.hotHandShare,
+          color: Palette.perfectDeep,
+        ),
+    ];
     final Widget rest;
     if (chips.isNotEmpty) {
-      rest = Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 4),
-        child: Center(
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                for (final (i, chip) in chips.indexed) ...[
-                  if (i > 0) const SizedBox(width: 5),
-                  chip,
-                ],
-              ],
+      rest = Stack(
+        children: [
+          if (drains.isNotEmpty)
+            Positioned.fill(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [for (final d in drains) Expanded(child: d)],
+              ),
             ),
-          ),
-        ),
+          Positioned.fill(child: _chipRow(chips)),
+        ],
       );
     } else {
       rest = goal;
@@ -132,6 +143,40 @@ class StatusLine extends StatelessWidget {
       child: alone ? Center(child: pill) : pill,
     );
   }
+
+  Widget _chipRow(List<Widget> chips) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 4),
+    child: Center(
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final (i, chip) in chips.indexed) ...[
+              if (i > 0) const SizedBox(width: 5),
+              chip,
+            ],
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+/// An effect's time left as a band filling the goal's place from the left,
+/// shrinking as it runs out; smoothed over the controller's 10 Hz updates.
+class _Drain extends StatelessWidget {
+  const _Drain({super.key, required this.share, required this.color});
+  final double share;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => AnimatedFractionallySizedBox(
+    duration: const Duration(milliseconds: 120),
+    alignment: Alignment.centerLeft,
+    widthFactor: share.clamp(0.0, 1.0),
+    child: ColoredBox(color: color.withValues(alpha: 0.5)),
+  );
 }
 
 class _Chip extends StatelessWidget {

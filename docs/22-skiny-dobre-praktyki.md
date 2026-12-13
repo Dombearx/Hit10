@@ -17,6 +17,15 @@ z konkretnej poprawki. W nawiasie: skąd.
 4. Rzadkość mówi, ile skin robi: zwykła (kod), rzadka (+ ramka PNG), epicka
    (+ spoczynek, własny PERFEKT i pudło), legendarna (+ postać z minami,
    mnożnik, własna Złota Sekunda i Szał, własne dźwięki).
+5. **Mnożnik na skinie to poziom combo, nie liczba z gry.** `SkinView.mult`
+   idzie od 1 (bez combo) do 5 (seria równa najwyższemu limitowi, jaki da
+   się kupić: bazowy + pełne ulepszenie combo, dziś 35), krok co ćwierć
+   tego limitu: figura, macka, kawałek sernika, dłuższy lont. Kupując
+   wyższy limit, gracz odblokowuje też kolejne ozdoby; zasady pętli
+   (Krótki lont) mogą przekroczyć limit, skin zostaje wtedy na 5.
+   Prawdziwy mnożnik (×1,25 bez ulepszeń, najwyżej ok. ×3,45) nie
+   dochodził do kroków skinów i przy pełnym combo tacka Szachów miała
+   jeden pionek (13.12.2026).
 
 ## 2. Reakcje na wyniki
 

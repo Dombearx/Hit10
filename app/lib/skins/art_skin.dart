@@ -45,7 +45,17 @@ Color rgba(int r, int g, int b, double a) =>
 
 /// What the game says about the round, each frame.
 class SkinView {
+  /// The combo on the skins' own scale, 1 (none) to 5 (the streak at the
+  /// top cap one can buy): the skins grow a piece, a tentacle or a slice at
+  /// each whole step ([comboLevel]). Not the game's multiplier.
   double mult = 1;
+
+  /// [streak] of [cap] on the skins' 1..5 scale: a step every quarter of
+  /// [cap], the last one only at it. [cap] is the cap with the combo skill
+  /// bought out (`comboCapTop` of the economy), so a higher cap bought brings the
+  /// later pieces in (owner, 13.12.2026); a loop's rules may go past it.
+  static double comboLevel(int streak, int cap) =>
+      cap <= 0 ? 1 : 1 + 4 * streak.clamp(0, cap) / cap;
   bool golden = false;
   bool frenzy = false;
   bool blind = false;

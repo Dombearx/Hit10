@@ -360,7 +360,8 @@ class ElderSkin extends ArtSkin with _OwnParts {
     }
   }
 
-  /// The head again in front of the ring(s), never over a face (r < 1.02).
+  /// The head again in front of the ring(s), never over the [faces] given
+  /// (r < 1.02).
   void headFront(SkinFrame f, List<Offset> faces) {
     final R = f.R, c = f.c;
     if (hlist.isNotEmpty) {
@@ -1074,7 +1075,7 @@ class ElderPair extends ElderSkin {
   ElderPair? get _mate => mate as ElderPair?;
 
   /// The head, from the middle between the faces: big, up between the two
-  /// rings, never over a face (owner, 5.12.2026: 12 o'clock stays clear).
+  /// rings (owner, 5.12.2026); its tentacles reach over both faces.
   static const _hx = 0.0, _hy = -1.45;
 
   @override
@@ -1115,13 +1116,23 @@ class ElderPair extends ElderSkin {
     final dt = _last < 0 ? 0.0 : math.min(.05, math.max(0.0, now - _last));
     _last = now;
     _mirrored(f, () => tentFront(f));
-    if (side == 1) {
-      headFront(f.moved(toMid), [
-        Offset(f.cx, f.cy),
-        Offset(f.cx + 2 * toMid * f.R, f.cy),
-      ]);
-    }
-    _mirrored(f, () => restFront(f, t, dt));
+    // The head's tentacles lie over both faces alike (owner, 13.12.2026:
+    // they covered the left face but went under the right one); the
+    // digits stay on top anyway.
+    if (side == 1) headFront(f.moved(toMid), const []);
+    _outer(f, () => restFront(f, t, dt));
+  }
+
+  /// The miss's blow, the ink and the bubbles from each dial's outer side:
+  /// mirrored like the tentacles they met in the middle, the right dial's
+  /// blow struck the head's face and the left one's hid under it (owner,
+  /// 13.12.2026).
+  void _outer(SkinFrame f, void Function() draw) {
+    if (side == 1) return draw();
+    f.c.save();
+    _mirror(f);
+    draw();
+    f.c.restore();
   }
 }
 

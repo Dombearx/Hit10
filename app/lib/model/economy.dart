@@ -159,6 +159,12 @@ class Economy {
       (ruleOn('shortFuse') ? _rule('shortFuse', 'capBonus').round() : 0) +
       (sealed('shortFuse') ? _seal('shortFuse', 'capBonus').round() : 0);
 
+  /// The cap with the combo skill bought out, a loop's rules aside: the
+  /// skins' combo pieces fill up to it, so buying a higher cap brings them
+  /// in (owner, 13.12.2026).
+  int comboCapTop() =>
+      b.combo.baseCap + (_per('combo') * b.skill('combo').maxLevel).round();
+
   double strikePower() => 1 + _per('power') * level('power');
 
   double echoSeconds() => _per('echo') * level('echo');
