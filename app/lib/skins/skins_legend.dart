@@ -84,6 +84,9 @@ class ElderSkin extends ArtSkin with _OwnParts {
   // the head as drawn in back(), drawn again in front()
   double hx = _headX, hy = _headY, hrot = 0, hpop = 1;
   List<(String, double)> hlist = const [];
+  // the golden eyes' glow (R from the head's centre), drawn over the head
+  List<Offset> glow = const [];
+  double glowA = 0;
 
   @override
   void result(String kind, double now) {
@@ -265,7 +268,7 @@ class ElderSkin extends ArtSkin with _OwnParts {
   @override
   void back(SkinFrame f) {
     tentBack(f);
-    headBack(f, ev, evAt, _headX, _headY);
+    headPose(f, ev, evAt, _headX, _headY);
   }
 
   /// The tentacles behind the ring (one per multiplier step).
@@ -286,8 +289,9 @@ class ElderSkin extends ArtSkin with _OwnParts {
     }
   }
 
-  /// The head and its mood after [ev], at ([x0], [y0]) R from [f]'s centre.
-  void headBack(SkinFrame f, String? ev, double evAt, double x0, double y0) {
+  /// The head's pose and mood after [ev], at ([x0], [y0]) R from [f]'s
+  /// centre; [headFront] draws it.
+  void headPose(SkinFrame f, String? ev, double evAt, double x0, double y0) {
     final now = f.now, t = ev != null ? now - evAt : 99.0;
     var want2 = 'sleep';
     if (view.golden) {
@@ -323,23 +327,29 @@ class ElderSkin extends ArtSkin with _OwnParts {
     hrot = -.12 + wr + .08 * lift;
     hpop = pop * (1 + .04 * lift);
     hlist = prev != null ? [(prev, 1 - q), (cur, q)] : [(cur, 1.0)];
-    _head(f);
-    if ((view.golden || (ev == 'exact' && t < 3.2)) && !f.v.hid) {
-      final R = f.R, pulse = reduce ? 1.0 : .8 + .2 * math.sin(now * 5);
-      for (final (ex, ey) in _eyes) {
-        final x = f.cx + (x0 + (ex - .5) * headH * .72) * R,
-            y = f.cy + (y0 + br + (ey - .45) * headH) * R;
-        f.c.drawCircle(
-          Offset(x, y),
-          R * .16,
-          Paint()
-            ..blendMode = BlendMode.plus
-            ..shader = ui.Gradient.radial(Offset(x, y), R * .16, [
-              rgba(255, 215, 80, .75 * pulse),
-              rgba(255, 215, 80, 0),
-            ]),
-        );
-      }
+    final lit = (view.golden || (ev == 'exact' && t < 3.2)) && !f.v.hid;
+    glowA = lit ? (reduce ? 1.0 : .8 + .2 * math.sin(now * 5)) : 0;
+    glow = [
+      for (final (ex, ey) in _eyes)
+        Offset(x0 + (ex - .5) * headH * .72, y0 + br + (ey - .45) * headH),
+    ];
+  }
+
+  void _glow(SkinFrame f) {
+    if (glowA <= 0) return;
+    final R = f.R;
+    for (final e in glow) {
+      final o = Offset(f.cx + e.dx * R, f.cy + e.dy * R);
+      f.c.drawCircle(
+        o,
+        R * .16,
+        Paint()
+          ..blendMode = BlendMode.plus
+          ..shader = ui.Gradient.radial(o, R * .16, [
+            rgba(255, 215, 80, .75 * glowA),
+            rgba(255, 215, 80, 0),
+          ]),
+      );
     }
   }
 
@@ -349,7 +359,7 @@ class ElderSkin extends ArtSkin with _OwnParts {
     final dt = _last < 0 ? 0.0 : math.min(.05, math.max(0.0, now - _last));
     _last = now;
     tentFront(f);
-    headFront(f, [Offset(f.cx, f.cy)]);
+    headFront(f);
     restFront(f, t, dt);
   }
 
@@ -360,19 +370,11 @@ class ElderSkin extends ArtSkin with _OwnParts {
     }
   }
 
-  /// The head again in front of the ring(s), never over the [faces] given
-  /// (r < 1.02).
-  void headFront(SkinFrame f, List<Offset> faces) {
+  /// The whole head in front of the ring(s) and the face(s) (owner,
+  /// 13-14.12.2026: it moves over the faces and must stay on top).
+  void headFront(SkinFrame f) {
     final R = f.R, c = f.c;
     if (hlist.isNotEmpty) {
-      c.save();
-      final cut = Path()
-        ..fillType = PathFillType.evenOdd
-        ..addRect(Rect.fromCircle(center: Offset(f.cx, f.cy), radius: R * 30));
-      for (final o in faces) {
-        cut.addOval(Rect.fromCircle(center: o, radius: R * 1.02));
-      }
-      c.clipPath(cut);
       c.save();
       c.translate(R * .012, R * .025);
       for (final (n, al) in hlist) {
@@ -393,7 +395,7 @@ class ElderSkin extends ArtSkin with _OwnParts {
       }
       c.restore();
       _head(f);
-      c.restore();
+      _glow(f);
     }
   }
 
@@ -1107,7 +1109,7 @@ class ElderPair extends ElderSkin {
     if (side != 1) return;
     final m = _mate;
     final latest = m != null && m.evAt > evAt ? m : this;
-    headBack(f.moved(toMid), latest.ev, latest.evAt, _hx, _hy);
+    headPose(f.moved(toMid), latest.ev, latest.evAt, _hx, _hy);
   }
 
   @override
@@ -1119,7 +1121,7 @@ class ElderPair extends ElderSkin {
     // The head's tentacles lie over both faces alike (owner, 13.12.2026:
     // they covered the left face but went under the right one); the
     // digits stay on top anyway.
-    if (side == 1) headFront(f.moved(toMid), const []);
+    if (side == 1) headFront(f.moved(toMid));
     _outer(f, () => restFront(f, t, dt));
   }
 

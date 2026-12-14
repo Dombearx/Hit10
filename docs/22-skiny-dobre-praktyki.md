@@ -69,6 +69,9 @@ z konkretnej poprawki. W nawiasie: skąd.
 - **Macki i ozdoby wychodzą zza ramki, nie leżą na niej jak pająk.** Zgięcie
   na zewnątrz, czubek przy pierścieniu. Ostre poziome cięcie wygląda źle.
   Lepiej cały element przed ramką, ale poza tarczą (Przedwieczny `przed`).
+  Wyjątek: postać, która w ruchu wchodzi na tarczę, jest cała na wierzchu,
+  bez wycięcia okręgu tarczy (głowa Przedwiecznego na jednym i dwóch zegarach,
+  13-14.12.2026).
 - Skok figury jest niski, po tacce. Łuk nad tarczą przeleciałby przez cyfry.
 - Ruch w spoczynku: kołysanie wokół podstawy, nie podskakiwanie.
 - Gdy model nie umie czegoś narysować geometrycznie (kluczyk z góry, lont,
