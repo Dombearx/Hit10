@@ -78,6 +78,35 @@ def unhole(im, min_px=25, lo=150, spread=14, std=14):
     return Image.fromarray(a)
 
 
+def defringe(im, lo=70, steps=4):
+    """Zdejmuje szarą/białą obwódkę tła za ciemnym konturem głowy (14.12.2026: w spoczynku było
+    ją widać) i jasne drzazgi tła zamknięte między mackami. Tylko piksele neutralne: ciało (morskie,
+    b > r), pąkle i koralowiec (kremowe, g > b) i oczy zostają."""
+    a = np.asarray(im).copy()
+    g = a[..., :3].astype(int)
+    r_, g_, b_ = g[..., 0], g[..., 1], g[..., 2]
+    neutral = (g.max(-1) - g.min(-1) < 40) & (b_ - r_ < 8) & (g_ - b_ < 8)
+    light = neutral & (g.min(-1) > lo) & (a[..., 3] > 0)
+    out = a[..., 3] == 0
+    kill = np.zeros(out.shape, bool)
+    for _ in range(steps):   # od przezroczystego tła do konturu
+        ring = ndi.binary_dilation(out | kill) & ~(out | kill) & light
+        if not ring.any():
+            break
+        kill |= ring
+    pale = neutral & (g.min(-1) > 150) & (a[..., 3] > 0) & ~kill
+    lab, n = ndi.label(pale)
+    for i in range(1, n + 1):
+        m = lab == i
+        if m.sum() >= 4:
+            kill |= ndi.binary_dilation(m) & light
+    a[kill, 3] = 0
+    edge = ndi.binary_dilation(out | kill) & ~(out | kill) & neutral & (g.min(-1) > 55)
+    a[edge, 3] = (a[edge, 3] * .5).astype(np.uint8)
+    print('defringe', int(kill.sum()), 'px')
+    return Image.fromarray(a)
+
+
 # --- 6.1 Przedwieczny
 im = unhole(Image.open(PRZ / 'bezel2_full.png').convert('RGBA'))
 a = np.asarray(im)
@@ -89,7 +118,7 @@ im.save(C / 'prz_ramka.png')
 save_meta('prz_ramka', im, *fit(im, xs.mean(), ys.mean(), np.sqrt(face.sum() / np.pi)))
 for k in ['sleep', 'watch', 'alert', 'pleased', 'wrath', 'gold']:
     # głowy: szare tło między mackami bywa cieniowane (gradient), więc luźniejszy próg
-    unhole(Image.open(PRZ / f'head_{k}.png').convert('RGBA'), 8, lo=120, spread=22, std=30).save(C / f'prz_glowa_{k}.png')
+    defringe(unhole(Image.open(PRZ / f'head_{k}.png').convert('RGBA'), 8, lo=120, spread=22, std=30)).save(C / f'prz_glowa_{k}.png')
 sheet('p61_przedwieczny_macki', 3, 2, ['prz_macka1', 'prz_macka2', 'prz_macka_cios', 'prz_atrament', 'prz_babel', 'prz_babel_zloty'])
 
 # --- 6.2 Punkt piąta
