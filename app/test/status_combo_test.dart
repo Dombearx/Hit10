@@ -92,6 +92,73 @@ void main() {
     expect(tester.getRect(find.byKey(const Key('arena'))), arena);
   });
 
+  testWidgets('an effect\'s time left drains in the goal\'s place', (
+    tester,
+  ) async {
+    final c = await pump(
+      tester,
+      base()
+        ..loop = 3
+        ..frenzyLeft = 30,
+    );
+    Finder band(String key) => find.descendant(
+      of: find.byKey(Key(key)),
+      matching: find.byType(ColoredBox),
+    );
+    double width(String key) => tester.getSize(band(key)).width;
+    final line = tester.getRect(find.byKey(const Key('status-line')));
+    // The band eases to its new width over a few frames.
+    Future<void> settle() async {
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+    }
+
+    final loop = tester.getRect(find.byKey(const Key('loop-chip')));
+    final full = line.right - loop.right;
+    // A reload mid-Frenzy: what is left counts as the whole.
+    c.engine.updateEffects(0);
+    c.notifyListeners();
+    await settle();
+    expect(width('drain-frenzy'), closeTo(full, 1));
+    // A quarter gone: a quarter shorter.
+    c.engine.updateEffects(7.5);
+    c.notifyListeners();
+    await settle();
+    expect(width('drain-frenzy'), closeTo(full * .75, 1));
+    // Hot hand as well: a band each, one over the other.
+    c.engine.hotHandLeft = 10;
+    c.notifyListeners();
+    await settle();
+    final f = tester.getRect(band('drain-frenzy'));
+    final h = tester.getRect(band('drain-hothand'));
+    expect(h.top, closeTo(f.bottom, .5));
+    // (the loop's part is narrower with two chips)
+    final wide =
+        line.right - tester.getRect(find.byKey(const Key('loop-chip'))).right;
+    expect(h.width, closeTo(wide, 1));
+    expect(f.width, closeTo(wide * .75, 1));
+    // Over: no band.
+    c.engine.frenzyLeft = 0;
+    c.engine.hotHandLeft = 0;
+    c.notifyListeners();
+    await settle();
+    expect(find.byKey(const Key('drain-frenzy')), findsNothing);
+    expect(find.byKey(const Key('drain-hothand')), findsNothing);
+  });
+
+  test('the drain refills when the effect is extended', () {
+    final e = GameEngine(balance, GameState());
+    e.frenzyLeft = 20;
+    e.updateEffects(10);
+    expect(e.frenzyShare, closeTo(.5, 1e-9));
+    e.frenzyLeft = 0;
+    e.updateEffects(1);
+    expect(e.frenzyShare, 0);
+    e.frenzyLeft = 8; // a new, shorter one: full again
+    e.updateEffects(0);
+    expect(e.frenzyShare, 1);
+  });
+
   testWidgets('the combo and the price: two pills of one height', (
     tester,
   ) async {

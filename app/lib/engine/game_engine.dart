@@ -158,6 +158,20 @@ class GameEngine {
   double get hotHandLeft => s.hotHandLeft;
   set hotHandLeft(double v) => s.hotHandLeft = v;
 
+  /// How long the Frenzy / Hot hand ran when it last started or was
+  /// extended: the status line drains from full to empty over it. Not
+  /// saved: after a reload the rest counts as full ([updateEffects]).
+  double _frenzyFull = 0, _hotHandFull = 0;
+
+  /// The part of the Frenzy still to run, 1 to 0.
+  double get frenzyShare => _share(frenzyLeft, _frenzyFull);
+
+  /// The part of the Hot hand still to run, 1 to 0.
+  double get hotHandShare => _share(hotHandLeft, _hotHandFull);
+
+  static double _share(double left, double full) =>
+      left <= 0 ? 0 : left / math.max(left, full);
+
   /// What was left of the regular wait when the Cuckoo sent a Golden
   /// Second: it is extra, the regular one still comes (docs/18).
   double? _goldenResume;
@@ -191,6 +205,9 @@ class GameEngine {
   /// Advances golden-second and effect timers by [dt] seconds of play.
   /// Returns true when a golden clock just appeared.
   bool updateEffects(double dt) {
+    // After a reload the rest counts as the whole; an effect over forgets.
+    _frenzyFull = frenzyLeft > 0 ? math.max(_frenzyFull, frenzyLeft) : 0;
+    _hotHandFull = hotHandLeft > 0 ? math.max(_hotHandFull, hotHandLeft) : 0;
     frenzyLeft = math.max(0, frenzyLeft - dt);
     hotHandLeft = math.max(0, hotHandLeft - dt);
     frenzy = frenzyLeft > 0 ? b.golden.effect('frenzy').multiplier : 1;
@@ -363,6 +380,7 @@ class GameEngine {
       case 'frenzy':
         final secs = pick.duration * strength * econ.frenzyDurationFactor();
         frenzyLeft += secs; // the same effect again extends it (R-ZLOTA-4)
+        _frenzyFull = frenzyLeft;
         frenzy = pick.multiplier;
         return GoldenOutcome(
           GoldenEffect.frenzy,
@@ -384,6 +402,7 @@ class GameEngine {
       default:
         final secs = pick.duration * strength;
         hotHandLeft += secs;
+        _hotHandFull = hotHandLeft;
         return GoldenOutcome(
           GoldenEffect.hotHand,
           strength,

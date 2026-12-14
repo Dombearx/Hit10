@@ -648,6 +648,32 @@ class ChessSkin extends ArtSkin {
   double hop = -9, nod = -9, shame = -9, wob = -9, exactAt = -9, capsAt = -9;
   bool bigHop = false;
 
+  /// When each captured piece last came into the tray, and how many lie
+  /// there: a piece the growing combo adds slides in too, not only the
+  /// whole row after a 5.00.
+  final capIn = List.filled(4, -9.0);
+  int _caps = 0;
+
+  /// The captured pieces for [mult], one a combo step ([SkinView.mult]).
+  List<String> captured(double mult, double now) {
+    final n = math.max(0, (mult + 1e-6).floor() - 1).clamp(0, 4);
+    for (var i = _caps; i < n; i++) {
+      capIn[i] = now + (i - _caps) * .18;
+    }
+    _caps = n;
+    return const [
+      'fig_pionek',
+      'fig_goniec',
+      'fig_wieza',
+      'fig_hetman',
+    ].sublist(0, n);
+  }
+
+  /// Seconds since piece [i] started sliding in: after a 5.00 every piece
+  /// again, one after another; else since the combo brought it.
+  double capAge(int i, double now, double exactCaps) =>
+      now - math.max(exactCaps + .2 + i * .18, capIn[i]);
+
   @override
   void result(String kind, double now) {
     final exact = kind == 'exact',
@@ -798,15 +824,10 @@ class ChessSkin extends ArtSkin {
       );
     }
     // the multiplier: captured pieces in the tray, never on the digits
-    final caps = [
-      'fig_pionek',
-      'fig_goniec',
-      'fig_wieza',
-      'fig_hetman',
-    ].take(math.max(0, view.mult.floor() - 1).clamp(0, 4)).toList();
+    final caps = captured(view.mult, now);
     for (var i = 0; i < caps.length; i++) {
       var ddx = 0.0, ddy = 0.0, a = 1.0;
-      final e = now - capsAt - .2 - i * .18;
+      final e = capAge(i, now, capsAt);
       if (e < .4 && !reduce) {
         if (e < 0) {
           a = 0;
