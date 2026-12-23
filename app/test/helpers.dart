@@ -6,6 +6,13 @@ import 'package:hit10/ui/notifications.dart';
 Balance loadBalance() =>
     Balance.fromJsonString(File('assets/balance.json').readAsStringSync());
 
+/// The game's balance with every calendar event switched on.
+Balance loadBalanceWithSeasons() => Balance.fromJsonString(
+  File('assets/balance.json')
+      .readAsStringSync()
+      .replaceAll(RegExp(r'"on":\s*false,'), ''),
+);
+
 /// Reminder texts for tests: the kind and the numbers, no language.
 final testReminderTexts = ReminderTexts(
   offlineTitle: (a) => 'offline $a',

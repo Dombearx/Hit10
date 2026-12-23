@@ -183,7 +183,7 @@
   "skill_shield_desc": "A miss uses a charge instead of resetting the multiplier.",
   "skill_shield_label": "Charges",
   "skill_goldenTouch": "Golden Touch",
-  "skill_goldenTouch_desc": "The golden clock comes more often, and the Golden Second hits harder.",
+  "skill_goldenTouch_desc": "The golden clock comes more often, and the Golden Second pays more.",
   "skill_goldenTouch_label": "Golden clock every",
   "skillLevel": "Level {level}/{max}",
   "@skillLevel": {
@@ -234,7 +234,7 @@
     }
   },
   "skillKeptNone": "After a paradox skills go back to zero.",
-  "prestigeHabitTitle": "Habit {used}/{slots}: which skills keep every level?",
+  "prestigeHabitTitle": "Habit {used}/{slots}",
   "@prestigeHabitTitle": {
     "placeholders": {
       "used": {
@@ -302,7 +302,14 @@
       }
     }
   },
-  "goldenHotHand": "HOT HAND!",
+  "goldenHotHand": "HOT HAND ×{mult}!",
+  "@goldenHotHand": {
+    "placeholders": {
+      "mult": {
+        "type": "String"
+      }
+    }
+  },
   "chipFrenzy": "Frenzy ×{mult}",
   "@chipFrenzy": {
     "placeholders": {
@@ -311,7 +318,14 @@
       }
     }
   },
-  "chipHotHand": "Hot hand",
+  "chipHotHand": "Hot hand ×{mult}",
+  "@chipHotHand": {
+    "placeholders": {
+      "mult": {
+        "type": "String"
+      }
+    }
+  },
   "chipLastRound": "last round",
   "justInTime": "JUST IN TIME!",
   "comboLabel": "COMBO",
@@ -641,6 +655,10 @@
   "ach_feat_bothClocks_desc": "A PERFECT on one clock right after a PERFECT on the other",
   "ach_feat_allPerks": "Master of time",
   "ach_feat_allPerks_desc": "Buy every perk",
+  "ach_feat_story": "Five sharp",
+  "ach_feat_story_desc": "Finish 7 Time Loops",
+  "ach_feat_allRules": "All at once",
+  "ach_feat_allRules_desc": "Finish a Time Loop with every rule at once",
   "ach_feat_noHands": "No hands",
   "ach_feat_noHands_desc": "Earn 1M Ticks in one run with at most 15 taps",
   "ach_hidden_midnight": "Cinderella",
@@ -654,13 +672,13 @@
   "perk_muscleMemory1": "Muscle memory I",
   "perk_muscleMemory1_desc": "After a paradox every skill keeps 50% of its levels",
   "perk_muscleMemory2": "Muscle memory II",
-  "perk_muscleMemory2_desc": "…65% of its levels",
+  "perk_muscleMemory2_desc": "Every skill keeps 65% of its levels",
   "perk_muscleMemory3": "Muscle memory III",
-  "perk_muscleMemory3_desc": "…80% of its levels",
+  "perk_muscleMemory3_desc": "Every skill keeps 80% of its levels",
   "perk_habit1": "Habit I",
   "perk_habit1_desc": "One skill you choose keeps all its levels after a paradox",
   "perk_habit2": "Habit II",
-  "perk_habit2_desc": "…and a second one",
+  "perk_habit2_desc": "A second skill you pick keeps every level too",
   "perk_longNap1": "Long nap I",
   "perk_longNap1_desc": "Offline limit 12 h",
   "perk_longNap2": "Long nap II",
@@ -724,17 +742,6 @@
   "statPrestiges": "Paradoxes",
   "statChronons": "Chronons",
   "prestigeTitle": "Time paradox",
-  "prestigeChronons": "Chronons: {count} · income {mult}",
-  "@prestigeChronons": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "mult": {
-        "type": "String"
-      }
-    }
-  },
   "prestigeGainMult": "Income {from} → {to}",
   "@prestigeGainMult": {
     "placeholders": {
@@ -743,14 +750,6 @@
       },
       "to": {
         "type": "String"
-      }
-    }
-  },
-  "prestigeShards": "Time shards: {count} ✦",
-  "@prestigeShards": {
-    "placeholders": {
-      "count": {
-        "type": "int"
       }
     }
   },
@@ -780,6 +779,33 @@
     }
   },
   "prestigePendingBody": "Spend your Shards on perks now.",
+  "chrononsLabel": "Chronons",
+  "shardsLabel": "Time shards",
+  "prestigeIncome": "income {mult}",
+  "@prestigeIncome": {
+    "placeholders": {
+      "mult": {
+        "type": "String"
+      }
+    }
+  },
+  "prestigeHabitHint": "The skills you pick keep every level.",
+  "habitForgotTitle": "A Habit slot is free",
+  "habitForgotBody": "The skill you pick keeps every level. Without a pick you lose:",
+  "habitForgotPick": "Let me pick",
+  "habitForgotStart": "Start without one",
+  "perkUndo": "Undo",
+  "perkUndoHint": "Wrong pick? A perk you just bought can be undone only until you close this screen.",
+  "achievementUnlocked": "Earned",
+  "achievementBonus": "+{percent}% income for good",
+  "@achievementBonus": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "adOfferGoldenCloudy": "Cloudy Day: the rewards are much weaker.",
   "prestigeStartRun": "Start the new run",
   "prestigeConfirm1": "You lose your clocks, skills and Ticks. Chronons, Shards ✦, perks and achievements stay. Before the new run starts you can spend Shards on perks. Continue?",
   "prestigeConfirm2": "Really? Time will rewind.",
@@ -1086,7 +1112,7 @@
     }
   },
   "help_golden_t": "Golden Second",
-  "help_golden": "About every {interval} a golden clock flies across the screen. Catch it and you get a Golden Second: the next round is golden.\nA hit in a golden round gives a random reward:\n• Frenzy (45%) — all income {frenzyMult} for {frenzyTime}\n• Lucky (45%) — Ticks worth {luckyTime} of your clocks' work, right away\n• Hot hand (10%) — for {hotTime} every hit counts as PERFECT and pays {hotMult} Ticks\nThe reward's strength depends on the grade: PERFECT 100%, GREAT 60%, GOOD 30%, a miss nothing.",
+  "help_golden": "About every {interval} a golden clock flies across the screen. Catch it and you get a Golden Second: the next round is golden.\nA hit in a golden round gives a random reward:\n• Frenzy (45%) — all income {frenzyMult} for {frenzyTime}\n• Lucky (45%) — Ticks worth {luckyTime} of your clocks' work, right away\n• Hot hand (10%) — for {hotTime} every hit counts as PERFECT and pays {hotMult} Ticks\nThe grade sets how long Frenzy and Hot hand last and how much Lucky pays: PERFECT 100%, GREAT 60%, GOOD 30%, a miss nothing.",
   "@help_golden": {
     "placeholders": {
       "interval": {
@@ -1119,7 +1145,7 @@
     }
   },
   "help_season_t": "Events",
-  "help_season": "During events the golden clock changes its look. Each event has its own challenges — finish them and the event's theme is yours for good.",
+  "help_season": "During events the golden clock changes its look. The event's progress is in the challenges window (the target at the top) — finish it and its theme is yours for good.",
   "help_prestige_t": "Time paradox",
   "help_prestige": "Once you've earned enough Ticks, the swirl at the top lights up. Rewinding time resets your Ticks, clocks and skills. In return you get:\n• Chronons — a permanent multiplier on all income; their number grows with the Ticks earned in the loop\n• Shards of time — as many as Chronons; they pay for perks",
   "help_icons_t": "Icons at the top",
@@ -1662,7 +1688,7 @@
       }
     }
   },
-  "skill_goldenTouch_info": "The wait for the golden clock gets 30 s shorter and the Golden Second's effect 5% stronger, per level.",
+  "skill_goldenTouch_info": "The wait for the golden clock gets 30 s shorter and Golden Second rewards grow by 5%, per level. Frenzy and Hot Hand get a higher multiplier, not more time.",
   "springWound": "Mainspring +{minutes} min",
   "@springWound": {
     "placeholders": {
@@ -1902,6 +1928,25 @@
   "loopNoRule": "No changed rule",
   "loopRuleLabel": "Chronos' rule",
   "loopEndTitle": "Time is beaten!",
+  "loopEndWall": "Loop time: {time}",
+  "@loopEndWall": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "durationDh": "{days, plural, =1{1 day} other{{days} days}} {hours} h",
+  "@durationDh": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
   "loopEndStats": "Play time: {time} · Paradoxes: {count}",
   "@loopEndStats": {
     "placeholders": {
@@ -1974,7 +2019,7 @@
     }
   },
   "chronicleSealLocked": "Beat this rule to win its seal",
-  "chronicleBest": "Best: {time} of play",
+  "chronicleBest": "Best: {time}",
   "@chronicleBest": {
     "placeholders": {
       "time": {
@@ -1983,7 +2028,17 @@
     }
   },
   "chroniclePick": "Rules of the next loop",
+  "chroniclePickAll": "A loop with all of them at once has a seventh seal.",
+  "chronicleAllLocked": "Finish a loop with every rule at once",
   "chroniclePickHint": "Pick any, several at once, or none.",
+  "chronicleLoopWall": "Since the loop began: {time}",
+  "@chronicleLoopWall": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "chronicleLoopTime": "In this loop: {time} of play, {count} paradoxes",
   "@chronicleLoopTime": {
     "placeholders": {
@@ -2016,8 +2071,8 @@
   "seal_inflation": "Regular Customer",
   "seal_inflation_desc": "The first 10 of every clock cost half.",
   "rule_noGold": "Cloudy Day",
-  "rule_noGold_desc": "No golden clock flies in.",
-  "rule_noGold_quote": "“No luck. Let's see how much of it is talent.”",
+  "rule_noGold_desc": "Golden Second rewards are much weaker.",
+  "rule_noGold_quote": "“Hardly any luck. Let's see how much of it is talent.”",
   "seal_noGold": "Ray of Sun",
   "seal_noGold_desc": "Back after an hour or more: a golden clock flies in within 30 seconds.",
   "rule_shortFuse": "Short Fuse",
@@ -2029,10 +2084,14 @@
   "rule_precision_desc": "A GOOD pays you nothing. Only GREAT and PERFECT count.",
   "rule_precision_quote": "“Almost on time is still late.”",
   "seal_precision": "Steady Hand",
-  "seal_precision_desc": "The PERFECT window is 0.001 s wider.",
+  "seal_precision_desc": "The PERFECT window is 0.01 s wider.",
   "rule_insomnia": "Insomnia",
-  "rule_insomnia_desc": "While you're away the clocks earn only 25%.",
+  "rule_insomnia_desc": "Chronos takes three quarters of what the clocks earn while you're away. Bonuses still work.",
   "rule_insomnia_quote": "“Those who sleep run late.”",
+  "rules_all": "All at Once",
+  "seal_all": "Chronos' Favour",
+  "seal_all_desc": "All income is 5 times bigger, for good.",
+  "statMultSeal": "Chronos' Favour",
   "seal_insomnia": "Sound Sleep",
   "seal_insomnia_desc": "The offline income limit goes up by 12 hours.",
   "chapter_1_t": "Summoned",
@@ -2056,7 +2115,7 @@
     "description": "Story script: one line per row, 'speaker (stage direction): text'. Speakers: grandpa, grandma, chronos, or * for a caption. Keep the speaker ids and the colon; translate the rest."
   },
   "chapter_5_t": "Behind the door",
-  "chapter_5": "*: The kitchen. The garage door is shut.\ngrandma (to the door): I know you're in there.\nchronos (behind the door): I'm not here.\ngrandma: You haven't been here for fifty years. I still cut the cheesecake in four.\ngrandpa (whispering, to you): Who's she talking to?\n*: Later, in the garage.\ngrandpa: Grandma was talking to the door today.\nchronos: Slept well?\ngrandpa: Not a wink. But yesterday I made it! A golden clock flew by and it all went like clockwork.\nchronos: Luck.\ngrandpa: Talent.\nchronos (looks out of the window): Tomorrow will be cloudy. No golden clocks. Let's see how much of it is talent.",
+  "chapter_5": "*: The kitchen. The garage door is shut.\ngrandma (to the door): I know you're in there.\nchronos (behind the door): I'm not here.\ngrandma: You haven't been here for fifty years. I still cut the cheesecake in four.\ngrandpa (whispering, to you): Who's she talking to?\n*: Later, in the garage.\ngrandpa: Grandma was talking to the door today.\nchronos: Slept well?\ngrandpa: Not a wink. But yesterday I made it! A golden clock flew by and it all went like clockwork.\nchronos: Luck.\ngrandpa: Talent.\nchronos (looks out of the window): Tomorrow will be cloudy. The golden clocks will barely glint. Let's see how much of it is talent.",
   "@chapter_5": {
     "description": "Story script: one line per row, 'speaker (stage direction): text'. Speakers: grandpa, grandma, chronos, or * for a caption. Keep the speaker ids and the colon; translate the rest."
   },
@@ -2599,7 +2658,7 @@
     }
   },
   "trait_stationClock_2": "Express",
-  "trait_stationClock_2_desc": "Every {a}th Golden Second has double the effect.",
+  "trait_stationClock_2_desc": "Every {a}th Golden Second gives double the reward.",
   "@trait_stationClock_2_desc": {
     "placeholders": {
       "a": {
@@ -2668,7 +2727,7 @@
     }
   },
   "trait_pulsar_1": "Signal from Space",
-  "trait_pulsar_1_desc": "Golden Second effects are {a} stronger.",
+  "trait_pulsar_1_desc": "Golden Second rewards are {a} bigger.",
   "@trait_pulsar_1_desc": {
     "placeholders": {
       "a": {

@@ -18,6 +18,7 @@ class GoldenOutcome {
     this.strength,
     this.amount, {
     this.express = false,
+    this.multiplier = 1,
   });
   final GoldenEffect? effect; // null = "it escaped!" (miss)
   final double strength;
@@ -27,6 +28,9 @@ class GoldenOutcome {
 
   /// Seconds of effect for Frenzy/Hot hand, Tiki for Lucky.
   final double amount;
+
+  /// What the Frenzy / Hot hand multiplies by from now on.
+  final double multiplier;
 }
 
 /// What a round took with it when it started (R-ZLOTA-7): the golden
@@ -108,7 +112,7 @@ class GameEngine {
       rng = random ?? math.Random() {
     if (s.goldenNextAt <= s.playSeconds) _scheduleGolden();
     // A Frenzy saved before a restart goes on where it was.
-    if (s.frenzyLeft > 0) frenzy = b.golden.effect('frenzy').multiplier;
+    if (s.frenzyLeft > 0) frenzy = frenzyMultiplier;
   }
 
   final Balance b;
@@ -157,6 +161,15 @@ class GameEngine {
   set frenzyLeft(double v) => s.frenzyLeft = v;
   double get hotHandLeft => s.hotHandLeft;
   set hotHandLeft(double v) => s.hotHandLeft = v;
+
+  /// What the running (or last) Frenzy / Hot hand multiplies by. Kept
+  /// after the timer ends for the rounds holding a ticket (R-ZLOTA-7).
+  double get frenzyMultiplier => s.frenzyMultiplier > 0
+      ? s.frenzyMultiplier
+      : b.golden.effect('frenzy').multiplier;
+  double get hotHandMultiplier => s.hotHandMultiplier > 0
+      ? s.hotHandMultiplier
+      : b.golden.effect('hotHand').multiplier;
 
   /// How long the Frenzy / Hot hand ran when it last started or was
   /// extended: the status line drains from full to empty over it. Not
@@ -210,13 +223,13 @@ class GameEngine {
     _hotHandFull = hotHandLeft > 0 ? math.max(_hotHandFull, hotHandLeft) : 0;
     frenzyLeft = math.max(0, frenzyLeft - dt);
     hotHandLeft = math.max(0, hotHandLeft - dt);
-    frenzy = frenzyLeft > 0 ? b.golden.effect('frenzy').multiplier : 1;
+    frenzy = frenzyLeft > 0 ? frenzyMultiplier : 1;
     if (goldenVisibleLeft > 0) {
       goldenVisibleLeft = math.max(0, goldenVisibleLeft - dt);
       if (goldenVisibleLeft == 0) _scheduleGolden(); // it flew away
       return false;
     }
-    if (!goldenEnabled || goldenBlocked || goldenArmed || goldenRound) {
+    if (!goldenEnabled || goldenArmed || goldenRound) {
       return false;
     }
     if (s.playSeconds >= s.goldenNextAt) {
@@ -226,14 +239,10 @@ class GameEngine {
     return false;
   }
 
-  /// "Cloudy day" (R-PETLA-4): no golden second in this loop. A season's
-  /// items still fly: a missed event must cost nothing (R-SEZ-3).
-  bool get goldenBlocked => econ.ruleOn('noGold') && !_seasonRunning;
-
   /// The Cuckoo (docs/18): a Golden Second on the full (half) hour, on
   /// top of the regular ones. Returns whether one came.
   bool cuckooGolden() {
-    if (goldenBlocked || !goldenEnabled) return false;
+    if (!goldenEnabled) return false;
     if (goldenVisibleLeft > 0 || goldenArmed || goldenRound) return false;
     _goldenResume = math.max(0, s.goldenNextAt - s.playSeconds);
     goldenVisibleLeft = b.golden.visibleFor;
@@ -256,7 +265,7 @@ class GameEngine {
 
   /// The Golden Second after a break with the seal of "cloudy day".
   void _sealReturn(double awaySeconds) {
-    if (!econ.sealed('noGold') || goldenBlocked) return;
+    if (!econ.sealed('noGold')) return;
     final seal = b.loops.rule('noGold').seal;
     if (awaySeconds < seal['awaySeconds']!) return;
     if (goldenVisibleLeft > 0 || goldenArmed || goldenRound) return;
@@ -328,7 +337,6 @@ class GameEngine {
 
   /// Ad offer "Golden second now" (R-AD): show the clock immediately.
   void summonGolden() {
-    if (goldenBlocked) return;
     if (goldenVisibleLeft > 0 || goldenArmed || goldenRound) return;
     goldenVisibleLeft = b.golden.visibleFor;
   }
@@ -353,9 +361,13 @@ class GameEngine {
     _scheduleGolden();
     if (tier == Tier.miss) return const GoldenOutcome(null, 0, 0);
     s.lifetime.goldenCaught++;
-    var strength =
-        b.golden.tierStrength[tier.name]! * econ.goldenStrengthFactor();
-    // "Express" (Station clock): every n-th one caught twice as strong.
+    // The grade sets how long Frenzy and Hot hand last, the upgrades how
+    // much they give (R-ZLOTA-3): only "Long Pulse" makes one longer.
+    final grade = b.golden.tierStrength[tier.name]!;
+    final power = econ.goldenStrengthFactor();
+    // "Express" (Station clock): every n-th one caught pays twice as much,
+    // to the letter: a ×7 Frenzy becomes ×14.
+    var twice = 1.0;
     var express = false;
     final every = econ.expressEvery;
     if (every > 0) {
@@ -363,9 +375,10 @@ class GameEngine {
       if (s.expressCount >= every) {
         s.expressCount = 0;
         express = true;
-        strength *= econ.trait('stationClock', 'expressStrength') ?? 1;
+        twice = econ.trait('stationClock', 'expressStrength') ?? 1;
       }
     }
+    final strength = grade * power * twice;
     final total = b.golden.effects.fold<double>(0, (a, e) => a + e.weight);
     var r = rng.nextDouble() * total;
     var pick = b.golden.effects.last;
@@ -378,15 +391,22 @@ class GameEngine {
     }
     switch (pick.id) {
       case 'frenzy':
-        final secs = pick.duration * strength * econ.frenzyDurationFactor();
-        frenzyLeft += secs; // the same effect again extends it (R-ZLOTA-4)
+        final secs = pick.duration * grade * econ.frenzyDurationFactor();
+        final mult = econ.goldenMultiplier(pick.multiplier, power) * twice;
+        // The same effect again extends it, at the stronger multiplier of
+        // the two (R-ZLOTA-4).
+        s.frenzyMultiplier = frenzyLeft > 0
+            ? math.max(frenzyMultiplier, mult)
+            : mult;
+        frenzyLeft += secs;
         _frenzyFull = frenzyLeft;
-        frenzy = pick.multiplier;
+        frenzy = frenzyMultiplier;
         return GoldenOutcome(
           GoldenEffect.frenzy,
           strength,
           secs,
           express: express,
+          multiplier: frenzyMultiplier,
         );
       case 'lucky':
         // No cap on the bank (playtest 25): the player spends as they go,
@@ -400,7 +420,11 @@ class GameEngine {
           express: express,
         );
       default:
-        final secs = pick.duration * strength;
+        final secs = pick.duration * grade;
+        final mult = econ.goldenMultiplier(pick.multiplier, power) * twice;
+        s.hotHandMultiplier = hotHandLeft > 0
+            ? math.max(hotHandMultiplier, mult)
+            : mult;
         hotHandLeft += secs;
         _hotHandFull = hotHandLeft;
         return GoldenOutcome(
@@ -408,6 +432,7 @@ class GameEngine {
           strength,
           secs,
           express: express,
+          multiplier: hotHandMultiplier,
         );
     }
   }
@@ -493,7 +518,7 @@ class GameEngine {
     // even if the timer ran out mid-round. Passive income is not.
     final frenzyGrace = ticket.frenzy && frenzy == 1;
     final keptFrenzy = frenzy;
-    if (frenzyGrace) frenzy = b.golden.effect('frenzy').multiplier;
+    if (frenzyGrace) frenzy = frenzyMultiplier;
     final double jackpot;
     double payout;
     try {
@@ -501,7 +526,7 @@ class GameEngine {
       jackpot = isJackpot(g) ? jackpotAmount() * combo * mode : 0.0;
       // Hot hand also multiplies what the hit pays (playtest 25: turning
       // hits into PERFECTs alone was worth a second of income).
-      final hotPay = hot ? b.golden.effect('hotHand').multiplier : 1.0;
+      final hotPay = hot ? hotHandMultiplier : 1.0;
       payout =
           hitPayout(
                 Grade(tier, g.error, g.missKind, g.close),
@@ -884,7 +909,8 @@ class GameEngine {
   /// Checks the loop's goal and its clock's bonuses (R-PETLA-1, 2a). Call
   /// after purchases and now and then. Returns whether the goal was
   /// reached just now, and the Mainsprings paid for new bonuses.
-  ({bool goalReached, int springs}) checkLoop() {
+  /// [nowMs] is the time by the wall clock: a record needs it.
+  ({bool goalReached, int springs}) checkLoop([int? nowMs]) {
     final goal = b.loops.goal;
     var reached = false;
     // In the first loop a Chronos bought before loops existed counts.
@@ -894,14 +920,21 @@ class GameEngine {
         ..loopGoal = true
         ..loopGoalSeconds = s.loopPlaySeconds
         ..loopsDone = math.max(s.loopsDone, s.loop);
-      final keys = s.loopRules.isEmpty ? [''] : s.loopRules;
-      for (final k in keys) {
-        final best = s.loopBest[k];
-        if (best == null || s.loopPlaySeconds < best) {
-          s.loopBest[k] = s.loopPlaySeconds;
+      final won = [...s.loopRules, if (econ.allRulesOn) LoopsConfig.allSeal];
+      // The whole time since the start, away included. A clock set back
+      // cannot make it shorter than the time played.
+      if (nowMs != null && s.loopStartMs > 0) {
+        final wall = math.max(
+          s.loopPlaySeconds,
+          (nowMs - s.loopStartMs) / 1000,
+        );
+        s.loopGoalWall = wall;
+        for (final k in won.isEmpty ? [''] : won) {
+          final best = s.loopBest[k];
+          if (best == null || wall < best) s.loopBest[k] = wall;
         }
       }
-      s.seals.addAll(s.loopRules);
+      s.seals.addAll(won);
       reached = true;
     }
     var springs = 0;
@@ -947,11 +980,13 @@ class GameEngine {
       ..loopBonusPaid = 0
       ..loopPlaySeconds = 0
       ..loopGoalSeconds = 0
+      ..loopGoalWall = 0
       ..loopPrestiges = 0
       ..loopStartMs = nowMs;
     s.owned.clear();
     s.skills.clear();
     s.perks.clear();
+    _newPerks.clear();
     s.habits.clear();
     s.nextRules.clear();
     s.loopRules
@@ -976,12 +1011,51 @@ class GameEngine {
     return true;
   }
 
+  /// Perks bought since the paradox screen opened, with the Shards paid:
+  /// only these can be given back (R-PRES-7). Not saved: closing the app
+  /// closes the screen.
+  final _newPerks = <String, int>{};
+
+  /// Whether [id] can still be given back: bought on this visit to the
+  /// paradox screen, no owned perk builds on it, and the clock it unlocks
+  /// was not bought meanwhile (the auto buyer).
+  bool canUndoPerk(String id) =>
+      _newPerks.containsKey(id) &&
+      s.perks.contains(id) &&
+      !b.prestige.perks.any(
+        (p) => p.requires == id && s.perks.contains(p.id),
+      ) &&
+      !b.generators.any((g) => g.requiresPerk == id && econ.owned(g.id) > 0);
+
+  /// Gives [id] back for all its Shards. Returns whether it did.
+  bool undoPerk(String id) {
+    if (!canUndoPerk(id)) return false;
+    s.perks.remove(id);
+    s.shards += _newPerks.remove(id)!;
+    return true;
+  }
+
+  /// The paradox screen closed (or opened): what is bought stays bought.
+  void settlePerks() => _newPerks.clear();
+
+  /// Skills the next paradox would cut although a Habit slot is free,
+  /// highest level first; empty when there is nothing to warn about.
+  List<String> get habitForgotten {
+    final used = activeHabits.where((id) => econ.level(id) > 0).length;
+    if (used >= habitSlots()) return const [];
+    return [
+      for (final k in b.skills)
+        if (keptLevels(k.id) < econ.level(k.id)) k.id,
+    ]..sort((x, y) => econ.level(y).compareTo(econ.level(x)));
+  }
+
   BuyResult buyPerk(String id) {
     if (!perkAvailable(id)) return BuyResult.unavailable;
     final cost = econ.perkCost(id);
     if (s.shards < cost) return BuyResult.tooExpensive;
     s.shards -= cost;
     s.perks.add(id);
+    _newPerks[id] = cost;
     return BuyResult.ok;
   }
 
@@ -1168,9 +1242,10 @@ class GameEngine {
     }
     // Grandpa (docs/18): a little more, also past 100%.
     e *= 1 + (econ.trait('grandpa', 'offlineEfficiency') ?? 0);
-    // "Insomnia" (R-PETLA-4): the clocks barely work while away.
+    // "Insomnia" (R-PETLA-4): a share of what it would be, every bonus
+    // included, so the perks and Grandpa still help (owner, 23.12.2026).
     if (econ.ruleOn('insomnia')) {
-      e = math.min(e, b.loops.rule('insomnia').params['offlineEfficiency']!);
+      e *= b.loops.rule('insomnia').params['offlineFactor']!;
     }
     return e;
   }

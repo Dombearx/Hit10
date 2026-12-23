@@ -62,6 +62,8 @@ class _Stats extends StatelessWidget {
         l.statMultAchievements(s.achievements.length),
         f.mult(e.achievementMultiplier()),
       ),
+      if (e.allSealMultiplier() > 1)
+        (l.statMultSeal, f.mult(e.allSealMultiplier())),
       if (e.springsUnlocked) (l.statMultLevels, f.mult(levels)),
       if (turbo > 1) (l.statMultTurbo, f.mult(turbo)),
       (l.statMultTotal, f.mult(e.permanentMultiplier() * levels * turbo)),

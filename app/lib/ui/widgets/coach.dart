@@ -194,7 +194,7 @@ class _CoachOverlayState extends State<CoachOverlay>
             c.state.loopRules.isEmpty
                 ? l.tip_loop
                 : l.tip_loopRule(
-                    c.state.loopRules.map((r) => ruleName(l, r)).join(' + '),
+                    loopRuleNames(l, c.balance, c.state.loopRules),
                   ),
             CoachTargets.prestige,
           ),

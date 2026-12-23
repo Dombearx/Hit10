@@ -363,7 +363,7 @@ final finalI = <Trait>[
     '',
     'quartz',
     'insomnia 50%',
-    edit: (j) => loopRule(j, 'insomnia', 'offlineEfficiency', 0.5),
+    edit: (j) => loopRule(j, 'insomnia', 'offlineFactor', 0.5),
   ),
   Trait(
     '',
@@ -399,7 +399,7 @@ final finalII = <Trait>[
     'quartz',
     'insomnia 50%, clocks +10%',
     edit: (j) {
-      loopRule(j, 'insomnia', 'offlineEfficiency', 0.5);
+      loopRule(j, 'insomnia', 'offlineFactor', 0.5);
       clocksTimes(j, 1.10);
     },
   ),
@@ -498,7 +498,7 @@ final final2II = <Trait>[
     '',
     'quartz',
     'insomnia 50%',
-    edit: (j) => loopRule(j, 'insomnia', 'offlineEfficiency', 0.5),
+    edit: (j) => loopRule(j, 'insomnia', 'offlineFactor', 0.5),
   ),
   Trait(
     '',
@@ -564,7 +564,7 @@ final traits = <Trait>[
     'g.insomnia',
     'grandpa',
     '"Insomnia" loop: offline 50% instead of 25%',
-    edit: (j) => loopRule(j, 'insomnia', 'offlineEfficiency', 0.5),
+    edit: (j) => loopRule(j, 'insomnia', 'offlineFactor', 0.5),
   ),
   Trait(
     'g.deepSleepStart',

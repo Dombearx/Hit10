@@ -94,7 +94,7 @@ class LoopChip extends StatelessWidget {
       button: true,
       label: s.loopRules.isEmpty
           ? l.loopNumber(s.loop)
-          : '${l.loopNumber(s.loop)} · ${s.loopRules.map((r) => ruleName(l, r)).join(' + ')}',
+          : '${l.loopNumber(s.loop)} · ${loopRuleNames(l, c.balance, s.loopRules)}',
       excludeSemantics: true,
       child: GestureDetector(
         key: const Key('loop-chip'),

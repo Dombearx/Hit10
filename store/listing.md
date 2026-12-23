@@ -18,8 +18,8 @@ practice):
   in one sentence each.
 - The first lines of the full description are what Play shows before
   "More": the hook and the genre. Numbers match the game (14 clocks,
-  11 skills, 177 achievements, 18 perks, 12 dial faces, 7 seasonal
-  events).
+  11 skills, 172 achievements, 18 perks, 12 dial faces;
+  no seasonal events until one is switched on, docs/02 §14).
 - No mention of other games, no prices, no requests for ratings.
 
 ## Polski (pl-PL)
@@ -68,8 +68,8 @@ każdym razem psując jedną zasadę. Siedem pętli, siedem rozdziałów
 historii i odpowiedź na pytanie, dlaczego akurat 5.00.
 
 🏆 Na długo
-177 osiągnięć, wyzwania dnia i tygodnia dopasowane do Twojej celności,
-dzienna premia, tryb Na ślepo i 7 wydarzeń sezonowych w ciągu roku.
+172 osiągnięcia, wyzwania dnia i tygodnia dopasowane do Twojej celności,
+dzienna premia i tryb Na ślepo.
 
 📴 Bez internetu i bez konta
 Gra działa offline, a postęp zostaje na telefonie (a jeśli chcesz, także
@@ -120,8 +120,8 @@ everything to zero — spoiling one rule each time. Seven loops, seven
 chapters of the story, and the answer to why it has to be 5.00.
 
 🏆 Plenty to do
-177 achievements, daily and weekly challenges sized to your aim, a daily
-bonus, Blind mode and 7 seasonal events through the year.
+172 achievements, daily and weekly challenges sized to your aim, a daily
+bonus, and Blind mode.
 
 📴 Offline, no account
 Plays without internet and your progress stays on your phone (and, if you

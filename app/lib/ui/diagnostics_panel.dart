@@ -100,7 +100,7 @@ class _DiagnosticsPanelState extends State<DiagnosticsPanel>
             children: [
               for (final id in <String?>[
                 null,
-                ...widget.controller.balance.seasons.list.map((s) => s.id),
+                ...widget.controller.balance.seasons.all.map((s) => s.id),
               ])
                 GestureDetector(
                   key: Key('diag-season-${id ?? 'date'}'),

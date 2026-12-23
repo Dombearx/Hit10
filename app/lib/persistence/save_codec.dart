@@ -122,6 +122,8 @@ Map<String, Object?> encodeSave(SaveData d) {
     'goldenArmed': s.goldenArmed,
     'frenzyLeft': s.frenzyLeft,
     'hotHandLeft': s.hotHandLeft,
+    'frenzyMultiplier': s.frenzyMultiplier,
+    'hotHandMultiplier': s.hotHandMultiplier,
     'modeBlind': s.modeBlind,
     'secondClockOn': s.secondClockOn,
     'autoBuyerOn': s.autoBuyerOn,
@@ -170,7 +172,8 @@ Map<String, Object?> encodeSave(SaveData d) {
     'loopPrestiges': s.loopPrestiges,
     'loopStartMs': s.loopStartMs,
     'loopGoalSeconds': s.loopGoalSeconds,
-    'loopBest': s.loopBest,
+    'loopGoalWall': s.loopGoalWall,
+    'loopBestWall': s.loopBest,
     'nextRules': s.nextRules,
     'everOwned': s.everOwned.toList(),
     'dial': s.dial,
@@ -275,6 +278,8 @@ SaveData _decodeCurrent(Map<String, Object?> j) {
     ..goldenArmed = j['goldenArmed'] == true
     ..frenzyLeft = _d(j['frenzyLeft'])
     ..hotHandLeft = _d(j['hotHandLeft'])
+    ..frenzyMultiplier = _d(j['frenzyMultiplier'])
+    ..hotHandMultiplier = _d(j['hotHandMultiplier'])
     ..modeBlind = j['modeBlind'] == true
     ..secondClockOn = j['secondClockOn'] == true
     ..autoBuyerOn = j['autoBuyerOn'] == true
@@ -315,6 +320,7 @@ SaveData _decodeCurrent(Map<String, Object?> j) {
     ..loopPrestiges = _i(j['loopPrestiges'])
     ..loopStartMs = _i(j['loopStartMs'])
     ..loopGoalSeconds = _d(j['loopGoalSeconds'])
+    ..loopGoalWall = _d(j['loopGoalWall'])
     ..dial = j['dial'] is String ? j['dial']! as String : ''
     // A save from before the counter: this run's taps are unknown.
     ..runTaps = j.containsKey('runTaps') ? _i(j['runTaps']) : 1 << 30;
@@ -341,8 +347,10 @@ SaveData _decodeCurrent(Map<String, Object?> j) {
   s.loopRules.addAll(_sl(j['loopRules']).where(kept));
   s.seals.addAll(_sl(j['seals']).where(kept));
   s.nextRules.addAll(_sl(j['nextRules']).where(kept));
-  _m(j['loopBest']).forEach((k, v) {
-    if (k.split('+').every(kept)) s.loopBest[k] = _d(v);
+  // 'loopBest' held seconds played (until 12.2026): no whole time beats
+  // those, so the old records are left behind.
+  _m(j['loopBestWall']).forEach((k, v) {
+    if (kept(k)) s.loopBest[k] = _d(v);
   });
   // Saves from before Mainsprings: clocks owned now or ever (their first
   // "own 1" badge) count as bought.

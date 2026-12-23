@@ -113,15 +113,15 @@ class _Help extends StatelessWidget {
         l.help_golden_t,
         l.help_golden(
           time(g.goldenIntervalAverage()),
-          f.mult(golden.effect('frenzy').multiplier),
-          time(
-            golden.effect('frenzy').duration *
-                strength *
-                e.frenzyDurationFactor(),
+          f.mult(
+            e.goldenMultiplier(golden.effect('frenzy').multiplier, strength),
           ),
+          time(golden.effect('frenzy').duration * e.frenzyDurationFactor()),
           time(golden.effect('lucky').productionSeconds * strength),
-          time(golden.effect('hotHand').duration * strength),
-          f.mult(golden.effect('hotHand').multiplier),
+          time(golden.effect('hotHand').duration),
+          f.mult(
+            e.goldenMultiplier(golden.effect('hotHand').multiplier, strength),
+          ),
         ),
         started,
       ),
@@ -144,7 +144,7 @@ class _Help extends StatelessWidget {
         'wrapped_gift',
         l.help_season_t,
         l.help_season,
-        c.season != null || s.seasonsDone.isNotEmpty,
+        c.season != null || c.unlockedThemes.isNotEmpty,
       ),
       sec(
         'cyclone',

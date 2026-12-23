@@ -62,14 +62,10 @@ class AdOfferButton extends ConsumerWidget {
     final cd = c.ads.cooldownLeftMs(offer, now);
     final left = turbo ? c.state.turboLeft : 0.0;
     final active = left > 0;
-    // "Cloudy day": no golden second in this loop (R-PETLA-4).
-    final cloudy = !turbo && c.engine.goldenBlocked;
     final caption = active
         ? clockText(left)
         : cd > 0
         ? clockText(cd / 1000)
-        : cloudy
-        ? '☁'
         : turbo
         ? '×2'
         : null;

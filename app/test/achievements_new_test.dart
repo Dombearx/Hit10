@@ -27,6 +27,8 @@ void main() {
     expect(all.length, inInclusiveRange(170, 185));
     expect(all.map((a) => a.id).toSet(), hasLength(all.length));
     for (final c in AchievementCategory.values) {
+      // No calendar event is on for now (docs/02 §14).
+      if (c == AchievementCategory.season) continue;
       expect(all.where((a) => a.category == c), isNotEmpty, reason: '$c');
     }
   });

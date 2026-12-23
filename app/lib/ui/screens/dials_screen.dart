@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../balance/balance.dart';
@@ -7,6 +9,7 @@ import '../dial_skins.dart';
 import '../format.dart';
 import '../game_controller.dart';
 import '../theme.dart';
+import '../widgets/game_card.dart';
 import 'sheet.dart';
 
 /// The stopwatch faces (docs/12 §3.3), opened from the dial button in the
@@ -17,10 +20,22 @@ Future<void> showDialsSheet(BuildContext context, GameController c) {
     context,
     c,
     title: (l) => l.help_dials_t,
-    builder: (context) => ListView(
-      key: const Key('dials-sheet'),
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-      children: [DialGallery(controller: c)],
+    // The face in use stays on top while the tracks scroll under it
+    // (testers, 12.2026: its line slid away at the lower faces).
+    builder: (context) => Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 2, 16, 12),
+          child: _CurrentDial(controller: c),
+        ),
+        Expanded(
+          child: ListView(
+            key: const Key('dials-sheet'),
+            padding: const EdgeInsets.fromLTRB(16, 2, 16, 24),
+            children: [DialGallery(controller: c)],
+          ),
+        ),
+      ],
     ),
   );
 }
@@ -100,92 +115,58 @@ class DialGallery extends StatelessWidget {
       key: const Key('set-dial'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // The face in use and its joke up top, so picking one shows the line
-        // right away instead of below every track (playtest: had to scroll).
-        if (dialTexts(l, current) case (final name, final line))
-          Container(
-            key: const Key('dial-current'),
-            margin: const EdgeInsets.only(bottom: 12),
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              color: const Color(0xFFFFE08A).withValues(alpha: 0.5),
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: Palette.outline, width: 2),
-            ),
-            child: Row(
-              children: [
-                DialPreview(skin: dialSkin(current), size: 58),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        name,
-                        style: const TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        line,
-                        key: const Key('dial-line'),
-                        style: const TextStyle(
-                          fontSize: 13,
-                          fontStyle: FontStyle.italic,
-                        ),
-                      ),
-                    ],
+        for (final t in e.dialTracks) ...[
+          if (t != e.dialTracks.first) const SizedBox(height: 18),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  trackName(t),
+                  key: Key('dial-track-${t.name}'),
+                  style: const TextStyle(
+                    fontFamily: Fonts.display,
+                    fontSize: 18,
                   ),
                 ),
-              ],
-            ),
-          ),
-        for (final t in e.dialTracks) ...[
-          const SizedBox(height: 14),
-          Text(
-            trackName(t),
-            key: Key('dial-track-${t.name}'),
-            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
-          ),
-          if (e.nextDialOn(t) case final next? when progress(next) != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 2),
-              child: Text(
-                progress(next)!,
-                key: Key(
-                  t == DialTrack.earned
-                      ? 'dial-progress'
-                      : 'dial-progress-${t.name}',
-                ),
-                style: const TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                ),
               ),
-            ),
+              if (e.nextDialOn(t) case final next? when progress(next) != null)
+                Text(
+                  progress(next)!,
+                  key: Key(
+                    t == DialTrack.earned
+                        ? 'dial-progress'
+                        : 'dial-progress-${t.name}',
+                  ),
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                    color: Palette.perfectText,
+                  ),
+                ),
+            ],
+          ),
           const SizedBox(height: 8),
-          Wrap(
-            spacing: 10,
-            runSpacing: 10,
-            children: [
+          _grid(
+            (w) => [
               for (final d in c.balance.dials)
                 if (d.track == t && e.dialUnlocked(d))
                   _DialTile(
+                    width: w,
                     key: Key('dial-${d.id}'),
                     selected: d.id == current,
                     onTap: () => c.setDial(d.id),
-                    preview: DialPreview(skin: dialSkin(d.id), size: 58),
+                    preview: DialPreview(skin: dialSkin(d.id), size: _face),
                     label: dialTexts(l, d.id)?.$1 ?? d.id,
                   )
                 else if (d.track == t)
                   _DialTile(
+                    width: w,
                     key: Key('dial-${d.id}'),
                     selected: false,
+                    locked: true,
                     preview: DialPreview(
                       skin: dialSkin(d.id),
-                      size: 58,
+                      size: _face,
                       locked: true,
                       progress: d == e.nextDialOn(t) && progress(d) != null
                           ? e.dialProgress(d)
@@ -199,46 +180,154 @@ class DialGallery extends StatelessWidget {
       ],
     );
   }
+
+  static const _face = 72.0;
+
+  /// Three to a row on a phone, every tile of a row as tall as the tallest.
+  static Widget _grid(List<Widget> Function(double width) build) =>
+      LayoutBuilder(
+        builder: (context, box) {
+          final n = math.max(3, (box.maxWidth / 130).floor());
+          final tiles = build((box.maxWidth - 8 * (n - 1)) / n);
+          return Column(
+            children: [
+              for (var i = 0; i < tiles.length; i += n)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (var k = i; k < i + n; k++) ...[
+                          if (k > i) const SizedBox(width: 8),
+                          Expanded(
+                            child: k < tiles.length
+                                ? tiles[k]
+                                : const SizedBox.shrink(),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          );
+        },
+      );
 }
 
+/// The face in use, large, with its name and joke.
+class _CurrentDial extends StatelessWidget {
+  const _CurrentDial({required this.controller});
+  final GameController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final id = controller.econ.dialId;
+    final texts = dialTexts(AppLocalizations.of(context), id);
+    if (texts == null) return const SizedBox.shrink();
+    final (name, line) = texts;
+    return GameCard(
+      key: const Key('dial-current'),
+      color: const Color(0xFFFFE08A),
+      raised: true,
+      padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
+      child: Row(
+        children: [
+          DialPreview(skin: dialSkin(id), size: 84),
+          const SizedBox(width: 14),
+          Expanded(
+            // Room for a long joke, so the list below does not jump from
+            // face to face.
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 88),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    name,
+                    style: const TextStyle(
+                      fontFamily: Fonts.display,
+                      fontSize: 18,
+                      height: 1.15,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    line,
+                    key: const Key('dial-line'),
+                    style: const TextStyle(fontSize: 14, height: 1.25),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A face to pick. The name never breaks inside a word: it gets smaller.
 class _DialTile extends StatelessWidget {
   const _DialTile({
     super.key,
     required this.selected,
     required this.preview,
     required this.label,
+    required this.width,
+    this.locked = false,
     this.onTap,
   });
   final bool selected;
+  final bool locked;
   final Widget preview;
   final String label;
+  final double width;
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => GestureDetector(
-    onTap: onTap,
-    child: Container(
-      width: 84,
-      padding: const EdgeInsets.all(5),
-      decoration: BoxDecoration(
-        color: selected ? const Color(0xFFFFE08A) : Colors.transparent,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: selected ? Palette.outline : Colors.transparent,
-          width: 2,
-        ),
-      ),
-      child: Column(
-        children: [
-          preview,
-          const SizedBox(height: 3),
-          Text(
-            label,
-            textAlign: TextAlign.center,
-            maxLines: 2,
-            style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700),
+  Widget build(BuildContext context) => Semantics(
+    button: onTap != null,
+    selected: selected,
+    child: GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(6, 8, 6, 8),
+        decoration: BoxDecoration(
+          color: selected
+              ? const Color(0xFFFFE08A)
+              : locked
+              ? Colors.transparent
+              : Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: selected
+                ? Palette.outline
+                : Palette.outline.withValues(alpha: locked ? 0.12 : 0.22),
+            width: 2,
           ),
-        ],
+        ),
+        child: Column(
+          children: [
+            preview,
+            const SizedBox(height: 6),
+            FitLabel(
+              label,
+              // Less the padding and the line on both sides.
+              width: width - 16,
+              maxLines: 3,
+              style: TextStyle(
+                fontSize: 13,
+                height: 1.15,
+                fontWeight: FontWeight.w800,
+                color: Palette.outline.withValues(alpha: locked ? 0.75 : 1),
+              ),
+            ),
+          ],
+        ),
       ),
     ),
   );

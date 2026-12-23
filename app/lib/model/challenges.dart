@@ -189,7 +189,6 @@ class ChallengePlayer {
     required this.bonusesInReach,
     required this.skillLevelsLeft,
     required this.springsUnlocked,
-    required this.goldenEnabled,
     this.springsWindable = true,
     this.dailySeconds = 240,
     this.weeklySeconds = 2100,
@@ -222,9 +221,6 @@ class ChallengePlayer {
   /// Exact hits can wind the Mainspring: the stock is not full, or a
   /// clock level it could buy would make room (R-SPR-4).
   final bool springsWindable;
-
-  /// Golden Seconds fly (not in the "Cloudy Day" loop, R-PETLA-4).
-  final bool goldenEnabled;
 
   /// A daily challenge is sized for about this much play, the weekly one
   /// for [weeklySeconds]; a target is what the player reaches in
@@ -278,7 +274,6 @@ abstract final class ChallengePlanner {
         if (switch (k) {
           ChallengeKind.milestones => p.bonusesInReach >= 1,
           ChallengeKind.skillLevels => p.skillLevelsLeft >= 2,
-          ChallengeKind.goldenWeek => p.goldenEnabled,
           ChallengeKind.springWeek => p.springsUnlocked && p.springsWindable,
           _ => true,
         })

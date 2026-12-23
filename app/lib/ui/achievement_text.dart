@@ -113,10 +113,11 @@ EmojiArt achievementArt(AchievementDef a) {
     AchievementCategory.meta => const EmojiArt('icons/osiagniecia', _lilac),
     AchievementCategory.daily => const EmojiArt('icons/a_daily', _peach),
     AchievementCategory.shield => const EmojiArt('icons/tarcza', _lilac),
-    AchievementCategory.feat => EmojiArt(
-      'icons/f_${a.id.substring('feat_'.length)}',
-      _gold,
-    ),
+    AchievementCategory.feat => EmojiArt(switch (a.id) {
+      'feat_story' => 'icons/h_punctual',
+      'feat_allRules' => 'icons/gen_chronos',
+      _ => 'icons/f_${a.id.substring('feat_'.length)}',
+    }, _gold),
   };
 }
 

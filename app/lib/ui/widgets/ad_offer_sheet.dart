@@ -114,7 +114,9 @@ class _OfferDialog extends StatelessWidget {
         const EmojiArt('icons/zloty_zegarek', Color(0xFFFFE6A7)),
         l.adOfferGoldenTitle,
         l.adOfferGoldenReward,
-        l.adOfferGoldenDetail,
+        l.adOfferGoldenDetail +
+            // The promise must match the loop's rule (R-PETLA-4).
+            (c.econ.ruleOn('noGold') ? '\n${l.adOfferGoldenCloudy}' : ''),
       ),
       AdOffer.bag => (
         const EmojiArt('icons/ad_bag', Color(0xFFFFE6A7)),

@@ -6,6 +6,8 @@ import 'catalog.dart';
 import 'format.dart';
 import 'game_controller.dart';
 import 'screens/sheet.dart';
+import 'season_dialog.dart';
+import 'seasons_ui.dart';
 import 'theme.dart';
 import 'widgets/buy_button.dart';
 import 'widgets/emoji_card.dart';
@@ -162,13 +164,17 @@ class ChallengesPanel extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 28),
       children: [
-        Text(l.challengesToday, style: heading),
-        if (c.engine.challengeRerollOpen)
-          Text(l.challengesRerollHint, style: hint),
-        const SizedBox(height: 8),
-        for (final ch in daily) _Card(controller: c, challenge: ch),
-        _BonusRow(controller: c, done: doneToday, total: daily.length, f: f),
-        const SizedBox(height: 18),
+        SeasonCard(controller: c),
+        // An event can run before the first challenges come.
+        if (daily.isNotEmpty) ...[
+          Text(l.challengesToday, style: heading),
+          if (c.engine.challengeRerollOpen)
+            Text(l.challengesRerollHint, style: hint),
+          const SizedBox(height: 8),
+          for (final ch in daily) _Card(controller: c, challenge: ch),
+          _BonusRow(controller: c, done: doneToday, total: daily.length, f: f),
+          const SizedBox(height: 18),
+        ],
         if (weekly != null) ...[
           Text(l.challengesWeek, style: heading),
           Text(l.challengesDaysLeft(daysLeft), style: hint),
@@ -392,11 +398,14 @@ class ChallengeBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = controller;
-    if (c.state.challenges.isEmpty) return const SizedBox.shrink();
+    final l = AppLocalizations.of(context);
+    final season = c.season;
+    final look = season == null ? null : seasonLooks[season.id]!;
     final daily = c.engine.dailyChallenges;
+    if (daily.isEmpty && look == null) return const SizedBox.shrink();
     final done = daily.where((d) => d.done).length;
     final ready = c.challengesToClaim > 0;
-    return GestureDetector(
+    final pill = GestureDetector(
       key: const Key('open-challenges'),
       onTap: onTap,
       child: Container(
@@ -420,13 +429,49 @@ class ChallengeBadge extends StatelessWidget {
               Image.asset(EmojiArt.path('bullseye'), width: 28, height: 28),
               const SizedBox(width: 4),
               Text(
-                ready ? '!' : '$done/${daily.length}',
+                ready
+                    ? '!'
+                    : daily.isNotEmpty
+                    ? '$done/${daily.length}'
+                    : c.engine.seasonDone
+                    ? '✓'
+                    : '${c.state.seasonCatches}/${c.balance.seasons.catches}',
                 style: const TextStyle(fontFamily: Fonts.display, fontSize: 18),
               ),
             ],
           ),
         ),
       ),
+    );
+    if (look == null) return pill;
+    // A running event is a small mark on the tile, like the ad mark on
+    // Turbo: no line of its own, the clocks need the height.
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        pill,
+        Positioned(
+          left: -7,
+          bottom: -5,
+          child: IgnorePointer(
+            child: Container(
+              key: const Key('season-mark'),
+              width: 23,
+              height: 23,
+              padding: const EdgeInsets.all(2.5),
+              decoration: BoxDecoration(
+                color: look.tint,
+                shape: BoxShape.circle,
+                border: Border.all(color: Palette.outline, width: 1.5),
+              ),
+              child: Image.asset(
+                EmojiArt.path(look.badge),
+                semanticLabel: seasonName(l, season!.id),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

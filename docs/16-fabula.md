@@ -120,7 +120,7 @@ sceny zapisują się w `tipsSeen` jako `story_<id>`.
 | 3 | Drożyzna | punktualności nie da się kupić |
 | 4 | Zepsuty stoper | naucz się czuć czas |
 | 5 | Bezsenność | kto śpi, ten się spóźnia |
-| 6 | Pochmurny dzień | bez fartu, zobaczymy, ile w tym talentu |
+| 6 | Pochmurny dzień | prawie bez fartu, zobaczymy, ile w tym talentu |
 | 7 | Krótki lont | jedno spóźnienie i po randce |
 
 Rozdział n kończy pętlę n i zapowiada zasadę pętli n+1. Zasada wynika

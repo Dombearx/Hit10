@@ -1091,7 +1091,11 @@ class _Header extends StatelessWidget {
                       if (done)
                         Padding(
                           padding: EdgeInsets.only(
-                            top: controller.state.challenges.isEmpty ? 0 : 5,
+                            top:
+                                controller.state.challenges.isEmpty &&
+                                    controller.season == null
+                                ? 0
+                                : 5,
                           ),
                           child: KeyedSubtree(
                             key: CoachTargets.challenges,
@@ -1107,22 +1111,6 @@ class _Header extends StatelessWidget {
                   const SizedBox(width: 10),
                 ],
               ),
-              // The season as a small badge, on the right under the
-              // challenges; not during the tutorial (one new thing at a time).
-              if (done && controller.season != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: 4, right: 10),
-                  child: Align(
-                    alignment: Alignment.centerRight,
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: SeasonBadge(
-                        controller: controller,
-                        onTap: () => showSeasonDialog(context, controller),
-                      ),
-                    ),
-                  ),
-                ),
             ],
           );
         },

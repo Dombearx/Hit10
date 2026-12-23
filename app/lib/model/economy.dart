@@ -22,6 +22,13 @@ class Economy {
   /// The seal of rule [id] is won: its bonus holds for good (R-PETLA-5).
   bool sealed(String id) => s.seals.contains(id);
 
+  /// Every rule is on at once: the loop for the last seal (R-PETLA-9).
+  bool get allRulesOn => b.loops.rules.every((r) => ruleOn(r.id));
+
+  /// The last seal: all income, for good.
+  double allSealMultiplier() =>
+      sealed(LoopsConfig.allSeal) ? b.loops.allIncomeMultiplier : 1;
+
   double _rule(String id, String key) => b.loops.rule(id).params[key]!;
   double _seal(String id, String key) => b.loops.rule(id).seal[key]!;
 
@@ -71,7 +78,7 @@ class Economy {
   bool get beginner => beginnerShare > 0;
 
   /// Windows from skills; generators always use these. The seal of
-  /// "precision" widens PERFECT a little, never past GREAT (R-PROG-2).
+  /// "precision" widens PERFECT, never past GREAT (R-PROG-2).
   Windows windows() {
     final w = windowsAt(magnet: level('magnet'), wideEye: level('wideEye'));
     if (!sealed('precision')) return w;
@@ -181,7 +188,13 @@ class Economy {
   /// The Pulsar's trait comes on top (docs/18).
   double goldenStrengthFactor() =>
       (1 + _per('goldenTouch') * level('goldenTouch')) *
-      (trait('pulsar', 'goldenStrength') ?? 1);
+      (trait('pulsar', 'goldenStrength') ?? 1) /
+      // "Cloudy day" (R-PETLA-4): the golden clock comes, but pays less.
+      (ruleOn('noGold') ? _rule('noGold', 'goldenWeaker') : 1);
+
+  /// A Frenzy / Hot hand of [base] made [power] times stronger: the bonus
+  /// over ×1 grows, so power × the bonus is worth power × the time.
+  double goldenMultiplier(double base, double power) => 1 + (base - 1) * power;
 
   TimeMap timeMap() {
     final r = b.round;
@@ -559,8 +572,10 @@ class Economy {
 
   // ---------------------------------------------------------- multipliers --
 
-  /// G without temporary effects: Chronons and achievements (docs/03 §2).
-  double permanentMultiplier() => chrononMultiplier() * achievementMultiplier();
+  /// G without temporary effects: Chronons, achievements and the last seal
+  /// (docs/03 §2).
+  double permanentMultiplier() =>
+      chrononMultiplier() * achievementMultiplier() * allSealMultiplier();
 
   /// Passive Tiki/s. [frenzy] and [turbo] are the temporary multipliers.
   double passive({double frenzy = 1, double turbo = 1}) {

@@ -12,7 +12,9 @@
 //   4. from that state: how long a fresh run with the Chronons kept takes
 //      under a few restrictions (why challenges inside a paradox fail);
 //   5. the Time Loops of docs/13 on the game's own rules: a new game played
-//      through the story's loops, how long each takes.
+//      through the story's loops, how long each takes;
+//   6. after the story: a loop with every rule at once, and the loops after
+//      it by the size of its seal (R-PETLA-9).
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
@@ -90,6 +92,12 @@ class Player {
   double? _goalDay;
   double? _goalHours;
 
+  /// After the story: the rules picked for the next loop.
+  List<String> pick = const [];
+
+  /// Blind mode forced by the rule makes the taps worse (part 6).
+  bool feelBlind = false;
+
   static const _rushPerks = [
     'headStart',
     'deepSleep1',
@@ -123,6 +131,9 @@ class Player {
       '${'${s.loopBonusPaid}'.padLeft(9)}'
       '${'$_loopTiersAtStart'.padLeft(14)}',
     );
+    s.nextRules
+      ..clear()
+      ..addAll(pick);
     e.startLoop(nowMs);
     _loopStartDay = days;
     _loopStartHours = playHours;
@@ -220,7 +231,12 @@ class Player {
     for (var k = 0; k < sessions; k++) {
       final sim = Simulator(
         b,
-        SimConfig(hours: minutes / 60, sigma: sigma, seed: day * 10 + k),
+        SimConfig(
+          hours: minutes / 60,
+          sigma: sigma,
+          seed: day * 10 + k,
+          blind: feelBlind && s.loopRules.contains('blindfold'),
+        ),
         state: s,
       );
       final e = sim.e;
@@ -655,5 +671,45 @@ void main(List<String> args) {
       '${st.clockLevels.values.fold(0, (a, x) => a + x)} of '
       '${b.generators.length * b.springs.maxLevel}',
     );
+  }
+
+  // ---------------------------------------------------------------- 6 --
+  if (parts.contains('6')) {
+    final all = [for (final r in b.loops.rules) r.id];
+    Player player(Balance bal, GameState st) => Player(
+      bal,
+      st,
+      sessions: sessions,
+      minutes: minutes,
+      sigma: sigma,
+      loops: true,
+    )..feelBlind = true;
+    final story = player(b, GameState()..tutorialDone = true);
+    while (story.day < 110 && story.loopLog.length < b.loops.storyChapters) {
+      story.playDay();
+    }
+    // Loop 8 is under way by the end of that day, so it is played out with
+    // no rule and loop 9 is the one measured from its first second.
+    stdout.writeln(
+      '\n== 6. After the story (day ${story.day}): loop 9 with every rule '
+      'or none, then free loops by the size of the last seal',
+    );
+    for (final (name, ninth, seal) in [
+      ('no rules, no seal', <String>[], 1.0),
+      for (final k in [2.0, 5.0]) ('every rule, ×$k', all, k),
+    ]) {
+      final v = j();
+      m(m(v['loops'])['allSeal'])['incomeMultiplier'] = seal;
+      final q = player(Balance.fromJsonString(jsonEncode(v)), clone(story.s))
+        ..day = story.day
+        ..pick = ninth;
+      q._loopStartDay = story.day.toDouble();
+      q.onSession = (st, _, _) => q.pick = st.loop < 9 ? ninth : const [];
+      while (q.day < story.day + 60 && q.loopLog.length < 5) {
+        q.playDay();
+      }
+      stdout.writeln('$name:');
+      q.loopLog.forEach(stdout.writeln);
+    }
   }
 }

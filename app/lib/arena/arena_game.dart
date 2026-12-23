@@ -62,7 +62,7 @@ class ArenaLabels {
   final String goldenEscaped;
   final String Function(String mult) frenzy;
   final String Function(String amount) lucky;
-  final String hotHand;
+  final String Function(String mult) hotHand;
   final String luckyBump;
   final String shieldSaved;
 
@@ -1159,14 +1159,14 @@ class Stage extends Component {
       final text = switch (golden.effect) {
         null => l.goldenEscaped,
         GoldenEffect.frenzy => l.frenzy(
-          formatNumber(
-            game.controller.balance.golden.effect('frenzy').multiplier,
-          ),
+          formatNumber(golden.multiplier, decimalSeparator: l.decimalSeparator),
         ),
         GoldenEffect.lucky => l.lucky(
           formatNumber(golden.amount, decimalSeparator: l.decimalSeparator),
         ),
-        GoldenEffect.hotHand => l.hotHand,
+        GoldenEffect.hotHand => l.hotHand(
+          formatNumber(golden.multiplier, decimalSeparator: l.decimalSeparator),
+        ),
       };
       pop(
         PopText(

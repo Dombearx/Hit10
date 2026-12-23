@@ -126,7 +126,7 @@ wyglądać, brzmieć i reagować.
 | **Utrata combo** | licznik combo pęka na kawałki | „brzdęk” | – |
 | **Start później** | stoper czeka na starcie z wyższą wartością, tempo jak zwykle | – | – |
 | **Zimna krew (4.8–5.2)** | desaturacja tła, winieta, pulsujące cyfry, poświata | bicie serca | – |
-| **Wydarzenie sezonowe** (02 §14) | tło w kolorach sezonu, przedmiot sezonowy zamiast złotego zegarka, plakietka z postępem w nagłówku | fanfara po ukończeniu | – |
+| **Wydarzenie sezonowe** (02 §14) | tło w kolorach sezonu, przedmiot sezonowy zamiast złotego zegarka, znaczek na kafelku wyzwań, postęp w oknie wyzwań | fanfara po ukończeniu | – |
 | **Tykanie (umiejętność)** | delikatne pulsowanie co 0.1 s w ostatniej sekundzie | „tik” | mikro |
 | **Złoty zegarek na ekranie** | lata po łuku, złoty ślad, świeci | dzwoneczki | – |
 | **Złota runda** | złota tarcza, iskry dookoła | inna muzyka | – |
@@ -263,6 +263,8 @@ zostały te same (`trophy`, `fire`…).
     Fire (serie i combo), Glowing star (Złote Sekundy), Cyclone (prestiż),
     See-no-evil monkey / High voltage (tryby), Red question mark (ukryte);
   - **oferty reklam:** Television w rogu przycisku.
+  - **nazwy pod ikonami** (tarcze, osiągnięcia, Nawyk): `FitLabel` zmniejsza
+    pismo, zamiast łamać słowo w środku albo ucinać nazwę.
 
 ### 4.2 Rysowane wektorowo przez nas
 - **U-26:** **Ikona aplikacji:** tarcza stopera z „5.00” w stylu gry

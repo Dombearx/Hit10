@@ -1,11 +1,12 @@
 import 'dart:convert';
 import 'dart:math' as math;
 
+import 'package:hit10/balance/balance.dart';
 import 'package:hit10/engine/ad_offers.dart';
 import 'package:hit10/engine/game_engine.dart';
+import 'package:hit10/model/achievements.dart';
 import 'package:hit10/model/game_state.dart';
 import 'package:hit10/model/grading.dart';
-import 'package:hit10/model/seasons.dart';
 import 'package:hit10/model/settings.dart';
 import 'package:hit10/persistence/save_codec.dart';
 import 'package:test/test.dart';
@@ -48,7 +49,7 @@ void main() {
       expect(s.loopGoal, isTrue);
       expect(s.loopsDone, 1);
       expect(s.loopGoalSeconds, 3600);
-      expect(s.loopBest[''], 3600);
+      expect(s.loopBest, isEmpty); // when it began is not known
       expect(s.seals, isEmpty); // the first loop had no rule
       expect(e.checkLoop().goalReached, isFalse);
       expect(e.econ.chaptersOpen, 1);
@@ -154,15 +155,62 @@ void main() {
       expect(s.nextRules, isEmpty);
     });
 
-    test('the best time of a rule is kept', () {
+    test('a record counts the whole time, the game closed too', () {
       reachGoal();
-      e.checkLoop();
+      e.checkLoop(0);
+      e.startLoop(1000);
+      reachGoal(); // an hour played
+      const day = 86400;
+      e.checkLoop(1000 + 2 * day * 1000);
+      expect(s.loopGoalSeconds, 3600);
+      expect(s.loopGoalWall, 2 * day);
+      expect(s.loopBest, {rules.first: 2 * day});
+    });
+
+    test('a clock set back does not make a record under the time played', () {
+      reachGoal();
+      e.checkLoop(0);
+      e.startLoop(1 << 40);
+      reachGoal();
+      e.checkLoop(5);
+      expect(s.loopBest[rules.first], 3600);
+    });
+
+    test('every rule at once: the last seal, ×5 income, two badges', () {
+      final all = buildAchievements(b);
+      Iterable<String> won() => unlockAchievements(
+        all,
+        s,
+        const AchievementContext(),
+      ).map((a) => a.id);
+      s
+        ..loop = 8
+        ..loopsDone = 7
+        ..loopStartMs = 1000
+        ..seals.addAll(rules)
+        ..loopRules.addAll(rules.skip(1));
+      expect(won(), contains('feat_story'));
+      expect(e.econ.allRulesOn, isFalse);
+      reachGoal();
+      e.checkLoop(9000000);
+      expect(s.seals, isNot(contains(LoopsConfig.allSeal)));
+      expect(won(), isNot(contains('feat_allRules')));
+
+      s.nextRules.addAll(rules);
+      e.startLoop(1000);
+      expect(e.econ.allRulesOn, isTrue);
+      reachGoal();
+      final before = e.econ.permanentMultiplier();
+      e.checkLoop(9001000);
+      expect(s.seals, contains(LoopsConfig.allSeal));
+      expect(s.loopBest[LoopsConfig.allSeal], 9000);
+      // The texts say "5 times".
+      expect(e.econ.permanentMultiplier() / before, closeTo(5, 1e-9));
+      expect(won(), contains('feat_allRules'));
+      // It holds in the next loop, and is no rule to play.
       e.startLoop(0);
-      s.loopPlaySeconds = 5000;
-      reachGoal();
-      s.loopPlaySeconds = 5000;
-      e.checkLoop();
-      expect(s.loopBest[rules.first], 5000);
+      expect(e.econ.allSealMultiplier(), 5);
+      expect(s.loopRules, isEmpty);
     });
   });
 
@@ -192,22 +240,29 @@ void main() {
       expect(e.econ.maxAffordable('grandma', sum * 1.0001), 7);
     });
 
-    test('cloudy day: no golden second, no golden ad; a season still', () {
+    test('cloudy day: the golden clock comes, also from an ad', () {
       s
         ..loopRules.add('noGold')
+        ..lifetime.secondsPlayed = 1e6
         ..playSeconds = 1e6
         ..goldenNextAt = 0;
-      expect(e.goldenBlocked, isTrue);
-      expect(e.updateEffects(1), isFalse);
-      e.summonGolden();
-      expect(e.goldenVisibleLeft, 0);
-      expect(AdOffers(e).available(AdOffer.golden, 0), isFalse);
-      final cfg = b.seasons.list.firstWhere((x) => x.id == 'christmas');
-      e.setSeason(
-        Season(cfg, 2026, DateTime(2026, 12, 18), DateTime(2026, 12, 27)),
-      );
-      expect(e.goldenBlocked, isFalse);
+      expect(AdOffers(e).available(AdOffer.golden, 0), isTrue);
       expect(e.updateEffects(1), isTrue);
+    });
+
+    test('cloudy day: the rewards are much weaker', () {
+      final frenzy = b.golden.effect('frenzy').multiplier;
+      final hot = b.golden.effect('hotHand').multiplier;
+      double mult(double base) =>
+          e.econ.goldenMultiplier(base, e.econ.goldenStrengthFactor());
+      expect(mult(frenzy), closeTo(7, 1e-9));
+      s.loopRules.add('noGold');
+      expect(e.econ.goldenStrengthFactor(), closeTo(1 / 6, 1e-12));
+      expect(mult(frenzy), closeTo(2, 1e-9));
+      expect(mult(hot), closeTo(2.5, 1e-9));
+      // Upgrades still count.
+      s.skills['goldenTouch'] = b.skill('goldenTouch').maxLevel;
+      expect(mult(frenzy), greaterThan(2.3));
     });
 
     test('short fuse: the cap 10 steps higher, no Shield', () {
@@ -229,11 +284,15 @@ void main() {
       expect(e.hitPayout(const Grade(Tier.great, 0.02)), greaterThan(0));
     });
 
-    test('insomnia: 25 % offline whatever the perks', () {
-      s.perks.addAll(['deepSleep1', 'deepSleep2']);
-      expect(e.offlineEfficiency(), 1);
+    test('insomnia: a quarter of the usual, every bonus included', () {
       s.loopRules.add('insomnia');
+      expect(e.offlineEfficiency(), 0.125);
+      s.perks.add('deepSleep1');
+      expect(e.offlineEfficiency(), 0.1875);
+      s.perks.add('deepSleep2');
       expect(e.offlineEfficiency(), 0.25);
+      s.clockLevels['grandpa'] = b.springs.titleLevels.last;
+      expect(e.offlineEfficiency(), closeTo(0.275, 1e-12));
     });
   });
 
@@ -291,10 +350,10 @@ void main() {
       expect(e.econ.comboCap(), 39);
     });
 
-    test('Swiss precision: PERFECT 1 ms wider, never past GREAT', () {
+    test('Swiss precision: PERFECT 10 ms wider, never past GREAT', () {
       final before = e.econ.windows().perfect;
       s.seals.add('precision');
-      expect(e.econ.windows().perfect, closeTo(before + 0.001, 1e-12));
+      expect(e.econ.windows().perfect, closeTo(before + 0.01, 1e-12));
       s.skills['magnet'] = b.skill('magnet').maxLevel;
       final w = e.econ.windows();
       expect(w.perfect, lessThanOrEqualTo(w.great));
@@ -321,6 +380,7 @@ void main() {
         ..loopPrestiges = 6
         ..loopStartMs = 77
         ..loopGoalSeconds = 88
+        ..loopGoalWall = 99
         ..loopBest['blindfold'] = 1234
         ..nextRules.add('noGold');
       final back = saveFromJsonString(saveToJsonString(SaveData(s, Settings())))
@@ -336,6 +396,7 @@ void main() {
       expect(back.loopPrestiges, 6);
       expect(back.loopStartMs, 77);
       expect(back.loopGoalSeconds, 88);
+      expect(back.loopGoalWall, 99);
       expect(back.loopBest, {'blindfold': 1234});
       expect(back.nextRules, ['noGold']);
     });

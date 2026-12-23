@@ -44,6 +44,12 @@ class Fmt {
     return '×${s.replaceAll('.', l.decimalSeparator)}';
   }
 
+  /// Real time that may run to days: "2 days 5 h".
+  String longDuration(double seconds) {
+    final h = seconds ~/ 3600;
+    return h < 24 ? duration(seconds) : l.durationDh(h ~/ 24, h % 24);
+  }
+
   String duration(double seconds) {
     final m = (seconds / 60).floor();
     if (m < 60) return l.durationM(m);

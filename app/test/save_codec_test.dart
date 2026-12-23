@@ -105,11 +105,13 @@ void main() {
     final d = saveFromJsonString(
       '{"saveVersion":3,"loopRules":["fragileCombo","noGold"],'
       '"seals":["blindfold","fragileCombo"],"nextRules":["fragileCombo"],'
-      '"loopBest":{"fragileCombo":100,"blindfold":200,"":300}}',
+      '"loopBest":{"noGold":50},'
+      '"loopBestWall":{"fragileCombo":100,"blindfold":200,"":300}}',
     );
     expect(d.state.loopRules, ['noGold']);
     expect(d.state.seals, ['blindfold']);
     expect(d.state.nextRules, isEmpty);
+    // The old records held only the time played: left behind.
     expect(d.state.loopBest, {'blindfold': 200, '': 300});
   });
 

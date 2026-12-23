@@ -707,7 +707,7 @@ abstract class AppLocalizations {
   /// No description provided for @skill_goldenTouch_desc.
   ///
   /// In en, this message translates to:
-  /// **'The golden clock comes more often, and the Golden Second hits harder.'**
+  /// **'The golden clock comes more often, and the Golden Second pays more.'**
   String get skill_goldenTouch_desc;
 
   /// No description provided for @skill_goldenTouch_label.
@@ -755,7 +755,7 @@ abstract class AppLocalizations {
   /// No description provided for @prestigeHabitTitle.
   ///
   /// In en, this message translates to:
-  /// **'Habit {used}/{slots}: which skills keep every level?'**
+  /// **'Habit {used}/{slots}'**
   String prestigeHabitTitle(String used, String slots);
 
   /// No description provided for @skillKeptHabit.
@@ -833,8 +833,8 @@ abstract class AppLocalizations {
   /// No description provided for @goldenHotHand.
   ///
   /// In en, this message translates to:
-  /// **'HOT HAND!'**
-  String get goldenHotHand;
+  /// **'HOT HAND ×{mult}!'**
+  String goldenHotHand(String mult);
 
   /// No description provided for @chipFrenzy.
   ///
@@ -845,8 +845,8 @@ abstract class AppLocalizations {
   /// No description provided for @chipHotHand.
   ///
   /// In en, this message translates to:
-  /// **'Hot hand'**
-  String get chipHotHand;
+  /// **'Hot hand ×{mult}'**
+  String chipHotHand(String mult);
 
   /// No description provided for @chipLastRound.
   ///
@@ -1298,6 +1298,30 @@ abstract class AppLocalizations {
   /// **'Buy every perk'**
   String get ach_feat_allPerks_desc;
 
+  /// No description provided for @ach_feat_story.
+  ///
+  /// In en, this message translates to:
+  /// **'Five sharp'**
+  String get ach_feat_story;
+
+  /// No description provided for @ach_feat_story_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish 7 Time Loops'**
+  String get ach_feat_story_desc;
+
+  /// No description provided for @ach_feat_allRules.
+  ///
+  /// In en, this message translates to:
+  /// **'All at once'**
+  String get ach_feat_allRules;
+
+  /// No description provided for @ach_feat_allRules_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish a Time Loop with every rule at once'**
+  String get ach_feat_allRules_desc;
+
   /// No description provided for @ach_feat_noHands.
   ///
   /// In en, this message translates to:
@@ -1379,7 +1403,7 @@ abstract class AppLocalizations {
   /// No description provided for @perk_muscleMemory2_desc.
   ///
   /// In en, this message translates to:
-  /// **'…65% of its levels'**
+  /// **'Every skill keeps 65% of its levels'**
   String get perk_muscleMemory2_desc;
 
   /// No description provided for @perk_muscleMemory3.
@@ -1391,7 +1415,7 @@ abstract class AppLocalizations {
   /// No description provided for @perk_muscleMemory3_desc.
   ///
   /// In en, this message translates to:
-  /// **'…80% of its levels'**
+  /// **'Every skill keeps 80% of its levels'**
   String get perk_muscleMemory3_desc;
 
   /// No description provided for @perk_habit1.
@@ -1415,7 +1439,7 @@ abstract class AppLocalizations {
   /// No description provided for @perk_habit2_desc.
   ///
   /// In en, this message translates to:
-  /// **'…and a second one'**
+  /// **'A second skill you pick keeps every level too'**
   String get perk_habit2_desc;
 
   /// No description provided for @perk_longNap1.
@@ -1583,7 +1607,7 @@ abstract class AppLocalizations {
   /// No description provided for @achievementUnlocked.
   ///
   /// In en, this message translates to:
-  /// **'Achievement unlocked!'**
+  /// **'Earned'**
   String get achievementUnlocked;
 
   /// No description provided for @hiddenAchievement.
@@ -1676,23 +1700,11 @@ abstract class AppLocalizations {
   /// **'Time paradox'**
   String get prestigeTitle;
 
-  /// No description provided for @prestigeChronons.
-  ///
-  /// In en, this message translates to:
-  /// **'Chronons: {count} · income {mult}'**
-  String prestigeChronons(int count, String mult);
-
   /// No description provided for @prestigeGainMult.
   ///
   /// In en, this message translates to:
   /// **'Income {from} → {to}'**
   String prestigeGainMult(String from, String to);
-
-  /// No description provided for @prestigeShards.
-  ///
-  /// In en, this message translates to:
-  /// **'Time shards: {count} ✦'**
-  String prestigeShards(int count);
 
   /// No description provided for @prestigeGain.
   ///
@@ -1723,6 +1735,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Spend your Shards on perks now.'**
   String get prestigePendingBody;
+
+  /// No description provided for @chrononsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Chronons'**
+  String get chrononsLabel;
+
+  /// No description provided for @shardsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Time shards'**
+  String get shardsLabel;
+
+  /// No description provided for @prestigeIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'income {mult}'**
+  String prestigeIncome(String mult);
+
+  /// No description provided for @prestigeHabitHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The skills you pick keep every level.'**
+  String get prestigeHabitHint;
+
+  /// No description provided for @habitForgotTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A Habit slot is free'**
+  String get habitForgotTitle;
+
+  /// No description provided for @habitForgotBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The skill you pick keeps every level. Without a pick you lose:'**
+  String get habitForgotBody;
+
+  /// No description provided for @habitForgotPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Let me pick'**
+  String get habitForgotPick;
+
+  /// No description provided for @habitForgotStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start without one'**
+  String get habitForgotStart;
+
+  /// No description provided for @perkUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get perkUndo;
+
+  /// No description provided for @perkUndoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong pick? A perk you just bought can be undone only until you close this screen.'**
+  String get perkUndoHint;
+
+  /// No description provided for @achievementBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'+{percent}% income for good'**
+  String achievementBonus(String percent);
+
+  /// No description provided for @adOfferGoldenCloudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloudy Day: the rewards are much weaker.'**
+  String get adOfferGoldenCloudy;
 
   /// No description provided for @prestigeStartRun.
   ///
@@ -2195,7 +2279,7 @@ abstract class AppLocalizations {
   /// No description provided for @help_golden.
   ///
   /// In en, this message translates to:
-  /// **'About every {interval} a golden clock flies across the screen. Catch it and you get a Golden Second: the next round is golden.\nA hit in a golden round gives a random reward:\n• Frenzy (45%) — all income {frenzyMult} for {frenzyTime}\n• Lucky (45%) — Ticks worth {luckyTime} of your clocks\' work, right away\n• Hot hand (10%) — for {hotTime} every hit counts as PERFECT and pays {hotMult} Ticks\nThe reward\'s strength depends on the grade: PERFECT 100%, GREAT 60%, GOOD 30%, a miss nothing.'**
+  /// **'About every {interval} a golden clock flies across the screen. Catch it and you get a Golden Second: the next round is golden.\nA hit in a golden round gives a random reward:\n• Frenzy (45%) — all income {frenzyMult} for {frenzyTime}\n• Lucky (45%) — Ticks worth {luckyTime} of your clocks\' work, right away\n• Hot hand (10%) — for {hotTime} every hit counts as PERFECT and pays {hotMult} Ticks\nThe grade sets how long Frenzy and Hot hand last and how much Lucky pays: PERFECT 100%, GREAT 60%, GOOD 30%, a miss nothing.'**
   String help_golden(
     String interval,
     String frenzyMult,
@@ -2226,7 +2310,7 @@ abstract class AppLocalizations {
   /// No description provided for @help_season.
   ///
   /// In en, this message translates to:
-  /// **'During events the golden clock changes its look. Each event has its own challenges — finish them and the event\'s theme is yours for good.'**
+  /// **'During events the golden clock changes its look. The event\'s progress is in the challenges window (the target at the top) — finish it and its theme is yours for good.'**
   String get help_season;
 
   /// No description provided for @help_prestige_t.
@@ -4230,7 +4314,7 @@ abstract class AppLocalizations {
   /// No description provided for @skill_goldenTouch_info.
   ///
   /// In en, this message translates to:
-  /// **'The wait for the golden clock gets 30 s shorter and the Golden Second\'s effect 5% stronger, per level.'**
+  /// **'The wait for the golden clock gets 30 s shorter and Golden Second rewards grow by 5%, per level. Frenzy and Hot Hand get a higher multiplier, not more time.'**
   String get skill_goldenTouch_info;
 
   /// No description provided for @springWound.
@@ -4551,6 +4635,18 @@ abstract class AppLocalizations {
   /// **'Time is beaten!'**
   String get loopEndTitle;
 
+  /// No description provided for @loopEndWall.
+  ///
+  /// In en, this message translates to:
+  /// **'Loop time: {time}'**
+  String loopEndWall(String time);
+
+  /// No description provided for @durationDh.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day} other{{days} days}} {hours} h'**
+  String durationDh(int days, int hours);
+
   /// No description provided for @loopEndStats.
   ///
   /// In en, this message translates to:
@@ -4698,7 +4794,7 @@ abstract class AppLocalizations {
   /// No description provided for @chronicleBest.
   ///
   /// In en, this message translates to:
-  /// **'Best: {time} of play'**
+  /// **'Best: {time}'**
   String chronicleBest(String time);
 
   /// No description provided for @chroniclePick.
@@ -4707,11 +4803,29 @@ abstract class AppLocalizations {
   /// **'Rules of the next loop'**
   String get chroniclePick;
 
+  /// No description provided for @chroniclePickAll.
+  ///
+  /// In en, this message translates to:
+  /// **'A loop with all of them at once has a seventh seal.'**
+  String get chroniclePickAll;
+
+  /// No description provided for @chronicleAllLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish a loop with every rule at once'**
+  String get chronicleAllLocked;
+
   /// No description provided for @chroniclePickHint.
   ///
   /// In en, this message translates to:
   /// **'Pick any, several at once, or none.'**
   String get chroniclePickHint;
+
+  /// No description provided for @chronicleLoopWall.
+  ///
+  /// In en, this message translates to:
+  /// **'Since the loop began: {time}'**
+  String chronicleLoopWall(String time);
 
   /// No description provided for @chronicleLoopTime.
   ///
@@ -4806,13 +4920,13 @@ abstract class AppLocalizations {
   /// No description provided for @rule_noGold_desc.
   ///
   /// In en, this message translates to:
-  /// **'No golden clock flies in.'**
+  /// **'Golden Second rewards are much weaker.'**
   String get rule_noGold_desc;
 
   /// No description provided for @rule_noGold_quote.
   ///
   /// In en, this message translates to:
-  /// **'“No luck. Let\'s see how much of it is talent.”'**
+  /// **'“Hardly any luck. Let\'s see how much of it is talent.”'**
   String get rule_noGold_quote;
 
   /// No description provided for @seal_noGold.
@@ -4884,7 +4998,7 @@ abstract class AppLocalizations {
   /// No description provided for @seal_precision_desc.
   ///
   /// In en, this message translates to:
-  /// **'The PERFECT window is 0.001 s wider.'**
+  /// **'The PERFECT window is 0.01 s wider.'**
   String get seal_precision_desc;
 
   /// No description provided for @rule_insomnia.
@@ -4896,7 +5010,7 @@ abstract class AppLocalizations {
   /// No description provided for @rule_insomnia_desc.
   ///
   /// In en, this message translates to:
-  /// **'While you\'re away the clocks earn only 25%.'**
+  /// **'Chronos takes three quarters of what the clocks earn while you\'re away. Bonuses still work.'**
   String get rule_insomnia_desc;
 
   /// No description provided for @rule_insomnia_quote.
@@ -4904,6 +5018,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'“Those who sleep run late.”'**
   String get rule_insomnia_quote;
+
+  /// No description provided for @rules_all.
+  ///
+  /// In en, this message translates to:
+  /// **'All at Once'**
+  String get rules_all;
+
+  /// No description provided for @seal_all.
+  ///
+  /// In en, this message translates to:
+  /// **'Chronos\' Favour'**
+  String get seal_all;
+
+  /// No description provided for @seal_all_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'All income is 5 times bigger, for good.'**
+  String get seal_all_desc;
+
+  /// No description provided for @statMultSeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Chronos\' Favour'**
+  String get statMultSeal;
 
   /// No description provided for @seal_insomnia.
   ///
@@ -4974,7 +5112,7 @@ abstract class AppLocalizations {
   /// Story script: one line per row, 'speaker (stage direction): text'. Speakers: grandpa, grandma, chronos, or * for a caption. Keep the speaker ids and the colon; translate the rest.
   ///
   /// In en, this message translates to:
-  /// **'*: The kitchen. The garage door is shut.\ngrandma (to the door): I know you\'re in there.\nchronos (behind the door): I\'m not here.\ngrandma: You haven\'t been here for fifty years. I still cut the cheesecake in four.\ngrandpa (whispering, to you): Who\'s she talking to?\n*: Later, in the garage.\ngrandpa: Grandma was talking to the door today.\nchronos: Slept well?\ngrandpa: Not a wink. But yesterday I made it! A golden clock flew by and it all went like clockwork.\nchronos: Luck.\ngrandpa: Talent.\nchronos (looks out of the window): Tomorrow will be cloudy. No golden clocks. Let\'s see how much of it is talent.'**
+  /// **'*: The kitchen. The garage door is shut.\ngrandma (to the door): I know you\'re in there.\nchronos (behind the door): I\'m not here.\ngrandma: You haven\'t been here for fifty years. I still cut the cheesecake in four.\ngrandpa (whispering, to you): Who\'s she talking to?\n*: Later, in the garage.\ngrandpa: Grandma was talking to the door today.\nchronos: Slept well?\ngrandpa: Not a wink. But yesterday I made it! A golden clock flew by and it all went like clockwork.\nchronos: Luck.\ngrandpa: Talent.\nchronos (looks out of the window): Tomorrow will be cloudy. The golden clocks will barely glint. Let\'s see how much of it is talent.'**
   String get chapter_5;
 
   /// No description provided for @chapter_6_t.
@@ -6143,7 +6281,7 @@ abstract class AppLocalizations {
   /// No description provided for @trait_stationClock_2_desc.
   ///
   /// In en, this message translates to:
-  /// **'Every {a}th Golden Second has double the effect.'**
+  /// **'Every {a}th Golden Second gives double the reward.'**
   String trait_stationClock_2_desc(String a);
 
   /// No description provided for @trait_quartz_1.
@@ -6227,7 +6365,7 @@ abstract class AppLocalizations {
   /// No description provided for @trait_pulsar_1_desc.
   ///
   /// In en, this message translates to:
-  /// **'Golden Second effects are {a} stronger.'**
+  /// **'Golden Second rewards are {a} bigger.'**
   String trait_pulsar_1_desc(String a);
 
   /// No description provided for @trait_pulsar_2.

@@ -97,13 +97,19 @@ void main() {
     expect(find.byKey(const Key('tester-dials')), findsOneWidget);
   });
 
+  testWidgets('no theme to choose while every event is off', (tester) async {
+    await pumpGame(tester, tall: true);
+    expect(find.byKey(const Key('set-reduce-motion')), findsOneWidget);
+    expect(find.byKey(const Key('set-theme')), findsNothing);
+  });
+
   testWidgets('reset needs the typed word', (tester) async {
     final (c, store, restarts) = await pumpGame(tester, tall: true);
     Future<void> attempt(String word) async {
       // Below the dial faces (docs/12 §3.3): scroll to it.
       await tester.dragUntilVisible(
         find.byKey(const Key('set-reset')),
-        find.byKey(const Key('set-theme')),
+        find.byKey(const Key('set-reduce-motion')),
         const Offset(0, -200),
       );
       await tester.pumpAndSettle();

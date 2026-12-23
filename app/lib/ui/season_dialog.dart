@@ -9,6 +9,7 @@ import 'catalog.dart';
 import 'theme.dart';
 import 'widgets/buy_button.dart';
 import 'widgets/emoji_card.dart';
+import 'widgets/game_card.dart';
 import 'widgets/res_text.dart';
 
 /// The running calendar event (docs/02 §14): what to do, how far along the
@@ -143,14 +144,9 @@ class _Progress extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 3),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(6),
-                child: LinearProgressIndicator(
-                  value: v / goal,
-                  minHeight: 8,
-                  color: v >= goal ? Palette.great : Palette.perfect,
-                  backgroundColor: const Color(0xFFF1ECE4),
-                ),
+              GameProgressBar(
+                value: v / goal,
+                color: v >= goal ? Palette.great : Palette.perfect,
               ),
             ],
           ),
@@ -160,59 +156,88 @@ class _Progress extends StatelessWidget {
   }
 }
 
-/// The season's badge in the header: its emoji and how far along.
-class SeasonBadge extends StatelessWidget {
-  const SeasonBadge({super.key, required this.controller, required this.onTap});
+/// The running event at the top of the challenges (owner, 23.12.2026: its
+/// own badge took a whole line of the game screen from the clocks).
+class SeasonCard extends StatelessWidget {
+  const SeasonCard({super.key, required this.controller});
   final GameController controller;
-  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final c = controller;
     final season = c.season;
     if (season == null) return const SizedBox.shrink();
-    final look = seasonLooks[season.id]!;
+    final l = AppLocalizations.of(context);
+    final f = Fmt.of(context, c);
     final cfg = c.balance.seasons;
+    final look = seasonLooks[season.id]!;
+    final name = seasonName(l, season.id);
     final done = c.engine.seasonDone;
-    const style = TextStyle(fontFamily: Fonts.display, fontSize: 13);
-    Widget icon(String name) =>
-        Image.asset(EmojiArt.path(name), width: 18, height: 18);
-    // Each count next to what it counts (playtest: a bare "0/5 · 0/50"
-    // meant nothing).
-    final progress = done
-        ? [const Text('✓', style: style)]
-        : [
-            icon(look.item),
-            const SizedBox(width: 2),
-            Text(
-              '${c.state.seasonCatches.clamp(0, cfg.catches)}/${cfg.catches}',
-              style: style,
-            ),
-            const SizedBox(width: 6),
-            icon('bullseye'),
-            const SizedBox(width: 2),
-            Text(
-              '${c.state.seasonHits.clamp(0, cfg.hits)}/${cfg.hits}',
-              style: style,
-            ),
-          ];
-    return GestureDetector(
-      key: const Key('open-season'),
-      onTap: onTap,
-      child: Container(
-        height: 40,
-        padding: const EdgeInsets.fromLTRB(4, 3, 10, 3),
-        decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.75),
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: Palette.outline, width: 2),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 18),
+      child: GameCard(
+        key: const Key('season-card'),
+        color: look.tint,
+        raised: true,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Image.asset(EmojiArt.path(look.badge), width: 30, height: 30),
-            const SizedBox(width: 4),
-            ...progress,
+            Row(
+              children: [
+                EmojiCard(art: look.art, size: 52),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        name,
+                        style: const TextStyle(
+                          fontFamily: Fonts.display,
+                          fontSize: 19,
+                          height: 1.15,
+                        ),
+                      ),
+                      Text(
+                        l.seasonUntil(
+                          DateFormat.MMMMd(l.localeName).format(season.to),
+                        ),
+                        style: const TextStyle(fontSize: 13),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            if (!done) ...[
+              const SizedBox(height: 10),
+              _Progress(
+                icon: look.item,
+                label: seasonItems(l, season.id),
+                value: c.state.seasonCatches,
+                goal: cfg.catches,
+                done: done,
+              ),
+              const SizedBox(height: 8),
+              _Progress(
+                icon: 'bullseye',
+                label: l.seasonHits,
+                value: c.state.seasonHits,
+                goal: cfg.hits,
+                done: done,
+              ),
+            ],
+            const SizedBox(height: 10),
+            ResText(
+              done
+                  ? '✓ ${l.seasonDone(name)}'
+                  : l.seasonReward(f.n(c.engine.seasonReward()), name),
+              style: const TextStyle(
+                fontSize: 13.5,
+                height: 1.3,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
           ],
         ),
       ),

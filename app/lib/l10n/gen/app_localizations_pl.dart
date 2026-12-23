@@ -355,7 +355,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get skill_goldenTouch_desc =>
-      'Złoty zegarek przylatuje częściej, a Złota Sekunda działa mocniej.';
+      'Złoty zegarek przylatuje częściej, a Złota Sekunda daje większe nagrody.';
 
   @override
   String get skill_goldenTouch_label => 'Złoty zegarek co';
@@ -388,7 +388,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String prestigeHabitTitle(String used, String slots) {
-    return 'Nawyk $used/$slots: które umiejętności zachowają wszystkie poziomy?';
+    return 'Nawyk $used/$slots';
   }
 
   @override
@@ -441,7 +441,9 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get goldenHotHand => 'GORĄCA RĘKA!';
+  String goldenHotHand(String mult) {
+    return 'GORĄCA RĘKA ×$mult!';
+  }
 
   @override
   String chipFrenzy(String mult) {
@@ -449,7 +451,9 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get chipHotHand => 'Gorąca ręka';
+  String chipHotHand(String mult) {
+    return 'Gorąca ręka ×$mult';
+  }
 
   @override
   String get chipLastRound => 'ostatnia runda';
@@ -752,6 +756,19 @@ class AppLocalizationsPl extends AppLocalizations {
   String get ach_feat_allPerks_desc => 'Kup wszystkie perki';
 
   @override
+  String get ach_feat_story => 'Punkt piąta';
+
+  @override
+  String get ach_feat_story_desc => 'Ukończ 7 pętli czasu';
+
+  @override
+  String get ach_feat_allRules => 'Wszystko naraz';
+
+  @override
+  String get ach_feat_allRules_desc =>
+      'Ukończ pętlę czasu ze wszystkimi zasadami naraz';
+
+  @override
   String get ach_feat_noHands => 'Bez rąk';
 
   @override
@@ -795,13 +812,15 @@ class AppLocalizationsPl extends AppLocalizations {
   String get perk_muscleMemory2 => 'Pamięć mięśniowa II';
 
   @override
-  String get perk_muscleMemory2_desc => '…65% poziomów';
+  String get perk_muscleMemory2_desc =>
+      'Każda umiejętność zachowuje 65% poziomów';
 
   @override
   String get perk_muscleMemory3 => 'Pamięć mięśniowa III';
 
   @override
-  String get perk_muscleMemory3_desc => '…80% poziomów';
+  String get perk_muscleMemory3_desc =>
+      'Każda umiejętność zachowuje 80% poziomów';
 
   @override
   String get perk_habit1 => 'Nawyk I';
@@ -814,7 +833,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String get perk_habit2 => 'Nawyk II';
 
   @override
-  String get perk_habit2_desc => '…i druga wybrana';
+  String get perk_habit2_desc =>
+      'Druga wybrana umiejętność też zachowuje wszystkie poziomy';
 
   @override
   String get perk_longNap1 => 'Długa drzemka I';
@@ -904,7 +924,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get achievementUnlocked => 'Nowe osiągnięcie!';
+  String get achievementUnlocked => 'Zdobyte';
 
   @override
   String get hiddenAchievement => 'Ukryte osiągnięcie';
@@ -953,18 +973,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String get prestigeTitle => 'Paradoks czasowy';
 
   @override
-  String prestigeChronons(int count, String mult) {
-    return 'Chronony: $count · dochód $mult';
-  }
-
-  @override
   String prestigeGainMult(String from, String to) {
     return 'Dochód $from → $to';
-  }
-
-  @override
-  String prestigeShards(int count) {
-    return 'Okruchy czasu: $count ✦';
   }
 
   @override
@@ -987,6 +997,49 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get prestigePendingBody => 'Wydaj teraz Okruchy na perki.';
+
+  @override
+  String get chrononsLabel => 'Chronony';
+
+  @override
+  String get shardsLabel => 'Okruchy czasu';
+
+  @override
+  String prestigeIncome(String mult) {
+    return 'dochód $mult';
+  }
+
+  @override
+  String get prestigeHabitHint =>
+      'Wybrane umiejętności zachowają wszystkie poziomy.';
+
+  @override
+  String get habitForgotTitle => 'Wolny slot Nawyku';
+
+  @override
+  String get habitForgotBody =>
+      'Wybrana umiejętność zachowa wszystkie poziomy. Bez wyboru stracisz:';
+
+  @override
+  String get habitForgotPick => 'Wybiorę';
+
+  @override
+  String get habitForgotStart => 'Zacznij bez wyboru';
+
+  @override
+  String get perkUndo => 'Cofnij';
+
+  @override
+  String get perkUndoHint =>
+      'Pomyłka? Świeżo kupiony perk cofniesz tylko do zamknięcia tego ekranu.';
+
+  @override
+  String achievementBonus(String percent) {
+    return '+$percent% dochodu na stałe';
+  }
+
+  @override
+  String get adOfferGoldenCloudy => 'Pochmurny dzień: nagrody są dużo słabsze.';
 
   @override
   String get prestigeStartRun => 'Zacznij nową grę';
@@ -1294,7 +1347,7 @@ class AppLocalizationsPl extends AppLocalizations {
     String hotTime,
     String hotMult,
   ) {
-    return 'Średnio co $interval przez ekran przelatuje złoty zegarek. Złap go, a dostaniesz Złotą Sekundę: następna runda będzie złota.\nTrafienie w złotej rundzie daje losową nagrodę:\n• Szał (45%) — cały dochód $frenzyMult przez $frenzyTime\n• Fart (45%) — od razu Tiki za $luckyTime pracy zegarów\n• Gorąca ręka (10%) — przez $hotTime każde trafienie liczy się jak PERFEKT i daje $hotMult Tików\nSiła nagrody zależy od oceny: PERFEKT 100%, ŚWIETNIE 60%, DOBRZE 30%, pudło nic.';
+    return 'Średnio co $interval przez ekran przelatuje złoty zegarek. Złap go, a dostaniesz Złotą Sekundę: następna runda będzie złota.\nTrafienie w złotej rundzie daje losową nagrodę:\n• Szał (45%) — cały dochód $frenzyMult przez $frenzyTime\n• Fart (45%) — od razu Tiki za $luckyTime pracy zegarów\n• Gorąca ręka (10%) — przez $hotTime każde trafienie liczy się jak PERFEKT i daje $hotMult Tików\nOd oceny zależy czas Szału i Gorącej ręki oraz wielkość Fartu: PERFEKT 100%, ŚWIETNIE 60%, DOBRZE 30%, pudło nic.';
   }
 
   @override
@@ -1310,7 +1363,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get help_season =>
-      'W czasie wydarzeń złoty zegarek zmienia wygląd. Każde wydarzenie ma swoje wyzwania — za ich ukończenie dostajesz na stałe motyw tego wydarzenia.';
+      'W czasie wydarzeń złoty zegarek zmienia wygląd. Postęp wydarzenia widzisz w oknie wyzwań (tarcza ze strzałą u góry) — za ukończenie dostajesz na stałe jego motyw.';
 
   @override
   String get help_prestige_t => 'Paradoks czasowy';
@@ -2393,7 +2446,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get skill_goldenTouch_info =>
-      'Czas do pojawienia się złotego zegarka skraca się o 30 s. Efekt Złotej Sekundy zostaje wzmocniony o 5%.';
+      'Czas do pojawienia się złotego zegarka skraca się o 30 s, a nagrody ze Złotej Sekundy rosną o 5%. Szał i Gorąca ręka dostają wyższy mnożnik, nie dłuższy czas.';
 
   @override
   String springWound(String minutes) {
@@ -2628,6 +2681,22 @@ class AppLocalizationsPl extends AppLocalizations {
   String get loopEndTitle => 'Czas pokonany!';
 
   @override
+  String loopEndWall(String time) {
+    return 'Czas pętli: $time';
+  }
+
+  @override
+  String durationDh(int days, int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dni',
+      one: '1 dzień',
+    );
+    return '$_temp0 $hours h';
+  }
+
+  @override
   String loopEndStats(String time, int count) {
     return 'Czas gry: $time · Paradoksy: $count';
   }
@@ -2717,14 +2786,26 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String chronicleBest(String time) {
-    return 'Rekord: $time gry';
+    return 'Rekord: $time';
   }
 
   @override
   String get chroniclePick => 'Zasady następnej pętli';
 
   @override
+  String get chroniclePickAll =>
+      'Za pętlę ze wszystkimi naraz jest siódma pieczęć.';
+
+  @override
+  String get chronicleAllLocked => 'Ukończ pętlę ze wszystkimi zasadami naraz';
+
+  @override
   String get chroniclePickHint => 'Wybierz dowolne, kilka naraz albo żadną.';
+
+  @override
+  String chronicleLoopWall(String time) {
+    return 'Od początku pętli: $time';
+  }
 
   @override
   String chronicleLoopTime(String time, int count) {
@@ -2780,10 +2861,11 @@ class AppLocalizationsPl extends AppLocalizations {
   String get rule_noGold => 'Pochmurny dzień';
 
   @override
-  String get rule_noGold_desc => 'Złoty zegarek nie przylatuje.';
+  String get rule_noGold_desc => 'Nagrody ze Złotych Sekund są dużo słabsze.';
 
   @override
-  String get rule_noGold_quote => '„Bez fartu. Zobaczymy, ile w tym talentu.”';
+  String get rule_noGold_quote =>
+      '„Prawie bez fartu. Zobaczymy, ile w tym talentu.”';
 
   @override
   String get seal_noGold => 'Promyk';
@@ -2822,17 +2904,29 @@ class AppLocalizationsPl extends AppLocalizations {
   String get seal_precision => 'Pewna ręka';
 
   @override
-  String get seal_precision_desc => 'Okno PERFEKT szersze o 0,001 s.';
+  String get seal_precision_desc => 'Okno PERFEKT szersze o 0,01 s.';
 
   @override
   String get rule_insomnia => 'Bezsenność';
 
   @override
   String get rule_insomnia_desc =>
-      'Pod twoją nieobecność zegary zarabiają tylko 25%.';
+      'Chronos zabiera trzy czwarte tego, co zegary zarobią pod twoją nieobecność. Bonusy nadal działają.';
 
   @override
   String get rule_insomnia_quote => '„Kto śpi, ten się spóźnia.”';
+
+  @override
+  String get rules_all => 'Wszystko naraz';
+
+  @override
+  String get seal_all => 'Łaska Chronosa';
+
+  @override
+  String get seal_all_desc => 'Cały dochód 5 razy większy, na zawsze.';
+
+  @override
+  String get statMultSeal => 'Łaska Chronosa';
 
   @override
   String get seal_insomnia => 'Dobry sen';
@@ -2874,7 +2968,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get chapter_5 =>
-      '*: Kuchnia. Drzwi do garażu zamknięte.\ngrandma (do drzwi): Wiem, że tam jesteś.\nchronos (zza drzwi): Nie ma mnie.\ngrandma: Pięćdziesiąt lat cię nie ma. Sernik i tak kroję na cztery.\ngrandpa (szeptem, do ciebie): Z kim ona rozmawia?\n*: Później, w garażu.\ngrandpa: Babcia gadała dziś z drzwiami.\nchronos: Wyspany?\ngrandpa: Ani trochę. Ale wczoraj zdążyłem! Przeleciał złoty zegarek i poszło jak z płatka.\nchronos: Fart.\ngrandpa: Talent.\nchronos (patrzy w okno): Jutro będzie pochmurno. Żadnych złotych zegarków. Zobaczymy, ile w tym talentu.';
+      '*: Kuchnia. Drzwi do garażu zamknięte.\ngrandma (do drzwi): Wiem, że tam jesteś.\nchronos (zza drzwi): Nie ma mnie.\ngrandma: Pięćdziesiąt lat cię nie ma. Sernik i tak kroję na cztery.\ngrandpa (szeptem, do ciebie): Z kim ona rozmawia?\n*: Później, w garażu.\ngrandpa: Babcia gadała dziś z drzwiami.\nchronos: Wyspany?\ngrandpa: Ani trochę. Ale wczoraj zdążyłem! Przeleciał złoty zegarek i poszło jak z płatka.\nchronos: Fart.\ngrandpa: Talent.\nchronos (patrzy w okno): Jutro będzie pochmurno. Złote zegarki ledwo błysną. Zobaczymy, ile w tym talentu.';
 
   @override
   String get chapter_6_t => 'Pięć sekund';
@@ -3644,7 +3738,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String trait_stationClock_2_desc(String a) {
-    return 'Co $a. Złota Sekunda ma podwójny efekt.';
+    return 'Co $a. Złota Sekunda daje dwa razy większą nagrodę.';
   }
 
   @override
@@ -3700,7 +3794,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String trait_pulsar_1_desc(String a) {
-    return 'Efekty Złotej Sekundy są o $a mocniejsze.';
+    return 'Nagrody ze Złotej Sekundy są o $a większe.';
   }
 
   @override

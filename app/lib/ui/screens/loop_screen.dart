@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../balance/balance.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../l10n/master_texts.dart';
 import '../catalog.dart';
@@ -211,6 +212,14 @@ class _LoopEnd extends StatelessWidget {
                       textAlign: TextAlign.center,
                       style: _dim,
                     ),
+                    // What the record counts: the time away too.
+                    if (s.loopGoalWall > 0)
+                      Text(
+                        l.loopEndWall(f.longDuration(s.loopGoalWall)),
+                        key: const Key('loop-end-wall'),
+                        textAlign: TextAlign.center,
+                        style: _dim,
+                      ),
                     if (chapter != null) ...[
                       const SizedBox(height: 12),
                       Container(
@@ -237,7 +246,13 @@ class _LoopEnd extends StatelessWidget {
                         ),
                       ),
                     ],
-                    for (final id in s.loopRules) ...[
+                    // After the story the rules' own seals are already held:
+                    // only the one for every rule at once is left to win.
+                    for (final id in [
+                      if (s.loop <= c.balance.loops.storyChapters)
+                        ...s.loopRules,
+                      if (c.econ.allRulesOn) LoopsConfig.allSeal,
+                    ]) ...[
                       const SizedBox(height: 8),
                       _RuleTile(
                         key: Key('loop-end-seal-$id'),
@@ -356,6 +371,8 @@ class _Chronicle extends StatelessWidget {
     final s = c.state;
     final rules = c.balance.loops.rules;
     final open = c.econ.chaptersOpen;
+    final wall = c.loopWallSeconds;
+    final allWon = c.econ.sealed(LoopsConfig.allSeal);
     Widget heading(String text) => Padding(
       padding: const EdgeInsets.only(top: 14, bottom: 6),
       child: Text(
@@ -393,6 +410,9 @@ class _Chronicle extends StatelessWidget {
                 ),
                 style: _dim,
               ),
+              // The figure the records hold, so the two can be compared.
+              if (wall > 0)
+                Text(l.chronicleLoopWall(f.longDuration(wall)), style: _dim),
             ],
           ),
         ),
@@ -408,7 +428,12 @@ class _Chronicle extends StatelessWidget {
         if (s.loopGoal) ...[
           if (c.econ.storyDone) ...[
             heading(l.chroniclePick),
-            Text(l.chroniclePickHint, style: _dim),
+            Text(
+              allWon
+                  ? l.chroniclePickHint
+                  : '${l.chroniclePickHint} ${l.chroniclePickAll}',
+              style: _dim,
+            ),
             const SizedBox(height: 6),
             Wrap(
               spacing: 8,
@@ -541,7 +566,7 @@ class _Chronicle extends StatelessWidget {
                       body: sealDescription(l, r.id),
                       footer: s.loopBest[r.id] == null
                           ? null
-                          : '${ruleName(l, r.id)} · ${l.chronicleBest(f.duration(s.loopBest[r.id]!))}',
+                          : '${ruleName(l, r.id)} · ${l.chronicleBest(f.longDuration(s.loopBest[r.id]!))}',
                       color: const Color(0xFFFFF1C4),
                     )
                   // The rule of this loop is known; the ones after it are a
@@ -557,6 +582,19 @@ class _Chronicle extends StatelessWidget {
                       color: _paper,
                     ),
             ),
+        // The last one, for every rule at once (R-PETLA-9).
+        if (c.econ.storyDone)
+          _RuleTile(
+            key: const Key('seal-all'),
+            art: ruleArt(LoopsConfig.allSeal, seal: allWon),
+            locked: !allWon,
+            title: allWon ? l.seal_all : '???',
+            body: allWon ? l.seal_all_desc : l.chronicleAllLocked,
+            footer: s.loopBest[LoopsConfig.allSeal] == null
+                ? null
+                : '${l.rules_all} · ${l.chronicleBest(f.longDuration(s.loopBest[LoopsConfig.allSeal]!))}',
+            color: allWon ? const Color(0xFFFFF1C4) : _paper,
+          ),
       ],
     );
   }
@@ -594,7 +632,7 @@ class LoopCard extends StatelessWidget {
                     Text(
                       s.loopRules.isEmpty
                           ? l.loopNumber(s.loop)
-                          : '${l.loopNumber(s.loop)} · ${s.loopRules.map((r) => ruleName(l, r)).join(' + ')}',
+                          : '${l.loopNumber(s.loop)} · ${loopRuleNames(l, c.balance, s.loopRules)}',
                       style: const TextStyle(
                         fontFamily: Fonts.display,
                         fontSize: 16,
@@ -607,6 +645,7 @@ class LoopCard extends StatelessWidget {
                   ],
                 ),
               ),
+              const SizedBox(width: 8),
               Text(
                 l.chronicleTitle,
                 style: const TextStyle(fontFamily: Fonts.display, fontSize: 14),
