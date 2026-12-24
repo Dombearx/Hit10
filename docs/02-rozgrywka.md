@@ -543,6 +543,8 @@ na stoperze ma zawsze być prawdziwą sekundą (zob. 1.1).
 - **R-DRUGI-1:** Z perkiem `secondClock` gracz może włączyć drugi zegar. Ekran
   dzieli się na lewą i prawą połowę, każda z własnym stoperem. Prawy startuje
   pół rundy później.
+  Dotknięcie w przerwie tuż pod tarczami też się liczy; pasek, którym
+  przesuwa się sklep, nie rusza zegarów.
 - **R-DRUGI-2:** Każda połowa oceniana jest osobno, według własnego czasu.
   Combo jest wspólne. Zimna krew i Start później działają na oba zegary.
 
