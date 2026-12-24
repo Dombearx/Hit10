@@ -323,7 +323,6 @@ class GameController extends ChangeNotifier {
   double _econAcc = 0;
   double _sinceSave = 0;
   double _sinceAchievementCheck = 0;
-  double? _startSecondAt;
   bool _adPlaying = false;
   bool _goldenShown = false;
 
@@ -596,7 +595,6 @@ class GameController extends ChangeNotifier {
       ..clear()
       ..add(ClockSlot(0, _newRound()));
     if (secondClockActive) clocks.add(ClockSlot(1, _newRound()));
-    _startSecondAt = null;
   }
 
   /// Toggles from the mode row (R-TRYB-1, docs/02 §9.2).
@@ -684,7 +682,8 @@ class GameController extends ChangeNotifier {
 
   // --------------------------------------------------------------- input --
 
-  /// Pointer-down on the arena; [clock] is the half that was touched.
+  /// Pointer-down on the arena; [clock] is the half that was touched. From
+  /// rest it starts that clock only, never the other one (R-DRUGI-1).
   /// [eventTime] is the platform timestamp, used only for diagnostics; the
   /// grade comes from the clock read right here.
   void onPointerDown(Duration eventTime, {int clock = 0}) {
@@ -699,21 +698,12 @@ class GameController extends ChangeNotifier {
     diagnostics.recordInput(handler, eventTime, tapClock.lastWait);
     unawaited(sfx.init()); // the web needs a gesture before audio starts
     final slot = clocks[clock.clamp(0, clocks.length - 1)];
-    final wasWaiting = slot.round.phase == RoundPhase.waiting;
     // A graded tap also takes off the player's calibrated input lag
     // (T-13); the tap that starts a round does not.
     final graded = slot.round.phase == RoundPhase.running
         ? t - inputOffsetSeconds
         : t;
     _handle(slot, slot.round.tap(graded));
-    // Starting from rest: the second clock follows half a round later.
-    if (wasWaiting && clocks.length > 1 && slot.index == 0) {
-      final b = clocks[1].round;
-      if (b.phase == RoundPhase.waiting) {
-        _startSecondAt =
-            t + slot.round.timeMap.realAt(balance.round.target) / 2;
-      }
-    }
   }
 
   /// Maps touch timestamps onto [now] (T-10).
@@ -753,11 +743,6 @@ class GameController extends ChangeNotifier {
     final t = now();
     final last = _lastTick;
     _lastTick = t;
-    final start = _startSecondAt;
-    if (start != null && t >= start && clocks.length > 1) {
-      _startSecondAt = null;
-      _handle(clocks[1], clocks[1].round.tap(start));
-    }
     var inZone = false;
     final idle = state.lifetime.missedInARow >= balance.round.idleStopAfter;
     // During the tutorial each round waits for a tap: the player reads
@@ -2144,7 +2129,6 @@ class GameController extends ChangeNotifier {
         changed = true;
       }
     }
-    _startSecondAt = null;
     sfx.underwater(false);
     if (changed) notifyListeners();
     _lastTick = null;
