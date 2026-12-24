@@ -30,6 +30,9 @@ Future<List<SimResult>> _runAll(Balance b, List<SimConfig> configs) =>
 Future<List<CheckRow>> runChecks(
   Balance b, {
   List<int> seeds = const [10, 1, 2, 3, 4],
+  // B-7 swings from 0.35 to 0.54 by the seed: on five of them the median
+  // fell under 0.4 one time in eleven with nothing wrong (12.2026).
+  List<int> ratioSeeds = const [5, 6, 7, 8, 9, 11, 12, 13, 14, 15],
 }) async {
   const hr = 3600.0;
   final rows = <CheckRow>[];
@@ -40,12 +43,17 @@ Future<List<CheckRow>> runChecks(
     for (final s in seeds) SimConfig(seed: s, idleAfterMinutes: 10),
     for (final s in seeds) SimConfig(seed: s, hours: 6, chronons: 20),
     for (final s in seeds) SimConfig(seed: s, ads: SimAds.fromBalance(b.ads)),
+    for (final s in ratioSeeds) SimConfig(seed: s),
+    for (final s in ratioSeeds) SimConfig(seed: s, sigma: 0.06),
   ]);
   final skilled = all.sublist(0, n);
   final casual = all.sublist(n, 2 * n);
   final idle = all.sublist(2 * n, 3 * n);
   final run2 = all.sublist(3 * n, 4 * n);
   final withAds = all.sublist(4 * n, 5 * n);
+  final k = ratioSeeds.length;
+  final skilled7 = [...skilled, ...all.sublist(5 * n, 5 * n + k)];
+  final casual7 = [...casual, ...all.sublist(5 * n + k, 5 * n + 2 * k)];
 
   void add(
     String id,
@@ -105,8 +113,8 @@ Future<List<CheckRow>> runChecks(
           .reduce((a, c) => a > c ? a : c),
   ], (v) => v <= 5);
   add('B-7', 'casual/skilled Tiki at 8 h', [
-    for (var i = 0; i < seeds.length; i++)
-      casual[i].earnedAt(8 * hr) / skilled[i].earnedAt(8 * hr),
+    for (var i = 0; i < skilled7.length; i++)
+      casual7[i].earnedAt(8 * hr) / skilled7[i].earnedAt(8 * hr),
   ], (v) => v >= 0.4);
   add('B-8', 'idle/skilled Tiki at 8 h', [
     for (var i = 0; i < seeds.length; i++)

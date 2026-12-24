@@ -99,7 +99,7 @@ Testy balansu w CI pilnują tych przedziałów:
 | **B-5** | Chronony możliwe po 6 h pierwszego runu | 15–30 |
 | **B-6a** | 1. godzina: dochód z klikania / dochód pasywny | ≥ 1× |
 | **B-6b** | Godziny 2–8: dochód z klikania / dochód pasywny | 1.5–5× |
-| **B-7** | Gracz przeciętny po 8 h ma ≥ 40% Tików gracza wprawnego | ≥ 40% |
+| **B-7** | Gracz przeciętny po 8 h ma ≥ 40% Tików gracza wprawnego | ≥ 40% (mediana z 15 ziaren, reszta z 5: wynik skacze 0.35–0.54) |
 | **B-8** | Gracz pasywny po 8 h ma ≥ 1% Tików gracza wprawnego… | ≥ 1% |
 | **B-8b** | …i w każdej godzinie coś kupuje | ≥ 1 zakup / h |
 | **B-9** | Drugi run z 20 Chrononami (bez perków) dochodzi do Tików z 6 h pierwszego runu | ≤ 4.5 h (po playteście 08: 4.49 — na granicy) |
