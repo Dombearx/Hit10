@@ -335,7 +335,7 @@ Generator A dostaje +1% za każdą sztukę B, a B dostaje +0.1% za każdą sztuk
     pierwsza).
   - Przy dwóch zegarach każdy bierze bilet osobno, przy swoim starcie.
     Licznik nie stoi na 0:00, dopóki trwa runda: przy dwóch zegarach
-    przesuniętych o pół rundy któraś runda trwa zawsze.
+    przesuniętych względem siebie któraś runda trwa zawsze.
   - Oprawa: tarcza z biletem Szału zachowuje neonową poświatę, a z biletem
     Gorącej ręki ma pomarańczowy pierścień, do oceny rundy. Po 0:00 chip
     efektu zostaje przygaszony z napisem „ostatnia runda”, aż ostatnia
@@ -541,8 +541,8 @@ na stoperze ma zawsze być prawdziwą sekundą (zob. 1.1).
 ### 9.2 Drugi zegar
 
 - **R-DRUGI-1:** Z perkiem `secondClock` gracz może włączyć drugi zegar. Ekran
-  dzieli się na lewą i prawą połowę, każda z własnym stoperem. Prawy startuje
-  pół rundy później.
+  dzieli się na lewą i prawą połowę, każda z własnym stoperem. Dotknięcie
+  rusza tylko zegar ze swojej połowy; drugi czeka na własne dotknięcie.
   Dotknięcie w przerwie tuż pod tarczami też się liczy; pasek, którym
   przesuwa się sklep, nie rusza zegarów.
 - **R-DRUGI-2:** Każda połowa oceniana jest osobno, według własnego czasu.
