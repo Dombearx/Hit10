@@ -213,28 +213,35 @@ void main() {
     RoundPhase phase(int i) => c.clocks[i].round.phase;
     expect(phase(0), RoundPhase.waiting);
     expect(phase(1), RoundPhase.waiting);
-    // The row the shop is swiped by leaves the clocks be, tap or swipe.
+    // The middle of the row under the dials swipes the shop and leaves
+    // the clocks be.
     final row = a.bottom + ArenaShopLayout.shopGap + 1;
-    for (final x in [60.0, a.right - 60]) {
-      await tester.tapAt(Offset(x, row));
-    }
-    await tester.flingFrom(Offset(60, row), const Offset(0, -80), 1000);
+    final handle = tester.getRect(find.byKey(const Key('shop-toggle')));
+    expect(handle.width, closeTo(a.width / 3, 1));
+    await tester.flingFrom(
+      Offset(handle.left + 5, row),
+      const Offset(0, -80),
+      1000,
+    );
     await tester.pump(const Duration(milliseconds: 50));
     await tester.pump(const Duration(milliseconds: 600));
     expect(tester.getRect(find.byKey(const Key('tab-0'))).top, lessThan(a.top));
     // With the shop open over the arena nothing reaches the clocks.
     await tester.tapAt(Offset(60, a.bottom + 4));
+    await tester.tapAt(Offset(60, row));
     expect(phase(0), RoundPhase.waiting);
     expect(phase(1), RoundPhase.waiting);
     await tester.tap(find.byKey(const Key('shop-toggle')));
     await tester.pump(const Duration(milliseconds: 50));
     await tester.pump(const Duration(milliseconds: 600));
-    // The gap right over that row counts, each half its own clock.
-    final gap = a.bottom + ArenaShopLayout.shopGap - 1;
-    await tester.tapAt(Offset(a.right - 60, gap));
+    // Beside the handle it counts, down to the tabs, each half its own
+    // clock: over "max", and under the middle of the left dial.
+    final low = tester.getRect(find.byKey(const Key('tab-0'))).top - 1;
+    final max = tester.getRect(find.byKey(const Key('amount-max')));
+    await tester.tapAt(Offset(max.center.dx, low));
     expect(phase(1), RoundPhase.running);
     expect(phase(0), RoundPhase.waiting);
-    await tester.tapAt(Offset(60, gap));
+    await tester.tapAt(Offset(a.width * 0.26, low));
     expect(phase(0), RoundPhase.running);
   });
 }
