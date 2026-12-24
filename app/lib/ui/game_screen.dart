@@ -1247,24 +1247,27 @@ class _ShopHeader extends StatelessWidget {
         ),
       ),
     );
-    return GestureDetector(
-      behavior: HitTestBehavior.translucent,
-      onVerticalDragEnd: (d) {
-        final v = d.primaryVelocity ?? 0;
-        if (v < -200) onSwipe(true);
-        if (v > 200 && !collapsed) onSwipe(false);
-      },
-      child: Column(
-        children: [
-          // Swipe up to open the shop over the arena, down to fold it
-          // away (U-2); a tap on the handle opens it and back.
-          GestureDetector(
+    void swiped(DragEndDetails d) {
+      final v = d.primaryVelocity ?? 0;
+      if (v < -200) onSwipe(true);
+      if (v > 200 && !collapsed) onSwipe(false);
+    }
+
+    return Column(
+      children: [
+        // Swipe up to open the shop over the arena, down to fold it away
+        // (U-2); a tap on the handle opens it and back. Under the dials it
+        // takes only the middle: beside it a touch falls through to the
+        // clocks (ArenaShopLayout.underArena).
+        FractionallySizedBox(
+          widthFactor: expanded ? 1 : ArenaShopLayout.handleShare,
+          child: GestureDetector(
             key: const Key('shop-toggle'),
             behavior: HitTestBehavior.opaque,
             onTap: onHandle,
+            onVerticalDragEnd: swiped,
             child: SizedBox(
-              width: 120,
-              height: 18,
+              height: ArenaShopLayout.handleHeight,
               child: Center(
                 child: Container(
                   width: 44,
@@ -1277,7 +1280,11 @@ class _ShopHeader extends StatelessWidget {
               ),
             ),
           ),
-          Padding(
+        ),
+        GestureDetector(
+          behavior: HitTestBehavior.translucent,
+          onVerticalDragEnd: swiped,
+          child: Padding(
             padding: const EdgeInsets.fromLTRB(12, 0, 8, 6),
             child: Row(
               children: [
@@ -1317,8 +1324,8 @@ class _ShopHeader extends StatelessWidget {
               ],
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
@@ -1381,8 +1388,8 @@ class ArenaShopLayout extends StatelessWidget {
   final Widget info;
   final Widget arena;
 
-  /// Catches taps in [shopGap], between the arena and the row the shop is
-  /// swiped by; that row never touches the clocks (owner, 24.12.2026).
+  /// Catches taps between the arena and the shop's tabs: [shopGap] and,
+  /// beside the shop's handle, the handle's row (owner, 24.12.2026).
   final Widget? underArena;
 
   /// Under the arena: the shop's tabs and amounts.
@@ -1411,6 +1418,13 @@ class ArenaShopLayout extends StatelessWidget {
   /// Between the arena and the shop's tabs: a thumb that misses the dial
   /// low still stops the clock ([underArena]) rather than hit a shop button.
   static const shopGap = 8.0;
+
+  /// The row of the shop's handle, and the middle part of the width that
+  /// swipes the shop; the rest of the row belongs to the dials over it.
+  /// A third: a plain dial of two is centred at 0.26 of the width, so the
+  /// spot right under it stops the clock.
+  static const handleHeight = 18.0;
+  static const handleShare = 1 / 3;
 
   @override
   Widget build(BuildContext context) {
@@ -1489,7 +1503,10 @@ class _ArenaShopDelegate extends MultiChildLayoutDelegate {
     layoutChild(_Part.arena, BoxConstraints.tight(Size(w, arena)));
     positionChild(_Part.arena, Offset(0, top));
     if (hasUnderArena) {
-      layoutChild(_Part.underArena, BoxConstraints.tight(Size(w, gap)));
+      layoutChild(
+        _Part.underArena,
+        BoxConstraints.tight(Size(w, gap + ArenaShopLayout.handleHeight)),
+      );
       positionChild(_Part.underArena, Offset(0, top + arena));
     }
     // Swiped up, the tabs slide to the top (with a folded shop there is
