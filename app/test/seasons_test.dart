@@ -11,7 +11,7 @@ import 'helpers.dart';
 
 /// Calendar events (docs/02 §14).
 void main() {
-  final b = loadBalance();
+  final b = loadBalanceWithSeasons();
   final cfg = b.seasons;
 
   group('dates', () {
@@ -28,7 +28,21 @@ void main() {
       expect(seasonAt(cfg, DateTime(2026, 12, 17)), isNull);
     });
 
-    test('for now only the winter holidays run', () {
+    test('for the launch no event runs; the two stay for later', () {
+      final now = loadBalance();
+      expect(now.seasons.list, isEmpty);
+      expect(now.seasons.all.map((s) => s.id), ['christmas', 'newYear']);
+      expect(seasonAt(now.seasons, DateTime(2026, 12, 24)), isNull);
+      expect(seasonAt(now.seasons, DateTime(2027, 1, 1)), isNull);
+      expect(
+        buildAchievements(now).map((a) => a.id),
+        isNot(contains('season_christmas')),
+      );
+      // QA still previews one.
+      expect(seasonIn(now.seasons, 'christmas', 2026).id, 'christmas');
+    });
+
+    test('switched on, only the winter holidays', () {
       expect(cfg.list.map((s) => s.id), ['christmas', 'newYear']);
       expect(seasonAt(cfg, DateTime(2026, 10, 29)), isNull);
       expect(seasonAt(cfg, DateTime(2027, 2, 14)), isNull);

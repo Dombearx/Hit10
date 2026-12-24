@@ -281,11 +281,11 @@ z 12 §3.2 po przesianiu symulacją):
 
 | id | Nazwa | Zmieniona zasada | Pieczęć (na zawsze) |
 |---|---|---|---|
-| `precision` | Szwajcarska precyzja | DOBRZE nic nie płaci graczowi | okno PERFEKT +0.001 s |
+| `precision` | Szwajcarska precyzja | DOBRZE nic nie płaci graczowi | okno PERFEKT +0.01 s (12.2026, wcześniej +0.001 s) |
 | `inflation` | Drożyzna | cena zegara rośnie ×1.20 za sztukę zamiast ×1.15 | pierwsze 10 sztuk każdego zegara za pół ceny |
 | `blindfold` | Zepsuty stoper | Na ślepo jest zawsze włączone | Na ślepo płaci +1 (×4, ze Śmiałkiem ×5) |
-| `insomnia` | Bezsenność | dochód offline 25% | limit offline +12 h |
-| `noGold` | Pochmurny dzień | brak złotego zegarka | złoty zegarek przylatuje w 30 s po powrocie po co najmniej 1 h (11 §3.3) |
+| `insomnia` | Bezsenność | dochód offline to ¼ tego, co normalnie, razem z bonusami (12.2026, wcześniej: stałe 25%) | limit offline +12 h |
+| `noGold` | Pochmurny dzień | złoty zegarek przylatuje, ale jego nagrody są dużo słabsze (12.2026, wcześniej: brak złotego zegarka) | złoty zegarek przylatuje w 30 s po powrocie po co najmniej 1 h (11 §3.3) |
 | `shortFuse` | Krótki lont | limit mnożnika +10 kroków, ale wszystko poza PERFEKTEM go zeruje; bez Tarczy (11.2026, wcześniej: combo najwyżej 5) | limit mnożnika +4 kroki (wcześniej +1 ładunek Tarczy) |
 
 Sześć zasad to razem z pierwszą pętlą siedem pętli, czyli według §2.5

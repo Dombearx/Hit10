@@ -103,12 +103,12 @@ void main() {
       expect(s.goldenNextAt - s.playSeconds, closeTo(200, 1e-6));
     });
 
-    test('not while another is on screen, nor on a cloudy day', () {
+    test('not while another is on screen; on a cloudy day too', () {
       e.summonGolden();
       expect(e.cuckooGolden(), isFalse);
       e.goldenVisibleLeft = 0;
       s.loopRules.add('noGold');
-      expect(e.cuckooGolden(), isFalse);
+      expect(e.cuckooGolden(), isTrue);
     });
 
     test('the full hour at tier 3, the half hour at tier 5', () {

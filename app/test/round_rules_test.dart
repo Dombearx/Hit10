@@ -208,6 +208,78 @@ void main() {
       expect(e.frenzy, 1);
     });
 
+    group('upgrades give more, not longer (R-ZLOTA-3)', () {
+      GoldenOutcome golden(Grade g) {
+        s.goldenArmed = true;
+        e.onRoundStart();
+        return e.resolveRound(g).golden!;
+      }
+
+      void maxOut() {
+        s.skills['goldenTouch'] = b.skill('goldenTouch').maxLevel;
+        for (final id in ['pulsar', 'stationClock']) {
+          s.clockLevels[id] = b.springs.titleLevels.last;
+        }
+      }
+
+      test('Frenzy: the strongest one is ×21.3 for 115.5 s', () {
+        e = make([0.0]);
+        maxOut();
+        s.expressCount = 4; // the next one is the Express
+        final o = golden(perfect);
+        expect(o.express, isTrue);
+        expect(o.multiplier, closeTo(2 * (1 + 6 * 1.4 * 1.15), 1e-9));
+        expect(e.frenzy, o.multiplier);
+        expect(o.amount, closeTo(77 * 1.5, 1e-9));
+        expect(
+          o.amount,
+          lessThanOrEqualTo(2 * b.golden.effect('frenzy').duration),
+        );
+      });
+
+      test('the Express alone doubles the reward exactly', () {
+        for (final (roll, mult) in [(0.0, 14.0), (0.99, 20.0)]) {
+          e = make([roll]);
+          s.clockLevels['stationClock'] = b.springs.titleLevels.last;
+          s.expressCount = 4;
+          expect(golden(perfect).multiplier, closeTo(mult, 1e-9));
+        }
+      });
+
+      test('Hot hand: 60 s whatever the upgrades', () {
+        e = make([0.99]);
+        maxOut();
+        final o = golden(perfect);
+        expect(o.effect, GoldenEffect.hotHand);
+        expect(o.amount, closeTo(60, 1e-9));
+        expect(e.hotHandMultiplier, closeTo(1 + 9 * 1.4 * 1.15, 1e-9));
+      });
+
+      test('a second Frenzy adds its time and keeps the stronger ×', () {
+        e = make([0.0]);
+        maxOut();
+        s.expressCount = 4;
+        final strong = golden(perfect).multiplier;
+        golden(perfect); // a plain one on top
+        expect(e.frenzyLeft, closeTo(2 * 77 * 1.5, 1e-9));
+        expect(e.frenzy, strong);
+        e.updateEffects(1000);
+        expect(e.frenzy, 1);
+        // Over: the next one starts from its own multiplier.
+        expect(golden(perfect).multiplier, lessThan(strong));
+      });
+
+      test('the multiplier survives a restart', () {
+        e = make([0.0]);
+        maxOut();
+        final mult = golden(perfect).multiplier;
+        final back = saveFromJsonString(
+          saveToJsonString(SaveData(s, Settings())),
+        ).state;
+        expect(GameEngine(b, back).frenzy, closeTo(mult, 1e-9));
+      });
+    });
+
     test('lucky pays 600 s of clocks, whatever the bank', () {
       e = make([0.5]); // middle of the weights: lucky
       s.owned['grandma'] = 1; // 1/s → 600

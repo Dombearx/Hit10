@@ -273,6 +273,8 @@ class Simulator {
     final fr = b.golden.effect('frenzy');
     final lucky = b.golden.effect('lucky');
     final hot = b.golden.effect('hotHand');
+    // The upgrades raise the multiplier, not the time (R-ZLOTA-3); the
+    // product, all that counts here, is the same.
     final frenzyShare = fr.weight * fr.duration * str / iv;
     final luckyIncome = lucky.weight * lucky.productionSeconds * str * p / iv;
     // Hot hand: the hits pay ×multiplier for a while (all PERFECT is a

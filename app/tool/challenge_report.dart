@@ -72,7 +72,6 @@ void main(List<String> args) {
           bonusesInReach: 2,
           skillLevelsLeft: 10,
           springsUnlocked: true,
-          goldenEnabled: true,
           dailySeconds: c.dailySeconds,
           weeklySeconds: c.weeklySeconds,
           reachShare: share,

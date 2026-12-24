@@ -183,6 +183,42 @@ void main() {
     expect(c.econ.unlockedDials.map((d) => d.id), contains('golden'));
   });
 
+  testWidgets('every rule at once: the last seal and the whole time', (
+    tester,
+  ) async {
+    final rules = [for (final r in balance.loops.rules) r.id];
+    final s = late()
+      ..loop = 8
+      ..loopsDone = 7
+      ..loopStartMs = now - (2 * 24 + 5) * 3600 * 1000
+      ..seals.addAll(rules)
+      ..loopRules.addAll(rules);
+    final c = await pumpGame(tester, s);
+    c.buyGenerators('chronos', 1);
+    await tester.pumpAndSettle();
+    expect(find.text('Czas pętli: 2 dni 5 h'), findsOneWidget);
+    expect(find.byKey(const Key('loop-end-seal-all')), findsOneWidget);
+    expect(find.text('Łaska Chronosa'), findsOneWidget);
+    // Won long ago: not handed out again.
+    expect(find.byKey(const Key('loop-end-seal-precision')), findsNothing);
+    await tester.tap(find.byKey(const Key('loop-stay')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('loop-chip')));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('seal-all')),
+      300,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const Key('chronicle')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    expect(find.text('Wszystko naraz · Rekord: 2 dni 5 h'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('the dial gallery: one next face per track (docs/17 §5)', (
     tester,
   ) async {
@@ -219,6 +255,14 @@ void main() {
         tester.getTopLeft(find.byKey(const Key('dial-track-earned'))).dy,
       ),
     );
+    // It stays put while the tracks scroll under it.
+    final at = tester.getTopLeft(line);
+    await tester.drag(
+      find.byKey(const Key('dials-sheet')),
+      const Offset(0, -600),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(line), at);
     expect(c.econ.dialId, isNotEmpty);
   });
 }

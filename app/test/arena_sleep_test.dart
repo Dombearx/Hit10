@@ -25,7 +25,7 @@ void main() {
     goldenEscaped: 'esc',
     frenzy: _id,
     lucky: _id,
-    hotHand: 'hot',
+    hotHand: _id,
     luckyBump: 'bump',
     shieldSaved: 'shield',
   );

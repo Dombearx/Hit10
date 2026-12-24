@@ -356,7 +356,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get skill_goldenTouch_desc =>
-      'The golden clock comes more often, and the Golden Second hits harder.';
+      'The golden clock comes more often, and the Golden Second pays more.';
 
   @override
   String get skill_goldenTouch_label => 'Golden clock every';
@@ -389,7 +389,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String prestigeHabitTitle(String used, String slots) {
-    return 'Habit $used/$slots: which skills keep every level?';
+    return 'Habit $used/$slots';
   }
 
   @override
@@ -442,7 +442,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get goldenHotHand => 'HOT HAND!';
+  String goldenHotHand(String mult) {
+    return 'HOT HAND ×$mult!';
+  }
 
   @override
   String chipFrenzy(String mult) {
@@ -450,7 +452,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get chipHotHand => 'Hot hand';
+  String chipHotHand(String mult) {
+    return 'Hot hand ×$mult';
+  }
 
   @override
   String get chipLastRound => 'last round';
@@ -755,6 +759,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ach_feat_allPerks_desc => 'Buy every perk';
 
   @override
+  String get ach_feat_story => 'Five sharp';
+
+  @override
+  String get ach_feat_story_desc => 'Finish 7 Time Loops';
+
+  @override
+  String get ach_feat_allRules => 'All at once';
+
+  @override
+  String get ach_feat_allRules_desc =>
+      'Finish a Time Loop with every rule at once';
+
+  @override
   String get ach_feat_noHands => 'No hands';
 
   @override
@@ -798,13 +815,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get perk_muscleMemory2 => 'Muscle memory II';
 
   @override
-  String get perk_muscleMemory2_desc => '…65% of its levels';
+  String get perk_muscleMemory2_desc => 'Every skill keeps 65% of its levels';
 
   @override
   String get perk_muscleMemory3 => 'Muscle memory III';
 
   @override
-  String get perk_muscleMemory3_desc => '…80% of its levels';
+  String get perk_muscleMemory3_desc => 'Every skill keeps 80% of its levels';
 
   @override
   String get perk_habit1 => 'Habit I';
@@ -817,7 +834,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get perk_habit2 => 'Habit II';
 
   @override
-  String get perk_habit2_desc => '…and a second one';
+  String get perk_habit2_desc =>
+      'A second skill you pick keeps every level too';
 
   @override
   String get perk_longNap1 => 'Long nap I';
@@ -908,7 +926,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get achievementUnlocked => 'Achievement unlocked!';
+  String get achievementUnlocked => 'Earned';
 
   @override
   String get hiddenAchievement => 'Hidden achievement';
@@ -957,18 +975,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get prestigeTitle => 'Time paradox';
 
   @override
-  String prestigeChronons(int count, String mult) {
-    return 'Chronons: $count · income $mult';
-  }
-
-  @override
   String prestigeGainMult(String from, String to) {
     return 'Income $from → $to';
-  }
-
-  @override
-  String prestigeShards(int count) {
-    return 'Time shards: $count ✦';
   }
 
   @override
@@ -991,6 +999,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get prestigePendingBody => 'Spend your Shards on perks now.';
+
+  @override
+  String get chrononsLabel => 'Chronons';
+
+  @override
+  String get shardsLabel => 'Time shards';
+
+  @override
+  String prestigeIncome(String mult) {
+    return 'income $mult';
+  }
+
+  @override
+  String get prestigeHabitHint => 'The skills you pick keep every level.';
+
+  @override
+  String get habitForgotTitle => 'A Habit slot is free';
+
+  @override
+  String get habitForgotBody =>
+      'The skill you pick keeps every level. Without a pick you lose:';
+
+  @override
+  String get habitForgotPick => 'Let me pick';
+
+  @override
+  String get habitForgotStart => 'Start without one';
+
+  @override
+  String get perkUndo => 'Undo';
+
+  @override
+  String get perkUndoHint =>
+      'Wrong pick? A perk you just bought can be undone only until you close this screen.';
+
+  @override
+  String achievementBonus(String percent) {
+    return '+$percent% income for good';
+  }
+
+  @override
+  String get adOfferGoldenCloudy => 'Cloudy Day: the rewards are much weaker.';
 
   @override
   String get prestigeStartRun => 'Start the new run';
@@ -1300,7 +1350,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String hotTime,
     String hotMult,
   ) {
-    return 'About every $interval a golden clock flies across the screen. Catch it and you get a Golden Second: the next round is golden.\nA hit in a golden round gives a random reward:\n• Frenzy (45%) — all income $frenzyMult for $frenzyTime\n• Lucky (45%) — Ticks worth $luckyTime of your clocks\' work, right away\n• Hot hand (10%) — for $hotTime every hit counts as PERFECT and pays $hotMult Ticks\nThe reward\'s strength depends on the grade: PERFECT 100%, GREAT 60%, GOOD 30%, a miss nothing.';
+    return 'About every $interval a golden clock flies across the screen. Catch it and you get a Golden Second: the next round is golden.\nA hit in a golden round gives a random reward:\n• Frenzy (45%) — all income $frenzyMult for $frenzyTime\n• Lucky (45%) — Ticks worth $luckyTime of your clocks\' work, right away\n• Hot hand (10%) — for $hotTime every hit counts as PERFECT and pays $hotMult Ticks\nThe grade sets how long Frenzy and Hot hand last and how much Lucky pays: PERFECT 100%, GREAT 60%, GOOD 30%, a miss nothing.';
   }
 
   @override
@@ -1316,7 +1366,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get help_season =>
-      'During events the golden clock changes its look. Each event has its own challenges — finish them and the event\'s theme is yours for good.';
+      'During events the golden clock changes its look. The event\'s progress is in the challenges window (the target at the top) — finish it and its theme is yours for good.';
 
   @override
   String get help_prestige_t => 'Time paradox';
@@ -2397,7 +2447,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get skill_goldenTouch_info =>
-      'The wait for the golden clock gets 30 s shorter and the Golden Second\'s effect 5% stronger, per level.';
+      'The wait for the golden clock gets 30 s shorter and Golden Second rewards grow by 5%, per level. Frenzy and Hot Hand get a higher multiplier, not more time.';
 
   @override
   String springWound(String minutes) {
@@ -2622,6 +2672,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loopEndTitle => 'Time is beaten!';
 
   @override
+  String loopEndWall(String time) {
+    return 'Loop time: $time';
+  }
+
+  @override
+  String durationDh(int days, int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$_temp0 $hours h';
+  }
+
+  @override
   String loopEndStats(String time, int count) {
     return 'Play time: $time · Paradoxes: $count';
   }
@@ -2710,14 +2776,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String chronicleBest(String time) {
-    return 'Best: $time of play';
+    return 'Best: $time';
   }
 
   @override
   String get chroniclePick => 'Rules of the next loop';
 
   @override
+  String get chroniclePickAll =>
+      'A loop with all of them at once has a seventh seal.';
+
+  @override
+  String get chronicleAllLocked => 'Finish a loop with every rule at once';
+
+  @override
   String get chroniclePickHint => 'Pick any, several at once, or none.';
+
+  @override
+  String chronicleLoopWall(String time) {
+    return 'Since the loop began: $time';
+  }
 
   @override
   String chronicleLoopTime(String time, int count) {
@@ -2772,11 +2850,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rule_noGold => 'Cloudy Day';
 
   @override
-  String get rule_noGold_desc => 'No golden clock flies in.';
+  String get rule_noGold_desc => 'Golden Second rewards are much weaker.';
 
   @override
   String get rule_noGold_quote =>
-      '“No luck. Let\'s see how much of it is talent.”';
+      '“Hardly any luck. Let\'s see how much of it is talent.”';
 
   @override
   String get seal_noGold => 'Ray of Sun';
@@ -2815,17 +2893,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get seal_precision => 'Steady Hand';
 
   @override
-  String get seal_precision_desc => 'The PERFECT window is 0.001 s wider.';
+  String get seal_precision_desc => 'The PERFECT window is 0.01 s wider.';
 
   @override
   String get rule_insomnia => 'Insomnia';
 
   @override
   String get rule_insomnia_desc =>
-      'While you\'re away the clocks earn only 25%.';
+      'Chronos takes three quarters of what the clocks earn while you\'re away. Bonuses still work.';
 
   @override
   String get rule_insomnia_quote => '“Those who sleep run late.”';
+
+  @override
+  String get rules_all => 'All at Once';
+
+  @override
+  String get seal_all => 'Chronos\' Favour';
+
+  @override
+  String get seal_all_desc => 'All income is 5 times bigger, for good.';
+
+  @override
+  String get statMultSeal => 'Chronos\' Favour';
 
   @override
   String get seal_insomnia => 'Sound Sleep';
@@ -2867,7 +2957,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chapter_5 =>
-      '*: The kitchen. The garage door is shut.\ngrandma (to the door): I know you\'re in there.\nchronos (behind the door): I\'m not here.\ngrandma: You haven\'t been here for fifty years. I still cut the cheesecake in four.\ngrandpa (whispering, to you): Who\'s she talking to?\n*: Later, in the garage.\ngrandpa: Grandma was talking to the door today.\nchronos: Slept well?\ngrandpa: Not a wink. But yesterday I made it! A golden clock flew by and it all went like clockwork.\nchronos: Luck.\ngrandpa: Talent.\nchronos (looks out of the window): Tomorrow will be cloudy. No golden clocks. Let\'s see how much of it is talent.';
+      '*: The kitchen. The garage door is shut.\ngrandma (to the door): I know you\'re in there.\nchronos (behind the door): I\'m not here.\ngrandma: You haven\'t been here for fifty years. I still cut the cheesecake in four.\ngrandpa (whispering, to you): Who\'s she talking to?\n*: Later, in the garage.\ngrandpa: Grandma was talking to the door today.\nchronos: Slept well?\ngrandpa: Not a wink. But yesterday I made it! A golden clock flew by and it all went like clockwork.\nchronos: Luck.\ngrandpa: Talent.\nchronos (looks out of the window): Tomorrow will be cloudy. The golden clocks will barely glint. Let\'s see how much of it is talent.';
 
   @override
   String get chapter_6_t => 'Five seconds';
@@ -3631,7 +3721,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String trait_stationClock_2_desc(String a) {
-    return 'Every ${a}th Golden Second has double the effect.';
+    return 'Every ${a}th Golden Second gives double the reward.';
   }
 
   @override
@@ -3687,7 +3777,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String trait_pulsar_1_desc(String a) {
-    return 'Golden Second effects are $a stronger.';
+    return 'Golden Second rewards are $a bigger.';
   }
 
   @override

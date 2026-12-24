@@ -51,7 +51,7 @@ progi_i      = ile z 8 progów zegara i osiągnięto (n_i ≥ próg), m_i = 2 / 
 **Globalny mnożnik:**
 
 ```
-G = (1 + 0.02 · Chronony) · (1 + 0.01 · osiągnięcia) · (Szał aktywny ? 7 : 1) · (Turbo aktywne ? 2 : 1)
+G = (1 + 0.02 · Chronony) · (1 + 0.01 · osiągnięcia) · (Szał aktywny ? 7 : 1) · (Turbo aktywne ? 2 : 1) · (pieczęć „Łaska Chronosa” ? 5 : 1)
 P = Σ dochód_i · G                   # dochód pasywny na sekundę
 ```
 
@@ -99,7 +99,7 @@ Testy balansu w CI pilnują tych przedziałów:
 | **B-5** | Chronony możliwe po 6 h pierwszego runu | 15–30 |
 | **B-6a** | 1. godzina: dochód z klikania / dochód pasywny | ≥ 1× |
 | **B-6b** | Godziny 2–8: dochód z klikania / dochód pasywny | 1.5–5× |
-| **B-7** | Gracz przeciętny po 8 h ma ≥ 40% Tików gracza wprawnego | ≥ 40% |
+| **B-7** | Gracz przeciętny po 8 h ma ≥ 40% Tików gracza wprawnego | ≥ 40% (mediana z 15 ziaren, reszta z 5: wynik skacze 0.35–0.54) |
 | **B-8** | Gracz pasywny po 8 h ma ≥ 1% Tików gracza wprawnego… | ≥ 1% |
 | **B-8b** | …i w każdej godzinie coś kupuje | ≥ 1 zakup / h |
 | **B-9** | Drugi run z 20 Chrononami (bez perków) dochodzi do Tików z 6 h pierwszego runu | ≤ 4.5 h (po playteście 08: 4.49 — na granicy) |
@@ -311,6 +311,18 @@ zyskiem.
   w 61 dni 139 Sprężyn i 46 z 70 stopni mistrzostwa.
 - Pierwsza pętla jest tu krótsza niż w 13 §2.1 (13.2 zamiast 16.7 dnia),
   bo gracz idzie prosto po perk Chronosa, a nie kupuje wszystkich.
+- Zmiana Bezsenności (¼ dochodu offline z bonusami) i Pochmurnego dnia
+  (premia ze złotego zegarka podzielona przez 6) z 23.12.2026 nie zmienia tempa: dni do
+  Chronosa 3.3 → 3.0 i 2.7 → 2.7, dziewiąta pętla w 51. zamiast 50. dnia
+  (liczone w dzisiejszej kolejności pętli, innej niż w tabeli).
+- Pieczęć „Pewna ręka” z +0.01 zamiast +0.001 s (23.12.2026) nie zmienia
+  tempa: dziewiąta pętla w 51. dniu jak przedtem (σ = 20 ms: 46. zamiast
+  47.). Zysk jest w trafieniach: PERFEKT w 47% rund zamiast 31%
+  (σ = 40 ms, bez Magnesu).
+- Pętla ze wszystkimi zasadami (R-PETLA-9; `--part 6`, tu tryb na ślepo
+  jest liczony: rozrzut ×1.5): 2.0 dnia do Chronosa zamiast 1.7 bez zasad
+  (σ = 20 ms: 1.7 i 1.7). Pieczęć ×5 skraca potem pętle z 1.7 do ok. 1.0
+  dnia (σ = 20 ms: z ok. 1.5 do 0.8), ×2 z 1.7 do 1.0 u σ = 40 ms.
 - Symulacja nie liczy Turbo ani mnożnika trybu na ślepo, a „Na ślepo”
   w pętli 2 nie pogarsza w niej celności bota.
 - B-1…B-10, A-1, A-2 bez zmian: pierwsze przejście nie ma ani pętli, ani

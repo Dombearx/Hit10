@@ -15,7 +15,7 @@ const RULE_ART = { blindfold: 'see_no_evil_monkey', inflation: 'money_bag', noGo
 const DIALS = ['classic', 'wood', 'porcelain', 'brass', 'station', 'swiss', 'quartz', 'atomic', 'neon', 'cosmic', 'golden', 'rift'];
 const ACH_COUNT = ['earned', 'owned', 'perfects', 'perfectStreak', 'combo', 'golden', 'prestige', 'season', 'exact', 'rounds', 'income', 'clocks', 'skillLevels', 'blindPerfects', 'playHours', 'achievements', 'daily', 'shield'];
 const ACH_ART = { earned: 'coin', owned: 'grandpa', perfects: 'glowing_star', perfectStreak: 'fire', combo: 'fire', golden: 'glowing_star', prestige: 'cyclone', season: 'wrapped_gift', exact: 'bullseye', rounds: 'stopwatch', income: 'money_bag', clocks: 'stopwatch', skillLevels: 'flexed_biceps', blindPerfects: 'see_no_evil_monkey', playHours: 'sleeping_face', achievements: 'trophy', daily: 'wrapped_gift', shield: 'shield' };
-const ACH_FIXED = ['mode_blind', 'mode_fast', 'mode_both', 'feat_goldenFast', 'feat_goldenFrenzy', 'feat_dailyWeek', 'feat_offlineFull', 'feat_bothClocks', 'feat_allPerks', 'feat_noHands', 'hidden_impatient', 'hidden_nap', 'hidden_almost', 'hidden_punctual', 'hidden_tenth', 'hidden_fullCollection', 'hidden_museum', 'hidden_boiledEgg', 'hidden_midnight', 'hidden_stubborn', 'hidden_atomic'];
+const ACH_FIXED = ['mode_blind', 'mode_fast', 'mode_both', 'feat_goldenFast', 'feat_goldenFrenzy', 'feat_dailyWeek', 'feat_offlineFull', 'feat_bothClocks', 'feat_allPerks', 'feat_noHands', 'feat_story', 'feat_allRules', 'hidden_impatient', 'hidden_nap', 'hidden_almost', 'hidden_punctual', 'hidden_tenth', 'hidden_fullCollection', 'hidden_museum', 'hidden_boiledEgg', 'hidden_midnight', 'hidden_stubborn', 'hidden_atomic'];
 
 const gArt = (id, cls) => art(id, GEN_BG[id], cls);
 const sArt = (id, cls) => art(SKILL_ART[id][0], SKILL_ART[id][1], cls);
@@ -119,7 +119,7 @@ screen('glowny', 'Ekran główny', () => {
     <div style="margin-top:8px">${card({ art: gArt('grandpa'), name: T('gen_grandpa'), sub: `${T('unitRate', { value: '3,9' })} · ${T('generatorTotal', { perSecond: '349,7/s' })}`, more: `<div class="prog">${T('milestoneProgress', { owned: 90, next: 100, mult: 2 })}</div>`, btn: btn('4,35M') })}</div></div>`;
   const modes = `<div class="ph-in">${topBar()}${balance()}
     <div style="text-align:center;margin-top:8px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
-      <span class="g-chip gold">${T('chipFrenzy', { mult: 7 })} · 0:12</span><span class="g-chip pink">${T('chipHotHand')} · 0:20</span><span class="g-chip teal">${T('chipWarmUp', { mult: '×3', hits: 7 })}</span></div>
+      <span class="g-chip gold">${T('chipFrenzy', { mult: 7 })} · 0:12</span><span class="g-chip pink">${T('chipHotHand', { mult: 10 })} · 0:20</span><span class="g-chip teal">${T('chipWarmUp', { mult: '×3', hits: 7 })}</span></div>
     <div class="g-dial"><div class="dig">00.00</div><div class="cap">${T('tapToStart')}</div></div>
     <div class="g-combo"><b>${T('comboLabel')} ×1,20</b></div>
     <div style="display:flex;flex-direction:column;gap:6px;align-items:center;margin-top:10px">
@@ -154,10 +154,10 @@ screen('zlota', 'Złota Sekunda', () => {
     + short(dialMini('05.40', '', `<span class="g-pop small miss">${T('goldenEscaped')}</span>`), 'Złota Sekunda uciekła')
     + short(dialMini('05.00', 'orange', `<span class="g-pop small">${T('goldenFrenzy', { mult: 7 })}</span>`), 'Efekt: Szał')
     + short(dialMini('05.00', 'orange', `<span class="g-pop small">${T('goldenLucky', { amount: '12,5M' })}</span>`), 'Efekt: Fart')
-    + short(dialMini('05.00', 'orange', `<span class="g-pop small">${T('goldenHotHand')}</span>`), 'Efekt: Gorąca ręka')
+    + short(dialMini('05.00', 'orange', `<span class="g-pop small">${T('goldenHotHand', { mult: 10 })}</span>`), 'Efekt: Gorąca ręka')
     + short(dialMini('05.00', 'orange', `<span class="g-pop small">${T('justInTime')}</span>`), 'Efekt skończył się w trakcie rundy, ale runda go dostała')
-    + short(`<div class="ph-in" style="justify-content:center;align-items:center;gap:10px"><span class="g-chip gold">${T('chipFrenzy', { mult: 7 })} · 0:12</span><span class="g-chip pink">${T('chipHotHand')} · 0:20</span>
-      <span class="g-chip gold" style="opacity:.55">${P('chipFrenzy', { mult: 7 })} · ${T('chipLastRound')}</span><span class="g-chip pink" style="opacity:.55">${P('chipHotHand')} · ${P('chipLastRound')}</span></div>`, 'Plakietki efektów (trwa / już tylko bieżąca runda)', 240);
+    + short(`<div class="ph-in" style="justify-content:center;align-items:center;gap:10px"><span class="g-chip gold">${T('chipFrenzy', { mult: 7 })} · 0:12</span><span class="g-chip pink">${T('chipHotHand', { mult: 10 })} · 0:20</span>
+      <span class="g-chip gold" style="opacity:.55">${P('chipFrenzy', { mult: 7 })} · ${T('chipLastRound')}</span><span class="g-chip pink" style="opacity:.55">${P('chipHotHand', { mult: 10 })} · ${P('chipLastRound')}</span></div>`, 'Plakietki efektów (trwa / już tylko bieżąca runda)', 240);
 });
 
 screen('auto', 'Auto-kupowanie', () => {
@@ -179,7 +179,7 @@ screen('reklamy-przyciski', 'Przyciski reklam', () => {
   const inner = `<div class="ph-in">${topBar()}${balance()}
     <p class="g-dim">Zwykle:</p>${row(pill('teal', T('adTurbo')), pill('gold', T('adGolden')))}
     <p class="g-dim">Turbo trwa:</p>${row(pill('teal', T('adTurboLeft', { time: '12:30' })), pill('gold off', T('adGolden'), T('adCooldown', { time: '4:59' })))}
-    <p class="g-dim">Pełny zapas Turbo / „Pochmurny dzień” blokuje:</p>${row(pill('teal off', T('adTurbo'), T('adFull')), pill('gold off', T('adGolden'), '☁ ' + T('rule_noGold')))}
+    <p class="g-dim">Pełny zapas Turbo:</p>${row(pill('teal off', T('adTurbo'), T('adFull')))}
     <p class="g-dim">Reklama niedostępna (przycisk zakupu):</p><div style="text-align:center">${btn(T('adUnavailable'), 'off')}</div>
     <p class="g-dim">Po utracie combo:</p><div class="g-box gold" style="text-align:center;font-weight:800">${T('adRescue', { count: '×1,55' })} · 5</div></div>`;
   return frame('Stany przycisków', inner);
@@ -335,7 +335,7 @@ screen('reklama-oferta', 'Oferty reklam', () => {
     <p class="g-dim">${T('adOfferHow')}</p>${btn(T('adWatch'), 'wide')}${link(T('adNotNow'))}</div>`;
   const o = { h: 'auto', frame: {} };
   return overSheet('', offer(art('high_voltage', '#B8F0E6', 'big'), T('adOfferTurboTitle'), T('adOfferTurboReward', { mult: 2, minutes: 30 }), `${R('adOfferTurboDetail', { hours: 4 })}\n${T('adOfferTurboStock', { time: '12:30' })}`), 'Turbo', o)
-    + overSheet('', offer(art('glowing_star', '#FFE6A7', 'big'), T('adOfferGoldenTitle'), T('adOfferGoldenReward'), R('adOfferGoldenDetail')), 'Złota Sekunda', o)
+    + overSheet('', offer(art('glowing_star', '#FFE6A7', 'big'), T('adOfferGoldenTitle'), T('adOfferGoldenReward'), `${R('adOfferGoldenDetail')}\n${T('adOfferGoldenCloudy')}`), 'Złota Sekunda (druga linijka tylko w Pochmurny dzień)', o)
     + overSheet('', offer(art('money_bag', '#FFE6A7', 'big'), T('adOfferBagTitle'), '+1,2M', R('adOfferBagDetail', { minutes: 30 })), 'Worek Tików', o);
 });
 
@@ -351,6 +351,7 @@ screen('sezon', 'Wydarzenie sezonowe', () => {
 screen('potwierdzenia', 'Potwierdzenia', () => {
   return overDialog({ body: R('prestigeConfirm1'), row: btn(T('cancel'), 'off') + btn(T('yes')) }, 'Paradoks – pytanie 1')
     + overDialog({ body: R('prestigeConfirm2'), row: btn(P('cancel'), 'off') + btn(P('yes')) }, 'Paradoks – pytanie 2')
+    + overDialog({ title: T('habitForgotTitle'), body: R('habitForgotBody'), row: btn(T('habitForgotStart'), 'off') + btn(T('habitForgotPick')) }, 'Paradoks – wolny slot Nawyku')
     + overDialog({ body: R('settingsImportConfirm'), extra: `<div class="field">${T('settingsImportHint')}</div>`, row: btn(P('cancel'), 'off') + btn(T('settingsImport')) }, 'Import zapisu')
     + overDialog({ body: R('settingsResetConfirm1'), row: btn(P('cancel'), 'off') + btn(T('settingsReset')) }, 'Reset – pytanie 1')
     + overDialog({ body: R('settingsResetConfirm2', { word: P('resetWord') }), extra: `<div class="field">${T('resetWord')}</div>`, row: btn(P('cancel'), 'off') + btn(P('settingsReset')) }, 'Reset – wpisz słowo');
@@ -364,17 +365,19 @@ screen('paradoks', 'Paradoks', () => {
     more: state === 'req' ? `<div class="g-dim">${T('perkRequires', { name: P('perk_muscleMemory1') })}</div>` : '',
     btn: state === 'owned' ? btn(T('perkOwned'), 'off') : btn('3', state === 'req' ? 'off' : '') });
   const main = `<div style="text-align:center">${art('cyclone', '#E2D2FF', 'big')}</div>
-    <p style="text-align:center;margin:6px 0">${R('prestigeChronons', { count: 12, mult: '×2,2' })}<br>${R('prestigeShards', { count: 3 })}</p>
+    <p style="text-align:center;margin:6px 0"><b>12</b> ${T('chrononsLabel')} (${T('prestigeIncome', { mult: '×2,2' })})<br><b>3</b> ${T('shardsLabel')}</p>
     <div class="g-box lilac" style="text-align:center"><div class="f-d" style="font-size:20px">${R('prestigeGain', { count: 4 })}</div><div>${T('prestigeGainMult', { from: '×2,2', to: '×2,6' })}</div><div style="margin-top:4px;font-size:13px">${R('coinChance', { chance: '50%', bonus: '10%' })}</div></div>
     <div style="text-align:center;margin:10px 0">${btn(T('prestigeButton'), 'wide')}</div>
     ${heading(T('perksTitle'))}<div class="g-dim" style="margin-bottom:6px">${R('perkDiscount', { pct: '10%' })}</div>${perk('headStart', 'owned')}${perk('muscleMemory2', 'req')}
-    ${heading(T('prestigeHabitTitle', { used: 1, slots: 2 }))}`;
-  const none = `<div style="text-align:center">${art('cyclone', '#E2D2FF', 'big')}</div><p style="text-align:center">${R('prestigeChronons', { count: 0, mult: '×1' })}</p>
+    `;
+  const none = `<div style="text-align:center">${art('cyclone', '#E2D2FF', 'big')}</div><p style="text-align:center"><b>0</b> ${P('chrononsLabel')}</p>
     <div class="g-box lilac" style="text-align:center">${R('prestigeNext', { amount: '1,5B' })}</div>`;
   const pending = `<div style="text-align:center;margin-top:30px">${art('cyclone', '#E2D2FF', 'big')}<div class="f-d" style="font-size:22px;margin:10px 0">${R('prestigePendingTitle', { count: 4 })}</div>
     <p>${R('prestigePendingBody')}</p>
     <div class="g-box" style="display:flex;gap:8px;align-items:center;text-align:left;margin-bottom:6px">${gArt('schrodinger', 'sm')}<b>${R('coinWon', { count: 2 })}</b></div>
     <div class="g-box" style="display:flex;gap:8px;align-items:center;text-align:left;margin-bottom:10px">${gArt('schrodinger', 'sm')}<b>${R('coinLost')}</b></div>
+    <div class="g-box"><b>${T('prestigeHabitTitle', { used: 1, slots: 2 })}</b><br>${T('prestigeHabitHint')}</div>
+    <p class="g-dim">${T('perkUndoHint')}</p>${btn(T('perkUndo'), 'off')}
     ${btn(T('prestigeStartRun'), 'wide')}</div>`;
   return overSheet(T('prestigeTitle'), main, 'Można zrobić paradoks', { h: '94%' }) + overSheet(T('prestigeTitle'), none, 'Za mało, żeby zrobić paradoks', { h: '70%' })
     + overSheet(T('prestigeTitle'), pending, 'Po paradoksie (przed startem nowego biegu; rzut monetą – jedno z dwóch)', { h: '94%' });
@@ -384,7 +387,8 @@ screen('osiagniecia', 'Osiągnięcia', () => {
   const tile = (n, name, lock) => `<div class="g-tile ${lock ? 'lock' : ''}">${art(n, '#FFE29A', 'sm')}${name}</div>`;
   const c = `<p style="text-align:center;font-weight:800">${T('achievementsSummary', { count: 37, total: 120, percent: 37 })}</p>
     <div class="g-grid">${tile('glowing_star', P('ach_perfects', { count: 100 }))}${tile('fire', P('ach_combo', { count: '×2' }))}${tile('coin', P('ach_earned', { amount: '1M' }))}
-    ${tile('red_question_mark', T('hiddenAchievement'), 1)}${tile('locked', T('undiscoveredAchievement'), 1)}${tile('trophy', P('ach_achievements', { count: 10 }))}</div>`;
+    ${tile('red_question_mark', T('hiddenAchievement'), 1)}${tile('locked', T('undiscoveredAchievement'), 1)}${tile('trophy', P('ach_achievements', { count: 10 }))}</div>
+    <div class="g-box"><b>${P('ach_perfects', { count: 100 })}</b><br>40/100 · po zdobyciu: ✓ ${T('achievementUnlocked')} · ${T('achievementBonus', { percent: 1 })}</div>`;
   return overSheet(T('achievementsTitle'), c, 'Ekran osiągnięć', { h: '80%' });
 }, 'Nazwy i opisy wszystkich osiągnięć są w Katalog → Osiągnięcia.');
 
@@ -542,7 +546,7 @@ screen('kronika', 'Kronika', () => {
     <div style="margin:8px 0">${btn(P('loopStart'), 'wide')}</div>
     ${heading(T('chronicleChapters'))}<div class="g-box"><b>${T('chroniclePrologue')}</b><div style="font-size:13px;max-height:120px;overflow:hidden">${storyTranscript('prologue')}</div></div>
     <div class="g-box"><b>${P('chronicleChapter', { n: 1 })}: ${P('chapter_1_t')}</b><div style="font-size:13px;max-height:120px;overflow:hidden">${storyTranscript('chapter_1')}</div></div><div class="g-box"><b>${P('chronicleChapter', { n: 2 })}: ???</b><div class="g-dim">${T('chronicleChapterLocked', { n: 2 })}</div></div>
-    ${heading(T('chronicleSeals'))}<div class="g-box gold"><b>${P('seal_blindfold')}</b> · ${T('chronicleBest', { time: '9 godz.' })}</div><div class="g-box"><b>???</b><div class="g-dim">${T('chronicleSealLocked')}</div></div>`;
+    ${heading(T('chronicleSeals'))}<div class="g-box gold"><b>${P('seal_blindfold')}</b> · ${T('chronicleBest', { time: '2 dni 5 h' })}</div><div class="g-box"><b>???</b><div class="g-dim">${T('chronicleSealLocked')}</div></div><div class="g-box"><b>???</b><div class="g-dim">${T('chronicleAllLocked')}</div></div><div class="g-box gold"><b>${T('seal_all')}</b><div class="g-dim">${T('seal_all_desc')}</div></div>`;
   const chip = `<div class="ph-in" style="justify-content:center;align-items:center;gap:8px"><div class="g-box lilac" style="text-align:center"><b>${T('chronicleTitle')}</b><br>${P('loopNumber', { n: 3 })} · ${P('loopGoal')}</div></div>`;
   return overSheet(T('chronicleTitle'), c, 'Ekran Kroniki', { h: '97%' }) + short(chip, 'Przycisk Kroniki w menu', 240);
 });

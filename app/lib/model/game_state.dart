@@ -106,9 +106,13 @@ class GameState {
   /// Wall-clock ms the loop started at; 0 = unknown (the first one).
   int loopStartMs = 0;
 
-  /// Seconds played when the goal was reached: this loop's, and the best
-  /// by rule ('' = no rule).
+  /// When this loop's goal was reached: seconds played, and seconds by the
+  /// clock on the wall since the loop started (0 = start unknown).
   double loopGoalSeconds = 0;
+  double loopGoalWall = 0;
+
+  /// The best [loopGoalWall] by rule ('' = no rule, 'all' = every rule):
+  /// the game closed counts too, or not playing would make the record.
   final Map<String, double> loopBest = {};
 
   /// After the story: the rules chosen for the next loop (R-PETLA-8).
@@ -163,6 +167,11 @@ class GameState {
   /// Seconds of play left of the Frenzy and Hot Hand effects (R-ZLOTA-4).
   double frenzyLeft = 0;
   double hotHandLeft = 0;
+
+  /// What the last Frenzy / Hot hand multiplies by (upgrades make it
+  /// stronger, R-ZLOTA-4); 0 = the base multiplier (older saves).
+  double frenzyMultiplier = 0;
+  double hotHandMultiplier = 0;
 
   // -------------------------------------------------------- toggles (M4) --
   bool modeBlind = false;

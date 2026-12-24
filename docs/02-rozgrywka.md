@@ -173,7 +173,7 @@ Każda umiejętność ma poziomy. Cena poziomu to `koszt_bazowy · wzrost^L`, gd
 | `bulletTime` | Zimna krew / Cold Blood | 15 | 5 000 | ×3.66 | okna gracza ×1/(1−0.04L), max ×2.5 |
 | `luck` | Szczęście / Luck | 15 | 10 000 | ×8 | szansa 2%·L, że ŚWIETNIE→PERFEKT, a DOBRZE→ŚWIETNIE |
 | `shield` | Tarcza / Shield | 5 | 2 000 | ×50 | L ładunków; pudło zużywa ładunek zamiast zerować mnożnik; +1 ładunek co 10 trafień |
-| `goldenTouch` | Złoty dotyk / Golden Touch | 8 | 1 000 000 | ×50 | odstęp między Złotymi Sekundami ×(1−0.05L), czyli pojawia się częściej; jej efekt jest ×(1+0.05L) silniejszy |
+| `goldenTouch` | Złoty dotyk / Golden Touch | 8 | 1 000 000 | ×50 | odstęp między Złotymi Sekundami ×(1−0.05L), czyli pojawia się częściej; jej efekt jest ×(1+0.05L) silniejszy (mnożnik, nie czas: R-ZLOTA-3) |
 
 Więcej poziomów (zmiana po playteście, razem z R-PRES-5a): umiejętności
 okien i tempa (Start później, Sokole oko, Magnes, Zimna krew) mają to samo
@@ -292,18 +292,28 @@ Generator A dostaje +1% za każdą sztukę B, a B dostaje +0.1% za każdą sztuk
   i lata przez **12 s**. Dotknięcie go sprawia, że **następna runda jest
   złota**.
 - **R-ZLOTA-2:** Złota runda wygląda inaczej (złota tarcza, iskry, muzyka).
-  Jej wynik decyduje o sile efektu: PERFEKT 100%, ŚWIETNIE 60%, DOBRZE 30%.
+  Jej wynik decyduje o czasie Szału i Gorącej ręki oraz o wielkości Fartu:
+  PERFEKT 100%, ŚWIETNIE 60%, DOBRZE 30%.
   Pudło: „Uciekła!” i brak efektu.
 - **R-ZLOTA-3:** Efekt losowany z wagami:
 
-| Efekt | Waga | Działanie (przy 100% siły) |
+| Efekt | Waga | Działanie (przy PERFEKCIE, bez ulepszeń) |
 |---|---|---|
-| **Szał** / Frenzy | 45% | cały dochód ×7 przez 77 s (czas × siła) |
+| **Szał** / Frenzy | 45% | cały dochód ×7 przez 77 s |
 | **Fart** / Lucky | 45% | natychmiast `600 s dochodu pasywnego` × siła (playtest 25: bez limitu 10% stanu konta — gracz wydaje na bieżąco, więc limit zjadał prawie cały Fart) |
-| **Gorąca ręka** / Hot Hand | 10% | przez 60 s (× siła) każde trafienie, które nie jest pudłem, liczy się jako PERFEKT i płaci ×10 (playtest 25: samo „jak PERFEKT” dawało ~1 s dochodu) |
+| **Gorąca ręka** / Hot Hand | 10% | przez 60 s każde trafienie, które nie jest pudłem, liczy się jako PERFEKT i płaci ×10 (playtest 25: samo „jak PERFEKT” dawało ~1 s dochodu) |
 
-- **R-ZLOTA-4:** Aktywny efekt ma licznik z czasem do końca, widoczny przy
-  zegarze. Efekty różnego typu mogą działać naraz. Ten sam typ przedłuża czas.
+  **Ulepszenia dają więcej, nie dłużej** (właściciel, 23.12.2026: z Ekspresem
+  Szał trwał ponad 6 minut). Siła = Złoty dotyk × Pulsar „Sygnał z kosmosu”.
+  Fart płaci × siła, a Szał i Gorąca ręka mają mnożnik
+  `1 + (bazowy − 1) × siła`: z pełnymi ulepszeniami Szał ×10.7 i Gorąca ręka
+  ×15.5. Ekspres podwaja gotową nagrodę: bez ulepszeń Szał ×14 i Gorąca ręka
+  ×20, z pełnymi ×21.3 i ×31, a Fart × 2. Czas wydłuża tylko „Długi impuls” Pulsara
+  (Szał +50%: 77 → 115.5 s). Pojedynczy efekt nigdy nie trwa dłużej niż 2×
+  czas bazowy.
+- **R-ZLOTA-4:** Aktywny efekt ma licznik z czasem do końca i mnożnik,
+  widoczne przy zegarze. Efekty różnego typu mogą działać naraz. Ten sam typ
+  przedłuża czas (bez limitu) i zostaje przy wyższym z dwóch mnożników.
 - **R-ZLOTA-5:** Złota Sekunda nie pojawia się offline ani w samouczku.
 - **R-ZLOTA-6:** Złapany zegarek, latający zegarek oraz czas Szału
   i Gorącej ręki są w zapisie. Restart gry (aktualizacja, system zamknął
@@ -437,6 +447,9 @@ na stoperze ma zawsze być prawdziwą sekundą (zob. 1.1).
 - **R-OSIAG-2a:** Razem osiągnięcia mogą dać do ok. +150% do `G`.
   Symulator tempa ich nie liczy (03), więc prawdziwa gra jest nieco
   szybsza niż cele B-x. Nowe dotyczą głównie późnej gry.
+- **R-OSIAG-4:** Dotknięcie odznaki pokazuje pełną nazwę, opis i postęp
+  („40/100” z paskiem); rozpoczęte mają pasek także na liście. Ukryte
+  i nieodkryte nie zdradzają postępu.
 - **R-OSIAG-3:** Ukryte osiągnięcia wyglądają jak „???” do momentu zdobycia.
   Tak samo osiągnięcia „Miej N × zegar” dla zegarów, których gracz jeszcze
   nie odkrył (nie miał ich i nie są następne w kolejce w sklepie) —
@@ -490,6 +503,17 @@ na stoperze ma zawsze być prawdziwą sekundą (zob. 1.1).
   działają w nowej grze (Pamięć mięśniowa, Szybki start).
   Zamknięcie aplikacji w tym momencie kończy reset przy następnym starcie
   (playtest 22).
+
+  Liczba Okruchów i „Zacznij nową grę” stoją na dole okna, gdy perki się
+  przewijają.
+- **R-PRES-5c:** Gdy zostaje wolny slot Nawyku, a jakaś umiejętność straci
+  poziomy, każde wyjście z okna (przycisk, krzyżyk, wstecz, gest) najpierw
+  pyta i pokazuje, co przepadnie („18 → 9”).
+- **R-PRES-7 (cofnięcie perka):** Perk kupiony podczas tej wizyty na ekranie
+  paradoksu można cofnąć za pełny zwrot Okruchów, dopóki ekran jest otwarty;
+  potem już nie, bo dałoby się kupować perki na chwilę (Głęboki sen na noc,
+  rano zwrot). Najpierw cofa się perk, który wymaga tamtego. Nie da się
+  cofnąć klucza do zegara, który już się kupiło.
 
 ### 9.1 Perki (drzewko „Paradoks”)
 
@@ -855,10 +879,12 @@ Wzór: sezony Cookie Clickera. Gra sama włącza wydarzenie według lokalnej
 daty telefonu — bez serwera i bez stałych kosztów — i każde wraca co roku.
 Daty i cel są w `balance.json` (`seasons`).
 
-**Na razie włączone są tylko `christmas` i `newYear`** (decyzja z listopada
-2026). Pozostałe wydarzenia z tabeli są wyjęte z `balance.json`, ale ich
-wygląd i teksty zostały w kodzie: żeby je przywrócić, wystarczy dopisać
-ich wpisy (daty poniżej) z powrotem do `seasons.list`.
+**Na premierę nie działa żadne wydarzenie** (decyzja z 23.12.2026).
+`christmas` i `newYear` mają w `balance.json` `"on": false`: żeby je
+włączyć, wystarczy usunąć tę linię. Wyłączone wydarzenie nie startuje
+z datą, a jego motywu i osiągnięcia nie ma na listach (w zapisie zostają).
+Pozostałe wydarzenia z tabeli trzeba dopisać do `seasons.list` (daty
+poniżej); ich wygląd i teksty są w kodzie.
 
 | id | Wydarzenie | Daty (włącznie) | Zamiast złotego zegarka |
 |---|---|---|---|
@@ -883,9 +909,12 @@ ich wpisy (daty poniżej) z powrotem do `seasons.list`.
   zostawia trwałej straty (bez presji FOMO).
 - **R-SEZ-4:** Przy pierwszym uruchomieniu w czasie wydarzenia gra mówi
   o nim: linijką w oknie „Witaj z powrotem” (R-OFF-2), a gdy tego okna nie
-  ma — własnym oknem wydarzenia. Potem otwiera je plakietka w nagłówku
-  z postępem („2/5 · 31/50”).
-- **R-SEZ-5:** Motyw: „Sezonowy” (domyślny, zmienia się z wydarzeniami),
+  ma — własnym oknem wydarzenia. Potem postęp jest
+  na karcie na górze okna wyzwań, a w nagłówku kafelek wyzwań ma mały
+  znaczek wydarzenia. Osobna plakietka zajmowała cały wiersz i zabierała
+  miejsce tarczom (23.12.2026).
+- **R-SEZ-5:** (wybór w Ustawieniach widać dopiero, gdy działa jakieś
+  wydarzenie) Motyw: „Sezonowy” (domyślny, zmienia się z wydarzeniami),
   „Klasyczny” albo motyw ukończonego wydarzenia.
 - **R-SEZ-6:** Panel diagnostyczny (T-12) ma podgląd każdego wydarzenia bez
   zmiany daty; postęp innych wydarzeń zostaje zapamiętany.
@@ -980,7 +1009,7 @@ w Cookie Clickerze. Liczby w pliku balansu (`springs`, `dials`).
   |---|---|---|
   | Dziadek | limit offline +4 h | dochód offline +10% (także ponad 100%) |
   | Babcia | jeden opuszczony dzień nigdy nie przerywa serii dziennej premii (R-DZIEN-3 bez limitu raz w tygodniu) | 7. dzień premii: 3 Sprężyny zamiast 1 |
-  | Kukułka | o pełnej godzinie (czas lokalny), gdy gra jest otwarta, wylatuje dodatkowa Złota Sekunda; zwykła przychodzi dalej w swoim czasie; nie w pętli „Pochmurny dzień”, nie gdy inna jest na ekranie; toast „Kukułka · 15:00” | także o wpół do |
+  | Kukułka | o pełnej godzinie (czas lokalny), gdy gra jest otwarta, wylatuje dodatkowa Złota Sekunda; zwykła przychodzi dalej w swoim czasie; nie gdy inna jest na ekranie; toast „Kukułka · 15:00” | także o wpół do |
   | Metronom | zapas dokręcania odnawia się ×1.5 szybciej | zapas ×2 |
   | Zegarmistrz | perki −10% (cena w górę do pełnych Okruchów) | −20% razem; nad perkami napis „Zegarmistrz: perki −20%” |
   | Sędzia sprintu | **Na start!**: po co najmniej 1 h przerwy pierwsze 10 trafień płaci ×(1 + godziny nieobecności), najwyżej ×9; pudło nie zużywa; zielony znaczek „Na start! ×4 · 7” przy efektach, toast przy powrocie | 25 trafień |
@@ -1024,7 +1053,7 @@ w Cookie Clickerze. Liczby w pliku balansu (`springs`, `dials`).
   jak wskazówka zegara (od godziny 12, zgodnie z ruchem wskazówek),
   liniowo: udział licznika między warunkiem poprzedniej tarczy na tej
   ścieżce a jej warunkiem. Trofea pieczęci nie mają postępu. Wyczyn jest
-  „???” do pierwszego Chronosa. Pod galerią żart wybranej tarczy. Złota
+  „???” do pierwszego Chronosa. Nad galerią stoi przypięta karta wybranej tarczy z jej żartem. Złota
   runda zawsze wygląda po swojemu (złota tarcza), a ciemne tarcze mają
   jasne cyfry i jaśniejsze kolory wyników.
 
@@ -1062,11 +1091,11 @@ paradoksu), Chronony i Okruchy pętlę, Sprężyny całą grę.
 
   | id | Nazwa PL / EN | Zmieniona zasada | Pieczęć (na zawsze) |
   |---|---|---|---|
-  | `precision` | Szwajcarska precyzja / Swiss Precision | DOBRZE nic nie płaci graczowi | Pewna ręka: okno PERFEKT +0.001 s (nigdy szersze niż ŚWIETNIE) |
+  | `precision` | Szwajcarska precyzja / Swiss Precision | DOBRZE nic nie płaci graczowi | Pewna ręka: okno PERFEKT +0.01 s, tyle co cały Magnes (nigdy szersze niż ŚWIETNIE; 23.12.2026, wcześniej +0.001 s, nieodczuwalne) |
   | `inflation` | Drożyzna / Price Hike | cena zegara rośnie ×1.20 za sztukę zamiast ×1.15 | Stały klient: pierwsze 10 sztuk każdego zegara za pół ceny |
   | `blindfold` | Zepsuty stoper / Broken Stopwatch | Na ślepo jest zawsze włączone (płaci jak zwykle); przełącznika nie da się wyłączyć | Wyczucie: Na ślepo płaci o 1 więcej (×4, ze Śmiałkiem ×5) |
-  | `insomnia` | Bezsenność / Insomnia | dochód offline najwyżej 25% | Dobry sen: limit offline +12 h |
-  | `noGold` | Pochmurny dzień / Cloudy Day | Złota Sekunda nie przylatuje, oferta `adGolden` jest wyłączona (kafelek zostaje, przygaszony, z dopiskiem „☁ Pochmurny dzień”); przedmioty sezonowe latają dalej (R-SEZ-3) | Promyk: po powrocie po co najmniej 1 h Złota Sekunda przylatuje w 30 s |
+  | `insomnia` | Bezsenność / Insomnia | dochód offline to ¼ zwykłego, razem ze wszystkimi bonusami: 50% → 12.5%, z Głębokim snem II 25%, z cechą Dziadka 27.5% (23.12.2026; dawny sztywny limit 25% kasował perki) | Dobry sen: limit offline +12 h |
+  | `noGold` | Pochmurny dzień / Cloudy Day | Złota Sekunda przylatuje jak zwykle (także od Kukułki i z reklamy), ale jest dużo słabsza (premia ponad ×1 i Fart dzielone przez 6): Szał ×2, Fart 100 s, Gorąca ręka ×2.5; ulepszenia dalej ją wzmacniają (Szał do ok. ×2.6, z Ekspresem ×5.2). Okno reklamy o tym mówi (23.12.2026; dawny zakaz łamały wydarzenia, a Złoty dotyk i Gorączka złota nic nie dawały) | Promyk: po powrocie po co najmniej 1 h Złota Sekunda przylatuje w 30 s |
   | `shortFuse` | Krótki lont / Short Fuse | limit mnożnika +10 kroków (+0.50), ale każde trafienie słabsze niż PERFEKT zeruje go jak pudło (Fart i Gorąca ręka liczą się, Twarde lądowanie też); Tarcza nie działa | Długi lont: limit mnożnika +4 kroki (+0.20) |
 
 - **R-PETLA-5 (co daje ukończenie):** rozdział Kroniki, pieczęć zasady
@@ -1082,16 +1111,25 @@ paradoksu), Chronony i Okruchy pętlę, Sprężyny całą grę.
   (zasada, cel, czas), zapowiedź następnej i przycisk „Nowa pętla” (gdy
   cel osiągnięty), 7 rozdziałów (niezdobyte jako „Rozdział n: ???”,
   tylko następny mówi „Ukończ pętlę n”), 6 pieczęci (niezdobyte jako
-  „???”, z rekordem czasu po zdobyciu). Fabuła (docs/16): Dziadek wzywa
+  „???”, z rekordem czasu po zdobyciu; po historii siódma, R-PETLA-9). Fabuła (docs/16): Dziadek wzywa
   Chronosa, żeby zdążać na podwieczorek; Chronos cofa czas do tamtego
   podwieczorku i w każdej pętli daje lekcję punktualności (zasadę);
   ostatni rozdział mówi, dlaczego akurat 5.00. W pierwszej pętli cztery
   rzadkie sceny (docs/16 §4), w oknie „Witaj z powrotem” kwestia dnia.
 - **R-PETLA-8 (po historii):** po zdobyciu sześciu pieczęci gracz sam
   wybiera w Kronice zasady następnej pętli: dowolne, kilka naraz albo
-  żadną. Kronika pamięta najkrótszy czas gry każdej zasady. (Kruche combo
+  żadną. Kronika pamięta rekord każdej zasady: najkrótszy czas od początku
+  pętli do Chronosa, **razem z czasem, gdy gra jest zamknięta**. Do
+  23.12.2026 liczył się tylko czas gry, więc rekord robiło się, nie grając;
+  stare rekordy przepadły, bo nic by ich nie pobiło. (Kruche combo
   z docs/15 usunięte 11.2026: PERFEKT na ekranie, który nie podnosi
   mnożnika, wyglądał jak błąd.)
+- **R-PETLA-9 (wszystko naraz):** pętla ukończona z sześcioma zasadami
+  naraz daje siódmą pieczęć „Łaska Chronosa”: **cały dochód ×5, na zawsze**
+  (`loops.allSeal`), z własnym rekordem, i osiągnięcie „Wszystko naraz”.
+  Kronika pokazuje ją od końca historii jako „???” z warunkiem. Drugie
+  osiągnięcie, „Punkt piąta”, jest za ukończenie historii (7 pętli).
+  Symulacja: 03 §4.4.
 
 ## 17. Ocena w sklepie
 
@@ -1129,7 +1167,7 @@ Skąd i dlaczego: [14-wyzwania.md](14-wyzwania.md). Liczby w pliku balansu
   | celność | N× ŚWIETNIE lub lepiej; N trafień z rzędu; N× równe 5.00 |
   | wyczyn | N PERFEKTÓW w 10 kolejnych rundach; N× PERFEKT; zarób trafieniami N Tików |
   | rozwój | kup N zegarów; zdobądź N bonusów zegarów (tylko gdy któryś jest w zasięgu 10 sztuk); kup N poziomów umiejętności (gdy jeszcze są) |
-  | tydzień | N× ŚWIETNIE+; N× równe 5.00; seria N; złap N Złotych Sekund (nie w pętli „Pochmurny dzień”); nakręć trafieniami N h Sprężyny (po pierwszym paradoksie) |
+  | tydzień | N× ŚWIETNIE+; N× równe 5.00; seria N; złap N Złotych Sekund; nakręć trafieniami N h Sprężyny (po pierwszym paradoksie) |
 
 - **R-WYZ-2 (trudność z własnej gry):** liczby nie są stałe. Gra bierze
   100 ostatnich dotknięć gracza, odtwarza z nich 160 symulowanych sesji

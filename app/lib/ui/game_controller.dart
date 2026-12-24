@@ -1097,7 +1097,6 @@ class GameController extends ChangeNotifier {
                 econ.clockLevelable(g.id) &&
                 econ.clockLevelCost(g.id)! <= state.springs,
           ),
-      goldenEnabled: !engine.goldenBlocked,
       dailySeconds: cfg.dailySeconds,
       weeklySeconds: cfg.weeklySeconds,
       // The very first set is easier (R-WYZ-2).
@@ -1393,6 +1392,17 @@ class GameController extends ChangeNotifier {
     return r;
   }
 
+  /// Gives a perk bought on this visit to the paradox screen back for its
+  /// Shards (R-PRES-7).
+  void undoPerk(String id) {
+    if (!engine.undoPerk(id)) return;
+    _log('perk_undo', {'id': id, 'shards': state.shards});
+    sfx.play('coins', gain: 0.6);
+    unawaited(haptics.light());
+    unawaited(save());
+    notifyListeners();
+  }
+
   // --------------------------------------- mainsprings (docs/12 §3.1) --
 
   /// Winds the Mainsprings up to now; a ready one rings.
@@ -1447,8 +1457,16 @@ class GameController extends ChangeNotifier {
 
   /// The loop's goal and the Mainsprings for its clock's bonuses
   /// (R-PETLA-1, 2a).
+  /// Seconds since this loop started, the game closed too; the time to the
+  /// goal once it is reached, 0 when the start is not known.
+  double get loopWallSeconds => state.loopGoal
+      ? state.loopGoalWall
+      : state.loopStartMs > 0
+      ? math.max(0, (_wallMs() - state.loopStartMs) / 1000)
+      : 0;
+
   void _checkLoop() {
-    final r = engine.checkLoop();
+    final r = engine.checkLoop(_wallMs());
     if (r.goalReached) {
       _log('loop_done', {
         'loop': state.loop,

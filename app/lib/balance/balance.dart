@@ -80,7 +80,7 @@ class SeasonsConfig {
       hits = _i(j['hits']),
       rewardMinutes = _d(j['rewardMinutes']),
       rewardFloor = _d(j['rewardFloor']),
-      list = _ml(j['list']).map(SeasonConfig.new).toList(growable: false);
+      all = _ml(j['list']).map(SeasonConfig.new).toList(growable: false);
 
   /// Seasonal items to catch (they replace the golden clock).
   final int catches;
@@ -91,17 +91,30 @@ class SeasonsConfig {
   /// The reward: this many minutes of passive income, at least the floor.
   final double rewardMinutes;
   final double rewardFloor;
-  final List<SeasonConfig> list;
+
+  /// Every season in the file, the switched-off ones too: QA previews them.
+  final List<SeasonConfig> all;
+
+  /// The seasons that run by the calendar.
+  late final List<SeasonConfig> list = [
+    for (final s in all)
+      if (s.on) s,
+  ];
 }
 
 class SeasonConfig {
   SeasonConfig(Map<String, Object?> j)
     : id = j['id']! as String,
+      on = j['on'] != false,
       from = _md(j['from']),
       to = _md(j['to']),
       easterFrom = j['easterFrom'] == null ? null : _i(j['easterFrom']),
       easterTo = j['easterTo'] == null ? null : _i(j['easterTo']);
   final String id;
+
+  /// `"on": false` in the balance file keeps the season for later: it does
+  /// not start by date, and its theme and achievement are not offered.
+  final bool on;
 
   /// Fixed dates as (month, day), inclusive…
   final (int, int)? from;
@@ -699,6 +712,7 @@ class LoopsConfig {
     : goal = j['goal']! as String,
       goalBonusSprings = _i(j['goalBonusSprings']),
       storyChapters = _i(j['storyChapters']),
+      allIncomeMultiplier = _d(_m(j['allSeal'])['incomeMultiplier']),
       rules = _ml(j['rules']).map(LoopRuleConfig.new).toList();
 
   /// The clock whose first unit ends the loop (R-PETLA-1).
@@ -707,6 +721,13 @@ class LoopsConfig {
   /// Mainsprings each bonus of that clock pays, once a loop (R-PETLA-2a).
   final int goalBonusSprings;
   final int storyChapters;
+
+  /// The seal for a loop with every rule at once (R-PETLA-9): what it
+  /// multiplies all income by, for good.
+  final double allIncomeMultiplier;
+
+  /// That seal's id, next to the rules' own.
+  static const allSeal = 'all';
   final List<LoopRuleConfig> rules;
 
   LoopRuleConfig rule(String id) => rules.firstWhere((r) => r.id == id);
@@ -991,14 +1012,14 @@ class Balance {
         round.latestStart > round.target - round.bulletZone - 2.8 + 1e-9) {
       e.add('latestStart must leave at least 2.8 s before the focus zone');
     }
-    for (final se in seasons.list) {
+    for (final se in seasons.all) {
       final fixed = se.from != null && se.to != null;
       final easter = se.easterFrom != null && se.easterTo != null;
       if (fixed == easter) {
         e.add('season ${se.id} needs from/to or easterFrom/easterTo');
       }
     }
-    unique('season', seasons.list.map((x) => x.id));
+    unique('season', seasons.all.map((x) => x.id));
     if (jackpot.window > tier('perfect').window) {
       e.add('the jackpot window must not exceed the base PERFECT window');
     }

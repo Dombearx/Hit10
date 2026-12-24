@@ -37,7 +37,7 @@ Season? seasonAt(SeasonsConfig cfg, DateTime now) {
 
 /// The season [id] as it falls in [year] (a preview for QA, docs/05 T-12).
 Season seasonIn(SeasonsConfig cfg, String id, int year) {
-  final s = cfg.list.firstWhere((s) => s.id == id);
+  final s = cfg.all.firstWhere((s) => s.id == id);
   final (from, to) = seasonDates(s, year);
   return Season(s, year, from, to);
 }

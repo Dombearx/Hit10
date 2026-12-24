@@ -68,6 +68,28 @@ void main() {
     await tester.pump(const Duration(milliseconds: 600));
   });
 
+  testWidgets('a running event: a mark on the tile, its progress in the '
+      'sheet', (tester) async {
+    final c = await pump(tester);
+    final tile = tester.getRect(find.byKey(const Key('open-challenges')));
+    final arena = tester.getRect(find.byKey(const Key('arena')));
+    expect(find.byKey(const Key('season-mark')), findsNothing);
+    c.previewSeason('christmas');
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byKey(const Key('season-mark')), findsOneWidget);
+    // It takes no room from the clocks.
+    expect(tester.getRect(find.byKey(const Key('open-challenges'))), tile);
+    expect(tester.getRect(find.byKey(const Key('arena'))), arena);
+    c.state.seasonCatches = 2;
+    await tester.tap(find.byKey(const Key('open-challenges')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.byKey(const Key('season-card')), findsOneWidget);
+    expect(find.text('2/${balance.seasons.catches}'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('sheet-close')));
+    await tester.pump(const Duration(milliseconds: 600));
+  });
+
   testWidgets('a finished challenge: toast, golden badge, claim', (
     tester,
   ) async {

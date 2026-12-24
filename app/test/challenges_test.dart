@@ -29,7 +29,6 @@ void main() {
     double pay = 1,
     bool springs = false,
     bool windable = true,
-    bool golden = true,
   }) {
     final rng = math.Random(1);
     double gauss() =>
@@ -49,7 +48,6 @@ void main() {
       skillLevelsLeft: 20,
       springsUnlocked: springs,
       springsWindable: windable,
-      goldenEnabled: golden,
     );
   }
 
@@ -99,13 +97,8 @@ void main() {
         bonusesInReach: 0,
         skillLevelsLeft: 0,
         springsUnlocked: false,
-        goldenEnabled: false,
       );
       expect(ChallengePlanner.available(2, none), [ChallengeKind.buyClocks]);
-      expect(
-        ChallengePlanner.available(weeklySlot, none),
-        isNot(contains(ChallengeKind.goldenWeek)),
-      );
     });
   });
 
@@ -249,16 +242,6 @@ void main() {
 
     test('a weekly one that can no longer move is swapped', () {
       e.refreshChallenges(monday, player, rng);
-      s.challenges
-        ..removeWhere((c) => c.weekly)
-        ..add(Challenge(ChallengeKind.goldenWeek, 4, progress: 1));
-      // "Cloudy day" started mid-week: no Golden Seconds any more.
-      e.refreshChallenges(
-        monday.add(const Duration(days: 2)),
-        () => player(golden: false),
-        rng,
-      );
-      expect(e.weeklyChallenge!.kind, isNot(ChallengeKind.goldenWeek));
       // A full Mainspring with nothing to spend it on.
       s.challenges
         ..removeWhere((c) => c.weekly)

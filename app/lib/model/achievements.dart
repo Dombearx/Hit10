@@ -67,7 +67,34 @@ class AchievementDef {
     this.threshold = 0,
     this.generator,
     this.tier = 0,
+    this.value,
+    this.goal = 0,
   });
+
+  /// One reached by counting [value] up to [goal]: its progress can be
+  /// shown.
+  AchievementDef.counted(
+    String id,
+    AchievementCategory category,
+    double Function(GameState s, AchievementContext ctx) value,
+    double goal, {
+    double? threshold,
+    String? generator,
+    int tier = 0,
+  }) : this(
+         id,
+         category,
+         (s, c) => value(s, c) >= goal,
+         threshold: threshold ?? goal,
+         generator: generator,
+         tier: tier,
+         value: value,
+         goal: goal,
+       );
+
+  /// How far along the player is; null for a feat done or not done.
+  final double Function(GameState s, AchievementContext ctx)? value;
+  final double goal;
 
   /// The mastery tier a master title is given at.
   final int tier;
@@ -96,22 +123,22 @@ List<AchievementDef> buildAchievements(Balance b) {
   final list = <AchievementDef>[];
   for (final t in a.earnedThresholds) {
     list.add(
-      AchievementDef(
+      AchievementDef.counted(
         'earned_${t.toStringAsExponential(0)}',
         AchievementCategory.earned,
-        (s, _) => s.lifetime.earnedEver >= t,
-        threshold: t,
+        (s, _) => s.lifetime.earnedEver,
+        t,
       ),
     );
   }
   for (final (i, g) in b.generators.indexed) {
     for (final n in a.ownedThresholdsFor(i)) {
       list.add(
-        AchievementDef(
+        AchievementDef.counted(
           'owned_${g.id}_$n',
           AchievementCategory.owned,
-          (s, _) => (s.owned[g.id] ?? 0) >= n,
-          threshold: n.toDouble(),
+          (s, _) => (s.owned[g.id] ?? 0).toDouble(),
+          n.toDouble(),
           generator: g.id,
         ),
       );
@@ -125,11 +152,11 @@ List<AchievementDef> buildAchievements(Balance b) {
   ) {
     for (final n in thresholds) {
       list.add(
-        AchievementDef(
+        AchievementDef.counted(
           '${prefix}_$n',
           cat,
-          (s, _) => value(s) >= n,
-          threshold: n.toDouble(),
+          (s, _) => value(s).toDouble(),
+          n.toDouble(),
         ),
       );
     }
@@ -151,10 +178,11 @@ List<AchievementDef> buildAchievements(Balance b) {
   // threshold is the multiplier the texts show.
   for (final n in a.comboThresholds) {
     list.add(
-      AchievementDef(
+      AchievementDef.counted(
         'combo_$n',
         AchievementCategory.combo,
-        (s, _) => s.lifetime.bestCombo >= n,
+        (s, _) => s.lifetime.bestCombo.toDouble(),
+        n.toDouble(),
         threshold: 1 + b.combo.multiplierPerStep * n,
       ),
     );
@@ -185,11 +213,11 @@ List<AchievementDef> buildAchievements(Balance b) {
   );
   for (final t in a.incomeThresholds) {
     list.add(
-      AchievementDef(
+      AchievementDef.counted(
         'income_${t.toStringAsExponential(0)}',
         AchievementCategory.income,
-        (s, c) => (c.passive ?? 0) >= t,
-        threshold: t,
+        (s, c) => c.passive ?? 0,
+        t,
       ),
     );
   }
@@ -241,10 +269,11 @@ List<AchievementDef> buildAchievements(Balance b) {
     for (final (i, lv) in b.springs.titleLevels.indexed) {
       final key = b.springs.titleKeys[i];
       list.add(
-        AchievementDef(
+        AchievementDef.counted(
           'mastery_${g.id}_$key',
           AchievementCategory.mastery,
-          (s, _) => (s.clockLevels[g.id] ?? 0) >= lv,
+          (s, _) => (s.clockLevels[g.id] ?? 0).toDouble(),
+          lv.toDouble(),
           threshold: key.toDouble(),
           generator: g.id,
           tier: lv,
@@ -257,17 +286,35 @@ List<AchievementDef> buildAchievements(Balance b) {
   list.addAll([
     feat('feat_goldenFast', (s) => s.lifetime.goldenFast > 0),
     feat('feat_goldenFrenzy', (s) => s.lifetime.goldenInFrenzy > 0),
-    feat('feat_dailyWeek', (s) => s.dailyStreak >= 7),
+    AchievementDef.counted(
+      'feat_dailyWeek',
+      AchievementCategory.feat,
+      (s, _) => s.dailyStreak.toDouble(),
+      7,
+    ),
     feat('feat_offlineFull', (s) => s.lifetime.offlineFull > 0),
     feat('feat_bothClocks', (s) => s.lifetime.bothClocksPerfects > 0),
-    feat(
+    AchievementDef.counted(
       'feat_allPerks',
-      (s) => b.prestige.perks.every((p) => s.perks.contains(p.id)),
+      AchievementCategory.feat,
+      (s, _) => b.prestige.perks
+          .where((p) => s.perks.contains(p.id))
+          .length
+          .toDouble(),
+      b.prestige.perks.length.toDouble(),
     ),
     feat(
       'feat_noHands',
       (s) => s.earnedThisRun >= a.noHandsEarned && s.runTaps <= a.noHandsTaps,
     ),
+    // The Time Loops: the story told, and a loop with every rule at once.
+    AchievementDef.counted(
+      'feat_story',
+      AchievementCategory.feat,
+      (s, _) => s.loopsDone.toDouble(),
+      b.loops.storyChapters.toDouble(),
+    ),
+    feat('feat_allRules', (s) => s.seals.contains(LoopsConfig.allSeal)),
     AchievementDef(
       'mode_blind',
       AchievementCategory.mode,

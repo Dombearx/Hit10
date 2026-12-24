@@ -133,8 +133,8 @@ limicie combo, a planer liczył ją bez limitu. Przegląd wszystkich rodzajów:
   trybu na ślepo, który gracz może wyłączyć (tylko wymuszony przez pętlę).
   Po paradoksie albo nowej pętli trafienia płacą o rzędy mniej, więc cel
   liczy się na nowo, z zachowaniem zrobionej części.
-- **Złote Sekundy (tydzień):** gdy w trakcie tygodnia zaczyna się pętla
-  z „Pochmurnym dniem”, zadanie wymienia się na inne.
+- **Złote Sekundy (tydzień):** działa też w pętli z „Pochmurnym dniem”:
+  zegarki przylatują, tylko płacą mniej (R-PETLA-4).
 - **Sprężyny (tydzień):** pełny zapas nie nakręca nic (R-SPR-4). Zadanie
   nie trafia się wtedy, a trwające wymienia się, jeśli zapasu nie ma na co
   wydać (żaden zegar nie wejdzie poziom wyżej).

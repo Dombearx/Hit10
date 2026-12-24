@@ -567,11 +567,13 @@
     "list": [
       {
         "id": "christmas",
+        "on": false,
         "from": "12-18",
         "to": "12-27"
       },
       {
         "id": "newYear",
+        "on": false,
         "from": "12-28",
         "to": "01-02"
       }
@@ -617,12 +619,13 @@
     "goal": "chronos",
     "goalBonusSprings": 1,
     "storyChapters": 7,
+    "allSeal": {"incomeMultiplier": 5},
     "rules": [
-      {"id": "precision", "seal": {"perfectWindow": 0.001}},
+      {"id": "precision", "seal": {"perfectWindow": 0.01}},
       {"id": "inflation", "params": {"costGrowth": 1.2}, "seal": {"halfPriceUnits": 10, "halfPrice": 0.5}},
       {"id": "blindfold", "seal": {"blindBonus": 1}},
-      {"id": "insomnia", "params": {"offlineEfficiency": 0.25}, "seal": {"offlineCapHours": 12}},
-      {"id": "noGold", "seal": {"awaySeconds": 3600, "goldenWithin": 30}},
+      {"id": "insomnia", "params": {"offlineFactor": 0.25}, "seal": {"offlineCapHours": 12}},
+      {"id": "noGold", "params": {"goldenWeaker": 6}, "seal": {"awaySeconds": 3600, "goldenWithin": 30}},
       {"id": "shortFuse", "params": {"capBonus": 10}, "seal": {"capBonus": 4}}
     ]
   },

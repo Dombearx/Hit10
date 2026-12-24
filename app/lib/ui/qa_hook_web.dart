@@ -303,6 +303,9 @@ void registerQaHook(GameController c) {
       if (m['chronons'] case final num v) c.state.chronons = v.toInt();
       // Time Loops (docs/13).
       if (m['loop'] case final num v) c.state.loop = v.toInt();
+      if (m['loopStartMs'] case final num v) {
+        c.state.loopStartMs = v.toInt();
+      }
       if (m['loopsDone'] case final num v) c.state.loopsDone = v.toInt();
       if (m['loopRules'] case final List<dynamic> r) {
         c.state.loopRules

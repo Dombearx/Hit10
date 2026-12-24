@@ -150,21 +150,23 @@ class _Settings extends ConsumerWidget {
               onChanged: (v) => apply(() => s.reduceMotion = v),
             ),
             // Seasons (docs/02 §14): completed events leave their theme.
-            ListenableBuilder(
-              listenable: c,
-              builder: (context, _) => _Choice<String>(
-                key: const Key('set-theme'),
-                label: l.themeTitle,
-                hint: l.themeHint,
-                value: c.state.theme,
-                options: {
-                  '': l.themeAuto,
-                  'classic': l.themeClassic,
-                  for (final id in c.unlockedThemes) id: seasonName(l, id),
-                },
-                onChanged: c.setTheme,
+            // No event to follow and no theme won: nothing to choose.
+            if (c.balance.seasons.list.isNotEmpty || c.season != null)
+              ListenableBuilder(
+                listenable: c,
+                builder: (context, _) => _Choice<String>(
+                  key: const Key('set-theme'),
+                  label: l.themeTitle,
+                  hint: l.themeHint,
+                  value: c.state.theme,
+                  options: {
+                    '': l.themeAuto,
+                    'classic': l.themeClassic,
+                    for (final id in c.unlockedThemes) id: seasonName(l, id),
+                  },
+                  onChanged: c.setTheme,
+                ),
               ),
-            ),
           ],
         ),
         _Group(

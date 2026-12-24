@@ -38,7 +38,10 @@ class StatusLine extends StatelessWidget {
     // At 0:00 a chip stays, faded, while a round that started inside the
     // effect is still running: that round gets it (R-ZLOTA-7).
     final frenzy = l.chipFrenzy(
-      formatNumber(c.balance.golden.effect('frenzy').multiplier),
+      formatNumber(e.frenzyMultiplier, decimalSeparator: l.decimalSeparator),
+    );
+    final hotHand = l.chipHotHand(
+      formatNumber(e.hotHandMultiplier, decimalSeparator: l.decimalSeparator),
     );
     final chips = <Widget>[
       if (e.frenzyLeft > 0 || e.frenzyLastRound)
@@ -54,8 +57,8 @@ class StatusLine extends StatelessWidget {
         _Chip(
           key: const Key('chip-hothand'),
           text: e.hotHandLeft > 0
-              ? '${l.chipHotHand} · ${clock(e.hotHandLeft)}'
-              : '${l.chipHotHand} · ${l.chipLastRound}',
+              ? '$hotHand · ${clock(e.hotHandLeft)}'
+              : '$hotHand · ${l.chipLastRound}',
           color: Palette.perfectDeep,
           faded: e.hotHandLeft <= 0,
         ),
