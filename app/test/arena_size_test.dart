@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hit10/arena/arena_game.dart';
 import 'package:hit10/engine/game_engine.dart';
+import 'package:hit10/engine/round_engine.dart';
 import 'package:hit10/model/game_state.dart';
 import 'package:hit10/persistence/memory_save_store.dart';
 import 'package:hit10/ui/app.dart';
@@ -198,5 +199,42 @@ void main() {
     expect(find.byKey(const Key('chip-frenzy')), findsNothing);
     expect(find.byKey(const Key('chip-warmup')), findsNothing);
     expect(tester.getRect(find.byKey(const Key('arena'))), on);
+  });
+
+  testWidgets('a tap a little under the dials still counts (R-DRUGI-1)', (
+    tester,
+  ) async {
+    late GameController c;
+    final a = await pumpArena(
+      tester,
+      const Size(393, 780),
+      onController: (x) => c = x,
+    );
+    RoundPhase phase(int i) => c.clocks[i].round.phase;
+    expect(phase(0), RoundPhase.waiting);
+    expect(phase(1), RoundPhase.waiting);
+    // The row the shop is swiped by leaves the clocks be, tap or swipe.
+    final row = a.bottom + ArenaShopLayout.shopGap + 1;
+    for (final x in [60.0, a.right - 60]) {
+      await tester.tapAt(Offset(x, row));
+    }
+    await tester.flingFrom(Offset(60, row), const Offset(0, -80), 1000);
+    await tester.pump(const Duration(milliseconds: 50));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(tester.getRect(find.byKey(const Key('tab-0'))).top, lessThan(a.top));
+    // With the shop open over the arena nothing reaches the clocks.
+    await tester.tapAt(Offset(60, a.bottom + 4));
+    expect(phase(0), RoundPhase.waiting);
+    expect(phase(1), RoundPhase.waiting);
+    await tester.tap(find.byKey(const Key('shop-toggle')));
+    await tester.pump(const Duration(milliseconds: 50));
+    await tester.pump(const Duration(milliseconds: 600));
+    // The gap right over that row counts, each half its own clock.
+    final gap = a.bottom + ArenaShopLayout.shopGap - 1;
+    await tester.tapAt(Offset(a.right - 60, gap));
+    expect(phase(1), RoundPhase.running);
+    expect(phase(0), RoundPhase.waiting);
+    await tester.tapAt(Offset(60, gap));
+    expect(phase(0), RoundPhase.running);
   });
 }

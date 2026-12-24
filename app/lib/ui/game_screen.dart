@@ -107,6 +107,18 @@ class _GameScreenState extends ConsumerState<GameScreen>
   Widget _ownTaps(Widget child) =>
       Listener(onPointerDown: (e) => _uiPointers.add(e.pointer), child: child);
 
+  /// A touch at [p] (in the arena's coordinates, or just under its foot).
+  void _arenaTap(PointerDownEvent e, Offset p) {
+    arena.wake(); // T-21a: drawing again
+    // A tap on the flying golden clock is not a round tap (R-ZLOTA-1).
+    if (arena.isLoaded && arena.tapGolden(Vector2(p.dx, p.dy))) return;
+    // With two clocks each half of the arena is one clock (R-DRUGI-1).
+    final clock = controller.clocks.length > 1 && p.dx > arena.size.x / 2
+        ? 1
+        : 0;
+    controller.onPointerDown(e.timeStamp, clock: clock);
+  }
+
   bool _shopCollapsed = false;
 
   /// The shop swiped up over the goal and the arena (owner, 6.12.2026):
@@ -603,25 +615,7 @@ class _GameScreenState extends ConsumerState<GameScreen>
                               // A touch on an offer tile over the arena is not
                               // a round tap (it used to break the combo).
                               if (_uiPointers.remove(e.pointer)) return;
-                              arena.wake(); // T-21a: drawing again
-                              final p = e.localPosition;
-                              // A tap on the flying golden clock is not a round
-                              // tap (R-ZLOTA-1).
-                              if (arena.isLoaded &&
-                                  arena.tapGolden(Vector2(p.dx, p.dy))) {
-                                return;
-                              }
-                              // With two clocks each half of the arena is one clock
-                              // (R-DRUGI-1).
-                              final clock =
-                                  controller.clocks.length > 1 &&
-                                      p.dx > arena.size.x / 2
-                                  ? 1
-                                  : 0;
-                              controller.onPointerDown(
-                                e.timeStamp,
-                                clock: clock,
-                              );
+                              _arenaTap(e, e.localPosition);
                             },
                             child: Stack(
                               key: CoachTargets.arena,
@@ -713,6 +707,15 @@ class _GameScreenState extends ConsumerState<GameScreen>
                                   ),
                                 ),
                               ],
+                            ),
+                          ),
+                          // A thumb a little low still stops its clock.
+                          underArena: Listener(
+                            key: const Key('under-arena'),
+                            behavior: HitTestBehavior.opaque,
+                            onPointerDown: (e) => _arenaTap(
+                              e,
+                              e.localPosition + Offset(0, arena.size.y),
                             ),
                           ),
                           // Read while playing, over the dials: the goal
@@ -1368,6 +1371,7 @@ class ArenaShopLayout extends StatelessWidget {
     required this.info,
     required this.arena,
     required this.middle,
+    this.underArena,
     this.shop,
     this.panel,
     this.expand,
@@ -1376,6 +1380,10 @@ class ArenaShopLayout extends StatelessWidget {
   /// Over the arena: what the player reads while playing.
   final Widget info;
   final Widget arena;
+
+  /// Catches taps in [shopGap], between the arena and the row the shop is
+  /// swiped by; that row never touches the clocks (owner, 24.12.2026).
+  final Widget? underArena;
 
   /// Under the arena: the shop's tabs and amounts.
   final Widget middle;
@@ -1401,7 +1409,7 @@ class ArenaShopLayout extends StatelessWidget {
   static const minShopHeight = 96.0;
 
   /// Between the arena and the shop's tabs: a thumb that misses the dial
-  /// low lands on nothing rather than on a shop button.
+  /// low still stops the clock ([underArena]) rather than hit a shop button.
   static const shopGap = 8.0;
 
   @override
@@ -1416,11 +1424,15 @@ class ArenaShopLayout extends StatelessWidget {
       delegate: _ArenaShopDelegate(
         hasShop: shop != null,
         hasPanel: panel != null,
+        hasUnderArena: underArena != null,
         expand: expand,
       ),
       children: [
         LayoutId(id: _Part.info, child: info),
         LayoutId(id: _Part.arena, child: part(arena)),
+        // Under the panel and the tabs, which take their own taps first.
+        if (underArena != null)
+          LayoutId(id: _Part.underArena, child: underArena!),
         if (panel != null) LayoutId(id: _Part.panel, child: panel!),
         LayoutId(id: _Part.middle, child: middle),
         if (shop != null)
@@ -1436,16 +1448,18 @@ class ArenaShopLayout extends StatelessWidget {
   }
 }
 
-enum _Part { info, arena, panel, middle, shop }
+enum _Part { info, arena, underArena, panel, middle, shop }
 
 class _ArenaShopDelegate extends MultiChildLayoutDelegate {
   _ArenaShopDelegate({
     required this.hasShop,
     required this.hasPanel,
+    required this.hasUnderArena,
     this.expand,
   }) : super(relayout: expand);
   final bool hasShop;
   final bool hasPanel;
+  final bool hasUnderArena;
   final Animation<double>? expand;
 
   @override
@@ -1474,6 +1488,10 @@ class _ArenaShopDelegate extends MultiChildLayoutDelegate {
     positionChild(_Part.info, Offset.zero);
     layoutChild(_Part.arena, BoxConstraints.tight(Size(w, arena)));
     positionChild(_Part.arena, Offset(0, top));
+    if (hasUnderArena) {
+      layoutChild(_Part.underArena, BoxConstraints.tight(Size(w, gap)));
+      positionChild(_Part.underArena, Offset(0, top + arena));
+    }
     // Swiped up, the tabs slide to the top (with a folded shop there is
     // nothing to open over the arena).
     final t = hasShop ? Curves.easeOutCubic.transform(expand?.value ?? 0) : 0.0;
@@ -1500,5 +1518,6 @@ class _ArenaShopDelegate extends MultiChildLayoutDelegate {
   bool shouldRelayout(_ArenaShopDelegate old) =>
       old.hasShop != hasShop ||
       old.hasPanel != hasPanel ||
+      old.hasUnderArena != hasUnderArena ||
       old.expand != expand;
 }
