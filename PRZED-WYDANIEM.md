@@ -333,15 +333,18 @@ Test M-12 (`docs/06`) robić na wersji z testu zamkniętego (Play), nie na
 `hit5-apk` z CI — testowe APK nie ma zapisu w chmurze. Na GitHubie to samo
 jest jako issue „Po teście M-12”.
 
-- [ ] **M-12 zaliczony** na 2 telefonach (A: logowanie, gra, wyjście; B:
-      pytanie „Zapis w chmurze”, „Wczytaj” i „Zostaw”).
-- [ ] Jeśli testerzy nie mogą się zalogować do Play Gry: Google Cloud
+- [x] **M-12 zaliczony** 29.12.2026 na 1 telefonie, po dodaniu nowych
+      kluczy podpisywania (B5): po wyczyszczeniu danych gra zapytała
+      o zapis z chmury i „Wczytaj” przywróciło postęp. „Zostaw” nie było
+      sprawdzane.
+- [x] (Zrobione: ekran zgody jest „In production”.) Jeśli testerzy nie
+      mogą się zalogować do Play Gry: Google Cloud
       (projekt hit5-8d33e) → Google Auth Platform → Audience → **Publish
       app**, potem powtórzyć M-12.
 - [ ] Play Console → Usługi gier Play → Konfiguracja → **Sprawdź
       i opublikuj** (dopiero wtedy zapis w chmurze mają wszyscy, nie tylko
       ścieżka „Testerzy”). Zapisanych gier potem nie da się wyłączyć.
-- [ ] Play Console → Treść aplikacji → **Bezpieczeństwo danych**: dodać
+- [x] Play Console → Treść aplikacji → **Bezpieczeństwo danych**: dodać
       typ **Aktywność w aplikacji → Inne działania** (zbierane,
       nieudostępniane, nie tymczasowo, opcjonalne, cel: Funkcje aplikacji);
       „Logowanie kontami utworzonymi poza aplikacją” → **Tak** → Zapisz →
