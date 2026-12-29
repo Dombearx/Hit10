@@ -60,7 +60,7 @@ sprawdzić.
 | B3 | ✅ Nic do kliknięcia: obecna konsola Firebase nie ma przycisku „Włącz”, tylko „Add SDK” (link do dokumentacji); panel Crashlytics włączy się sam przy pierwszym raporcie |
 | B4 | ✅ Już było: dane o zdarzeniach i użytkownikach 2 mies., Sygnały Google wyłączone |
 | B4a | ✅ 6 wymiarów i 4 wskaźniki utworzone (nazwy bez dwukropka — GA go nie przyjmuje: „Chmura wczytano”, „Chmura wyprzedzenie min”, „Kalibracja przesuniecie”, „Kalibracja rozrzut”, „Cel wyzwania”) |
-| B5 | ✅ Kroki 1–7 (projekt Play Games, OAuth, Zapisane gry, testerzy, sekret `PLAY_GAMES_APP_ID`); 8–9 po teście M-12 — szczegóły w B5 |
+| B5 | ✅ Kroki 1–7 (projekt Play Games, OAuth, Zapisane gry, testerzy, sekret `PLAY_GAMES_APP_ID`); 8–9 zrobione, opublikowane 30.12.2026 — szczegóły w B5 |
 | B6 | ✅ `version: 1.1.0+1` |
 | B7, B8 | ⏸ Czekają na decyzję człowieka |
 
@@ -215,7 +215,8 @@ Pełny opis: `store/PLAY_CONSOLE.md` §2b.
 - Jeśli przy M-12 logowanie nie działa: Google Cloud → Google Auth
   Platform → Audience → **Publish app** (zakres gier nie wymaga
   weryfikacji).
-- Kroki 8 i 9 (publikacja konfiguracji, zmiana B2) — po teście M-12.
+- Kroki 8 i 9 (publikacja konfiguracji, zmiana B2) — zrobione,
+  konfiguracja opublikowana 30.12.2026.
 
 1. Play Console → aplikacja Hit5 → lewe menu **Zwiększaj liczbę
    użytkowników** (Grow users) → **Usługi gier Play** (Play Games Services)
@@ -325,7 +326,7 @@ Pełna lista testów ręcznych: `docs/06` (M-1…M-13).
 | Włączyć kalibrację wszystkim (`FEATURE_CALIBRATION`) | po teście M-1 z kalibracją na ≥ 2 telefonach (`docs/05` T-13) |
 | Bonus za trafienie przy powrocie do gry (punkt 5 z przeglądu: celowanie a dochód offline) | odłożone — do dokładniejszej analizy |
 | Kolejne zdarzenia Analytics: `session_summary`, `notification_open`, otwieranie arkuszy, wskazówki | do decyzji |
-| Opublikowanie konfiguracji Play Games | po teście M-12 (B5) — lista w C4 |
+| Opublikowanie konfiguracji Play Games | ✅ 30.12.2026 — lista w C4 |
 
 ### C4. Po teście M-12 (zapis w chmurze) — do zrobienia
 
@@ -341,7 +342,7 @@ jest jako issue „Po teście M-12”.
       mogą się zalogować do Play Gry: Google Cloud
       (projekt hit5-8d33e) → Google Auth Platform → Audience → **Publish
       app**, potem powtórzyć M-12.
-- [ ] Play Console → Usługi gier Play → Konfiguracja → **Sprawdź
+- [x] (30.12.2026) Play Console → Usługi gier Play → Konfiguracja → **Sprawdź
       i opublikuj** (dopiero wtedy zapis w chmurze mają wszyscy, nie tylko
       ścieżka „Testerzy”). Zapisanych gier potem nie da się wyłączyć.
 - [x] Play Console → Treść aplikacji → **Bezpieczeństwo danych**: dodać
@@ -349,4 +350,4 @@ jest jako issue „Po teście M-12”.
       nieudostępniane, nie tymczasowo, opcjonalne, cel: Funkcje aplikacji);
       „Logowanie kontami utworzonymi poza aplikacją” → **Tak** → Zapisz →
       Przegląd publikowanych zmian → Prześlij do sprawdzenia.
-- [ ] Odhaczyć B5 kroki 8–9 i zamknąć issue.
+- [ ] Zamknąć issue „Po teście M-12” (B5 kroki 8–9 odhaczone).
