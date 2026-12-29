@@ -171,6 +171,25 @@ void main() {
       expect(s.warmUpHits, 10);
     });
 
+    test('a shorter break does not replace a better unused bonus', () {
+      level('sprintJudge', t3);
+      e.onReturn(2 * 3600);
+      expect(e.onReturn(3600), isFalse);
+      expect(s.warmUpMultiplier, closeTo(3, 1e-9));
+      expect(s.warmUpHits, 10);
+      expect(e.onReturn(3 * 3600), isTrue);
+      expect(s.warmUpMultiplier, closeTo(4, 1e-9));
+    });
+
+    test('a nearly used bonus gives way to a fresh one', () {
+      level('sprintJudge', t3);
+      e.onReturn(8 * 3600);
+      s.warmUpHits = 1;
+      expect(e.onReturn(3600), isTrue);
+      expect(s.warmUpMultiplier, closeTo(2, 1e-9));
+      expect(s.warmUpHits, 10);
+    });
+
     test('25 hits at tier 5', () {
       level('sprintJudge', t5);
       e.onReturn(2 * 3600);

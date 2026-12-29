@@ -1014,7 +1014,7 @@ w Cookie Clickerze. Liczby w pliku balansu (`springs`, `dials`).
   | Kukułka | o pełnej godzinie (czas lokalny), gdy gra jest otwarta, wylatuje dodatkowa Złota Sekunda; zwykła przychodzi dalej w swoim czasie; nie gdy inna jest na ekranie; toast „Kukułka · 15:00” | także o wpół do |
   | Metronom | zapas dokręcania odnawia się ×1.5 szybciej | zapas ×2 |
   | Zegarmistrz | perki −10% (cena w górę do pełnych Okruchów) | −20% razem; nad perkami napis „Zegarmistrz: perki −20%” |
-  | Sędzia sprintu | **Na start!**: po co najmniej 1 h przerwy pierwsze 10 trafień płaci ×(1 + godziny nieobecności), najwyżej ×9; pudło nie zużywa; zielony znaczek „Na start! ×4 · 7” przy efektach, toast przy powrocie | 25 trafień |
+  | Sędzia sprintu | **Na start!**: po co najmniej 1 h przerwy pierwsze 10 trafień płaci ×(1 + godziny nieobecności), najwyżej ×9; pudło nie zużywa; niewykorzystany bonus czeka, a nowy zastępuje go tylko, gdy jest wart co najmniej tyle samo ((mnożnik − 1) × pozostałe trafienia); zielony znaczek „Na start! ×4 · 7” przy efektach, toast przy powrocie | 25 trafień |
   | Zegar dworcowy | Złota Sekunda 10% częściej | **Ekspres**: co 5. złapana Złota Sekunda ma podwójną siłę; ta, która będzie Ekspresem, leci z czerwoną plakietką „×2”, licznik „Do Ekspresu: 3/5” w cesze, toast „Podwójna Złota Sekunda!” |
   | Zegar kwarcowy | wszystkie zegary +10% | **Synchronizacja**: +1% do wszystkich zegarów za każdy zegar ze stopniem 5 (najwyżej +14%) |
   | Zegar atomowy | Sprężyna co 22 h zamiast 24 | co 20 h |
