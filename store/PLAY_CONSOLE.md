@@ -93,6 +93,11 @@ description, so this is what it took:
    via `keytool -printcert -jarfile <signed>.aab`). Then Play Console
    **Credentials → Add credential → Android** for each, anti-piracy off:
    "Hit5 Android (Play signing)" and "Hit5 Android (upload key)".
+   The app signing key was upgraded to a quantum-ready hybrid after
+   18.11, so on 29.12.2026 two more clients and credentials were added:
+   "Hit5 Android (Play signing 2, classical)" (Android 13-16) and
+   "(Play signing 2, post-quantum)" (Android 17+). After any further key
+   upgrade add the new SHA-1s the same way, or sign-in stops working.
 4. **Properties → Saved Games: On** (cannot be turned off once published).
 5. **Testers → Release tracks → Add tracks → Testerzy**: the closed-test
    testers can sign in while the configuration is a draft.
@@ -173,11 +178,11 @@ higher versionCode blocks the next uploads until the run number passes it.
 2. **Store listing** (Main store listing + add translation English):
    texts from `listing.md`; graphics from this folder:
    icon `icon-512.png`, feature graphic `feature-pl.png` (PL) /
-   `feature-en.png` (EN), phone screenshots `screens/pl/1–7.png` (PL) and
-   `screens/en/1–7.png` (EN), in that order (the first three show in
+   `feature-en.png` (EN), phone screenshots `screens/pl/1–8.png` (PL) and
+   `screens/en/1–8.png` (EN), in that order (the first three show in
    search results). Tablet screenshots (same order): **7-inch** from
-   `screens-tablet7/pl|en/1–7.png`, **10-inch** from
-   `screens-tablet10/pl|en/1–7.png` — they let Play show and recommend
+   `screens-tablet7/pl|en/1–8.png`, **10-inch** from
+   `screens-tablet10/pl|en/1–8.png` — they let Play show and recommend
    the game on tablets and Chromebooks.
    Category: **Casual** (or Arcade). Contact email + website (step 4).
 3. **App content**:

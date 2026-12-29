@@ -3,9 +3,9 @@
 Limits: name ≤ 30 characters, short description ≤ 80, full ≤ 4000
 (`tools/store/check_listing.py` counts them). Graphics, regenerated with
 `make store`: `icon-512.png`, `feature-pl.png` / `feature-en.png`
-(1024×500, one per language), phone `screens/{pl,en}/1–7.png`
-(1080×1920), 7-inch tablet `screens-tablet7/{pl,en}/1–7.png` (1200×1920)
-and 10-inch tablet `screens-tablet10/{pl,en}/1–7.png` (1600×2560).
+(1024×500, one per language), phone `screens/{pl,en}/1–8.png`
+(1080×1920), 7-inch tablet `screens-tablet7/{pl,en}/1–8.png` (1200×1920)
+and 10-inch tablet `screens-tablet10/{pl,en}/1–8.png` (1600×2560).
 
 Choices behind the texts (Play metadata policy and store-listing best
 practice):
@@ -18,7 +18,7 @@ practice):
   in one sentence each.
 - The first lines of the full description are what Play shows before
   "More": the hook and the genre. Numbers match the game (14 clocks,
-  11 skills, 172 achievements, 18 perks, 12 dial faces;
+  11 skills, 172 achievements, 18 perks, 19 dial faces;
   no seasonal events until one is switched on, docs/02 §14).
 - No mention of other games, no prices, no requests for ratings.
 
@@ -59,8 +59,8 @@ perków, od szybkiego startu po drugi zegar.
 🔧 Sprężyny i tarcze
 Po paradoksie Sprężyny nakręcają się codziennie — a każde trafienie
 w równe 5.00 nakręca je szybciej. Kupuj za nie mistrzostwo zegarów,
-które zostaje na zawsze, zdobywaj tytuły mistrzów i odblokuj 12 tarcz
-stopera.
+które zostaje na zawsze, zdobywaj tytuły mistrzów i odblokuj 19 tarcz
+stopera, od Porcelany babci po Bombę.
 
 ⏳ Pętla czasu
 Kup Chronosa, boga czasu, a obrazi się i cofnie wszystko od zera — za
@@ -112,7 +112,8 @@ perks, from a head start to a second clock.
 🔧 Mainsprings and dial faces
 After a paradox, Mainsprings wind every day — and every exact 5.00 winds
 them faster. Spend them on clock mastery that stays for good, earn
-master titles and unlock 12 stopwatch faces.
+master titles and unlock 19 stopwatch faces, from Grandma's Porcelain to
+the Bomb.
 
 ⏳ Time Loop
 Buy Chronos, the god of time, and he takes offense and rewinds

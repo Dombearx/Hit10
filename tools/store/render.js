@@ -14,8 +14,8 @@ const path = require('path');
 const root = path.resolve(__dirname, '../..');
 const out = path.join(root, 'store');
 const font = (f) => fs.readFileSync(path.join(root, 'app/assets/fonts', f)).toString('base64');
-const emoji = (n) => 'data:image/png;base64,' +
-  fs.readFileSync(path.join(root, 'app/assets', n.includes('/') ? n : 'emoji/' + n) + '.png').toString('base64');
+const icon = (n) => 'data:image/webp;base64,' +
+  fs.readFileSync(path.join(root, 'app/assets/icons', n + '.webp')).toString('base64');
 const fonts = `
   @font-face { font-family: Display; src: url(data:font/ttf;base64,${font('PaytoneOne-Regular.ttf')}); }
   @font-face { font-family: Body; font-weight: 800; src: url(data:font/ttf;base64,${font('Nunito-800.ttf')}); }`;
@@ -26,20 +26,20 @@ const url = process.env.QA_URL || 'http://localhost:8713/';
 const captions = {
   pl: ['Zatrzymaj stoper dokładnie na 5.00', 'Złap Złotą Sekundę: Szał ×7',
        '14 zegarów: od dziadka po maszynę czasu', 'Umiejętności zmieniają każdą rundę',
-       'Zegary zarabiają, gdy Cię nie ma', '177 osiągnięć do zdobycia',
-       'Cofnij czas i wróć silniejszy'],
+       'Zegary zarabiają, gdy Cię nie ma', '172 osiągnięcia do zdobycia',
+       'Cofnij czas i wróć silniejszy', '19 tarcz stopera do odblokowania'],
   en: ['Stop the watch at exactly 5.00', 'Catch the Golden Second: Frenzy ×7',
        '14 clocks, from grandpa to a time machine', 'Skills change every round',
-       'Your clocks earn while you’re away', '177 achievements to unlock',
-       'Rewind time, come back stronger'],
+       'Your clocks earn while you’re away', '172 achievements to unlock',
+       'Rewind time, come back stronger', '19 stopwatch faces to unlock'],
 };
 const taglines = { pl: 'Zatrzymasz stoper na 5.00?', en: 'Can you stop it at 5.00?' };
 
 async function featureGraphic(browser, lang) {
   const p = await browser.newPage({ viewport: { width: 1024, height: 500 } });
-  const cards = ['art/grandpa', 'art/grandma', 'art/cuckoo', 'art/watchmaker', 'art/atomic', 'art/timeMachine', 'art/schrodinger']
-    .map((n, i) => `<div class="card" style="background:${['#FFD36E','#FFB38A','#9BE7C4','#FFC9DE','#D7C4FF','#FFC2A8','#E2D2FF'][i]}"><img src="${emoji(n)}"></div>`).join('');
-  const icon = 'data:image/png;base64,' + fs.readFileSync(path.join(out, 'icon-512.png')).toString('base64');
+  const cards = ['gen_grandpa', 'gen_grandma', 'gen_cuckoo', 'gen_watchmaker', 'gen_atomic', 'gen_timeMachine', 'gen_schrodinger']
+    .map((n, i) => `<div class="card" style="background:${['#FFD36E','#FFB38A','#9BE7C4','#FFC9DE','#D7C4FF','#FFC2A8','#E2D2FF'][i]}"><img src="${icon(n)}"></div>`).join('');
+  const logo = 'data:image/png;base64,' + fs.readFileSync(path.join(out, 'icon-512.png')).toString('base64');
   // Key content kept away from the edges: Play may crop or overlay them.
   await p.setContent(`<html><head><style>${fonts}
     body { margin:0; width:1024px; height:500px; overflow:hidden; color:#2B2D42;
@@ -54,7 +54,7 @@ async function featureGraphic(browser, lang) {
     .card::after { content:''; position:absolute; left:0; right:0; top:0; height:40%; background:rgba(255,255,255,.3); }
     .card img { position:absolute; left:16px; top:16px; width:68px; height:68px; }
   </style></head><body>
-    <img class="icon" src="${icon}"><h1>Hit5</h1><div class="tag">${taglines[lang]}</div>
+    <img class="icon" src="${logo}"><h1>Hit5</h1><div class="tag">${taglines[lang]}</div>
     <div class="row">${cards}</div></body></html>`);
   await p.evaluate(() => document.fonts.ready);
   await p.screenshot({ path: path.join(out, `feature-${lang}.png`) });
@@ -69,9 +69,16 @@ const devices = {
   tablet10: { vp: [800, 1280], canvas: [1600, 2560], dir: 'screens-tablet10', bezel: 'tablet' },
 };
 
+// Height of the framed device on a canvas: below the caption, above a margin.
+const captionHeight = (ch) => Math.round(330 * ch / 1920);
+const deviceHeight = (ch) => ch - captionHeight(ch) - Math.round(50 * ch / 1920);
+
 async function scenes(browser, lang, device) {
   const [W, H] = device.vp;
-  const p = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 2,
+  // Exactly the scale frame() shows the shot at: more pixels would only slow
+  // the software-rendered game down until it misses 5.00 on tablets.
+  const p = await browser.newPage({ viewport: { width: W, height: H },
+    deviceScaleFactor: deviceHeight(device.canvas[1]) / H,
     isMobile: true, hasTouch: true, locale: lang === 'pl' ? 'pl-PL' : 'en-US' });
   // Flutter's accessibility tree gives buttons and texts DOM boxes to find
   // them by label, so the same script works on every screen size.
@@ -125,7 +132,8 @@ async function scenes(browser, lang, device) {
   // after a few days (billions, not the late game's "aa").
   await q(() => { const h = window.hit10Qa;
     h.setup(JSON.stringify({ tutorialDone: true, playSeconds: 4000, perfects: 300,
-      tipsSeen: ['golden', 'prestige', 'skills', 'combo', 'notifyAsked', 'modes'] }));
+      tipsSeen: ['golden', 'prestige', 'skills', 'combo', 'notifyAsked', 'modes',
+        'milestone', 'springs', 'challenges'] }));
     h.grant(5e13);
     for (const [g, n] of [['grandpa', 90], ['grandma', 75], ['cuckoo', 60], ['metronome', 50], ['watchmaker', 40],
       ['sprintJudge', 30], ['stationClock', 25], ['quartz', 20], ['atomic', 15], ['gps', 10], ['pulsar', 6],
@@ -152,7 +160,7 @@ async function scenes(browser, lang, device) {
     }, null, { timeout: 10000, polling: 100 });
     await q((v) => window.hit10Qa.tapAt(v), target);
     // Freeze the moment the result appears; the next round would start
-    // 0.7 s later (R-RUNDA-6), faster than a DPR-2 screenshot.
+    // 0.7 s later (R-RUNDA-6), faster than a screenshot.
     await p.waitForFunction(() => {
       const r = JSON.parse(window.hit10Qa.state()).phase === 'result';
       if (r) window.hit10Qa.freeze(true);
@@ -161,28 +169,33 @@ async function scenes(browser, lang, device) {
     await p.waitForTimeout(wait);
   };
   const thaw = () => q(() => window.hit10Qa.freeze(false));
-  // A warm-up hit first: its first-PERFECT achievement toast must not end
-  // up in screenshot 1.
-  await round(5.0, 200); await thaw(); await p.waitForTimeout(1500); await waitNoToast();
+  // Hits until the result is a PERFECT with no toast in the way, and leaves
+  // it frozen for the shot. A shot of a miss must not reach the store.
+  const perfect = async (wait, maxError, before) => {
+    for (let i = 0; i < 12; i++) {
+      if (before) await before();
+      await round(5.0, wait);
+      const s = JSON.parse(await q(() => window.hit10Qa.state()));
+      if (Math.abs(s.lastError ?? 1) < maxError && !(await hasToast())) return;
+      await thaw(); await p.waitForTimeout(1500); await waitNoToast();
+    }
+    throw new Error('no PERFECT without a toast in 12 rounds');
+  };
+  // Warm-up hits first: the toasts for the first PERFECT and for 3 and 5 in
+  // a row must not end up in screenshots 1 and 2.
+  for (let i = 0; i < 5; i++) { await round(5.0, 200); await thaw(); await p.waitForTimeout(1500); }
+  await waitNoToast();
   // 1: a PERFECT hit (retried until it is one), once the burst has settled
   // enough to see the dial; the result is frozen meanwhile.
-  for (let i = 0; i < 8; i++) {
-    await round(5.0, 1800);
-    const s = JSON.parse(await q(() => window.hit10Qa.state()));
-    if (Math.abs(s.lastError ?? 1) < 0.01 && !(await hasToast())) break;
-    await thaw(); await p.waitForTimeout(1200); await waitNoToast();
-  }
+  await perfect(1800, 0.005);
   await snap(); await thaw();
   await p.waitForTimeout(1500); await waitNoToast();
   // 2: Frenzy from the Golden Second, again retried until a PERFECT.
-  await q(() => window.hit10Qa.effect('frenzy', 40)); await p.waitForTimeout(1200);
-  await waitNoToast();
-  for (let i = 0; i < 8; i++) {
-    await round(5.0, 30);
-    const s = JSON.parse(await q(() => window.hit10Qa.state()));
-    if (Math.abs(s.lastError ?? 1) < 0.005 && !(await hasToast())) break;
-    await thaw(); await p.waitForTimeout(1500); await waitNoToast();
-  }
+  // The effect is renewed for every try, so it cannot run out before the hit.
+  await perfect(30, 0.005, async () => {
+    await q(() => window.hit10Qa.effect('frenzy', 40)); await p.waitForTimeout(1200);
+    await waitNoToast();
+  });
   await snap(); await thaw();
   await q(() => window.hit10Qa.effect('frenzy', 0));
   await p.waitForTimeout(3000);
@@ -210,6 +223,12 @@ async function scenes(browser, lang, device) {
   await p.waitForTimeout(6000); // let the achievement toasts pass
   await waitNoToast();
   await tapText(t('Paradoks czasowy', 'Time paradox')); await p.waitForTimeout(1000); await snap();
+  await p.touchscreen.tap(W / 2, 12); await p.waitForTimeout(1000);
+  // 8: a hit on one of the painted dial faces.
+  await q((d) => window.hit10Qa.setup(JSON.stringify({ dial: d })), process.env.DIAL || 'spring');
+  await p.waitForTimeout(6000); await waitNoToast();
+  await perfect(1800, 0.005);
+  await snap(); await thaw();
   await p.close();
   return shots;
 }
@@ -217,7 +236,7 @@ async function scenes(browser, lang, device) {
 async function frame(browser, shot, caption, file, device) {
   const [cw, ch] = device.canvas;
   const k = ch / 1920; // everything scales with the canvas height
-  const cap = Math.round(330 * k), devH = ch - cap - Math.round(50 * k);
+  const cap = captionHeight(ch), devH = deviceHeight(ch);
   const devW = Math.round(devH * device.vp[0] / device.vp[1]);
   const tablet = device.bezel === 'tablet';
   const border = Math.round((tablet ? 20 : 14) * k), radius = Math.round((tablet ? 48 : 64) * k);
@@ -242,11 +261,12 @@ async function frame(browser, shot, caption, file, device) {
 }
 
 (async () => {
-  // `node render.js tablet7 tablet10` renders only those devices.
+  // `node render.js tablet7 tablet10` renders only those devices;
+  // LANGS=pl only that language (runs can go side by side).
   const only = process.argv.slice(2);
   const browser = await chromium.launch();
-  for (const lang of ['pl', 'en']) {
-    if (!only.length) await featureGraphic(browser, lang);
+  for (const lang of (process.env.LANGS || 'pl,en').split(',')) {
+    if (!only.length || only.includes('feature')) await featureGraphic(browser, lang);
     for (const [name, device] of Object.entries(devices)) {
       if (only.length && !only.includes(name)) continue;
       const shots = await scenes(browser, lang, device);
