@@ -93,6 +93,11 @@ description, so this is what it took:
    via `keytool -printcert -jarfile <signed>.aab`). Then Play Console
    **Credentials → Add credential → Android** for each, anti-piracy off:
    "Hit5 Android (Play signing)" and "Hit5 Android (upload key)".
+   The app signing key was upgraded to a quantum-ready hybrid after
+   18.11, so on 29.12.2026 two more clients and credentials were added:
+   "Hit5 Android (Play signing 2, classical)" (Android 13-16) and
+   "(Play signing 2, post-quantum)" (Android 17+). After any further key
+   upgrade add the new SHA-1s the same way, or sign-in stops working.
 4. **Properties → Saved Games: On** (cannot be turned off once published).
 5. **Testers → Release tracks → Add tracks → Testerzy**: the closed-test
    testers can sign in while the configuration is a draft.

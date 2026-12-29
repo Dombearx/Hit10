@@ -196,6 +196,16 @@ Pełny opis: `store/PLAY_CONSOLE.md` §2b.
   i „Hit5 Android (upload key)” SHA-1
   `04:12:B2:7B:93:FF:76:58:AB:5C:1A:C1:6C:C8:59:7E:C6:D7:DA:CD`; oba jako
   dane logowania Android, zabezpieczenia antypirackie wył.
+- **29.12.2026: doszły dwa nowe klucze.** Po 18.11 klucz podpisywania
+  w Konsoli Play zmienił się na hybrydowy („gotowość na zabezpieczenia
+  kwantowe”), więc klient „Play signing” wyżej ma odcisk **poprzedniego**
+  klucza. Dodane klienty OAuth i dane logowania w Grach Play (stare
+  zostają):
+  „Hit5 Android (Play signing 2, classical)” SHA-1
+  `75:48:82:6D:DB:91:BA:68:10:C8:A7:3A:68:19:30:C1:AE:E4:7C:68`
+  (Android 13–16) i „Hit5 Android (Play signing 2, post-quantum)” SHA-1
+  `7A:CB:71:63:37:5F:05:08:3A:DA:2F:78:27:DE:1E:67:CA:29:8C:1E`
+  (Android 17+). Po każdej kolejnej zmianie klucza trzeba to powtórzyć.
 - Testerzy: zamiast adresów dodana ścieżka **Testerzy** (ci sami ludzie
   co w teście zamkniętym).
 - Identyfikator projektu: **895817652558** = sekret `PLAY_GAMES_APP_ID`.
