@@ -251,16 +251,20 @@ class GameEngine {
 
   /// The player is back after [awaySeconds]: "Na start!" starts (Sprint
   /// judge; returns whether it did), and with the seal of "cloudy day" a
-  /// golden second comes within half a minute (R-PETLA-5).
+  /// golden second comes within half a minute (R-PETLA-5). An unused
+  /// warm-up worth more than the new one (extra pay × hits left) stays.
   bool onReturn(double awaySeconds) {
     final warm = econ.warmUpMultiplier(awaySeconds);
-    if (warm > 1) {
+    final starts =
+        warm > 1 &&
+        (warm - 1) * econ.warmUpHits >= (s.warmUpMultiplier - 1) * s.warmUpHits;
+    if (starts) {
       s
         ..warmUpHits = econ.warmUpHits
         ..warmUpMultiplier = warm;
     }
     _sealReturn(awaySeconds);
-    return warm > 1;
+    return starts;
   }
 
   /// The Golden Second after a break with the seal of "cloudy day".
