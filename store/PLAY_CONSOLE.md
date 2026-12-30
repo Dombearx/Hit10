@@ -105,7 +105,8 @@ description, so this is what it took:
    Only the Play upload (`aab` job) gets it; the test APK from CI has no
    cloud save, so test M-12 on the closed-test build.
 7. When the closed test is happy (M-12): **Review and publish** the Play
-   Games configuration (separate from the app release) and update Data
+   Games configuration (separate from the app release; done 30.12.2026)
+   and update Data
    safety (App activity → Other actions; sign-in with outside accounts:
    Yes).
 
