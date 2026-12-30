@@ -190,6 +190,10 @@ jej nie ustawia, APK testowe z CI (dla naszych telefonów) ją włącza.
 |---|---|---|
 | `FEATURE_CALIBRATION` | kalibracja opóźnienia dotyku (05 T-13) | po teście M-1 z kalibracją na ≥2 telefonach |
 
+Odwrotnie działa `NO_TESTER`: narzędzie testerskie (7 stuknięć w nazwę gry
+w ustawieniach odblokowuje wszystkie tarcze) jest w APK testowym, a AAB do
+Play buduje się z `NO_TESTER=true`, więc gracze go nie mają.
+
 ## Otwarte decyzje
 
 | Decyzja | Kiedy |

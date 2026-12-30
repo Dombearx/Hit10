@@ -26,7 +26,7 @@ Future<void> main() async {
   final balance = Balance.fromJsonString(
     await rootBundle.loadString('assets/balance.json'),
   );
-  LicenseRegistry.addLicense(_assetLicenses);
+  LicenseRegistry.addLicense(assetLicenses);
   _analytics = await createAnalytics();
   _reportErrors(_analytics);
   await _boot(balance);
@@ -51,11 +51,20 @@ void _reportErrors(Analytics analytics) {
   };
 }
 
-/// Our bundled art and fonts on the licence page (docs/04 §2).
-Stream<LicenseEntry> _assetLicenses() async* {
+/// Our fonts and the native audio libraries inside flutter_soloud, whose own
+/// licence file does not carry their texts, on the licence page (docs/04 §2).
+@visibleForTesting
+Stream<LicenseEntry> assetLicenses() async* {
   for (final (name, asset) in [
     ('Paytone One', 'assets/fonts/OFL-PaytoneOne.txt'),
     ('Nunito', 'assets/fonts/OFL-Nunito.txt'),
+    ('SoLoud', 'assets/licenses/soloud.txt'),
+    ('FLAC', 'assets/licenses/flac.txt'),
+    ('Ogg', 'assets/licenses/ogg.txt'),
+    ('Opus', 'assets/licenses/opus.txt'),
+    ('Vorbis', 'assets/licenses/vorbis.txt'),
+    ('Signalsmith Stretch', 'assets/licenses/signalsmith-stretch.txt'),
+    ('Signalsmith Linear', 'assets/licenses/signalsmith-linear.txt'),
   ]) {
     yield LicenseEntryWithLineBreaks([
       name,

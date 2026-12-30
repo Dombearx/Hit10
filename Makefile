@@ -33,7 +33,7 @@ apk:
 
 # Play upload bundle (docs/05 §9); signed when android/key.properties exists.
 aab:
-	cd $(APP) && flutter build appbundle --release
+	cd $(APP) && flutter build appbundle --release --dart-define=NO_TESTER=true
 
 # Store graphics from the QA build (docs/04 U-28); serves it on :8713.
 store: web-qa icon
