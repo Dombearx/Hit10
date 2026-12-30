@@ -232,7 +232,10 @@ higher versionCode blocks the next uploads until the run number passes it.
 5. After 14 days: Dashboard → **Apply for production access** (answers
    about the test: who tested, what changed). Approval usually takes a
    few days.
-6. Production → Create release → the latest AAB → roll out.
+6. Production → Create release → the latest AAB → roll out. Only a build
+   with `versionName` 1.2.0 or later: older ones have the tester tools on.
+   Release notes: `whatsnew.md`. Terms for the trader declaration:
+   `https://dombearx.github.io/hit5/terms.html`.
 
 ## 6. Before each upload
 
