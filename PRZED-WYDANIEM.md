@@ -1,5 +1,7 @@
 # Przed wydaniem wersji 1.1 — podsumowanie i lista do zrobienia
 
+> Dotyczy wersji 1.1 dla testerów. Premiera 1.2.0: [PREMIERA.md](PREMIERA.md).
+
 Stan na 18.11.2026. Gałąź `ccr-85b95daf-fiqaid` w repo `Dombearx/Hit10`,
 CI zielone (testy, symulator balansu, APK, AAB, uruchomienie na emulatorze).
 Gałąź **nie jest jeszcze scalona do `main`**. Scalenie do `main` = CI samo

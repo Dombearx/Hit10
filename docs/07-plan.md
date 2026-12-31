@@ -141,10 +141,11 @@ i balansu. Zmiany liczb wpisujemy do 02/03.
       przypomnienia (R-POW), „Witaj z powrotem” (04 U-34), dzień łaski
       (R-DZIEN-3), kupowanie do progu (R-GEN-2), uśpienie areny (T-21a),
       kolejka zapisów (T-18), duża czcionka (04 U-35)
-- [ ] Data Safety, kategoria wiekowa 13+, ankieta treści
-- [ ] **Test zamknięty: 12 testerów przez 14 dni** (wymóg dla nowych kont
+- [x] Data Safety, kategoria wiekowa 13+, ankieta treści
+- [x] **Test zamknięty: 12 testerów przez 14 dni** (wymóg dla nowych kont
       osobistych). Uwagi testerów poprawiamy w trakcie.
-- [ ] Wniosek o dostęp do produkcji, wydanie
+- [x] Wniosek o dostęp do produkcji (zgoda Google: 12.2026)
+- [ ] Wydanie 1.2.0 — lista kroków: [PREMIERA.md](../PREMIERA.md)
 
 Kod, pliki strony (`site/`), teksty i grafiki sklepu (`store/`) są gotowe;
 kroki na kontach (AdMob, klucz, sekrety CI, repo strony, Play Console,
