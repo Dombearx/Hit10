@@ -184,6 +184,25 @@ void main() {
       },
     );
 
+    test('stops at the last bonus; picked past it, buys without end', () {
+      final last = e.econ.milestoneThresholds('grandpa').last;
+      s
+        ..autoBuyerOn = true
+        ..tiki = 1e300
+        ..owned['grandpa'] = last - 1;
+      e.setAutoTarget('grandpa');
+      expect(s.autoUntil, last);
+      expect(e.autoBuy(5), 'grandpa');
+      expect(e.autoBuyerWaiting, isTrue);
+      e.setAutoTarget('grandpa');
+      expect(e.autoEndless, isTrue);
+      for (var i = 0; i < 25; i++) {
+        expect(e.autoBuy(5), 'grandpa');
+      }
+      expect(s.owned['grandpa'], last + 25);
+      expect(e.autoBuyerWaiting, isFalse);
+    });
+
     test('never buys what it cannot afford, nor a clock the shop hides', () {
       s
         ..autoBuyerOn = true

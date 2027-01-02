@@ -553,8 +553,9 @@ na stoperze ma zawsze być prawdziwą sekundą (zob. 1.1).
 - **R-AUTO-1:** Z perkiem `autoBuyer` w pasku trybów jest przycisk
   auto-kupca. Gracz wskazuje w arkuszu jeden zegar spośród tych, które
   pokazuje sklep. Kupiec kupuje go po jednej sztuce co `intervalSeconds`
-  (5 s), póki starcza Tików, aż do najbliższego progu (R-ULEP-1); gdy
-  zegar ma już wszystkie progi — 10 sztuk więcej. Potem staje i czeka.
+  (5 s), póki starcza Tików, aż do najbliższego progu (R-ULEP-1),
+  po czym staje i czeka. Zegar, który w chwili wskazania ma już wszystkie
+  progi, kupuje bez końca, aż gracz wskaże inny lub wyłączy kupca.
 - **R-AUTO-2:** Gra niczego nie podpowiada: wybór zegara należy do gracza.
   Symulacja (`tool/autobuyer_sim.dart`): dawny kupiec „najtańszy zegar”
   dawał mniej niż brak perka (wydawał Tiki na najgorsze zegary), a kupiec
@@ -562,7 +563,7 @@ na stoperze ma zawsze być prawdziwą sekundą (zob. 1.1).
   sklepu). Kupiec bez zatrzymania na progu kupował dalej zegar, który już
   się nie opłacał.
 - **R-AUTO-3 (przycisk):** wyłączony — „Auto-kupiec”; kupuje — zielony,
-  ikona zegara i postęp `34/40`; czeka — pomarańczowy, `✓ 40 · wybierz`,
+  ikona zegara i postęp `34/40` (bez końca: `163/∞`); czeka — pomarańczowy, `✓ 40 · wybierz`,
   z czerwoną kropką, aż gracz wybierze. Przy samym zatrzymaniu nie ma
   osobnego komunikatu ani dźwięku: zatrzymania zdarzają się co 2–5 min.
 - **R-AUTO-4 (przypomnienie):** jeśli kupiec czeka `remindAfterSeconds`
@@ -571,7 +572,7 @@ na stoperze ma zawsze być prawdziwą sekundą (zob. 1.1).
   przy zaglądaniu co 2 min +60% zarobku, reakcja po 2 min — nic.
 - **R-AUTO-5:** Dotknięcie przycisku otwiera arkusz: gdy kupiec czeka,
   pierwszy jest przycisk „Dalej: <zegar> → <następny próg>”; niżej lista
-  zegarów z `posiadane → cel` (wybrany podświetlony) i „Wyłącz”. W sklepie
+  zegarów z `posiadane → cel` (bez progu: `∞`; wybrany podświetlony) i „Wyłącz”. W sklepie
   pasek progu wybranego zegara ma ikonę wózka. Paradoks i nowa pętla
   kasują wybór.
 

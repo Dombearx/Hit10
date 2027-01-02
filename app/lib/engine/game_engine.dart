@@ -1175,18 +1175,23 @@ class GameEngine {
 
   /// The "automatic buyer" perk (docs/02 §9.3): buys the clock the player
   /// picked, one every few seconds while it can afford it, up to that
-  /// clock's next bonus, then waits for the next pick.
+  /// clock's next bonus, then waits for the next pick. A clock with every
+  /// bonus already has nothing to stop at: it is bought without end.
   bool get autoBuyerActive => s.perks.contains('autoBuyer') && s.autoBuyerOn;
 
   /// Switched on and standing still: no clock picked yet, or the picked one
   /// reached its bonus.
   bool get autoBuyerWaiting =>
       autoBuyerActive &&
-      (s.autoTarget == null || econ.owned(s.autoTarget!) >= s.autoUntil);
+      (s.autoTarget == null ||
+          (!autoEndless && econ.owned(s.autoTarget!) >= s.autoUntil));
+
+  /// The picked clock had every bonus when picked: no goal, no stop.
+  bool get autoEndless => s.autoTarget != null && s.autoUntil == 0;
 
   /// The owned count the next pick of [id] buys up to: its next bonus, or
-  /// ten more once every bonus is reached.
-  int autoGoalFor(String id) => econ.nextMilestone(id) ?? econ.owned(id) + 10;
+  /// null (no limit) once every bonus is reached.
+  int? autoGoalFor(String id) => econ.nextMilestone(id);
 
   /// Clocks the shop shows: owned, or the next one in line (R-GEN-4).
   bool shopShows(String id) {
@@ -1197,12 +1202,12 @@ class GameEngine {
         econ.owned(b.generators[i - 1].id) > 0;
   }
 
-  /// Points the auto buyer at [id], up to its next bonus.
+  /// Points the auto buyer at [id], up to its next bonus (or no limit).
   bool setAutoTarget(String id) {
     if (!shopShows(id)) return false;
     s
       ..autoTarget = id
-      ..autoUntil = autoGoalFor(id);
+      ..autoUntil = autoGoalFor(id) ?? 0;
     _autoBuyAcc = 0;
     return true;
   }

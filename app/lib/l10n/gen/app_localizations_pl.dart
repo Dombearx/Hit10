@@ -1103,7 +1103,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String autoSheetHint(String seconds) {
-    return 'Kupuje wskazany zegar, co $seconds s, aż do jego najbliższego progu.';
+    return 'Kupuje wskazany zegar, co $seconds s, aż do jego najbliższego progu. Zegar, który ma już wszystkie bonusy, kupuje bez końca.';
   }
 
   @override
@@ -1355,7 +1355,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String help_modes(String blindMult) {
-    return 'Przełączniki nad zegarem zmieniają zasady rundy. Każdy pojawia się dopiero po odblokowaniu:\n• Na ślepo — cyfry i pasek znikają pod koniec rundy; trafienia są warte $blindMult.\n• Drugi zegar — dwa stopery naraz.\n• Auto-kupiec — kupuje wskazany zegar do najbliższego progu.';
+    return 'Przełączniki nad zegarem zmieniają zasady rundy. Każdy pojawia się dopiero po odblokowaniu:\n• Na ślepo — cyfry i pasek znikają pod koniec rundy; trafienia są warte $blindMult.\n• Drugi zegar — dwa stopery naraz.\n• Auto-kupiec — kupuje wskazany zegar do najbliższego progu, a gdy ma on już wszystkie bonusy — bez końca.';
   }
 
   @override

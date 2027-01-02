@@ -7,6 +7,7 @@ import 'package:hit10/persistence/memory_save_store.dart';
 import 'package:hit10/ui/app.dart';
 import 'package:hit10/ui/game_controller.dart';
 import 'package:hit10/ui/providers.dart';
+import 'package:hit10/ui/widgets/infinity_text.dart';
 
 import 'helpers.dart';
 
@@ -43,8 +44,9 @@ void main() {
     return c;
   }
 
-  String label(WidgetTester tester) =>
-      tester.widget<Text>(find.byKey(const Key('mode-auto-label'))).data!;
+  String label(WidgetTester tester) => tester
+      .widget<InfinityText>(find.byKey(const Key('mode-auto-label')))
+      .text;
 
   testWidgets('off → pick a clock in the sheet → buying, then waiting', (
     tester,
@@ -82,6 +84,23 @@ void main() {
     await tester.tap(find.byKey(const Key('auto-continue')));
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     expect(label(tester), '10/20');
+  });
+
+  testWidgets('a clock with every bonus is bought without end', (tester) async {
+    final c = await pumpGame(
+      tester,
+      GameState()
+        ..tiki = 1e6
+        ..owned['grandpa'] = 160,
+    );
+    await tester.tap(find.byKey(const Key('mode-auto')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.bySemanticsLabel(RegExp('160 → ∞')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('auto-pick-grandpa')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(c.engine.autoEndless, isTrue);
+    expect(label(tester), '160/∞');
+    expect(find.byKey(const Key('mode-auto-alert-false')), findsOneWidget);
   });
 
   testWidgets('switch off from the sheet', (tester) async {

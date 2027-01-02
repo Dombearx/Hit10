@@ -6,6 +6,7 @@ import '../game_controller.dart';
 import '../screens/loop_screen.dart';
 import '../theme.dart';
 import 'auto_buyer.dart';
+import 'infinity_text.dart';
 
 /// Risk modes, second clock and auto buyer, shown once unlocked
 /// (docs/02 §7, §9). The loop's chip is [LoopChip], in the status line.
@@ -164,12 +165,10 @@ class ModeChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget text = Text(
+    Widget text = InfinityText(
       label,
       key: labelKey,
       maxLines: 1,
-      softWrap: false,
-      overflow: TextOverflow.ellipsis,
       style: TextStyle(
         fontFamily: Fonts.display,
         fontSize: 13,

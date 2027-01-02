@@ -8,6 +8,7 @@ import '../game_controller.dart';
 import '../theme.dart';
 import 'alert_dot.dart';
 import 'emoji_card.dart';
+import 'infinity_text.dart';
 import 'mode_row.dart';
 
 /// The auto buyer's chip in the mode row (docs/02 §9.3). Off: a plain
@@ -63,7 +64,10 @@ class _AutoBuyerChipState extends State<AutoBuyerChip>
     } else if (waiting) {
       label = l.autoDone('${s.autoUntil}');
     } else {
-      label = l.autoBuying('${c.econ.owned(target)}', '${s.autoUntil}');
+      label = l.autoBuying(
+        '${c.econ.owned(target)}',
+        e.autoEndless ? '∞' : '${s.autoUntil}',
+      );
     }
     final color = !on
         ? Colors.white.withValues(alpha: 0.65)
@@ -180,7 +184,7 @@ Future<void> showAutoBuyerSheet(BuildContext context, GameController c) {
                     key: const Key('auto-continue'),
                     text: l.autoContinue(
                       generatorName(l, target),
-                      '${e.autoGoalFor(target)}',
+                      '${e.autoGoalFor(target) ?? '∞'}',
                     ),
                     color: Palette.great,
                     onTap: () => pick(target),
@@ -269,13 +273,14 @@ class _ClockRow extends StatelessWidget {
                 ),
               ),
             ),
-            Text(
-              '$owned → ${c.engine.autoGoalFor(id)}',
+            InfinityText(
+              '$owned → ${c.engine.autoGoalFor(id) ?? '∞'}',
               style: const TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w800,
                 color: Palette.perfectText,
               ),
+              weight: 0.13,
             ),
           ],
         ),
@@ -308,7 +313,7 @@ class _SheetButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: Palette.outline, width: 2.5),
         ),
-        child: Text(
+        child: InfinityText(
           text,
           style: TextStyle(
             fontFamily: Fonts.display,
