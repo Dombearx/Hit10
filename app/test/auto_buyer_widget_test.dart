@@ -119,6 +119,35 @@ void main() {
     expect(label(tester), 'Auto-kupiec');
   });
 
+  // Owner, 2.01.2027: switched off, a tap turned the old clock back on
+  // (or went orange "✓ · wybierz" when it had reached its bonus) instead
+  // of opening the sheet.
+  for (final owned in [5, 10]) {
+    testWidgets('off with a kept clock ($owned owned): a tap opens the sheet', (
+      tester,
+    ) async {
+      final c = await pumpGame(
+        tester,
+        GameState()
+          ..tiki = 1e6
+          ..owned['grandpa'] = owned
+          ..autoBuyerOn = false
+          ..autoTarget = 'grandpa'
+          ..autoUntil = 10,
+      );
+      expect(label(tester), 'Auto-kupiec');
+      await tester.tap(find.byKey(const Key('mode-auto')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.byKey(const Key('auto-sheet')), findsOneWidget);
+      expect(c.state.autoBuyerOn, isFalse);
+      expect(find.byKey(const Key('auto-off')), findsNothing);
+      await tester.tap(find.byKey(const Key('auto-pick-grandpa')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(c.state.autoBuyerOn, isTrue);
+      expect(c.engine.autoBuyerWaiting, isFalse);
+    });
+  }
+
   test('a waiting buyer nudges once after a while, never again', () {
     final c = GameController(
       balance: balance,
