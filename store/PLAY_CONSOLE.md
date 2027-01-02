@@ -161,6 +161,39 @@ and from the first version that has it (1.0.0 build after 183).
 The versionCode is the CI run number: an AAB uploaded by hand with a
 higher versionCode blocks the next uploads until the run number passes it.
 
+## 3b. Production release (manual)
+
+Nothing reaches production by itself: `main` goes only to the testers
+(§3a). When a version on the track `Testerzy` is good, promote the very
+same AAB (same versionCode and release notes, no rebuild):
+
+GitHub → Actions → **Produkcja** → Run workflow → branch `main`:
+
+- `version_code`: empty = the newest completed release on `Testerzy`
+  (the versionCode is in Play Console → Closed testing → Testerzy →
+  Releases, or in the CI run number).
+- `rollout`: `100` = everyone; e.g. `20` = staged rollout to 20 %, raise
+  it later in Play Console → Production (or run again with more).
+- `dry_run` (on by default): Google validates the change and nothing is
+  published. Untick it for the real release.
+
+The result (version, percent) is in the run summary. Google reviews the
+production release (hours to a few days); with managed publishing on,
+it also waits for "Publish" in Play Console → Publishing overview.
+
+One-time setup:
+
+1. Production access granted (Dashboard → "Apply for production
+   access", after the 14-day closed test).
+2. Play Console → **Users and permissions** → the service account →
+   App permissions: Hit5 → add **Release apps to production, exclude
+   devices, and use Play App Signing** (it had only testing tracks).
+3. Optional second click: repo Settings → Environments → `produkcja`
+   (created by the first run) → Required reviewers.
+
+The script is `tools/store/promote.py`; it refuses a versionCode that is
+not newer than what production already has.
+
 ## 4. Website (dombearx.github.io)
 
 1. Create the public repo **`Dombearx/Dombearx.github.io`**.
@@ -232,7 +265,8 @@ higher versionCode blocks the next uploads until the run number passes it.
 5. After 14 days: Dashboard → **Apply for production access** (answers
    about the test: who tested, what changed). Approval usually takes a
    few days.
-6. Production → Create release → the latest AAB → roll out. Only a build
+6. Production: Actions → **Produkcja** (§3b), or by hand: Production →
+   Create release → the latest AAB → roll out. Only a build
    with `versionName` 1.2.0 or later: older ones have the tester tools on.
    Release notes: `whatsnew.md`. Terms for the trader declaration:
    `https://dombearx.github.io/hit5/terms.html`.

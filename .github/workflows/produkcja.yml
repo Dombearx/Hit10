@@ -1,0 +1,51 @@
+name: Produkcja
+
+# Manual only: Actions → Produkcja → Run workflow. Promotes a release the
+# testers already have (track Testerzy) to production, without rebuilding.
+# Setup and permissions: store/PLAY_CONSOLE.md §3b.
+on:
+  workflow_dispatch:
+    inputs:
+      version_code:
+        description: 'versionCode z toru Testerzy (puste = najnowsza wersja)'
+        required: false
+        default: ''
+      rollout:
+        description: 'Procent graczy (100 = wszyscy; mniej = wydanie stopniowe)'
+        required: false
+        default: '100'
+      dry_run:
+        description: 'Tylko sprawdź w Google, nic nie publikuj'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: produkcja
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    # Approval gate: add required reviewers to this environment in repo
+    # settings if a second click should be needed.
+    environment: produkcja
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install google-api-python-client google-auth
+      - name: Promote to production
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          FROM_TRACK: ${{ vars.PLAY_TRACK || 'Testerzy' }}
+          VERSION_CODE: ${{ inputs.version_code }}
+          ROLLOUT: ${{ inputs.rollout }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          args=(--from-track "$FROM_TRACK" --version-code "$VERSION_CODE" --rollout "$ROLLOUT")
+          [ "$DRY_RUN" = "true" ] && args+=(--dry-run)
+          python tools/store/promote.py "${args[@]}"
