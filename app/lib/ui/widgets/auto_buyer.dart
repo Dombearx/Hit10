@@ -94,13 +94,11 @@ class _AutoBuyerChipState extends State<AutoBuyerChip>
     );
     return GestureDetector(
       key: Key('mode-auto${waiting ? '-waiting' : ''}'),
-      onTap: () {
-        if (!on && target != null && !waiting) {
-          c.setMode(autoBuyer: true);
-        } else {
-          showAutoBuyerSheet(context, c);
-        }
-      },
+      // Always the sheet (R-AUTO-5), also when off with a clock kept from
+      // before: switching that one back on silently surprised the owner
+      // (2.01.2027), and a kept clock past its bonus went straight to
+      // orange "✓ · wybierz".
+      onTap: () => showAutoBuyerSheet(context, c),
       child: AnimatedBuilder(
         animation: _pulse,
         child: AlertDot(
@@ -199,7 +197,8 @@ Future<void> showAutoBuyerSheet(BuildContext context, GameController c) {
                           _ClockRow(
                             controller: c,
                             id: id,
-                            selected: id == target,
+                            // Off, a kept clock is not the current one.
+                            selected: s.autoBuyerOn && id == target,
                             onTap: () => pick(id),
                           ),
                       ],
