@@ -182,7 +182,8 @@ class GameState {
   /// is (docs/02 §9.3).
   String? autoTarget;
 
-  /// It buys [autoTarget] up to this many owned, then waits.
+  /// It buys [autoTarget] up to this many owned, then waits; 0 = no limit
+  /// (the clock already had every bonus).
   int autoUntil = 0;
 
   /// One-time tips already shown (R-TUT-2).

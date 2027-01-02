@@ -1104,7 +1104,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String autoSheetHint(String seconds) {
-    return 'Buys the clock you pick, one every $seconds s, up to its next milestone.';
+    return 'Buys the clock you pick, one every $seconds s, up to its next milestone. A clock that already has every bonus is bought without end.';
   }
 
   @override
@@ -1358,7 +1358,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String help_modes(String blindMult) {
-    return 'Toggles above the clock change the rules of a round. Each appears only once unlocked:\n• Blind — the digits and the ring vanish near the end of the round; hits are worth $blindMult.\n• Second clock — two stopwatches at once.\n• Auto-buyer — buys the clock you pick up to its next milestone.';
+    return 'Toggles above the clock change the rules of a round. Each appears only once unlocked:\n• Blind — the digits and the ring vanish near the end of the round; hits are worth $blindMult.\n• Second clock — two stopwatches at once.\n• Auto-buyer — buys the clock you pick up to its next milestone, or without end once it has every bonus.';
   }
 
   @override
